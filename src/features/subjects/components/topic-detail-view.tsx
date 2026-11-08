@@ -4,9 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ChevronRight,
-  BookOpen,
-  Clock,
-  Layers,
   MapPin,
 } from "lucide-react";
 import { getChapterWithTopics, getTopicBySlug } from "../queries";
@@ -15,12 +12,7 @@ import { ContentBlockRenderer } from "@/components/lesson/content-block-renderer
 import { TopicSidebar } from "@/components/navigation/topic-sidebar";
 import { EmptyLessonState } from "@/components/lesson/empty-lesson-state";
 import { TypesOfSolutionsLesson } from "@/features/chemistry/types-of-solutions/types-of-solutions-lesson";
-import {
-  LessonTitle,
-  BodyParagraph,
-  ReadingColumn,
-  MetadataText,
-} from "@/components/ui/typography";
+import { ReadingColumn } from "@/components/ui/typography";
 
 interface TopicDetailViewProps {
   subjectSlug: string;
@@ -51,8 +43,6 @@ export async function TopicDetailView({
         .filter((t) => t.isPublished)
         .sort((a, b) => a.displayOrder - b.displayOrder)
     : [];
-
-  const formattedNumber = String(topic.displayOrder).padStart(2, "0");
 
   const currentIndex = sortedTopics.findIndex((t) => t.slug === topicSlug);
   const prevTopic = currentIndex > 0 ? sortedTopics[currentIndex - 1] : null;
@@ -105,70 +95,32 @@ export async function TopicDetailView({
 
         {/* Topic Content Column */}
         <main className="flex-1 min-w-0 flex flex-col">
-          {/* Topic Banner / Header */}
-          <section className="bg-white border-b border-[#E5E5E5] px-4 sm:px-8 py-5 sm:py-6">
-            <ReadingColumn className="space-y-3">
-              {/* Breadcrumbs */}
-              <nav className="flex items-center gap-2 type-metadata font-medium text-[#555555] flex-wrap">
-                <Link href="/" className="hover:text-black transition-colors">
-                  Dashboard
-                </Link>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                <Link
-                  href={`/${subjectSlug}`}
-                  className="hover:text-black transition-colors capitalize"
-                >
-                  {topic.subjectName}
-                </Link>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                <Link
-                  href={`/${subjectSlug}/${chapterSlug}`}
-                  className="hover:text-black transition-colors"
-                >
-                  {topic.chapterName}
-                </Link>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                <span className="text-black font-bold truncate">
-                  {topic.name}
-                </span>
-              </nav>
-
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className="type-metadata font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
-                    style={{
-                      background: "var(--brand-tint)",
-                      color: "var(--brand)",
-                      border: "1px solid var(--brand-border)",
-                    }}
-                  >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>TOPIC {formattedNumber}</span>
-                  </span>
-                  <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-[#555555] border border-[#E5E5E5] flex items-center gap-1">
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>CBSE Class 12</span>
-                  </MetadataText>
-                  <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>12 Min Interactive Lesson</span>
-                  </MetadataText>
-                </div>
-
-                {/* Lesson Title: 38px desktop / 30px mobile, 700 */}
-                <LessonTitle>
-                  {topic.name}
-                </LessonTitle>
-
-                {/* Body paragraph: 17px desktop / 16px mobile, 1.7 line height */}
-                <BodyParagraph className="text-[#555555]">
-                  {topic.description ||
-                    "Master foundational concepts, visual explanations, and numerical problems in this topic."}
-                </BodyParagraph>
-              </div>
-            </ReadingColumn>
-          </section>
+          {/* Breadcrumb Navigation */}
+          <div className="bg-white border-b border-[#E5E5E5] px-4 sm:px-8 py-3">
+            <nav className="max-w-5xl mx-auto flex items-center gap-1.5 text-xs text-[#555555] flex-wrap">
+              <Link href="/" className="hover:text-black transition-colors">
+                Dashboard
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <Link
+                href={`/${subjectSlug}`}
+                className="hover:text-black transition-colors capitalize"
+              >
+                {topic.subjectName}
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <Link
+                href={`/${subjectSlug}/${chapterSlug}`}
+                className="hover:text-black transition-colors"
+              >
+                {topic.chapterName}
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <span className="text-black font-semibold truncate">
+                {topic.name}
+              </span>
+            </nav>
+          </div>
 
           {/* Lesson Content Area */}
           <div className="flex-1 bg-white">
