@@ -14,6 +14,7 @@ import {
   Info,
   Flame,
   Snowflake,
+  ArrowRight,
 } from "lucide-react";
 
 interface FallingParticle {
@@ -39,14 +40,13 @@ export function SaturationComparisonSimulator() {
 
   // Animation normalized progress (0.0 to 1.0)
   const [spoonProgress, setSpoonProgress] = useState<number>(0);
-  const [spoonActiveAmount, setSpoonActiveAmount] = useState<number>(0);
+  const [spoonActiveAmount, setSpoonActiveAmount] = useState<number>(2);
 
   // Dynamic particles inside the beaker
   const [beakerParticles, setBeakerParticles] = useState<FallingParticle[]>([]);
 
   const animFrameRef = useRef<number | null>(null);
   const startTimeRef = useRef<number>(0);
-  const pausedTimeRef = useRef<number>(0);
   const prevTempRef = useRef<number>(25);
 
   // Saturation solubility limit as function of temperature for standard conceptual endothermic solid:
@@ -59,15 +59,15 @@ export function SaturationComparisonSimulator() {
 
   // Initialize baseline dissolved particles inside beaker on mount
   useEffect(() => {
-    const initialCount = Math.min(30, Math.round(dissolvedMass * 1.5));
+    const initialCount = Math.min(28, Math.round(dissolvedMass * 1.4));
     const initParticles: FallingParticle[] = [];
     for (let i = 0; i < initialCount; i++) {
       initParticles.push({
         id: i,
-        x: 360 + Math.random() * 160,
-        y: 225 + Math.random() * 105,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.3,
+        x: 375 + Math.random() * 150,
+        y: 175 + Math.random() * 70,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.25,
         phase: "dissolved",
         radius: 2.2,
         opacity: 0.85,
@@ -123,8 +123,8 @@ export function SaturationComparisonSimulator() {
       setSpoonActiveAmount(amountToAdd);
       setSpoonProgress(0);
 
-      // Animation duration: 2400ms for +1g, 2700ms for +2g, 3200ms for +5g
-      const DURATION = 2200 + amountToAdd * 180;
+      // Animation duration: 2500ms
+      const DURATION = 2400 + amountToAdd * 150;
       startTimeRef.current = performance.now();
 
       let particlesSpawned = false;
@@ -139,20 +139,20 @@ export function SaturationComparisonSimulator() {
         const progress = Math.min(1, elapsed / DURATION);
         setSpoonProgress(progress);
 
-        // At progress 0.68 to 0.78, spoon tilts and drops particles into beaker
-        if (progress >= 0.68 && !particlesSpawned) {
+        // At progress 0.65 to 0.78, spoon tilts and drops particles into beaker
+        if (progress >= 0.65 && !particlesSpawned) {
           particlesSpawned = true;
-          // Spawn falling particles from spoon tip (x ~ 420, y ~ 130)
+          // Spawn falling particles from spoon tip (x ~ 450, y ~ 95)
           const particleCount = amountToAdd * 6; // 6, 12, or 30 particles
           const newParticles: FallingParticle[] = [];
 
           for (let i = 0; i < particleCount; i++) {
             newParticles.push({
               id: Date.now() + i,
-              x: 418 + (Math.random() - 0.5) * 16,
-              y: 135 + Math.random() * 8,
-              vx: (Math.random() - 0.5) * 1.2,
-              vy: 2.2 + Math.random() * 1.5,
+              x: 446 + (Math.random() - 0.5) * 18,
+              y: 95 + Math.random() * 8,
+              vx: (Math.random() - 0.5) * 1.0,
+              vy: 2.2 + Math.random() * 1.4,
               phase: "falling",
               radius: 2.4,
               opacity: 0.95,
@@ -199,31 +199,31 @@ export function SaturationComparisonSimulator() {
             if (p.phase === "falling") {
               const nextY = p.y + p.vy;
               const nextX = p.x + p.vx;
-              // Water surface is at y = 210
-              if (nextY >= 210) {
+              // Water surface is at y = 165
+              if (nextY >= 165) {
                 // Determine whether it will dissolve or settle based on saturation
                 const willDissolve = !hasExcessSolid && totalAddedMass < saturationLimit;
                 return {
                   ...p,
                   x: nextX,
                   y: nextY,
-                  vy: 0.8 + Math.random() * 0.6, // Slows down in liquid
+                  vy: 0.65 + Math.random() * 0.5, // Decelerates in water
                   phase: willDissolve ? ("dispersing" as const) : ("settling" as const),
                 };
               }
-              return { ...p, x: nextX, y: nextY, vy: p.vy + 0.18 }; // Gravitational acceleration
+              return { ...p, x: nextX, y: nextY, vy: p.vy + 0.16 }; // Gravitational acceleration
             } else if (p.phase === "dispersing") {
-              const nextY = p.y + p.vy * 0.6;
-              const nextX = p.x + p.vx * 0.8;
+              const nextY = p.y + p.vy * 0.5;
+              const nextX = p.x + p.vx * 0.7;
               const nextOpacity = Math.max(0.2, p.opacity - 0.008);
               const nextRadius = Math.max(1.8, p.radius - 0.006);
 
-              if (nextY > 320 || nextOpacity <= 0.25) {
+              if (nextY > 235 || nextOpacity <= 0.25) {
                 return {
                   ...p,
                   x: nextX,
-                  y: Math.min(325, nextY),
-                  phase: "dissolved",
+                  y: Math.min(238, nextY),
+                  phase: "dissolved" as const,
                   opacity: 0.8,
                   radius: 2.0,
                 };
@@ -237,14 +237,14 @@ export function SaturationComparisonSimulator() {
               };
             } else if (p.phase === "settling") {
               const nextY = p.y + p.vy;
-              // Beaker bottom is at y = 340
-              if (nextY >= 340) {
+              // Beaker bottom is at y = 248
+              if (nextY >= 248) {
                 return {
                   ...p,
-                  y: 340 + (Math.random() - 0.5) * 4,
+                  y: 248 + (Math.random() - 0.5) * 3,
                   vx: 0,
                   vy: 0,
-                  phase: "settled",
+                  phase: "settled" as const,
                   opacity: 0.95,
                   radius: 2.2,
                 };
@@ -254,8 +254,8 @@ export function SaturationComparisonSimulator() {
               // Gentle thermal brownian oscillation inside solution
               return {
                 ...p,
-                x: p.x + (Math.random() - 0.5) * 0.4,
-                y: Math.max(215, Math.min(330, p.y + (Math.random() - 0.5) * 0.3)),
+                x: p.x + (Math.random() - 0.5) * 0.35,
+                y: Math.max(170, Math.min(242, p.y + (Math.random() - 0.5) * 0.25)),
               };
             }
             return p;
@@ -293,10 +293,10 @@ export function SaturationComparisonSimulator() {
     for (let i = 0; i < 22; i++) {
       initParticles.push({
         id: i,
-        x: 360 + Math.random() * 160,
-        y: 225 + Math.random() * 105,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.3,
+        x: 375 + Math.random() * 150,
+        y: 175 + Math.random() * 70,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.25,
         phase: "dissolved",
         radius: 2.2,
         opacity: 0.85,
@@ -311,49 +311,51 @@ export function SaturationComparisonSimulator() {
   };
 
   // =========================================================================
-  // SPOON PARAMETRIC TRAJECTORY (Smooth Laboratory Scoop & Pour)
+  // SPOON PARAMETRIC FLIGHT TRAJECTORY (Scoop -> Fly High -> Tilt & Pour -> Return)
+  // Coordinates designed for viewBox="0 0 760 300":
+  // Solute jar is at x = 115, Beaker mouth is at x = 450, y = 95
   // =========================================================================
-  let spoonX = 135;
-  let spoonY = 210;
-  let spoonAngle = 15;
+  let spoonX = 120;
+  let spoonY = 142;
+  let spoonAngle = 10;
   let hasPowderInSpoon = false;
 
   if (isSpoonAnimating) {
     const t = spoonProgress;
     if (t < 0.2) {
-      // Step 1 & 2: Dips into solute container powder
+      // Step 1: Dips down into the powder jar
       const p = t / 0.2;
-      spoonX = 135 - 15 * Math.sin((p * Math.PI) / 2);
-      spoonY = 210 + 75 * Math.sin((p * Math.PI) / 2);
-      spoonAngle = 15 - 25 * p;
+      spoonX = 120 - 6 * Math.sin((p * Math.PI) / 2);
+      spoonY = 142 + 65 * Math.sin((p * Math.PI) / 2); // Drops into powder to y=207
+      spoonAngle = 10 - 24 * p; // Tips down into powder
       hasPowderInSpoon = false;
     } else if (t < 0.35) {
-      // Step 3: Rises out of container carrying powder
+      // Step 2: Lifts straight up out of jar carrying powder
       const p = (t - 0.2) / 0.15;
-      spoonX = 120 + 12 * p;
-      spoonY = 285 - 135 * p;
-      spoonAngle = -10 + 15 * p;
+      spoonX = 114 + 6 * p;
+      spoonY = 207 - 120 * p; // Rises to y=87
+      spoonAngle = -14 + 19 * p; // Levels off to +5 deg
       hasPowderInSpoon = true;
-    } else if (t < 0.65) {
-      // Step 4 & 5: Glides towards the beaker mouth
-      const p = (t - 0.35) / 0.3;
-      spoonX = 132 + (412 - 132) * p;
-      spoonY = 150 - 32 * Math.sin(p * Math.PI);
-      spoonAngle = 5;
+    } else if (t < 0.62) {
+      // Step 3: FLIES HIGH ACROSS THE AIR TO THE BEAKER
+      const p = (t - 0.35) / 0.27;
+      spoonX = 120 + (436 - 120) * p; // Travels from jar (120) to beaker (436)
+      spoonY = 87 - 35 * Math.sin(p * Math.PI); // Arches up gracefully to y=52
+      spoonAngle = 5; // Kept level during flight
       hasPowderInSpoon = true;
-    } else if (t < 0.82) {
-      // Step 6 & 7: Tilts over beaker mouth to pour particles
-      const p = (t - 0.65) / 0.17;
-      spoonX = 412;
-      spoonY = 118;
-      spoonAngle = 5 + 55 * Math.sin(p * Math.PI);
-      hasPowderInSpoon = p < 0.35; // Powder empties into beaker
+    } else if (t < 0.8) {
+      // Step 4: TILTS SHARPLY & POURS SOLUTE INTO BEAKER
+      const p = (t - 0.62) / 0.18;
+      spoonX = 436;
+      spoonY = 87;
+      spoonAngle = 5 + 68 * Math.sin(p * Math.PI); // Tilts +73 deg to pour!
+      hasPowderInSpoon = p < 0.32; // Solute empties into beaker
     } else {
-      // Step 10: Smoothly returns upright to original rest position
-      const p = (t - 0.82) / 0.18;
-      spoonX = 412 + (135 - 412) * p;
-      spoonY = 118 + (210 - 118) * p;
-      spoonAngle = 5 + (15 - 5) * p;
+      // Step 5: FLIES BACK TO JAR
+      const p = (t - 0.8) / 0.2;
+      spoonX = 436 + (120 - 436) * p;
+      spoonY = 87 + (142 - 87) * p;
+      spoonAngle = 5 + (10 - 5) * p;
       hasPowderInSpoon = false;
     }
   }
@@ -366,9 +368,9 @@ export function SaturationComparisonSimulator() {
     : "saturated";
 
   return (
-    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 space-y-6 shadow-xs max-w-5xl mx-auto w-full">
+    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 space-y-5 shadow-xs max-w-5xl mx-auto w-full">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E5E5E5]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#E5E5E5]">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#C0222E]" />
@@ -380,7 +382,7 @@ export function SaturationComparisonSimulator() {
             Saturated vs Unsaturated Solution Simulator
           </h3>
           <p className="text-xs text-slate-600 mt-0.5">
-            Scoop solid solute into water, observe dynamic dissolution and crystallisation equilibrium, and explore how temperature alters the saturation threshold.
+            Click the spoon or buttons to scoop solid solute and watch it fly into the beaker. Observe dynamic dissolution, saturation limit, and crystallisation.
           </p>
         </div>
 
@@ -407,7 +409,7 @@ export function SaturationComparisonSimulator() {
       </div>
 
       {/* ============================================================== */}
-      {/* 2. MAIN LABORATORY SCENE (SOLUTE CONTAINER + SPOON + BEAKER) */}
+      {/* 2. MAIN LABORATORY SCENE (SOLUTE JAR + FLYING SPOON + BEAKER) */}
       {/* ============================================================== */}
       <div
         className={`relative w-full bg-[#FAFAFA] border rounded-2xl p-2 sm:p-4 overflow-hidden flex flex-col items-center justify-center transition-all duration-300 ${
@@ -418,7 +420,7 @@ export function SaturationComparisonSimulator() {
       >
         {/* Subtle lab bench grid background */}
         <div
-          className="absolute inset-0 opacity-[0.25] pointer-events-none"
+          className="absolute inset-0 opacity-[0.22] pointer-events-none"
           style={{
             backgroundImage:
               "radial-gradient(#94a3b8 1px, transparent 1px), radial-gradient(#94a3b8 1px, #fafafa 1px)",
@@ -429,35 +431,43 @@ export function SaturationComparisonSimulator() {
 
         {/* Saturation Flash Banner */}
         {justReachedSaturation && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md flex items-center gap-2 animate-bounce">
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md flex items-center gap-2 animate-bounce">
             <AlertCircle className="w-4 h-4 text-white" />
             <span>SATURATION REACHED: Maximum solubility reached at {temperature}°C!</span>
           </div>
         )}
 
+        {/* Flying Spoon Status Indicator Pill */}
+        {isSpoonAnimating && (
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-[#C0222E] text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md flex items-center gap-2 animate-pulse">
+            <span className="w-2 h-2 rounded-full bg-white animate-ping" />
+            <span>Spoon flying & pouring +{spoonActiveAmount} g solute into beaker...</span>
+          </div>
+        )}
+
         {/* SVG Laboratory Stage */}
         <svg
-          viewBox="0 0 800 420"
-          className="w-full h-auto max-h-[420px] drop-shadow-xs relative z-10"
+          viewBox="0 0 760 300"
+          className="w-full h-auto max-h-[300px] drop-shadow-xs relative z-10"
         >
           <defs>
             {/* Laboratory Bench Surface */}
-            <linearGradient id="benchGradSat" x1="0%" y1="0%" x2="0%" y2="100%">
+            <linearGradient id="benchGradSat2" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#E2E8F0" />
               <stop offset="35%" stopColor="#CBD5E1" />
               <stop offset="100%" stopColor="#94A3B8" />
             </linearGradient>
 
             {/* Glass Sheen */}
-            <linearGradient id="glassSheenSat" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.7" />
-              <stop offset="20%" stopColor="#FFFFFF" stopOpacity="0.1" />
+            <linearGradient id="glassSheenSat2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.75" />
+              <stop offset="20%" stopColor="#FFFFFF" stopOpacity="0.12" />
               <stop offset="85%" stopColor="#FFFFFF" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.5" />
             </linearGradient>
 
             {/* Solution Water Fill */}
-            <linearGradient id="waterFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <linearGradient id="waterFillGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop
                 offset="0%"
                 stopColor="#38BDF8"
@@ -471,59 +481,85 @@ export function SaturationComparisonSimulator() {
             </linearGradient>
 
             {/* Solute Powder Fill in Jar */}
-            <linearGradient id="powderGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <linearGradient id="powderGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#EEF2F6" />
               <stop offset="50%" stopColor="#E2E8F0" />
               <stop offset="100%" stopColor="#CBD5E1" />
             </linearGradient>
 
             {/* Metal Spoon Gradient */}
-            <linearGradient id="spoonMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#F1F5F9" />
-              <stop offset="40%" stopColor="#CBD5E1" />
+            <linearGradient id="spoonMetal2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F8FAFC" />
+              <stop offset="35%" stopColor="#CBD5E1" />
               <stop offset="70%" stopColor="#94A3B8" />
               <stop offset="100%" stopColor="#64748B" />
+            </linearGradient>
+
+            {/* Flying Flight Trail Arc Marker */}
+            <linearGradient id="flightTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#C0222E" stopOpacity="0.1" />
+              <stop offset="50%" stopColor="#C0222E" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#C0222E" stopOpacity="0.1" />
             </linearGradient>
           </defs>
 
           {/* Laboratory Bench Surface */}
-          <rect x="30" y="356" width="740" height="10" rx="3" fill="url(#benchGradSat)" />
-          <line x1="15" y1="356" x2="785" y2="356" stroke="#94A3B8" strokeWidth="1.5" />
+          <rect x="25" y="254" width="710" height="9" rx="3" fill="url(#benchGradSat2)" />
+          <line x1="10" y1="254" x2="750" y2="254" stroke="#94A3B8" strokeWidth="1.5" />
+
+          {/* Spoon Flight Trajectory Guide Line (Subtle dotted arc) */}
+          <path
+            d="M 120,135 Q 275,30 436,87"
+            fill="none"
+            stroke="url(#flightTrailGrad)"
+            strokeWidth="2"
+            strokeDasharray="4,5"
+            opacity={isSpoonAnimating ? 0.8 : 0.35}
+          />
 
           {/* ========================================================== */}
-          {/* 1. SOLUTE CONTAINER (Left, centered at x=120) */}
+          {/* 1. SOLUTE CONTAINER (Left, centered at x=115) */}
+          {/* Clickable: triggers scoop & pour! */}
           {/* ========================================================== */}
-          <g id="solute-container">
+          <g
+            id="solute-container"
+            className="cursor-pointer group"
+            onClick={() => !isSpoonAnimating && startSpoonAddition(spoonActiveAmount || 2)}
+          >
+            {/* Tooltip hint on hover */}
+            <title>Click to Scoop & Pour Solute!</title>
+
             {/* Container Base Shadow */}
-            <ellipse cx="120" cy="354" rx="46" ry="6" fill="#000000" opacity="0.12" />
+            <ellipse cx="115" cy="252" rx="42" ry="5" fill="#000000" opacity="0.12" />
 
             {/* Glass Jar Body */}
             <rect
-              x="76"
-              y="245"
-              width="88"
-              height="105"
+              x="75"
+              y="160"
+              width="80"
+              height="92"
               rx="6"
-              fill="url(#glassSheenSat)"
+              fill="url(#glassSheenSat2)"
               stroke="#64748B"
               strokeWidth="2"
+              className="group-hover:stroke-[#C0222E] transition-colors"
             />
 
-            {/* Solid Powder Fill */}
+            {/* Solid Powder Fill inside Jar */}
             <path
-              d="M 78,280 Q 120,272 162,280 L 162,346 Q 162,349 156,349 L 84,349 Q 78,349 78,346 Z"
-              fill="url(#powderGrad)"
+              d="M 77,192 Q 115,185 153,192 L 153,248 Q 153,251 147,251 L 83,251 Q 77,251 77,248 Z"
+              fill="url(#powderGrad2)"
               stroke="#94A3B8"
-              strokeWidth="1"
+              strokeWidth="0.8"
             />
 
             {/* Powder Surface Texture */}
-            <ellipse cx="120" cy="278" rx="42" ry="6" fill="#E2E8F0" stroke="#CBD5E1" strokeWidth="1" />
-            {Array.from({ length: 18 }).map((_, i) => (
+            <ellipse cx="115" cy="190" rx="38" ry="5.5" fill="#E2E8F0" stroke="#CBD5E1" strokeWidth="0.8" />
+            {Array.from({ length: 14 }).map((_, i) => (
               <circle
                 key={i}
-                cx={88 + (i * 13) % 64}
-                cy={285 + (i * 11) % 55}
+                cx={86 + (i * 12) % 58}
+                cy={196 + (i * 9) % 48}
                 r="1.4"
                 fill="#6366F1"
                 opacity="0.45"
@@ -531,34 +567,34 @@ export function SaturationComparisonSimulator() {
             ))}
 
             {/* Jar Neck and Rim */}
-            <rect x="88" y="235" width="64" height="10" rx="2" fill="#E2E8F0" stroke="#64748B" strokeWidth="1.8" />
-            <ellipse cx="120" cy="235" rx="32" ry="4" fill="#FFFFFF" stroke="#64748B" strokeWidth="1.8" />
+            <rect x="85" y="152" width="60" height="9" rx="2" fill="#E2E8F0" stroke="#64748B" strokeWidth="1.8" />
+            <ellipse cx="115" cy="152" rx="30" ry="3.5" fill="#FFFFFF" stroke="#64748B" strokeWidth="1.8" />
 
             {/* Jar Label */}
             <rect
-              x="84"
-              y="298"
-              width="72"
-              height="26"
-              rx="4"
+              x="82"
+              y="208"
+              width="66"
+              height="24"
+              rx="3"
               fill="#FFFFFF"
               stroke="#CBD5E1"
-              strokeWidth="1"
+              strokeWidth="0.9"
               opacity="0.95"
             />
             <text
-              x="120"
-              y="310"
+              x="115"
+              y="219"
               textAnchor="middle"
-              fontSize="9"
+              fontSize="8.5"
               fontWeight="bold"
               fill="#1E293B"
             >
               SOLID SOLUTE
             </text>
             <text
-              x="120"
-              y="320"
+              x="115"
+              y="228"
               textAnchor="middle"
               fontSize="7.5"
               fontWeight="bold"
@@ -569,69 +605,84 @@ export function SaturationComparisonSimulator() {
           </g>
 
           {/* ========================================================== */}
-          {/* 2. CENTRAL TRANSPARENT BEAKER (Centered at x=440) */}
+          {/* 2. CENTRAL TRANSPARENT BEAKER (Centered at x=450) */}
           {/* ========================================================== */}
           <g id="central-water-beaker">
             {/* Beaker Shadow */}
-            <ellipse cx="440" cy="354" rx="100" ry="8" fill="#000000" opacity="0.14" />
+            <ellipse cx="450" cy="252" rx="92" ry="7" fill="#000000" opacity="0.14" />
 
-            {/* Subtle Heat Waves / Thermal Shimmer when T >= 50°C */}
+            {/* Heat Waves / Thermal Shimmer when T >= 50°C */}
             {temperature >= 50 && (
               <g opacity={(temperature - 40) / 80} className="animate-pulse">
                 <path
-                  d="M 380,185 Q 390,170 380,155 Q 370,140 380,125"
+                  d="M 395,145 Q 405,130 395,115 Q 385,100 395,85"
                   fill="none"
                   stroke="#F59E0B"
-                  strokeWidth="1.5"
+                  strokeWidth="1.4"
                   strokeDasharray="4,4"
                   opacity="0.6"
                 />
                 <path
-                  d="M 440,180 Q 450,165 440,150 Q 430,135 440,120"
+                  d="M 450,140 Q 460,125 450,110 Q 440,95 450,80"
                   fill="none"
                   stroke="#F59E0B"
-                  strokeWidth="1.5"
+                  strokeWidth="1.4"
                   strokeDasharray="4,4"
                   opacity="0.7"
                 />
                 <path
-                  d="M 500,185 Q 510,170 500,155 Q 490,140 500,125"
+                  d="M 505,145 Q 515,130 505,115 Q 495,100 505,85"
                   fill="none"
                   stroke="#F59E0B"
-                  strokeWidth="1.5"
+                  strokeWidth="1.4"
                   strokeDasharray="4,4"
                   opacity="0.6"
                 />
               </g>
             )}
 
-            {/* Water Liquid Fill (Height: y=210 to y=348) */}
+            {/* Water Liquid Fill (Height: y=165 to y=250) */}
             <g id="beaker-liquid">
-              <clipPath id="beakerWaterClip">
-                <path d="M 342,210 L 342,336 Q 342,350 360,350 L 520,350 Q 538,350 538,336 L 538,210 Z" />
+              <clipPath id="beakerWaterClip2">
+                <path d="M 358,165 L 358,238 Q 358,250 376,250 L 524,250 Q 542,250 542,238 L 542,165 Z" />
               </clipPath>
 
               {/* Liquid Body */}
               <rect
-                x="340"
-                y="210"
-                width="200"
-                height="140"
-                fill="url(#waterFillGrad)"
-                clipPath="url(#beakerWaterClip)"
+                x="356"
+                y="165"
+                width="190"
+                height="90"
+                fill="url(#waterFillGrad2)"
+                clipPath="url(#beakerWaterClip2)"
               />
 
               {/* Water Surface Meniscus */}
               <ellipse
-                cx="440"
-                cy="210"
-                rx="98"
-                ry="8"
+                cx="450"
+                cy="165"
+                rx="91"
+                ry="7.5"
                 fill="#38BDF8"
                 stroke="#0284C7"
                 strokeWidth="1.2"
                 opacity="0.6"
               />
+
+              {/* Surface Ripple wave when spoon is pouring */}
+              {isSpoonAnimating && spoonProgress >= 0.65 && spoonProgress <= 0.82 && (
+                <ellipse
+                  cx="446"
+                  cy="165"
+                  rx="30"
+                  ry="3.5"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.5"
+                  opacity="0.8"
+                  className="animate-ping"
+                />
+              )}
 
               {/* Dissolved Solute Floating Particles in Solution */}
               {beakerParticles
@@ -652,30 +703,30 @@ export function SaturationComparisonSimulator() {
                 <g id="undissolved-sediment">
                   {/* Sediment Mound */}
                   <ellipse
-                    cx="440"
-                    cy="344"
-                    rx={Math.min(84, 30 + undissolvedMass * 2.8)}
-                    ry={Math.min(9, 3 + undissolvedMass * 0.35)}
+                    cx="450"
+                    cy="246"
+                    rx={Math.min(78, 25 + undissolvedMass * 2.5)}
+                    ry={Math.min(8, 2.5 + undissolvedMass * 0.3)}
                     fill="#4F46E5"
                     opacity="0.85"
                   />
                   <ellipse
-                    cx="440"
-                    cy="342"
-                    rx={Math.min(72, 22 + undissolvedMass * 2.4)}
-                    ry={Math.min(7, 2.5 + undissolvedMass * 0.28)}
+                    cx="450"
+                    cy="244"
+                    rx={Math.min(68, 18 + undissolvedMass * 2.2)}
+                    ry={Math.min(6, 2 + undissolvedMass * 0.24)}
                     fill="#818CF8"
                     opacity="0.9"
                   />
 
                   {/* Settled crystal specks */}
-                  {Array.from({ length: Math.min(35, Math.round(undissolvedMass * 3)) }).map(
+                  {Array.from({ length: Math.min(30, Math.round(undissolvedMass * 2.5)) }).map(
                     (_, i) => (
                       <circle
                         key={i}
-                        cx={390 + (i * 19) % 100}
-                        cy={340 + (i * 7) % 6}
-                        r="1.8"
+                        cx={405 + (i * 17) % 90}
+                        cy={242 + (i * 7) % 5}
+                        r="1.6"
                         fill="#FFFFFF"
                         opacity="0.95"
                       />
@@ -684,21 +735,21 @@ export function SaturationComparisonSimulator() {
 
                   {/* Visual sediment tag */}
                   <rect
-                    x="375"
-                    y="322"
-                    width="130"
-                    height="18"
+                    x="390"
+                    y="226"
+                    width="120"
+                    height="16"
                     rx="3"
                     fill="#FFFFFF"
                     stroke="#C7D2FE"
-                    strokeWidth="1"
+                    strokeWidth="0.9"
                     opacity="0.95"
                   />
                   <text
-                    x="440"
-                    y="334"
+                    x="450"
+                    y="237"
                     textAnchor="middle"
-                    fontSize="9"
+                    fontSize="8.5"
                     fontWeight="bold"
                     fill="#C0222E"
                   >
@@ -725,58 +776,58 @@ export function SaturationComparisonSimulator() {
               ))}
 
             {/* Beaker Glass Body */}
-            {/* Outline with Spout on top-left (x=332, y=140) */}
+            {/* Outline with Spout on top-left (x=350, y=95) */}
             <path
-              d="M 332,140 Q 341,140 342,148 L 342,336 Q 342,352 360,352 L 520,352 Q 538,352 538,336 L 538,146 Q 538,140 530,140 L 342,140 Z"
-              fill="url(#glassSheenSat)"
+              d="M 350,95 Q 357,95 358,103 L 358,238 Q 358,252 376,252 L 524,252 Q 542,252 542,238 L 542,101 Q 542,95 534,95 L 358,95 Z"
+              fill="url(#glassSheenSat2)"
               stroke="#64748B"
-              strokeWidth="2.8"
+              strokeWidth="2.5"
               strokeLinejoin="round"
             />
 
             {/* Beaker Top Rim Ellipse */}
             <ellipse
-              cx="440"
-              cy="140"
-              rx="98"
-              ry="9"
+              cx="450"
+              cy="95"
+              rx="91"
+              ry="8"
               fill="none"
               stroke="#64748B"
-              strokeWidth="2.8"
+              strokeWidth="2.5"
             />
 
             {/* Measurement Graduations */}
-            <g stroke="#94A3B8" strokeWidth="1.2" fontSize="9.5" fill="#64748B" fontFamily="monospace">
-              <line x1="352" y1="310" x2="372" y2="310" strokeWidth="1.8" />
-              <text x="378" y="313">50 mL</text>
+            <g stroke="#94A3B8" strokeWidth="1" fontSize="9" fill="#64748B" fontFamily="monospace">
+              <line x1="365" y1="220" x2="382" y2="220" strokeWidth="1.5" />
+              <text x="388" y="223">50 mL</text>
 
-              <line x1="352" y1="275" x2="380" y2="275" strokeWidth="1.8" />
-              <text x="386" y="278">100 mL (Water)</text>
+              <line x1="365" y1="192" x2="390" y2="192" strokeWidth="1.5" />
+              <text x="396" y="195">100 mL (Water)</text>
 
-              <line x1="352" y1="240" x2="372" y2="240" strokeWidth="1.8" />
-              <text x="378" y="243">150 mL</text>
+              <line x1="365" y1="165" x2="382" y2="165" strokeWidth="1.5" />
+              <text x="388" y="168">150 mL</text>
 
-              <line x1="352" y1="205" x2="380" y2="205" strokeWidth="1.8" />
-              <text x="386" y="208">200 mL</text>
+              <line x1="365" y1="138" x2="390" y2="138" strokeWidth="1.5" />
+              <text x="396" y="141">200 mL</text>
             </g>
 
             {/* Central Water Quantity Label */}
             <rect
-              x="395"
-              y="152"
+              x="405"
+              y="105"
               width="90"
-              height="20"
-              rx="4"
+              height="18"
+              rx="3"
               fill="#FFFFFF"
               stroke="#E2E8F0"
-              strokeWidth="1"
+              strokeWidth="0.9"
               opacity="0.95"
             />
             <text
-              x="440"
-              y="166"
+              x="450"
+              y="117"
               textAnchor="middle"
-              fontSize="9.5"
+              fontSize="9"
               fontWeight="bold"
               fill="#334155"
               letterSpacing="0.4"
@@ -786,57 +837,89 @@ export function SaturationComparisonSimulator() {
           </g>
 
           {/* ========================================================== */}
-          {/* 3. ANIMATED LABORATORY SPOON */}
+          {/* 3. ANIMATED FLYING LABORATORY SPOON */}
+          {/* Directly clickable: triggers flight & pour! */}
           {/* ========================================================== */}
           <g
             id="laboratory-spoon"
+            className="cursor-pointer group"
+            onClick={() => !isSpoonAnimating && startSpoonAddition(spoonActiveAmount || 2)}
             transform={`translate(${spoonX}, ${spoonY}) rotate(${spoonAngle})`}
             style={{
-              transition: isPaused ? "none" : "transform 0.05s linear",
+              transition: isPaused ? "none" : "transform 0.04s linear",
             }}
           >
+            <title>Click to Scoop & Pour Solute!</title>
+
             {/* Spoon Long Handle */}
             <path
-              d="M -75,-3 L -10,-1.5 L -10,1.5 L -75,3 Q -80,3 -80,0 Q -80,-3 -75,-3 Z"
-              fill="url(#spoonMetal)"
+              d="M -72,-2.5 L -10,-1.2 L -10,1.2 L -72,2.5 Q -76,2.5 -76,0 Q -76,-2.5 -72,-2.5 Z"
+              fill="url(#spoonMetal2)"
               stroke="#64748B"
               strokeWidth="1.2"
+              className="group-hover:stroke-[#C0222E] transition-colors"
             />
 
             {/* Spoon Scooped Bowl */}
             <ellipse
               cx="8"
               cy="0"
-              rx="20"
-              ry="7"
-              fill="url(#spoonMetal)"
+              rx="19"
+              ry="6.5"
+              fill="url(#spoonMetal2)"
               stroke="#475569"
-              strokeWidth="1.5"
+              strokeWidth="1.4"
+              className="group-hover:stroke-[#C0222E] transition-colors"
             />
             <ellipse
               cx="8"
-              cy="-1"
-              rx="16"
-              ry="5"
+              cy="-0.8"
+              rx="15"
+              ry="4.5"
               fill="#E2E8F0"
               opacity="0.6"
             />
 
-            {/* Solute Powder Mound Resting inside Spoon Bowl */}
+            {/* Solute Powder Mound Resting inside Spoon Bowl during Flight */}
             {hasPowderInSpoon && (
               <g id="spoon-powder">
-                <ellipse cx="9" cy="-2.5" rx="14" ry="4.5" fill="#EEF2F6" stroke="#CBD5E1" strokeWidth="0.8" />
-                <circle cx="5" cy="-3" r="1.5" fill="#6366F1" />
-                <circle cx="10" cy="-3.5" r="1.8" fill="#6366F1" />
-                <circle cx="14" cy="-2.5" r="1.4" fill="#6366F1" />
-                <circle cx="8" cy="-1.5" r="1.2" fill="#818CF8" />
+                <ellipse cx="9" cy="-2.2" rx="13" ry="4.2" fill="#EEF2F6" stroke="#CBD5E1" strokeWidth="0.8" />
+                <circle cx="5" cy="-2.8" r="1.4" fill="#6366F1" />
+                <circle cx="9" cy="-3.2" r="1.6" fill="#6366F1" />
+                <circle cx="13" cy="-2.4" r="1.3" fill="#6366F1" />
+                <circle cx="8" cy="-1.4" r="1.1" fill="#818CF8" />
+              </g>
+            )}
+
+            {/* Interactive Spoon Click Hint Badge (shown when idle) */}
+            {!isSpoonAnimating && (
+              <g transform="translate(18, -16)">
+                <rect
+                  x="0"
+                  y="0"
+                  width="104"
+                  height="16"
+                  rx="3"
+                  fill="#C0222E"
+                  opacity="0.9"
+                />
+                <text
+                  x="52"
+                  y="11"
+                  textAnchor="middle"
+                  fontSize="8"
+                  fontWeight="bold"
+                  fill="#FFFFFF"
+                >
+                  CLICK SPOON TO POUR
+                </text>
               </g>
             )}
           </g>
         </svg>
 
         {/* Live Status Badge overlay on Beaker */}
-        <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20">
+        <div className="mt-2 mb-1 z-20">
           <div
             className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border shadow-xs flex items-center gap-2 ${
               statusType === "unsaturated"
@@ -865,40 +948,46 @@ export function SaturationComparisonSimulator() {
       </div>
 
       {/* ============================================================== */}
-      {/* 3. STUDENT SPOON ADDITION CONTROLS & REPLAY ROW */}
+      {/* 3. STUDENT SPOON ADDITION CONTROLS & SCOOP BUTTONS */}
       {/* ============================================================== */}
-      <div className="bg-slate-50/70 border border-slate-200/90 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Spoon Addition Buttons */}
         <div className="space-y-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block">
-            SCOOP SOLID SOLUTE WITH SPOON:
-          </span>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800 block">
+              ANIMATED SPOON CONTROLS:
+            </span>
+            <span className="text-[10px] text-slate-500 font-medium">
+              (Click any button to scoop & fly into beaker)
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={() => startSpoonAddition(1)}
               disabled={isSpoonAnimating}
-              className="px-4 py-2 bg-white hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-lg text-xs font-bold text-slate-800 transition-colors cursor-pointer shadow-2xs flex items-center gap-1.5"
+              className="px-4 py-2 bg-white hover:bg-red-50 hover:border-[#C0222E] disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-xl text-xs font-bold text-slate-900 transition-all cursor-pointer shadow-2xs flex items-center gap-2 group"
             >
-              <Plus className="w-4 h-4 text-[#C0222E]" />
-              <span>+1 g Solute</span>
+              <Plus className="w-4 h-4 text-[#C0222E] group-hover:scale-110 transition-transform" />
+              <span>Scoop +1 g & Pour</span>
             </button>
 
             <button
               onClick={() => startSpoonAddition(2)}
               disabled={isSpoonAnimating}
-              className="px-4 py-2 bg-white hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-lg text-xs font-bold text-slate-800 transition-colors cursor-pointer shadow-2xs flex items-center gap-1.5"
+              className="px-4 py-2 bg-white hover:bg-red-50 hover:border-[#C0222E] disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-xl text-xs font-bold text-slate-900 transition-all cursor-pointer shadow-2xs flex items-center gap-2 group"
             >
-              <Plus className="w-4 h-4 text-[#C0222E]" />
-              <span>+2 g Solute</span>
+              <Plus className="w-4 h-4 text-[#C0222E] group-hover:scale-110 transition-transform" />
+              <span>Scoop +2 g & Pour</span>
             </button>
 
             <button
               onClick={() => startSpoonAddition(5)}
               disabled={isSpoonAnimating}
-              className="px-4 py-2 bg-white hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-lg text-xs font-bold text-slate-800 transition-colors cursor-pointer shadow-2xs flex items-center gap-1.5"
+              className="px-4 py-2 bg-[#C0222E] hover:bg-[#a01c26] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs flex items-center gap-2 group"
             >
-              <Plus className="w-4 h-4 text-[#C0222E]" />
-              <span>+5 g Solute</span>
+              <Plus className="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
+              <span>Scoop +5 g & Pour</span>
             </button>
           </div>
         </div>
@@ -908,11 +997,14 @@ export function SaturationComparisonSimulator() {
           {isSpoonAnimating ? (
             <span className="text-[#C0222E] font-semibold flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#C0222E] animate-ping" />
-              Spoon scooping +{spoonActiveAmount} g solute into beaker...
+              Spoon flying to beaker and pouring +{spoonActiveAmount} g solute...
             </span>
           ) : (
-            <span>
-              Click <strong>+1 g</strong>, <strong>+2 g</strong> or <strong>+5 g</strong> to animate the laboratory spoon scooping solute and pouring it into the beaker.
+            <span className="flex items-center gap-1.5 text-slate-600">
+              <ArrowRight className="w-3.5 h-3.5 text-[#C0222E] shrink-0" />
+              <span>
+                Click the <strong>Spoon</strong> or <strong>Scoop & Pour</strong> buttons to watch the spoon scoop powder, fly high, and pour into the beaker!
+              </span>
             </span>
           )}
         </div>
