@@ -14,6 +14,7 @@ import { getTopicContentBlocks } from "@/server/services/content-service";
 import { ContentBlockRenderer } from "@/components/lesson/content-block-renderer";
 import { TopicSidebar } from "@/components/navigation/topic-sidebar";
 import { EmptyLessonState } from "@/components/lesson/empty-lesson-state";
+import { TypesOfSolutionsLesson } from "@/features/chemistry/types-of-solutions/types-of-solutions-lesson";
 import {
   LessonTitle,
   BodyParagraph,
@@ -171,7 +172,12 @@ export async function TopicDetailView({
 
           {/* Lesson Content Area */}
           <div className="flex-1 bg-white">
-            {isLessonActive ? (
+            {/* Custom Interactive Master Lesson for Types of Solutions */
+            topicSlug === "types-of-solutions" || topicSlug === "introduction-to-solutions" ? (
+              <section className="py-8 sm:py-12 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+                <TypesOfSolutionsLesson />
+              </section>
+            ) : isLessonActive ? (
               <section className="py-8 sm:py-12 px-4 sm:px-8">
                 <ReadingColumn className="space-y-12">
                   {/* Sequential Content Blocks */}

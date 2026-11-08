@@ -7,6 +7,6 @@ export const chemistryChapter01: ChapterMetadata = {
   title: "Solutions",
   order: 1,
   description:
-    "Comprehensive study of binary solutions, concentration terms, vapor pressure, Raoult's law, and colligative properties for CBSE Class 12.",
-  topicIds: ["chem-c01-t01"],
+    "Comprehensive study of binary solutions, types of solutions, concentration terms, vapor pressure, Raoult's law, and colligative properties for CBSE Class 12.",
+  topicIds: ["chem-c01-t01", "chem-c01-t02"],
 };

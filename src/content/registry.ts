@@ -12,6 +12,7 @@ import {
 } from "@/lib/validation/content-schema";
 import { chemistryChapter01 } from "./class-12/chemistry/chapter-01/chapter";
 import { topic01Content } from "./class-12/chemistry/chapter-01/topics/topic-01";
+import { typesOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/types-of-solutions";
 
 export type TopicLoader = () => Promise<TopicContent> | TopicContent;
 
@@ -269,9 +270,29 @@ contentRegistry.registerSubject({
 
 contentRegistry.registerChapter(chemistryChapter01);
 
-// Register Demo Topic for Chemistry (Solutions)
+// Register Topic 1: Types of Solutions
 contentRegistry.registerTopic(
-  topic01Content.metadata,
+  typesOfSolutionsContent.metadata,
+  () => typesOfSolutionsContent
+);
+
+// Register alias for introduction-to-solutions
+contentRegistry.registerTopic(
+  {
+    ...typesOfSolutionsContent.metadata,
+    id: "chem-c01-t01-alias",
+    slug: "introduction-to-solutions",
+  },
+  () => typesOfSolutionsContent
+);
+
+// Register Topic 2: Colligative Properties
+contentRegistry.registerTopic(
+  {
+    ...topic01Content.metadata,
+    id: "chem-c01-t02",
+    order: 2,
+  },
   () => topic01Content
 );
 
