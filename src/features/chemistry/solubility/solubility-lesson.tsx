@@ -10,7 +10,7 @@ import {
   KeyTakeaway,
 } from "@/components/ui/typography";
 import { MathFormula } from "@/components/ui/math-formula";
-import { MolecularInteractionViewer3D } from "./components/molecular-interaction-viewer-3d";
+import { LikeDissolvesLikePouringSimulator } from "./components/like-dissolves-like-pouring-simulator";
 import { DissolutionSimulation3D } from "./components/dissolution-simulation-3d";
 import { DynamicEquilibriumVisualizer } from "./components/dynamic-equilibrium-visualizer";
 import { SaturationComparisonSimulator } from "./components/saturation-comparison-simulator";
@@ -211,8 +211,8 @@ export function SolubilityLesson() {
           </div>
         </div>
 
-        {/* WIDGET 1: Molecular Interaction Viewer */}
-        <MolecularInteractionViewer3D />
+        {/* WIDGET 1: Like Dissolves Like Laboratory Pouring Simulator */}
+        <LikeDissolvesLikePouringSimulator />
 
         {/* Reference Photographs Comparison Card */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
