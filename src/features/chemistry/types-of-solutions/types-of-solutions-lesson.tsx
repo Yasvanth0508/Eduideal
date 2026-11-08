@@ -228,10 +228,10 @@ export function TypesOfSolutionsLesson() {
             </Link>
 
             <Link
-              href="/chemistry/solutions/colligative-properties"
+              href="/chemistry/solutions/concentration-of-solutions"
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-xs bg-[#C0222E] text-white hover:bg-[#a61a24] transition-all inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-2xs"
             >
-              <span>Next Topic: Colligative Properties</span>
+              <span>Next Topic: Expressing Concentration of Solutions</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

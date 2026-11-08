@@ -12,6 +12,7 @@ import { ContentBlockRenderer } from "@/components/lesson/content-block-renderer
 import { TopicSidebar } from "@/components/navigation/topic-sidebar";
 import { EmptyLessonState } from "@/components/lesson/empty-lesson-state";
 import { TypesOfSolutionsLesson } from "@/features/chemistry/types-of-solutions/types-of-solutions-lesson";
+import { ConcentrationOfSolutionsLesson } from "@/features/chemistry/concentration-of-solutions/concentration-of-solutions-lesson";
 import { ReadingColumn } from "@/components/ui/typography";
 
 interface TopicDetailViewProps {
@@ -128,6 +129,10 @@ export async function TopicDetailView({
             topicSlug === "types-of-solutions" || topicSlug === "introduction-to-solutions" ? (
               <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
                 <TypesOfSolutionsLesson />
+              </section>
+            ) : topicSlug === "concentration-of-solutions" || topicSlug === "expressing-concentration-of-solutions" ? (
+              <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+                <ConcentrationOfSolutionsLesson />
               </section>
             ) : isLessonActive ? (
               <section className="py-6 sm:py-8 px-4 sm:px-8">

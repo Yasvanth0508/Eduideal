@@ -13,6 +13,7 @@ import {
 import { chemistryChapter01 } from "./class-12/chemistry/chapter-01/chapter";
 import { topic01Content } from "./class-12/chemistry/chapter-01/topics/topic-01";
 import { typesOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/types-of-solutions";
+import { concentrationOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/concentration-of-solutions";
 
 export type TopicLoader = () => Promise<TopicContent> | TopicContent;
 
@@ -304,14 +305,34 @@ contentRegistry.registerTopicAlias(
   typesOfSolutionsContent.metadata.id
 );
 
-// Register Topic 2: Colligative Properties
+// Register Topic 2: Expressing Concentration of Solutions
+contentRegistry.registerTopic(
+  concentrationOfSolutionsContent.metadata,
+  () => concentrationOfSolutionsContent
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "expressing-concentration-of-solutions",
+  concentrationOfSolutionsContent.metadata.id
+);
+
+// Register Topic 3: Colligative Properties
 contentRegistry.registerTopic(
   {
     ...topic01Content.metadata,
-    id: "chem-c01-t02",
-    order: 2,
+    id: "chem-c01-t03",
+    order: 3,
   },
   () => topic01Content
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "colligative-properties",
+  "chem-c01-t03"
 );
 
 contentRegistry.registerSubject({
