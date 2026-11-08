@@ -538,24 +538,21 @@ export function NineTypes3DExplorer() {
         </div>
 
         {/* Combination Description Card */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="type-metadata font-bold px-3 py-1 rounded-full bg-red-100 text-[#C0222E]">
-              NCERT Table 1.1 Case: {soluteState} in {solventState}
+            <span className="text-xs font-bold text-[#C0222E] uppercase tracking-wider">
+              {soluteState} in {solventState} Solution
             </span>
-            <span className="font-mono text-xs font-semibold text-[#555555]">
-              Formula / System: {combo.chemicalFormula}
+            <span className="font-mono text-xs text-[#555555]">
+              {combo.chemicalFormula}
             </span>
           </div>
 
-          <h4 className="type-h4 font-bold text-black">{combo.example}</h4>
-          <p className="type-body text-[#555555]">{combo.explanation}</p>
+          <h4 className="text-sm sm:text-base font-bold text-black">{combo.example}</h4>
+          <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">{combo.explanation}</p>
 
-          <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs text-slate-700 flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#C0222E] shrink-0 mt-0.5" />
-            <span>
-              <strong>Continuous Medium Role:</strong> {combo.solventRole}
-            </span>
+          <div className="text-xs text-[#444444] pt-1">
+            <strong>Solvent Role:</strong> {combo.solventRole}
           </div>
         </div>
       </div>

@@ -241,12 +241,12 @@ export function SoluteSolventActivity() {
             <p className="type-body text-[#555555]">{currentMixture.context}</p>
           </div>
 
-          {/* Component Source Cards (Unassigned items) */}
+          {/* Component Selection */}
           <div>
-            <label className="type-metadata font-bold text-black uppercase tracking-wider block mb-3">
-              Available Components (Click or drag to assign):
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-2.5">
+              Select and assign components:
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[currentMixture.componentA, currentMixture.componentB].map((comp, idx) => {
                 const isSelectedSolute = placedSolute === comp.name;
                 const isSelectedSolvent = placedSolvent === comp.name;
@@ -254,36 +254,36 @@ export function SoluteSolventActivity() {
                 return (
                   <div
                     key={idx}
-                    className={`p-4 rounded-2xl border transition-all ${
+                    className={`p-3.5 rounded-xl border transition-all ${
                       isSelectedSolute || isSelectedSolvent
                         ? "bg-slate-50 border-slate-300 opacity-75"
-                        : "bg-white border-[#E5E5E5] shadow-xs hover:border-[#C0222E]"
+                        : "bg-white border-[#E5E5E5] shadow-2xs hover:border-[#C0222E]"
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-bold text-black text-base">{comp.name}</span>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-semibold text-black text-sm">{comp.name}</span>
                       {isSelectedSolute && (
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
-                          Placed as Solute
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-black">
+                          Assigned: Solute
                         </span>
                       )}
                       {isSelectedSolvent && (
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
-                          Placed as Solvent
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-black">
+                          Assigned: Solvent
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#555555] mb-3">{comp.description}</p>
+                    <p className="text-xs text-[#555555] mb-2.5">{comp.description}</p>
 
-                    {/* Quick Assignment Buttons */}
+                    {/* Assignment Buttons */}
                     <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
                       <button
                         onClick={() => handleAssign(comp.name, "solute")}
                         disabled={hasChecked}
-                        className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                        className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                           isSelectedSolute
-                            ? "bg-purple-600 text-white border-purple-600 shadow-xs"
-                            : "bg-white text-purple-700 border-purple-200 hover:bg-purple-50"
+                            ? "bg-black text-white border-black shadow-2xs"
+                            : "bg-white text-black border-[#E5E5E5] hover:bg-slate-50"
                         } ${hasChecked ? "cursor-not-allowed opacity-60" : ""}`}
                       >
                         Set as Solute
@@ -291,10 +291,10 @@ export function SoluteSolventActivity() {
                       <button
                         onClick={() => handleAssign(comp.name, "solvent")}
                         disabled={hasChecked}
-                        className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                        className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                           isSelectedSolvent
-                            ? "bg-sky-600 text-white border-sky-600 shadow-xs"
-                            : "bg-white text-sky-700 border-sky-200 hover:bg-sky-50"
+                            ? "bg-black text-white border-black shadow-2xs"
+                            : "bg-white text-black border-[#E5E5E5] hover:bg-slate-50"
                         } ${hasChecked ? "cursor-not-allowed opacity-60" : ""}`}
                       >
                         Set as Solvent
@@ -306,49 +306,48 @@ export function SoluteSolventActivity() {
             </div>
           </div>
 
-          {/* Target Drop Zones */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {/* Solute Target Zone */}
+          {/* Classification Targets */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Solute Target */}
             <div
-              className={`p-5 rounded-2xl border-2 transition-all min-h-[140px] flex flex-col justify-between ${
+              className={`p-4 rounded-xl border transition-all min-h-[120px] flex flex-col justify-between ${
                 hasChecked
                   ? isSoluteCorrect
-                    ? "bg-emerald-50/60 border-emerald-500"
-                    : "bg-rose-50/60 border-rose-500"
+                    ? "bg-emerald-50/70 border-emerald-500"
+                    : "bg-rose-50/70 border-rose-500"
                   : placedSolute
-                  ? "bg-purple-50/40 border-purple-400"
+                  ? "bg-slate-50 border-slate-400"
                   : "bg-[#FAFAFA] border-dashed border-[#CBD5E1]"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="type-metadata font-bold text-purple-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-purple-600 inline-block" />
-                    <span>Target Zone: SOLUTE</span>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs font-bold text-black uppercase tracking-wider">
+                    Solute
                   </span>
                   {hasChecked && (
                     <span>
                       {isSoluteCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                       ) : (
-                        <XCircle className="w-5 h-5 text-rose-600" />
+                        <XCircle className="w-4 h-4 text-rose-600" />
                       )}
                     </span>
                   )}
                 </div>
                 <p className="text-xs text-[#555555]">
-                  Component present in lesser quantity / dissolved substance.
+                  Component present in lesser quantity (dissolved substance).
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-200/60">
+              <div className="mt-3 pt-2.5 border-t border-slate-200/60">
                 {placedSolute ? (
-                  <div className="font-bold text-black text-sm bg-white p-2.5 rounded-xl border border-purple-200 shadow-2xs flex items-center justify-between">
+                  <div className="font-semibold text-black text-xs sm:text-sm bg-white p-2 rounded-lg border border-[#E5E5E5] shadow-2xs flex items-center justify-between">
                     <span>{placedSolute}</span>
                     {!hasChecked && (
                       <button
                         onClick={() => setPlacedSolute(null)}
-                        className="text-xs text-rose-500 hover:underline cursor-pointer"
+                        className="text-xs text-rose-600 hover:underline cursor-pointer"
                       >
                         Remove
                       </button>
@@ -360,47 +359,46 @@ export function SoluteSolventActivity() {
               </div>
             </div>
 
-            {/* Solvent Target Zone */}
+            {/* Solvent Target */}
             <div
-              className={`p-5 rounded-2xl border-2 transition-all min-h-[140px] flex flex-col justify-between ${
+              className={`p-4 rounded-xl border transition-all min-h-[120px] flex flex-col justify-between ${
                 hasChecked
                   ? isSolventCorrect
-                    ? "bg-emerald-50/60 border-emerald-500"
-                    : "bg-rose-50/60 border-rose-500"
+                    ? "bg-emerald-50/70 border-emerald-500"
+                    : "bg-rose-50/70 border-rose-500"
                   : placedSolvent
-                  ? "bg-sky-50/40 border-sky-400"
+                  ? "bg-slate-50 border-slate-400"
                   : "bg-[#FAFAFA] border-dashed border-[#CBD5E1]"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="type-metadata font-bold text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block" />
-                    <span>Target Zone: SOLVENT</span>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs font-bold text-black uppercase tracking-wider">
+                    Solvent
                   </span>
                   {hasChecked && (
                     <span>
                       {isSolventCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                       ) : (
-                        <XCircle className="w-5 h-5 text-rose-600" />
+                        <XCircle className="w-4 h-4 text-rose-600" />
                       )}
                     </span>
                   )}
                 </div>
                 <p className="text-xs text-[#555555]">
-                  Component present in largest quantity / determines physical phase.
+                  Component present in largest quantity (determines physical phase).
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-200/60">
+              <div className="mt-3 pt-2.5 border-t border-slate-200/60">
                 {placedSolvent ? (
-                  <div className="font-bold text-black text-sm bg-white p-2.5 rounded-xl border border-sky-200 shadow-2xs flex items-center justify-between">
+                  <div className="font-semibold text-black text-xs sm:text-sm bg-white p-2 rounded-lg border border-[#E5E5E5] shadow-2xs flex items-center justify-between">
                     <span>{placedSolvent}</span>
                     {!hasChecked && (
                       <button
                         onClick={() => setPlacedSolvent(null)}
-                        className="text-xs text-rose-500 hover:underline cursor-pointer"
+                        className="text-xs text-rose-600 hover:underline cursor-pointer"
                       >
                         Remove
                       </button>

@@ -65,7 +65,7 @@ const ASSESSMENT_QUESTIONS: MCQQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "Binary solutions consist strictly of two components: one component acting as the solute and the other acting as the solvent. (Solutions with three components are called ternary, and four are quaternary).",
+      "A binary solution consists strictly of two components: one solute and one solvent.",
   },
   {
     id: 4,

@@ -218,13 +218,13 @@ export function ClassificationGame() {
           </div>
 
           {/* Classification Options */}
-          <div className="space-y-5">
+          <div className="space-y-4">
             {/* 1. Solution Type */}
             <div>
-              <label className="type-metadata font-bold text-black uppercase tracking-wider block mb-2">
-                1. What is the overall Solution Type?
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-1.5">
+                Overall Solution Type
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {(
                   [
                     "Gaseous Solution",
@@ -238,9 +238,9 @@ export function ClassificationGame() {
                       key={type}
                       onClick={() => !hasSubmitted && setSelectedSolutionType(type)}
                       disabled={hasSubmitted}
-                      className={`p-3.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                      className={`p-2.5 rounded-lg text-xs font-semibold transition-all border cursor-pointer ${
                         isSelected
-                          ? "bg-[#C0222E] text-white border-[#C0222E] shadow-xs"
+                          ? "bg-black text-white border-black shadow-2xs"
                           : "bg-white text-black border-[#E5E5E5] hover:bg-slate-50"
                       } ${hasSubmitted ? "cursor-not-allowed opacity-75" : ""}`}
                     >
@@ -253,10 +253,10 @@ export function ClassificationGame() {
 
             {/* 2. Solute State */}
             <div>
-              <label className="type-metadata font-bold text-purple-900 uppercase tracking-wider block mb-2">
-                2. Physical state of Solute (Dissolved component):
-              </label>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-1.5">
+                Solute State (Dissolved component)
+              </div>
+              <div className="grid grid-cols-3 gap-2.5">
                 {(["Gas", "Liquid", "Solid"] as StateType[]).map((state) => {
                   const isSelected = selectedSoluteState === state;
                   return (
@@ -264,13 +264,13 @@ export function ClassificationGame() {
                       key={state}
                       onClick={() => !hasSubmitted && setSelectedSoluteState(state)}
                       disabled={hasSubmitted}
-                      className={`p-3 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                      className={`p-2.5 rounded-lg text-xs font-semibold transition-all border cursor-pointer ${
                         isSelected
-                          ? "bg-purple-600 text-white border-purple-600 shadow-xs"
-                          : "bg-white text-purple-900 border-[#E5E5E5] hover:bg-purple-50"
+                          ? "bg-black text-white border-black shadow-2xs"
+                          : "bg-white text-black border-[#E5E5E5] hover:bg-slate-50"
                       } ${hasSubmitted ? "cursor-not-allowed opacity-75" : ""}`}
                     >
-                      {state} Solute
+                      {state}
                     </button>
                   );
                 })}
@@ -279,10 +279,10 @@ export function ClassificationGame() {
 
             {/* 3. Solvent State */}
             <div>
-              <label className="type-metadata font-bold text-sky-900 uppercase tracking-wider block mb-2">
-                3. Physical state of Solvent (Continuous medium):
-              </label>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-1.5">
+                Solvent State (Bulk medium)
+              </div>
+              <div className="grid grid-cols-3 gap-2.5">
                 {(["Gas", "Liquid", "Solid"] as StateType[]).map((state) => {
                   const isSelected = selectedSolventState === state;
                   return (
@@ -290,13 +290,13 @@ export function ClassificationGame() {
                       key={state}
                       onClick={() => !hasSubmitted && setSelectedSolventState(state)}
                       disabled={hasSubmitted}
-                      className={`p-3 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                      className={`p-2.5 rounded-lg text-xs font-semibold transition-all border cursor-pointer ${
                         isSelected
-                          ? "bg-sky-600 text-white border-sky-600 shadow-xs"
-                          : "bg-white text-sky-900 border-[#E5E5E5] hover:bg-sky-50"
+                          ? "bg-black text-white border-black shadow-2xs"
+                          : "bg-white text-black border-[#E5E5E5] hover:bg-slate-50"
                       } ${hasSubmitted ? "cursor-not-allowed opacity-75" : ""}`}
                     >
-                      {state} Solvent
+                      {state}
                     </button>
                   );
                 })}

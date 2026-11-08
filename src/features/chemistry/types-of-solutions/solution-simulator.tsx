@@ -479,13 +479,13 @@ export function SolutionSimulator() {
         </div>
 
         {/* Right Column: Interactive Controls & Educational Status */}
-        <div className="lg:col-span-6 space-y-6">
-          {/* Step 1: Choose Solute */}
+        <div className="lg:col-span-6 space-y-5">
+          {/* Solute Selection */}
           <div>
-            <label className="type-metadata font-bold text-black uppercase tracking-wider block mb-2.5">
-              1. Select Solute Substance
-            </label>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-2">
+              Select Solute
+            </div>
+            <div className="grid grid-cols-3 gap-2">
               {(Object.keys(SOLUTES) as SoluteType[]).map((key) => {
                 const item = SOLUTES[key];
                 const isSelected = selectedSolute === key;
@@ -497,75 +497,71 @@ export function SolutionSimulator() {
                       setDissolutionProgress(0);
                     }}
                     disabled={hasAdded}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "border-[#C0222E] bg-red-50/50 shadow-xs ring-1 ring-[#C0222E]"
+                        ? "border-[#C0222E] bg-red-50/50 shadow-2xs ring-1 ring-[#C0222E]"
                         : "border-[#E5E5E5] bg-white hover:bg-slate-50"
                     } ${hasAdded ? "opacity-60 cursor-not-allowed" : ""}`}
                   >
-                    <div className="font-bold text-sm text-black">{item.name}</div>
-                    <div className="text-xs font-mono text-[#555555]">{item.formula}</div>
+                    <div className="font-semibold text-xs sm:text-sm text-black">{item.name}</div>
+                    <div className="text-[11px] font-mono text-[#555555]">{item.formula}</div>
                   </button>
                 );
               })}
             </div>
-            <p className="text-xs text-[#555555] mt-2 italic">
+            <p className="text-xs text-[#555555] mt-1.5">
               {solute.description}
             </p>
           </div>
 
-          {/* Step 2: Action Buttons */}
+          {/* Action Buttons */}
           <div>
-            <label className="type-metadata font-bold text-black uppercase tracking-wider block mb-2.5">
-              2. Lab Actions & Interventions
-            </label>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-2">
+              Actions
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 onClick={handleAddSolute}
                 disabled={hasAdded}
-                className={`px-5 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-xs cursor-pointer ${
+                className={`px-4 py-2 rounded-lg font-semibold text-xs sm:text-sm transition-all shadow-2xs cursor-pointer ${
                   hasAdded
                     ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
                     : "bg-[#C0222E] text-white hover:bg-[#a61a24] active:scale-95"
                 }`}
               >
-                <Sparkles className="w-4 h-4" />
-                <span>{hasAdded ? "Solute Added" : `Add ${solute.name}`}</span>
+                {hasAdded ? "Solute Added" : `Add ${solute.name}`}
               </button>
 
               <button
                 onClick={() => setIsStirring(!isStirring)}
                 disabled={!hasAdded || dissolutionProgress >= 100}
-                className={`px-5 py-3 rounded-xl font-bold text-sm flex items-center gap-2 border transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-lg font-semibold text-xs sm:text-sm flex items-center gap-1.5 border transition-all cursor-pointer ${
                   isStirring
-                    ? "bg-amber-50 text-amber-700 border-amber-300 shadow-xs"
+                    ? "bg-amber-50 text-amber-700 border-amber-300 shadow-2xs"
                     : "bg-white text-black border-[#E5E5E5] hover:bg-slate-50 active:scale-95"
                 } ${(!hasAdded || dissolutionProgress >= 100) ? "opacity-50 cursor-not-allowed" : ""}`}
               >
-                {isStirring ? <Pause className="w-4 h-4 text-amber-600" /> : <Play className="w-4 h-4 text-[#C0222E]" />}
+                {isStirring ? <Pause className="w-3.5 h-3.5 text-amber-600" /> : <Play className="w-3.5 h-3.5 text-[#C0222E]" />}
                 <span>{isStirring ? "Stop Stirring" : "Stir Mixture"}</span>
               </button>
 
               <button
                 onClick={handleReset}
-                className="px-4 py-3 rounded-xl font-semibold text-sm text-[#555555] hover:text-black bg-[#FAFAFA] hover:bg-slate-100 border border-[#E5E5E5] flex items-center gap-2 transition-all cursor-pointer active:scale-95"
+                className="px-3.5 py-2 rounded-lg font-semibold text-xs sm:text-sm text-[#555555] hover:text-black bg-[#FAFAFA] hover:bg-slate-100 border border-[#E5E5E5] flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset</span>
               </button>
             </div>
           </div>
 
-          {/* Step 3: Homogeneity Gauge & Live Educational Labels */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+          {/* Homogeneity Gauge & Live Status */}
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#C0222E]" />
-                <span className="font-bold text-sm text-black">
-                  Uniformity & Dissolution Index
-                </span>
-              </div>
-              <span className="text-sm font-bold tabular-nums text-black">
+              <span className="font-semibold text-xs text-black">
+                Dissolution Progress
+              </span>
+              <span className="text-xs font-bold tabular-nums text-black">
                 {Math.round(dissolutionProgress)}%
               </span>
             </div>

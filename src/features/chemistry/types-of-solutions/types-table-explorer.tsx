@@ -230,55 +230,51 @@ export function TypesTableExplorer() {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-[11px] font-bold text-[#555555] uppercase tracking-wider">
-              <th className="py-4 px-6">Solute State</th>
-              <th className="py-4 px-6">Solvent State</th>
-              <th className="py-4 px-6">NCERT Common Example</th>
-              <th className="py-4 px-6 text-right">Deep Dive</th>
+            <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold text-[#555555] uppercase tracking-wider">
+              <th className="py-3 px-4">Solute</th>
+              <th className="py-3 px-4">Solvent</th>
+              <th className="py-3 px-4">NCERT Common Example</th>
+              <th className="py-3 px-4 text-right">Explanation</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E5E5E5]">
             {category.rows.map((row) => (
               <tr
                 key={row.id}
-                className="hover:bg-red-50/20 transition-colors group cursor-pointer"
+                className="hover:bg-slate-50 transition-colors group cursor-pointer"
                 onClick={() => setSelectedRow(row)}
               >
                 {/* Solute */}
-                <td className="py-4 px-6">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">
-                    {row.solute}
-                  </span>
+                <td className="py-3.5 px-4 font-semibold text-black text-sm">
+                  {row.solute}
                 </td>
 
                 {/* Solvent */}
-                <td className="py-4 px-6">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
-                    {row.solvent}
-                  </span>
+                <td className="py-3.5 px-4 text-sm text-[#555555]">
+                  {row.solvent}
                 </td>
 
                 {/* Example */}
-                <td className="py-4 px-6">
+                <td className="py-3.5 px-4">
                   <div className="font-semibold text-black text-sm group-hover:text-[#C0222E] transition-colors">
                     {row.example}
                   </div>
-                  <div className="text-xs text-[#555555] line-clamp-1 mt-0.5">
+                  <div className="text-xs text-[#666666] line-clamp-1 mt-0.5">
                     {row.explanation}
                   </div>
                 </td>
 
                 {/* Action Button */}
-                <td className="py-4 px-6 text-right">
+                <td className="py-3.5 px-4 text-right">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedRow(row);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#C0222E] bg-red-50 hover:bg-red-100 border border-red-200 transition-all cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-black bg-white hover:bg-slate-100 border border-[#E5E5E5] transition-all cursor-pointer shadow-2xs"
                   >
-                    <span>Understand</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
+                    <span>Details</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-[#C0222E]" />
                   </button>
                 </td>
               </tr>
@@ -289,49 +285,42 @@ export function TypesTableExplorer() {
 
       {/* Modal / Slide-out for "Understand this combination" */}
       {selectedRow && (
-        <div className="p-5 sm:p-6 border-t border-[#E5E5E5] bg-gradient-to-br from-white to-slate-50 relative animate-fadeIn">
+        <div className="p-5 sm:p-6 border-t border-[#E5E5E5] bg-[#FAFAFA] relative animate-fadeIn">
           <button
             onClick={() => setSelectedRow(null)}
-            className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-black hover:bg-slate-100 transition-all cursor-pointer"
+            className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-black hover:bg-slate-200 transition-all cursor-pointer"
             aria-label="Close details"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
 
-          <div className="max-w-3xl space-y-5">
+          <div className="max-w-3xl space-y-4">
             <div className="flex items-center gap-2">
-              <span className="type-metadata font-bold px-3 py-1 rounded-full bg-red-100 text-[#C0222E]">
-                DEEP DIVE: {selectedRow.solute.toUpperCase()} IN {selectedRow.solvent.toUpperCase()}
+              <span className="text-xs font-bold text-[#C0222E] uppercase tracking-wider">
+                {selectedRow.solute} in {selectedRow.solvent} ({category.title})
               </span>
-              <span className="text-xs text-[#555555]">• {category.title}</span>
             </div>
 
-            <h4 className="type-h3 font-bold text-black">{selectedRow.example}</h4>
+            <h4 className="text-base font-bold text-black">{selectedRow.example}</h4>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] space-y-2">
-                <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-[#C0222E]">
-                  <Atom className="w-4 h-4" />
-                  <span>Microscopic Mechanism</span>
+              <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
+                <div className="font-semibold text-xs text-black">
+                  Microscopic Mechanism
                 </div>
                 <p className="text-xs text-[#555555] leading-relaxed">
                   {selectedRow.molecularDetail}
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] space-y-2">
-                <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-emerald-700">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Real-World & CBSE Application</span>
+              <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
+                <div className="font-semibold text-xs text-black">
+                  Practical Application
                 </div>
                 <p className="text-xs text-[#555555] leading-relaxed">
                   {selectedRow.practicalApplication}
                 </p>
               </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs text-blue-900 leading-relaxed">
-              <strong>Why is this a {category.title.toLowerCase().slice(0, -1)}?</strong> The solvent is {selectedRow.solvent.toLowerCase()}. Because the solvent constitutes the continuous medium and is present in larger quantity, the overall solution assumes the {selectedRow.solvent.toLowerCase()} state.
             </div>
           </div>
         </div>
