@@ -14,6 +14,7 @@ import { EmptyLessonState } from "@/components/lesson/empty-lesson-state";
 import { TypesOfSolutionsLesson } from "@/features/chemistry/types-of-solutions/types-of-solutions-lesson";
 import { ConcentrationOfSolutionsLesson } from "@/features/chemistry/concentration-of-solutions/concentration-of-solutions-lesson";
 import { SolubilityLesson } from "@/features/chemistry/solubility/solubility-lesson";
+import { HenrysLawLesson } from "@/features/chemistry/henrys-law/henrys-law-lesson";
 import { ReadingColumn } from "@/components/ui/typography";
 
 interface TopicDetailViewProps {
@@ -138,6 +139,10 @@ export async function TopicDetailView({
             ) : topicSlug === "solubility" ? (
               <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
                 <SolubilityLesson />
+              </section>
+            ) : topicSlug === "solubility-of-gases-in-liquids" || topicSlug === "henrys-law" || topicSlug === "solubility-of-gases" ? (
+              <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+                <HenrysLawLesson />
               </section>
             ) : isLessonActive ? (
               <section className="py-6 sm:py-8 px-4 sm:px-8">

@@ -15,6 +15,7 @@ import { topic01Content } from "./class-12/chemistry/chapter-01/topics/topic-01"
 import { typesOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/types-of-solutions";
 import { concentrationOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/concentration-of-solutions";
 import { solubilityContent } from "./class-12/chemistry/chapter-01/topics/solubility";
+import { henrysLawContent } from "./class-12/chemistry/chapter-01/topics/henrys-law";
 
 export type TopicLoader = () => Promise<TopicContent> | TopicContent;
 
@@ -336,6 +337,33 @@ contentRegistry.registerTopicAlias(
   "solutions",
   "solubility",
   solubilityContent.metadata.id
+);
+
+// Register Topic 4: Solubility of Gases in Liquids (Henry's Law)
+contentRegistry.registerTopic(
+  henrysLawContent.metadata,
+  () => henrysLawContent
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "henrys-law",
+  henrysLawContent.metadata.id
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "solubility-of-gases-in-liquids",
+  henrysLawContent.metadata.id
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "solubility-of-gases",
+  henrysLawContent.metadata.id
 );
 
 // Register Demo Topic: Colligative Properties (Accessible by slug/test, not in primary chapter.topicIds)

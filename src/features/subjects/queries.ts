@@ -129,7 +129,11 @@ export async function getTopicBySlug(
       return null;
     }
 
-    const topic = chapterData.topics.find((t) => t.slug === topicSlug);
+    let topic = chapterData.topics.find((t) => t.slug === topicSlug);
+    if (!topic) {
+      const aliasMeta = contentRegistry.getTopicMetadataBySlug(subjectSlug, chapterSlug, topicSlug);
+      if (aliasMeta) topic = chapterData.topics.find((t) => t.id === aliasMeta.id);
+    }
     if (!topic || !topic.isPublished) {
       return null;
     }
