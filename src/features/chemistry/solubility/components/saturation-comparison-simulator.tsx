@@ -17,6 +17,15 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+export type SpoonAnimationStage =
+  | "idle"
+  | "scooping"
+  | "lifting"
+  | "moving"
+  | "pouring"
+  | "dissolving"
+  | "returning";
+
 interface FallingParticle {
   id: number;
   x: number;
@@ -33,21 +42,24 @@ export function SaturationComparisonSimulator() {
   // State: Solute mass & Temperature
   const [temperature, setTemperature] = useState<number>(25); // 20°C to 80°C
   const [totalAddedMass, setTotalAddedMass] = useState<number>(15); // grams added to 100g water
-  const [isSpoonAnimating, setIsSpoonAnimating] = useState<boolean>(false);
+  const [animStage, setAnimStage] = useState<SpoonAnimationStage>("idle");
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [justReachedSaturation, setJustReachedSaturation] = useState<boolean>(false);
   const [temperatureNote, setTemperatureNote] = useState<string>("");
 
   // Animation normalized progress (0.0 to 1.0)
   const [spoonProgress, setSpoonProgress] = useState<number>(0);
-  const [spoonActiveAmount, setSpoonActiveAmount] = useState<number>(2);
+  const [spoonActiveAmount, setSpoonActiveAmount] = useState<number>(1);
 
   // Dynamic particles inside the beaker
   const [beakerParticles, setBeakerParticles] = useState<FallingParticle[]>([]);
 
   const animFrameRef = useRef<number | null>(null);
   const startTimeRef = useRef<number>(0);
+  const pausedTimeRef = useRef<number>(0);
   const prevTempRef = useRef<number>(25);
+
+  const isSpoonAnimating = animStage !== "idle";
 
   // Saturation solubility limit as function of temperature for standard conceptual endothermic solid:
   // Formula: 25.0 + (T - 20) * 0.5 g per 100g water (e.g. 25g at 20°C, 40g at 50°C, 55g at 80°C)
@@ -113,20 +125,39 @@ export function SaturationComparisonSimulator() {
     }
   };
 
-  // Run the full physical spoon addition animation
+  // =========================================================================
+  // REALISTIC SPOON ADDITION ANIMATION TIMELINE (~4.0 SECONDS TOTAL)
+  // Step 1: Spoon collects solute (500 ms)
+  // Step 2: Spoon lifts (400 ms)
+  // Step 3: Spoon travels towards beaker (800 ms)
+  // Step 4: Spoon pours solute (700 ms / 850 ms for +5g)
+  // Step 5: Particles dissolve or settle (900 ms)
+  // Step 6: Spoon returns (700 ms)
+  // =========================================================================
   const startSpoonAddition = useCallback(
     (amountToAdd: number) => {
       if (isSpoonAnimating) return;
 
-      setIsSpoonAnimating(true);
       setIsPaused(false);
       setSpoonActiveAmount(amountToAdd);
       setSpoonProgress(0);
+      setAnimStage("scooping");
 
-      // Animation duration: 2500ms
-      const DURATION = 2400 + amountToAdd * 150;
+      const D_SCOOP = 500;
+      const D_LIFT = 400;
+      const D_MOVE = 800;
+      const D_POUR = amountToAdd === 1 ? 650 : amountToAdd === 2 ? 750 : 900;
+      const D_DISSOLVE = 900;
+      const D_RETURN = 700;
+
+      const T1 = D_SCOOP;
+      const T2 = T1 + D_LIFT;
+      const T3 = T2 + D_MOVE;
+      const T4 = T3 + D_POUR;
+      const T5 = T4 + D_DISSOLVE;
+      const TOTAL_DURATION = T5 + D_RETURN;
+
       startTimeRef.current = performance.now();
-
       let particlesSpawned = false;
 
       const animate = (now: number) => {
@@ -136,44 +167,57 @@ export function SaturationComparisonSimulator() {
         }
 
         const elapsed = now - startTimeRef.current;
-        const progress = Math.min(1, elapsed / DURATION);
+        const progress = Math.min(1, elapsed / TOTAL_DURATION);
         setSpoonProgress(progress);
 
-        // At progress 0.65 to 0.78, spoon tilts and drops particles into beaker
-        if (progress >= 0.65 && !particlesSpawned) {
-          particlesSpawned = true;
-          // Spawn falling particles from spoon tip (x ~ 450, y ~ 95)
-          const particleCount = amountToAdd * 6; // 6, 12, or 30 particles
-          const newParticles: FallingParticle[] = [];
+        // Determine exact stage
+        if (elapsed < T1) {
+          setAnimStage("scooping");
+        } else if (elapsed < T2) {
+          setAnimStage("lifting");
+        } else if (elapsed < T3) {
+          setAnimStage("moving");
+        } else if (elapsed < T4) {
+          setAnimStage("pouring");
+          // Spawn falling particles during pouring stage
+          if (!particlesSpawned && elapsed >= T3 + 120) {
+            particlesSpawned = true;
+            // Particle count proportional to amount: 1g -> 8, 2g -> 18, 5g -> 40 particles
+            const count = amountToAdd === 1 ? 8 : amountToAdd === 2 ? 18 : 40;
+            const newParticles: FallingParticle[] = [];
 
-          for (let i = 0; i < particleCount; i++) {
-            newParticles.push({
-              id: Date.now() + i,
-              x: 446 + (Math.random() - 0.5) * 18,
-              y: 95 + Math.random() * 8,
-              vx: (Math.random() - 0.5) * 1.0,
-              vy: 2.2 + Math.random() * 1.4,
-              phase: "falling",
-              radius: 2.4,
-              opacity: 0.95,
-              color: "#6366F1",
-            });
+            for (let i = 0; i < count; i++) {
+              newParticles.push({
+                id: Date.now() + i,
+                x: 442 + (Math.random() - 0.5) * 16,
+                y: 92 + Math.random() * 8,
+                vx: (Math.random() - 0.5) * 1.1,
+                vy: 2.0 + Math.random() * 1.6,
+                phase: "falling",
+                radius: 2.2,
+                opacity: 0.95,
+                color: "#6366F1",
+              });
+            }
+
+            setBeakerParticles((prev) => [...prev, ...newParticles]);
           }
-
-          setBeakerParticles((prev) => [...prev, ...newParticles]);
+        } else if (elapsed < T5) {
+          setAnimStage("dissolving");
+        } else if (elapsed < TOTAL_DURATION) {
+          setAnimStage("returning");
         }
 
         if (progress < 1) {
           animFrameRef.current = requestAnimationFrame(animate);
         } else {
-          // Finished addition
-          setIsSpoonAnimating(false);
+          // Completed
+          setAnimStage("idle");
           setSpoonProgress(0);
 
-          // Update total mass
+          // Update mass calculations
           setTotalAddedMass((prev) => {
             const nextTotal = Math.round((prev + amountToAdd) * 10) / 10;
-            // Check if this addition crossed saturation
             if (prev < saturationLimit && nextTotal >= saturationLimit) {
               setJustReachedSaturation(true);
               setTimeout(() => setJustReachedSaturation(false), 3500);
@@ -207,16 +251,16 @@ export function SaturationComparisonSimulator() {
                   ...p,
                   x: nextX,
                   y: nextY,
-                  vy: 0.65 + Math.random() * 0.5, // Decelerates in water
+                  vy: 0.65 + Math.random() * 0.45, // Decelerates in water
                   phase: willDissolve ? ("dispersing" as const) : ("settling" as const),
                 };
               }
-              return { ...p, x: nextX, y: nextY, vy: p.vy + 0.16 }; // Gravitational acceleration
+              return { ...p, x: nextX, y: nextY, vy: p.vy + 0.17 }; // Gravitational acceleration
             } else if (p.phase === "dispersing") {
-              const nextY = p.y + p.vy * 0.5;
-              const nextX = p.x + p.vx * 0.7;
-              const nextOpacity = Math.max(0.2, p.opacity - 0.008);
-              const nextRadius = Math.max(1.8, p.radius - 0.006);
+              const nextY = p.y + p.vy * 0.55;
+              const nextX = p.x + p.vx * 0.75;
+              const nextOpacity = Math.max(0.2, p.opacity - 0.009);
+              const nextRadius = Math.max(1.8, p.radius - 0.007);
 
               if (nextY > 235 || nextOpacity <= 0.25) {
                 return {
@@ -279,7 +323,7 @@ export function SaturationComparisonSimulator() {
 
   const handleReset = () => {
     if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-    setIsSpoonAnimating(false);
+    setAnimStage("idle");
     setIsPaused(false);
     setSpoonProgress(0);
     setTotalAddedMass(15);
@@ -311,9 +355,9 @@ export function SaturationComparisonSimulator() {
   };
 
   // =========================================================================
-  // SPOON PARAMETRIC FLIGHT TRAJECTORY (Scoop -> Fly High -> Tilt & Pour -> Return)
-  // Coordinates designed for viewBox="0 0 760 300":
-  // Solute jar is at x = 115, Beaker mouth is at x = 450, y = 95
+  // CONTINUOUS SPOON PARAMETRIC FLIGHT PATH
+  // Solute jar: x = 115. Beaker mouth: x = 450, y = 95.
+  // Stage sequence: scooping -> lifting -> moving -> pouring -> dissolving -> returning -> idle
   // =========================================================================
   let spoonX = 120;
   let spoonY = 142;
@@ -321,41 +365,54 @@ export function SaturationComparisonSimulator() {
   let hasPowderInSpoon = false;
 
   if (isSpoonAnimating) {
-    const t = spoonProgress;
-    if (t < 0.2) {
-      // Step 1: Dips down into the powder jar
-      const p = t / 0.2;
-      spoonX = 120 - 6 * Math.sin((p * Math.PI) / 2);
-      spoonY = 142 + 65 * Math.sin((p * Math.PI) / 2); // Drops into powder to y=207
-      spoonAngle = 10 - 24 * p; // Tips down into powder
-      hasPowderInSpoon = false;
-    } else if (t < 0.35) {
-      // Step 2: Lifts straight up out of jar carrying powder
-      const p = (t - 0.2) / 0.15;
+    if (animStage === "scooping") {
+      // Step 1: Dips into solute powder (progress in stage 0..1)
+      // Duration 500 ms (out of ~4000 ms total, progress 0 to 0.125)
+      const p = Math.min(1, spoonProgress / 0.125);
+      const ease = Math.sin((p * Math.PI) / 2);
+      spoonX = 120 - 6 * ease;
+      spoonY = 142 + 65 * ease; // y: 142 -> 207 (into powder)
+      spoonAngle = 10 - 24 * ease; // 10 deg -> -14 deg
+      hasPowderInSpoon = p > 0.6; // Powder begins loading into bowl
+    } else if (animStage === "lifting") {
+      // Step 2: Raises out of jar holding powder
+      // Duration 400 ms (progress 0.125 to 0.225)
+      const p = Math.min(1, (spoonProgress - 0.125) / 0.1);
       spoonX = 114 + 6 * p;
-      spoonY = 207 - 120 * p; // Rises to y=87
-      spoonAngle = -14 + 19 * p; // Levels off to +5 deg
+      spoonY = 207 - 120 * p; // y: 207 -> 87 (clear of jar rim)
+      spoonAngle = -14 + 20 * p; // -14 deg -> +6 deg (levels off to hold powder)
       hasPowderInSpoon = true;
-    } else if (t < 0.62) {
-      // Step 3: FLIES HIGH ACROSS THE AIR TO THE BEAKER
-      const p = (t - 0.35) / 0.27;
-      spoonX = 120 + (436 - 120) * p; // Travels from jar (120) to beaker (436)
-      spoonY = 87 - 35 * Math.sin(p * Math.PI); // Arches up gracefully to y=52
-      spoonAngle = 5; // Kept level during flight
+    } else if (animStage === "moving") {
+      // Step 3: Flies high across the air towards beaker
+      // Duration 800 ms (progress 0.225 to 0.425)
+      const p = Math.min(1, (spoonProgress - 0.225) / 0.2);
+      spoonX = 120 + (445 - 120) * p; // x: 120 -> 445
+      spoonY = 87 - 38 * Math.sin(p * Math.PI); // Arches up gracefully to y = 49
+      spoonAngle = 6; // Level during flight
       hasPowderInSpoon = true;
-    } else if (t < 0.8) {
-      // Step 4: TILTS SHARPLY & POURS SOLUTE INTO BEAKER
-      const p = (t - 0.62) / 0.18;
-      spoonX = 436;
+    } else if (animStage === "pouring") {
+      // Step 4: Tilts bowl downwards over beaker mouth and pours
+      // Duration ~700-900 ms (progress 0.425 to 0.625)
+      const p = Math.min(1, (spoonProgress - 0.425) / 0.2);
+      spoonX = 445;
       spoonY = 87;
-      spoonAngle = 5 + 68 * Math.sin(p * Math.PI); // Tilts +73 deg to pour!
-      hasPowderInSpoon = p < 0.32; // Solute empties into beaker
-    } else {
-      // Step 5: FLIES BACK TO JAR
-      const p = (t - 0.8) / 0.2;
-      spoonX = 436 + (120 - 436) * p;
-      spoonY = 87 + (142 - 87) * p;
-      spoonAngle = 5 + (10 - 5) * p;
+      spoonAngle = 6 + 68 * Math.sin(p * Math.PI); // Tilts +74 deg down
+      hasPowderInSpoon = p < 0.35; // Powder empties into beaker
+    } else if (animStage === "dissolving") {
+      // Step 5: Holds briefly while particles dissolve in liquid
+      // Duration 900 ms (progress 0.625 to 0.825)
+      const p = Math.min(1, (spoonProgress - 0.625) / 0.2);
+      spoonX = 445;
+      spoonY = 87;
+      spoonAngle = 6 + (10 - 6) * p; // Returns level
+      hasPowderInSpoon = false;
+    } else if (animStage === "returning") {
+      // Step 6: Glides back to resting position above jar
+      // Duration 700 ms (progress 0.825 to 1.0)
+      const p = Math.min(1, (spoonProgress - 0.825) / 0.175);
+      spoonX = 445 + (120 - 445) * p; // x: 445 -> 120
+      spoonY = 87 + (142 - 87) * p - 18 * Math.sin(p * Math.PI); // Arches back smoothly
+      spoonAngle = 6 + (10 - 6) * p;
       hasPowderInSpoon = false;
     }
   }
@@ -437,11 +494,18 @@ export function SaturationComparisonSimulator() {
           </div>
         )}
 
-        {/* Flying Spoon Status Indicator Pill */}
+        {/* Active Stage Indicator Pill */}
         {isSpoonAnimating && (
           <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-[#C0222E] text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md flex items-center gap-2 animate-pulse">
             <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-            <span>Spoon flying & pouring +{spoonActiveAmount} g solute into beaker...</span>
+            <span>
+              {animStage === "scooping" && `Spoon scooping ${spoonActiveAmount} g powder from container...`}
+              {animStage === "lifting" && `Spoon lifting ${spoonActiveAmount} g solute...`}
+              {animStage === "moving" && `Spoon flying across to central beaker...`}
+              {animStage === "pouring" && `Spoon pouring ${spoonActiveAmount} g solute into water...`}
+              {animStage === "dissolving" && `Solute particles dispersing & dissolving...`}
+              {animStage === "returning" && `Spoon returning to initial position...`}
+            </span>
           </div>
         )}
 
@@ -452,14 +516,14 @@ export function SaturationComparisonSimulator() {
         >
           <defs>
             {/* Laboratory Bench Surface */}
-            <linearGradient id="benchGradSat2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <linearGradient id="benchGradSat3" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#E2E8F0" />
               <stop offset="35%" stopColor="#CBD5E1" />
               <stop offset="100%" stopColor="#94A3B8" />
             </linearGradient>
 
             {/* Glass Sheen */}
-            <linearGradient id="glassSheenSat2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="glassSheenSat3" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.75" />
               <stop offset="20%" stopColor="#FFFFFF" stopOpacity="0.12" />
               <stop offset="85%" stopColor="#FFFFFF" stopOpacity="0.05" />
@@ -467,7 +531,7 @@ export function SaturationComparisonSimulator() {
             </linearGradient>
 
             {/* Solution Water Fill */}
-            <linearGradient id="waterFillGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <linearGradient id="waterFillGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop
                 offset="0%"
                 stopColor="#38BDF8"
@@ -481,14 +545,14 @@ export function SaturationComparisonSimulator() {
             </linearGradient>
 
             {/* Solute Powder Fill in Jar */}
-            <linearGradient id="powderGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <linearGradient id="powderGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#EEF2F6" />
               <stop offset="50%" stopColor="#E2E8F0" />
               <stop offset="100%" stopColor="#CBD5E1" />
             </linearGradient>
 
             {/* Metal Spoon Gradient */}
-            <linearGradient id="spoonMetal2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="spoonMetal3" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#F8FAFC" />
               <stop offset="35%" stopColor="#CBD5E1" />
               <stop offset="70%" stopColor="#94A3B8" />
@@ -496,7 +560,7 @@ export function SaturationComparisonSimulator() {
             </linearGradient>
 
             {/* Flying Flight Trail Arc Marker */}
-            <linearGradient id="flightTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="flightTrailGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#C0222E" stopOpacity="0.1" />
               <stop offset="50%" stopColor="#C0222E" stopOpacity="0.45" />
               <stop offset="100%" stopColor="#C0222E" stopOpacity="0.1" />
@@ -504,14 +568,14 @@ export function SaturationComparisonSimulator() {
           </defs>
 
           {/* Laboratory Bench Surface */}
-          <rect x="25" y="254" width="710" height="9" rx="3" fill="url(#benchGradSat2)" />
+          <rect x="25" y="254" width="710" height="9" rx="3" fill="url(#benchGradSat3)" />
           <line x1="10" y1="254" x2="750" y2="254" stroke="#94A3B8" strokeWidth="1.5" />
 
           {/* Spoon Flight Trajectory Guide Line (Subtle dotted arc) */}
           <path
-            d="M 120,135 Q 275,30 436,87"
+            d="M 120,135 Q 275,30 445,87"
             fill="none"
-            stroke="url(#flightTrailGrad)"
+            stroke="url(#flightTrailGrad3)"
             strokeWidth="2"
             strokeDasharray="4,5"
             opacity={isSpoonAnimating ? 0.8 : 0.35}
@@ -524,9 +588,8 @@ export function SaturationComparisonSimulator() {
           <g
             id="solute-container"
             className="cursor-pointer group"
-            onClick={() => !isSpoonAnimating && startSpoonAddition(spoonActiveAmount || 2)}
+            onClick={() => !isSpoonAnimating && startSpoonAddition(spoonActiveAmount || 1)}
           >
-            {/* Tooltip hint on hover */}
             <title>Click to Scoop & Pour Solute!</title>
 
             {/* Container Base Shadow */}
@@ -539,7 +602,7 @@ export function SaturationComparisonSimulator() {
               width="80"
               height="92"
               rx="6"
-              fill="url(#glassSheenSat2)"
+              fill="url(#glassSheenSat3)"
               stroke="#64748B"
               strokeWidth="2"
               className="group-hover:stroke-[#C0222E] transition-colors"
@@ -548,7 +611,7 @@ export function SaturationComparisonSimulator() {
             {/* Solid Powder Fill inside Jar */}
             <path
               d="M 77,192 Q 115,185 153,192 L 153,248 Q 153,251 147,251 L 83,251 Q 77,251 77,248 Z"
-              fill="url(#powderGrad2)"
+              fill="url(#powderGrad3)"
               stroke="#94A3B8"
               strokeWidth="0.8"
             />
@@ -643,7 +706,7 @@ export function SaturationComparisonSimulator() {
 
             {/* Water Liquid Fill (Height: y=165 to y=250) */}
             <g id="beaker-liquid">
-              <clipPath id="beakerWaterClip2">
+              <clipPath id="beakerWaterClip3">
                 <path d="M 358,165 L 358,238 Q 358,250 376,250 L 524,250 Q 542,250 542,238 L 542,165 Z" />
               </clipPath>
 
@@ -653,8 +716,8 @@ export function SaturationComparisonSimulator() {
                 y="165"
                 width="190"
                 height="90"
-                fill="url(#waterFillGrad2)"
-                clipPath="url(#beakerWaterClip2)"
+                fill="url(#waterFillGrad3)"
+                clipPath="url(#beakerWaterClip3)"
               />
 
               {/* Water Surface Meniscus */}
@@ -669,17 +732,17 @@ export function SaturationComparisonSimulator() {
                 opacity="0.6"
               />
 
-              {/* Surface Ripple wave when spoon is pouring */}
-              {isSpoonAnimating && spoonProgress >= 0.65 && spoonProgress <= 0.82 && (
+              {/* Surface Ripple waves when spoon is pouring */}
+              {animStage === "pouring" && (
                 <ellipse
-                  cx="446"
+                  cx="445"
                   cy="165"
-                  rx="30"
-                  ry="3.5"
+                  rx="32"
+                  ry="4"
                   fill="none"
                   stroke="#FFFFFF"
                   strokeWidth="1.5"
-                  opacity="0.8"
+                  opacity="0.85"
                   className="animate-ping"
                 />
               )}
@@ -779,7 +842,7 @@ export function SaturationComparisonSimulator() {
             {/* Outline with Spout on top-left (x=350, y=95) */}
             <path
               d="M 350,95 Q 357,95 358,103 L 358,238 Q 358,252 376,252 L 524,252 Q 542,252 542,238 L 542,101 Q 542,95 534,95 L 358,95 Z"
-              fill="url(#glassSheenSat2)"
+              fill="url(#glassSheenSat3)"
               stroke="#64748B"
               strokeWidth="2.5"
               strokeLinejoin="round"
@@ -838,23 +901,23 @@ export function SaturationComparisonSimulator() {
 
           {/* ========================================================== */}
           {/* 3. ANIMATED FLYING LABORATORY SPOON */}
-          {/* Directly clickable: triggers flight & pour! */}
+          {/* Directly clickable: triggers default +1 g addition */}
           {/* ========================================================== */}
           <g
             id="laboratory-spoon"
             className="cursor-pointer group"
-            onClick={() => !isSpoonAnimating && startSpoonAddition(spoonActiveAmount || 2)}
+            onClick={() => !isSpoonAnimating && startSpoonAddition(1)}
             transform={`translate(${spoonX}, ${spoonY}) rotate(${spoonAngle})`}
             style={{
               transition: isPaused ? "none" : "transform 0.04s linear",
             }}
           >
-            <title>Click to Scoop & Pour Solute!</title>
+            <title>Click Spoon to Scoop +1 g & Pour into Beaker!</title>
 
             {/* Spoon Long Handle */}
             <path
               d="M -72,-2.5 L -10,-1.2 L -10,1.2 L -72,2.5 Q -76,2.5 -76,0 Q -76,-2.5 -72,-2.5 Z"
-              fill="url(#spoonMetal2)"
+              fill="url(#spoonMetal3)"
               stroke="#64748B"
               strokeWidth="1.2"
               className="group-hover:stroke-[#C0222E] transition-colors"
@@ -866,7 +929,7 @@ export function SaturationComparisonSimulator() {
               cy="0"
               rx="19"
               ry="6.5"
-              fill="url(#spoonMetal2)"
+              fill="url(#spoonMetal3)"
               stroke="#475569"
               strokeWidth="1.4"
               className="group-hover:stroke-[#C0222E] transition-colors"
@@ -880,14 +943,35 @@ export function SaturationComparisonSimulator() {
               opacity="0.6"
             />
 
-            {/* Solute Powder Mound Resting inside Spoon Bowl during Flight */}
+            {/* Solute Powder Mound Resting inside Spoon Bowl */}
             {hasPowderInSpoon && (
               <g id="spoon-powder">
-                <ellipse cx="9" cy="-2.2" rx="13" ry="4.2" fill="#EEF2F6" stroke="#CBD5E1" strokeWidth="0.8" />
+                <ellipse
+                  cx="9"
+                  cy="-2.2"
+                  rx={spoonActiveAmount === 1 ? 10 : spoonActiveAmount === 2 ? 13 : 16}
+                  ry={spoonActiveAmount === 1 ? 3.2 : spoonActiveAmount === 2 ? 4.2 : 5.2}
+                  fill="#EEF2F6"
+                  stroke="#CBD5E1"
+                  strokeWidth="0.8"
+                />
                 <circle cx="5" cy="-2.8" r="1.4" fill="#6366F1" />
                 <circle cx="9" cy="-3.2" r="1.6" fill="#6366F1" />
                 <circle cx="13" cy="-2.4" r="1.3" fill="#6366F1" />
                 <circle cx="8" cy="-1.4" r="1.1" fill="#818CF8" />
+                {spoonActiveAmount >= 2 && (
+                  <>
+                    <circle cx="11" cy="-4.2" r="1.3" fill="#6366F1" />
+                    <circle cx="6" cy="-4.0" r="1.2" fill="#818CF8" />
+                  </>
+                )}
+                {spoonActiveAmount >= 5 && (
+                  <>
+                    <circle cx="7" cy="-5.2" r="1.5" fill="#4338CA" />
+                    <circle cx="12" cy="-5.0" r="1.4" fill="#6366F1" />
+                    <circle cx="15" cy="-3.5" r="1.2" fill="#818CF8" />
+                  </>
+                )}
               </g>
             )}
 
@@ -958,7 +1042,7 @@ export function SaturationComparisonSimulator() {
               ANIMATED SPOON CONTROLS:
             </span>
             <span className="text-[10px] text-slate-500 font-medium">
-              (Click any button to scoop & fly into beaker)
+              (Click spoon or buttons to scoop & fly into beaker)
             </span>
           </div>
 
@@ -997,13 +1081,18 @@ export function SaturationComparisonSimulator() {
           {isSpoonAnimating ? (
             <span className="text-[#C0222E] font-semibold flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#C0222E] animate-ping" />
-              Spoon flying to beaker and pouring +{spoonActiveAmount} g solute...
+              {animStage === "scooping" && `Scooping ${spoonActiveAmount} g powder...`}
+              {animStage === "lifting" && `Lifting ${spoonActiveAmount} g solute from jar...`}
+              {animStage === "moving" && `Flying across to beaker mouth...`}
+              {animStage === "pouring" && `Pouring ${spoonActiveAmount} g crystals into water...`}
+              {animStage === "dissolving" && `Particles dispersing & dissolving...`}
+              {animStage === "returning" && `Spoon returning to initial position...`}
             </span>
           ) : (
             <span className="flex items-center gap-1.5 text-slate-600">
               <ArrowRight className="w-3.5 h-3.5 text-[#C0222E] shrink-0" />
               <span>
-                Click the <strong>Spoon</strong> or <strong>Scoop & Pour</strong> buttons to watch the spoon scoop powder, fly high, and pour into the beaker!
+                Click the <strong>Spoon</strong> (defaults to +1 g) or buttons to watch the spoon scoop powder, fly high, and pour into the beaker!
               </span>
             </span>
           )}
