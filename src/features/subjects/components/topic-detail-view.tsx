@@ -106,8 +106,8 @@ export async function TopicDetailView({
         {/* Topic Content Column */}
         <main className="flex-1 min-w-0 flex flex-col">
           {/* Topic Banner / Header */}
-          <section className="bg-white border-b border-[#E5E5E5] px-4 sm:px-8 py-8 sm:py-10">
-            <ReadingColumn className="space-y-4">
+          <section className="bg-white border-b border-[#E5E5E5] px-4 sm:px-8 py-5 sm:py-6">
+            <ReadingColumn className="space-y-3">
               {/* Breadcrumbs */}
               <nav className="flex items-center gap-2 type-metadata font-medium text-[#555555] flex-wrap">
                 <Link href="/" className="hover:text-black transition-colors">
@@ -174,11 +174,11 @@ export async function TopicDetailView({
           <div className="flex-1 bg-white">
             {/* Custom Interactive Master Lesson for Types of Solutions */
             topicSlug === "types-of-solutions" || topicSlug === "introduction-to-solutions" ? (
-              <section className="py-8 sm:py-12 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+              <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
                 <TypesOfSolutionsLesson />
               </section>
             ) : isLessonActive ? (
-              <section className="py-8 sm:py-12 px-4 sm:px-8">
+              <section className="py-6 sm:py-8 px-4 sm:px-8">
                 <ReadingColumn className="space-y-12">
                   {/* Sequential Content Blocks */}
                   {contentBlocks.map((block) => (

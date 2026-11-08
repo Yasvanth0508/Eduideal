@@ -6,13 +6,11 @@ import {
   Sparkles,
   Eye,
   Layers,
-  FlaskConical,
   Play,
   Pause,
   CheckCircle2,
-  Info,
 } from "lucide-react";
-import { SubsectionTitle, CaptionText, MetadataText } from "@/components/ui/typography";
+import { SubsectionTitle, CaptionText } from "@/components/ui/typography";
 
 type SoluteType = "salt" | "sugar" | "glucose";
 
@@ -399,39 +397,23 @@ export function SolutionSimulator() {
   };
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-[#E5E5E5] shadow-sm overflow-hidden">
+    <div className="w-full bg-white rounded-2xl border border-[#E5E5E5] shadow-xs overflow-hidden">
       {/* Header Banner */}
-      <div className="p-6 sm:p-8 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span
-              className="type-metadata font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
-              style={{
-                background: "var(--brand-tint)",
-                color: "var(--brand)",
-                border: "1px solid var(--brand-border)",
-              }}
-            >
-              <FlaskConical className="w-3.5 h-3.5" />
-              <span>INTERACTIVE VIRTUAL LAB</span>
-            </span>
-            <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-              NCERT Core Objective
-            </MetadataText>
-          </div>
           <SubsectionTitle className="text-black">
-            Widget 1: Solution Formation & Dissolution Simulator
+            Solution Formation Simulator
           </SubsectionTitle>
           <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-            Observe in real-time how solute particles dissociate and disperse uniformly into the solvent to produce a true <strong>homogeneous binary solution</strong>.
+            Observe how solute particles dissociate and disperse uniformly into the solvent to produce a true <strong>homogeneous binary solution</strong>.
           </CaptionText>
         </div>
 
         {/* View Mode Switcher */}
-        <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-[#E5E5E5] shadow-xs shrink-0">
+        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#E5E5E5] shadow-2xs shrink-0">
           <button
             onClick={() => setMolecularView(false)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               !molecularView
                 ? "bg-[#C0222E] text-white shadow-xs"
                 : "text-[#555555] hover:text-black hover:bg-slate-50"
@@ -441,7 +423,7 @@ export function SolutionSimulator() {
           </button>
           <button
             onClick={() => setMolecularView(true)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
               molecularView
                 ? "bg-[#C0222E] text-white shadow-xs"
                 : "text-[#555555] hover:text-black hover:bg-slate-50"
@@ -454,9 +436,9 @@ export function SolutionSimulator() {
       </div>
 
       {/* Main Simulator Grid */}
-      <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* Left Column: Beaker Canvas */}
-        <div className="lg:col-span-6 flex flex-col items-center justify-center bg-[#FAFAFA] rounded-2xl p-6 border border-[#E5E5E5] relative">
+        <div className="lg:col-span-6 flex flex-col items-center justify-center bg-[#FAFAFA] rounded-xl p-4 sm:p-5 border border-[#E5E5E5] relative">
           {/* Beaker Container */}
           <div className="relative w-full max-w-[340px] flex justify-center">
             <canvas

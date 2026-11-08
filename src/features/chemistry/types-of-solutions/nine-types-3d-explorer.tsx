@@ -421,39 +421,23 @@ export function NineTypes3DExplorer() {
   };
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-[#E5E5E5] shadow-sm overflow-hidden">
+    <div className="w-full bg-white rounded-2xl border border-[#E5E5E5] shadow-xs overflow-hidden">
       {/* Header Banner */}
-      <div className="p-6 sm:p-8 border-b border-[#E5E5E5] bg-[#FAFAFA]">
-        <div className="flex items-center gap-2 mb-2">
-          <span
-            className="type-metadata font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
-            style={{
-              background: "var(--brand-tint)",
-              color: "var(--brand)",
-              border: "1px solid var(--brand-border)",
-            }}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>UNIVERSAL 3D COMBINATION MATRIX</span>
-          </span>
-          <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-[#555555] border border-[#E5E5E5]">
-            9 of 9 State Permutations
-          </MetadataText>
-        </div>
+      <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA]">
         <SubsectionTitle className="text-black">
-          3D Model 2: Nine Types of Solutions 3D Visualizer
+          Nine Types of Solutions (3D Model)
         </SubsectionTitle>
         <CaptionText className="text-[#555555] mt-1 max-w-2xl">
           Select any <strong>Solvent State</strong> and <strong>Solute State</strong> to watch the 3D atomic/molecular interaction adapt in real time to match NCERT Table 1.1.
         </CaptionText>
 
         {/* 2-Axis Selector Controls */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 sm:mt-5">
           {/* Solvent Selector */}
-          <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
-            <label className="type-metadata font-bold text-sky-900 uppercase tracking-wider block mb-2 flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
-              <span>1. Choose Solvent Physical State (Determines Solution Phase)</span>
+          <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs">
+            <label className="type-metadata font-bold text-sky-900 uppercase tracking-wider block mb-2 flex items-center gap-1.5 text-[11px]">
+              <span className="w-2 h-2 rounded-full bg-sky-500" />
+              <span>1. Choose Solvent State (Determines Solution Phase)</span>
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(["Gas", "Liquid", "Solid"] as MatterState[]).map((state) => {
@@ -462,7 +446,7 @@ export function NineTypes3DExplorer() {
                   <button
                     key={state}
                     onClick={() => setSolventState(state)}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       isSelected
                         ? "bg-sky-600 text-white shadow-xs"
                         : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200"
@@ -504,7 +488,7 @@ export function NineTypes3DExplorer() {
       </div>
 
       {/* 3D Canvas Area */}
-      <div className="p-6 sm:p-8 space-y-6">
+      <div className="p-5 sm:p-6 space-y-5">
         <div
           ref={containerRef}
           className="w-full h-[400px] rounded-2xl overflow-hidden relative border border-slate-800 shadow-inner"

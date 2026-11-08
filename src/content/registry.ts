@@ -60,6 +60,26 @@ export class ContentRegistry {
   /**
    * Registers a topic and its content loader module into the registry.
    */
+  
+  /**
+   * Registers an alias slug pointing to an existing topic ID without duplicating topic in the list.
+   */
+  public registerTopicAlias(
+    subjectSlug: string,
+    chapterSlug: string,
+    aliasTopicSlug: string,
+    targetTopicId: string
+  ): void {
+    const key = `${subjectSlug.toLowerCase()}/${chapterSlug.toLowerCase()}/${aliasTopicSlug.toLowerCase()}`;
+    this.topicsBySlug.set(key, targetTopicId);
+
+    if (chapterSlug.toLowerCase() === "solutions") {
+      this.topicsBySlug.set(
+        `${subjectSlug.toLowerCase()}/chapter-01/${aliasTopicSlug.toLowerCase()}`,
+        targetTopicId
+      );
+    }
+  }
   public registerTopic(
     metadata: TopicMetadata,
     loader?: TopicLoader
@@ -276,14 +296,12 @@ contentRegistry.registerTopic(
   () => typesOfSolutionsContent
 );
 
-// Register alias for introduction-to-solutions
-contentRegistry.registerTopic(
-  {
-    ...typesOfSolutionsContent.metadata,
-    id: "chem-c01-t01-alias",
-    slug: "introduction-to-solutions",
-  },
-  () => typesOfSolutionsContent
+// Register URL alias without creating a duplicate topic entry in the sidebar
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "introduction-to-solutions",
+  typesOfSolutionsContent.metadata.id
 );
 
 // Register Topic 2: Colligative Properties

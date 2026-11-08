@@ -140,41 +140,30 @@ export function QuickAssessment() {
   };
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-[#E5E5E5] shadow-sm overflow-hidden">
+    <div className="w-full bg-white rounded-2xl border border-[#E5E5E5] shadow-xs overflow-hidden">
       {/* Header Banner */}
-      <div className="p-6 sm:p-8 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span
-              className="type-metadata font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
-              style={{
-                background: "var(--brand-tint)",
-                color: "var(--brand)",
-                border: "1px solid var(--brand-border)",
-              }}
-            >
-              <Award className="w-3.5 h-3.5" />
-              <span>CBSE BOARD PREPARATION</span>
-            </span>
-            <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-[#555555] border border-[#E5E5E5]">
+          <div className="flex items-center gap-2 mb-1.5">
+            <MetadataText className="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-[#555555] border border-[#E5E5E5] text-[11px]">
               Question {currentIdx + 1} of {ASSESSMENT_QUESTIONS.length}
             </MetadataText>
           </div>
           <SubsectionTitle className="text-black">
-            Widget 5: Topic Mastery Assessment
+            Topic Mastery Assessment
           </SubsectionTitle>
           <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-            Evaluate your exam readiness with five curated CBSE Class 12 multiple-choice questions aligned with NCERT textbook definitions.
+            Evaluate your exam readiness with five curated multiple-choice questions aligned with NCERT textbook definitions.
           </CaptionText>
         </div>
 
         {/* Progress Tracker */}
-        <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border border-[#E5E5E5] shadow-xs shrink-0">
+        <div className="flex items-center gap-3 bg-white px-3.5 py-2 rounded-xl border border-[#E5E5E5] shadow-2xs shrink-0">
           <div className="text-right">
-            <div className="text-[11px] font-semibold text-[#555555] uppercase tracking-wider">
-              Current Score
+            <div className="text-[10px] font-semibold text-[#555555] uppercase tracking-wider">
+              Score
             </div>
-            <div className="text-sm font-black text-black tabular-nums">
+            <div className="text-xs font-black text-black tabular-nums">
               {score} / {ASSESSMENT_QUESTIONS.length}
             </div>
           </div>
@@ -182,7 +171,7 @@ export function QuickAssessment() {
       </div>
 
       {!isCompleted ? (
-        <div className="p-6 sm:p-8 space-y-6">
+        <div className="p-5 sm:p-6 space-y-5">
           {/* Question Box */}
           <div className="space-y-2">
             <span className="type-metadata font-bold text-[#C0222E] uppercase tracking-wider">
@@ -298,7 +287,7 @@ export function QuickAssessment() {
         </div>
       ) : (
         /* Results Report */
-        <div className="p-8 sm:p-12 text-center space-y-6">
+        <div className="p-6 sm:p-8 text-center space-y-5">
           <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
             <Award className="w-8 h-8" />
           </div>

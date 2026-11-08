@@ -181,34 +181,18 @@ export function TypesTableExplorer() {
   const Icon = category.icon;
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-[#E5E5E5] shadow-sm overflow-hidden">
+    <div className="w-full bg-white rounded-2xl border border-[#E5E5E5] shadow-xs overflow-hidden">
       {/* Header Banner */}
-      <div className="p-6 sm:p-8 border-b border-[#E5E5E5] bg-[#FAFAFA]">
-        <div className="flex items-center gap-2 mb-2">
-          <span
-            className="type-metadata font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
-            style={{
-              background: "var(--brand-tint)",
-              color: "var(--brand)",
-              border: "1px solid var(--brand-border)",
-            }}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>NCERT TABLE 1.1 EXPLORER</span>
-          </span>
-          <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-[#555555] border border-[#E5E5E5]">
-            9 Universal Binary Combinations
-          </MetadataText>
-        </div>
+      <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA]">
         <SubsectionTitle className="text-black">
-          Widget 3: Interactive Types of Solutions Matrix
+          Table 1.1: Types of Solutions
         </SubsectionTitle>
         <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-          Explore the 9 distinct binary solution states classified by NCERT Table 1.1. Notice that the <strong>solvent state always determines the physical state</strong> of the final solution.
+          Explore the 9 distinct binary solution states classified by NCERT Table 1.1. The <strong>solvent state always determines the physical state</strong> of the final solution.
         </CaptionText>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2.5 mt-6">
+        <div className="flex flex-wrap gap-2 mt-4 sm:mt-5">
           {(["gaseous", "liquid", "solid"] as SolutionCategory[]).map((cat) => {
             const info = TABLE_DATA[cat];
             const CatIcon = info.icon;
@@ -220,7 +204,7 @@ export function TypesTableExplorer() {
                   setActiveTab(cat);
                   setSelectedRow(null);
                 }}
-                className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
                     ? "bg-[#C0222E] text-white shadow-xs"
                     : "bg-white text-[#555555] hover:text-black border border-[#E5E5E5] hover:bg-slate-50"
@@ -305,10 +289,10 @@ export function TypesTableExplorer() {
 
       {/* Modal / Slide-out for "Understand this combination" */}
       {selectedRow && (
-        <div className="p-6 sm:p-8 border-t border-[#E5E5E5] bg-gradient-to-br from-white to-slate-50 relative animate-fadeIn">
+        <div className="p-5 sm:p-6 border-t border-[#E5E5E5] bg-gradient-to-br from-white to-slate-50 relative animate-fadeIn">
           <button
             onClick={() => setSelectedRow(null)}
-            className="absolute top-6 right-6 p-2 rounded-xl text-slate-400 hover:text-black hover:bg-slate-100 transition-all cursor-pointer"
+            className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-black hover:bg-slate-100 transition-all cursor-pointer"
             aria-label="Close details"
           >
             <X className="w-5 h-5" />
