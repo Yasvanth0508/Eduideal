@@ -14,6 +14,7 @@ import { chemistryChapter01 } from "./class-12/chemistry/chapter-01/chapter";
 import { topic01Content } from "./class-12/chemistry/chapter-01/topics/topic-01";
 import { typesOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/types-of-solutions";
 import { concentrationOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/concentration-of-solutions";
+import { solubilityContent } from "./class-12/chemistry/chapter-01/topics/solubility";
 
 export type TopicLoader = () => Promise<TopicContent> | TopicContent;
 
@@ -170,6 +171,12 @@ export class ContentRegistry {
 
   public getTopicsByChapter(chapterId: string): TopicMetadata[] {
     if (!chapterId) return [];
+    const chapter = this.chaptersById.get(chapterId);
+    if (chapter && chapter.topicIds && chapter.topicIds.length > 0) {
+      return chapter.topicIds
+        .map((id) => this.topicsById.get(id))
+        .filter((t): t is TopicMetadata => Boolean(t));
+    }
     return Array.from(this.topicsById.values())
       .filter((t) => t.chapterId === chapterId)
       .sort((a, b) => a.order - b.order);
@@ -318,12 +325,24 @@ contentRegistry.registerTopicAlias(
   concentrationOfSolutionsContent.metadata.id
 );
 
-// Register Topic 3: Colligative Properties
+// Register Topic 3: Solubility
+contentRegistry.registerTopic(
+  solubilityContent.metadata,
+  () => solubilityContent
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "solubility",
+  solubilityContent.metadata.id
+);
+
+// Register Demo Topic: Colligative Properties (Accessible by slug/test, not in primary chapter.topicIds)
 contentRegistry.registerTopic(
   {
     ...topic01Content.metadata,
-    id: "chem-c01-t03",
-    order: 3,
+    id: "chem-c01-demo",
   },
   () => topic01Content
 );
@@ -332,7 +351,7 @@ contentRegistry.registerTopicAlias(
   "chemistry",
   "solutions",
   "colligative-properties",
-  "chem-c01-t03"
+  "chem-c01-demo"
 );
 
 contentRegistry.registerSubject({
