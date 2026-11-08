@@ -69,9 +69,10 @@ export function ConcentrationBeaker3D({
     sceneRef.current = scene;
     scene.background = new THREE.Color("#FAFAFA");
 
-    // 2. Camera
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 1.2, 4.6);
+    // 2. Camera: Centered on the geometric origin (0, 0, 0)
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+    camera.position.set(0, 0.15, 4.3);
+    camera.lookAt(0, 0, 0);
     cameraRef.current = camera;
 
     // 3. Renderer with graceful WebGL fallback
@@ -90,13 +91,14 @@ export function ConcentrationBeaker3D({
       return;
     }
 
-    // 4. OrbitControls
+    // 4. OrbitControls centered exactly at (0, 0, 0)
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
     controls.maxPolarAngle = Math.PI / 2 + 0.1; // Don't flip under ground
-    controls.minDistance = 2.5;
-    controls.maxDistance = 7.0;
+    controls.minDistance = 2.4;
+    controls.maxDistance = 6.5;
+    controls.target.set(0, 0, 0);
     controlsRef.current = controls;
 
     // 5. Lighting
@@ -111,11 +113,14 @@ export function ConcentrationBeaker3D({
     dirLight2.position.set(-3, -2, -3);
     scene.add(dirLight2);
 
-    // 6. Beaker Construction
+    // 6. Complete Beaker Group centered at (0, 0, 0)
+    const beakerGroup = new THREE.Group();
+    scene.add(beakerGroup);
+
     const beakerHeight = 2.4;
     const beakerRadius = 1.0;
 
-    // Transparent Glass Cylinder (Open Top)
+    // Transparent Glass Cylinder (Open Top) centered at y = 0 (extends from -1.2 to +1.2)
     const glassGeo = new THREE.CylinderGeometry(
       beakerRadius,
       beakerRadius,
@@ -136,10 +141,10 @@ export function ConcentrationBeaker3D({
       depthWrite: false,
     });
     const glassMesh = new THREE.Mesh(glassGeo, glassMat);
-    glassMesh.position.y = beakerHeight / 2;
-    scene.add(glassMesh);
+    glassMesh.position.set(0, 0, 0);
+    beakerGroup.add(glassMesh);
 
-    // Glass Bottom
+    // Glass Bottom at y = -beakerHeight / 2 (-1.2)
     const bottomGeo = new THREE.CircleGeometry(beakerRadius, 48);
     const bottomMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
@@ -149,10 +154,10 @@ export function ConcentrationBeaker3D({
     });
     const bottomMesh = new THREE.Mesh(bottomGeo, bottomMat);
     bottomMesh.rotation.x = -Math.PI / 2;
-    bottomMesh.position.y = 0.01;
-    scene.add(bottomMesh);
+    bottomMesh.position.y = -beakerHeight / 2 + 0.005;
+    beakerGroup.add(bottomMesh);
 
-    // Glass Rim Ring at Top
+    // Glass Rim Ring at Top at y = beakerHeight / 2 (+1.2)
     const rimGeo = new THREE.TorusGeometry(beakerRadius, 0.025, 16, 64);
     const rimMat = new THREE.MeshStandardMaterial({
       color: 0x94a3b8,
@@ -161,10 +166,10 @@ export function ConcentrationBeaker3D({
     });
     const rimMesh = new THREE.Mesh(rimGeo, rimMat);
     rimMesh.rotation.x = Math.PI / 2;
-    rimMesh.position.y = beakerHeight;
-    scene.add(rimMesh);
+    rimMesh.position.y = beakerHeight / 2;
+    beakerGroup.add(rimMesh);
 
-    // Measurement Tick Rings along beaker height
+    // Measurement Tick Rings along beaker height (from bottom -1.2 up to +1.2)
     const tickLevels = [0.25, 0.5, 0.75, 1.0];
     tickLevels.forEach((pct) => {
       const ringGeo = new THREE.RingGeometry(beakerRadius - 0.01, beakerRadius + 0.005, 48);
@@ -176,11 +181,11 @@ export function ConcentrationBeaker3D({
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.rotation.x = Math.PI / 2;
-      ring.position.y = pct * (beakerHeight * 0.85) + 0.1;
-      scene.add(ring);
+      ring.position.y = -beakerHeight / 2 + pct * (beakerHeight * 0.85) + 0.1;
+      beakerGroup.add(ring);
     });
 
-    // 7. Liquid Volume Mesh
+    // 7. Liquid Volume Mesh inside beakerGroup
     const liquidGeo = new THREE.CylinderGeometry(
       beakerRadius * 0.98,
       beakerRadius * 0.98,
@@ -195,8 +200,8 @@ export function ConcentrationBeaker3D({
       metalness: 0.1,
     });
     const liquidMesh = new THREE.Mesh(liquidGeo, liquidMat);
-    liquidMesh.position.y = 0.5;
-    scene.add(liquidMesh);
+    liquidMesh.position.y = -beakerHeight / 2 + 0.5;
+    beakerGroup.add(liquidMesh);
     liquidMeshRef.current = liquidMesh;
 
     // Liquid Top Meniscus Surface
@@ -210,13 +215,13 @@ export function ConcentrationBeaker3D({
     });
     const surfaceMesh = new THREE.Mesh(surfaceGeo, surfaceMat);
     surfaceMesh.rotation.x = -Math.PI / 2;
-    surfaceMesh.position.y = 1.0;
-    scene.add(surfaceMesh);
+    surfaceMesh.position.y = -beakerHeight / 2 + 1.0;
+    beakerGroup.add(surfaceMesh);
     liquidSurfaceRef.current = surfaceMesh;
 
-    // 8. Solute Particles Group
+    // 8. Solute Particles Group inside beakerGroup
     const particlesGroup = new THREE.Group();
-    scene.add(particlesGroup);
+    beakerGroup.add(particlesGroup);
     particlesGroupRef.current = particlesGroup;
 
     // Animation Loop
@@ -232,6 +237,8 @@ export function ConcentrationBeaker3D({
         const particles = particlesDataRef.current;
         const currentLiquidH = liquidMeshRef.current ? liquidMeshRef.current.scale.y : 1.0;
         const maxR = beakerRadius * 0.88;
+        const minParticleY = -beakerHeight / 2 + 0.08;
+        const maxParticleY = -beakerHeight / 2 + currentLiquidH - 0.05;
 
         particles.forEach((p) => {
           p.mesh.position.x += p.vx;
@@ -246,12 +253,12 @@ export function ConcentrationBeaker3D({
           }
 
           // Height boundary bounce within current liquid height
-          if (p.mesh.position.y < 0.1) {
-            p.mesh.position.y = 0.1;
+          if (p.mesh.position.y < minParticleY) {
+            p.mesh.position.y = minParticleY;
             p.vy *= -1;
           }
-          if (p.mesh.position.y > currentLiquidH - 0.05) {
-            p.mesh.position.y = currentLiquidH - 0.05;
+          if (p.mesh.position.y > maxParticleY) {
+            p.mesh.position.y = maxParticleY;
             p.vy *= -1;
           }
         });
@@ -303,12 +310,12 @@ export function ConcentrationBeaker3D({
     // Map liquidLevel (0.1 to 1.0) to physical height (0.2 to 2.1)
     const targetHeight = Math.max(0.2, Math.min(2.1, liquidLevel * (beakerMaxHeight * 0.88)));
 
-    // Scale liquid cylinder
+    // Scale liquid cylinder and position relative to centered beaker base (y = -1.2)
     liquidMeshRef.current.scale.set(1, targetHeight, 1);
-    liquidMeshRef.current.position.y = targetHeight / 2;
+    liquidMeshRef.current.position.y = -beakerMaxHeight / 2 + targetHeight / 2;
 
-    // Position meniscus surface
-    liquidSurfaceRef.current.position.y = targetHeight;
+    // Position meniscus surface at top of liquid column
+    liquidSurfaceRef.current.position.y = -beakerMaxHeight / 2 + targetHeight;
 
     // Dynamic liquid color saturation based on concentration
     const baseColor = new THREE.Color(soluteColor);
@@ -361,12 +368,12 @@ export function ConcentrationBeaker3D({
       const isTypeA = isBinary ? i < Math.round(particleCount * moleFractionA) : true;
       const mesh = new THREE.Mesh(sphereGeo, isTypeA ? matA : matB);
 
-      // Random position inside cylinder
+      // Random position inside cylinder relative to centered beaker base (y = -1.2)
       const angle = Math.random() * Math.PI * 2;
       const dist = Math.random() * beakerRadius;
       mesh.position.x = Math.cos(angle) * dist;
       mesh.position.z = Math.sin(angle) * dist;
-      mesh.position.y = 0.1 + Math.random() * (currentHeight - 0.2);
+      mesh.position.y = -1.2 + 0.1 + Math.random() * (currentHeight - 0.2);
 
       group.add(mesh);
 
@@ -382,18 +389,18 @@ export function ConcentrationBeaker3D({
 
   const resetCamera = () => {
     if (cameraRef.current && controlsRef.current) {
-      cameraRef.current.position.set(0, 1.2, 4.6);
-      controlsRef.current.target.set(0, 1.0, 0);
+      cameraRef.current.position.set(0, 0.15, 4.3);
+      controlsRef.current.target.set(0, 0, 0);
       controlsRef.current.update();
     }
   };
 
-  const liquidFillHeight = Math.max(40, Math.min(260, liquidLevel * 260));
-  const liquidY = 330 - liquidFillHeight;
+  const liquidFillHeight = Math.max(35, Math.min(260, liquidLevel * 260));
+  const liquidY = 340 - liquidFillHeight;
   const liquidOpacity = Math.max(0.25, Math.min(0.88, 0.2 + concentrationRatio * 0.7));
 
   return (
-    <div className="relative w-full h-[400px] sm:h-[450px] bg-[#FAFAFA] rounded-2xl border border-slate-200/80 overflow-hidden shadow-inner flex items-center justify-center">
+    <div className="relative w-full h-[370px] sm:h-[400px] bg-[#FAFAFA] rounded-2xl border border-slate-200/80 overflow-hidden shadow-inner flex items-center justify-center">
       {/* Three.js Canvas Container (Active if WebGL is available) */}
       <div
         ref={mountRef}
@@ -404,10 +411,10 @@ export function ConcentrationBeaker3D({
 
       {/* SVG Beaker Fallback (Active if WebGL is unavailable or headless) */}
       {!webGlSupported && (
-        <div className="relative w-full h-full flex items-center justify-center p-4">
+        <div className="relative w-full h-full flex items-center justify-center p-3">
           <svg
-            viewBox="0 0 300 360"
-            className="w-full h-full max-h-[380px] drop-shadow-sm select-none"
+            viewBox="0 0 300 380"
+            className="w-full h-full max-h-[360px] drop-shadow-sm select-none"
             preserveAspectRatio="xMidYMid meet"
           >
             <defs>
@@ -419,12 +426,12 @@ export function ConcentrationBeaker3D({
               </linearGradient>
 
               <clipPath id="beakerInnerClip">
-                <path d="M 68 40 L 68 320 C 68 332 78 338 90 338 L 210 338 C 222 338 232 332 232 320 L 232 40 Z" />
+                <path d="M 68 46 L 68 322 C 68 334 78 340 90 340 L 210 340 C 222 340 232 334 232 322 L 232 46 Z" />
               </clipPath>
             </defs>
 
             {/* Beaker Shadow on Table */}
-            <ellipse cx="150" cy="342" rx="90" ry="10" fill="#000000" opacity="0.06" />
+            <ellipse cx="150" cy="345" rx="90" ry="10" fill="#000000" opacity="0.06" />
 
             {/* Liquid Group clipped inside beaker (only when calculated) */}
             {isCalculated && (
@@ -480,34 +487,33 @@ export function ConcentrationBeaker3D({
             )}
 
             {/* Glass Beaker Body Outline */}
-            {/* Spout on Top-Left, Flanged Rim, Cylindrical Walls, Flat Rounded Base */}
             <path
-              d="M 52 35 Q 60 40 68 46 L 68 320 Q 68 338 88 338 L 212 338 Q 232 338 232 320 L 232 46 Q 240 40 248 35 L 232 35 L 232 42 L 68 42 L 52 35 Z"
+              d="M 52 40 Q 60 45 68 50 L 68 322 Q 68 340 88 340 L 212 340 Q 232 340 232 322 L 232 50 Q 240 45 248 40 L 232 40 L 232 46 L 68 46 L 52 40 Z"
               fill="url(#glassShine)"
               stroke="#94a3b8"
               strokeWidth="2.5"
               strokeLinejoin="round"
             />
 
-            {/* Measurement Tick Rings on Left Wall (inspired by reference image) */}
-            <line x1="70" y1="280" x2="95" y2="280" stroke="#64748b" strokeWidth="1.8" />
-            <line x1="70" y1="240" x2="88" y2="240" stroke="#94a3b8" strokeWidth="1.2" />
-            <line x1="70" y1="200" x2="95" y2="200" stroke="#64748b" strokeWidth="1.8" />
-            <line x1="70" y1="160" x2="88" y2="160" stroke="#94a3b8" strokeWidth="1.2" />
-            <line x1="70" y1="120" x2="95" y2="120" stroke="#64748b" strokeWidth="1.8" />
-            <line x1="70" y1="80" x2="88" y2="80" stroke="#94a3b8" strokeWidth="1.2" />
+            {/* Measurement Tick Rings on Left Wall */}
+            <line x1="70" y1="285" x2="95" y2="285" stroke="#64748b" strokeWidth="1.8" />
+            <line x1="70" y1="245" x2="88" y2="245" stroke="#94a3b8" strokeWidth="1.2" />
+            <line x1="70" y1="205" x2="95" y2="205" stroke="#64748b" strokeWidth="1.8" />
+            <line x1="70" y1="165" x2="88" y2="165" stroke="#94a3b8" strokeWidth="1.2" />
+            <line x1="70" y1="125" x2="95" y2="125" stroke="#64748b" strokeWidth="1.8" />
+            <line x1="70" y1="85" x2="88" y2="85" stroke="#94a3b8" strokeWidth="1.2" />
           </svg>
         </div>
       )}
 
-      {/* Floating Solute Badge on Beaker (After calculation) */}
+      {/* Floating Solute Badge on Beaker (After calculation) - Perfectly Centered */}
       {isCalculated ? (
-        <div className="absolute top-1/2 -translate-y-6 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md px-5 py-2 rounded-xl border border-slate-300 shadow-sm flex items-center gap-2 pointer-events-none z-10">
+        <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md px-4 py-1.5 rounded-xl border border-slate-300 shadow-sm flex items-center gap-2 pointer-events-none z-10">
           <span
             className="w-3.5 h-3.5 rounded-sm shadow-2xs shrink-0"
             style={{ backgroundColor: soluteColor }}
           />
-          <span className="text-sm font-bold font-sans text-slate-800 tracking-wide select-none">
+          <span className="text-xs sm:text-sm font-bold font-sans text-slate-800 tracking-wide select-none">
             {soluteName}
           </span>
         </div>

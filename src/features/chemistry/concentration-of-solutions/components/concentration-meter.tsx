@@ -32,22 +32,22 @@ export function ConcentrationMeter({
   const percentageHeight = clampedRatio * 100;
 
   return (
-    <div className="flex flex-col items-center select-none w-28 sm:w-32 py-2">
+    <div className="flex flex-col items-center select-none w-full max-w-[120px] py-1">
       {/* Title */}
-      <div className="text-center mb-2">
+      <div className="text-center mb-1.5">
         <span className="text-xs font-bold text-slate-900 block leading-tight">
           Concentration
         </span>
-        <span className="text-[11px] font-medium text-slate-500 font-sans block truncate max-w-[110px]">
+        <span className="text-[10px] font-medium text-slate-500 font-sans block truncate max-w-[105px]">
           ({unitLabel})
         </span>
       </div>
 
       {/* Top Label: "high" */}
-      <span className="text-[11px] font-sans text-slate-600 mb-1 font-medium">high</span>
+      <span className="text-[10px] font-sans text-slate-500 mb-1 font-medium">high</span>
 
       {/* Vertical Gradient Bar with Arrow Pointer */}
-      <div className="relative w-8 h-64 sm:h-72 border-2 border-slate-400 bg-white rounded-sm shadow-inner flex flex-col justify-end overflow-visible">
+      <div className="relative w-7 sm:w-8 h-52 sm:h-60 border-2 border-slate-400 bg-white rounded-sm shadow-inner flex flex-col justify-end overflow-visible">
         {/* Background Color Gradient */}
         <div
           className="absolute inset-0 transition-opacity duration-300"
@@ -61,38 +61,38 @@ export function ConcentrationMeter({
 
         {/* Dynamic Pointer Arrow on the Right */}
         <div
-          className={`absolute -right-7 -translate-y-1/2 flex items-center transition-all duration-300 ease-out z-20 pointer-events-none ${
+          className={`absolute -right-6 -translate-y-1/2 flex items-center transition-all duration-300 ease-out z-20 pointer-events-none ${
             isCalculated ? "opacity-100" : "opacity-40"
           }`}
           style={{ bottom: `${percentageHeight}%` }}
         >
           {/* Arrow pointing left toward meter */}
           <div
-            className="w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-r-[12px] shadow-sm"
+            className="w-0 h-0 border-t-[7px] border-t-transparent border-b-[7px] border-b-transparent border-r-[10px] shadow-sm"
             style={{ borderRightColor: isCalculated ? "#FCA5A5" : "#cbd5e1" }}
           />
           <div
-            className="w-4 h-4 rounded-r-sm shadow-sm flex items-center justify-center -ml-0.5"
+            className="w-3.5 h-3.5 rounded-r-xs shadow-sm flex items-center justify-center -ml-0.5"
             style={{ backgroundColor: isCalculated ? "#FCA5A5" : "#cbd5e1" }}
           />
         </div>
       </div>
 
       {/* Bottom Label: "zero" */}
-      <span className="text-[11px] font-sans text-slate-600 mt-1 font-medium">zero</span>
+      <span className="text-[10px] font-sans text-slate-500 mt-1 font-medium">zero</span>
 
       {/* Numerical Value Readout */}
       {showValues && (
-        <div className="mt-3 text-center bg-slate-50 border border-slate-200/90 px-2 py-1.5 rounded-xl shadow-2xs w-full">
+        <div className="mt-2 text-center bg-white border border-slate-200/90 px-2 py-1.5 rounded-xl shadow-2xs w-full">
           {isCalculated ? (
             <>
-              <span className={`text-xs sm:text-sm font-bold font-mono block truncate ${
+              <span className={`text-xs font-bold font-mono block truncate ${
                 isOutdated ? "text-amber-600 line-through opacity-70" : "text-[#C0222E]"
               }`}>
                 {formattedValue}
               </span>
               {isOutdated && (
-                <span className="text-[9px] font-bold text-amber-600 uppercase tracking-tight block">
+                <span className="text-[8px] font-bold text-amber-600 uppercase tracking-tight block">
                   Click = to update
                 </span>
               )}

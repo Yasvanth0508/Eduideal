@@ -617,33 +617,33 @@ export function UniversalConcentrationSimulator({
   return (
     <div
       id="concentration-simulator"
-      className="bg-white border border-[#E5E5E5] rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm scroll-mt-20"
+      className="bg-white border border-[#E5E5E5] rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm scroll-mt-20"
     >
       {/* 1. TOP HEADER & FORMULA TABS */}
-      <div className="space-y-4 pb-4 border-b border-[#E5E5E5]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="space-y-3.5 pb-3.5 border-b border-[#E5E5E5]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#C0222E] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#C0222E]">
+              <span className="w-2 h-2 rounded-full bg-[#C0222E] animate-pulse" />
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C0222E]">
                 Learnova Student Input Simulator
               </span>
             </div>
-            <SubsectionTitle className="mt-1">
+            <SubsectionTitle className="mt-1 text-base sm:text-lg font-bold">
               Universal Interactive Concentration Simulator
             </SubsectionTitle>
-            <CaptionText className="text-[#555555]">
+            <CaptionText className="text-xs text-[#555555]">
               Select a concentration formula, enter your experimental quantities, and press <strong className="text-slate-900">=</strong> to compute results and observe live 3D beaker visual feedback.
             </CaptionText>
           </div>
 
           {/* Load Example Dropdown */}
           <div className="flex items-center gap-2 shrink-0">
-            <Bookmark className="w-4 h-4 text-[#C0222E]" />
+            <Bookmark className="w-3.5 h-3.5 text-[#C0222E]" />
             <select
               onChange={(e) => handlePresetChange(e.target.value)}
               defaultValue=""
-              className="text-xs font-medium px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-slate-800 focus:outline-none cursor-pointer"
+              className="text-xs font-medium px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-slate-800 focus:outline-none cursor-pointer"
             >
               <option value="" disabled>
                 Load Example...
@@ -674,7 +674,7 @@ export function UniversalConcentrationSimulator({
             <button
               key={item.key}
               onClick={() => handleUnitSelect(item.key as ConcentrationUnitKey)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
                 activeUnit === item.key
                   ? "bg-[#C0222E] text-white border-[#C0222E] shadow-2xs"
                   : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -702,57 +702,58 @@ export function UniversalConcentrationSimulator({
         </div>
       )}
 
-      {/* 2. THREE-PANEL UNIVERSAL SIMULATION WORKSPACE */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* 2. THREE-PANEL UNIVERSAL SIMULATION WORKSPACE (36% / 48% / 16%) */}
+      <div className="grid grid-cols-1 lg:grid-cols-[36fr_48fr_16fr] gap-4 sm:gap-5 items-stretch">
         {/* ============================================================== */}
-        {/* LEFT PANEL: Student Input Workspace (5 cols on lg) */}
+        {/* LEFT PANEL: Student Input Workspace (36%) */}
         {/* ============================================================== */}
-        <div className="lg:col-span-5 bg-slate-50/70 border border-slate-200/90 rounded-2xl p-5 space-y-5">
-          {/* Active Formula Mathematical Header */}
-          <div className="bg-white border border-slate-200/80 rounded-xl p-3 text-center space-y-1 shadow-2xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-              Active Target Formula
-            </span>
-            <div className="font-mono text-xs text-slate-900 py-0.5">
-              {activeUnit === "mass-percent" && (
-                <MathFormula expression="\text{Mass } \% = \frac{\text{Mass of Solute}}{\text{Total Solution Mass}} \times 100" display={true} />
-              )}
-              {activeUnit === "volume-percent" && (
-                <MathFormula expression="\text{Volume } \% = \frac{\text{Volume of Solute}}{\text{Total Solution Volume}} \times 100" display={true} />
-              )}
-              {activeUnit === "mass-by-volume" && (
-                <MathFormula expression="\text{Mass/Vol } \% = \frac{\text{Mass of Solute (g)}}{\text{Solution Volume (mL)}} \times 100" display={true} />
-              )}
-              {activeUnit === "ppm" && (
-                <MathFormula expression="\text{ppm} = \frac{\text{Component Quantity}}{\text{Total Mixture Quantity}} \times 10^6" display={true} />
-              )}
-              {activeUnit === "mole-fraction" && (
-                <MathFormula expression="x_i = \frac{n_i}{\sum n_j}, \quad x_A + x_B = 1" display={true} />
-              )}
-              {activeUnit === "molarity" && (
-                <MathFormula expression="M = \frac{\text{Moles of Solute (mol)}}{\text{Volume of Solution (L)}}" display={true} />
-              )}
-              {activeUnit === "molality" && (
-                <MathFormula expression="m = \frac{\text{Moles of Solute (mol)}}{\text{Mass of Solvent (kg)}}" display={true} />
-              )}
-            </div>
-          </div>
-
-          {/* Solute Preset Picker */}
-          <div className="flex items-center justify-between gap-3 bg-white border border-slate-200/80 rounded-xl p-2.5">
-            <div className="flex items-center gap-2 min-w-0">
-              <span
-                className="w-3.5 h-3.5 rounded-sm shadow-2xs shrink-0"
-                style={{ backgroundColor: selectedSolute.color }}
-              />
-              <span className="text-xs font-semibold text-slate-700 truncate">
-                Solute:
+        <div className="bg-slate-50/70 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-4 flex flex-col justify-between self-stretch">
+          <div className="space-y-3.5">
+            {/* Active Formula Mathematical Header */}
+            <div className="bg-white border border-slate-200/80 rounded-xl p-2.5 text-center space-y-0.5 shadow-2xs">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Active Target Formula
               </span>
+              <div className="font-mono text-xs text-slate-900 py-0.5">
+                {activeUnit === "mass-percent" && (
+                  <MathFormula expression="\text{Mass } \% = \frac{\text{Mass of Solute}}{\text{Total Solution Mass}} \times 100" display={true} />
+                )}
+                {activeUnit === "volume-percent" && (
+                  <MathFormula expression="\text{Volume } \% = \frac{\text{Volume of Solute}}{\text{Total Solution Volume}} \times 100" display={true} />
+                )}
+                {activeUnit === "mass-by-volume" && (
+                  <MathFormula expression="\text{Mass/Vol } \% = \frac{\text{Mass of Solute (g)}}{\text{Solution Volume (mL)}} \times 100" display={true} />
+                )}
+                {activeUnit === "ppm" && (
+                  <MathFormula expression="\text{ppm} = \frac{\text{Component Quantity}}{\text{Total Mixture Quantity}} \times 10^6" display={true} />
+                )}
+                {activeUnit === "mole-fraction" && (
+                  <MathFormula expression="x_i = \frac{n_i}{\sum n_j}, \quad x_A + x_B = 1" display={true} />
+                )}
+                {activeUnit === "molarity" && (
+                  <MathFormula expression="M = \frac{\text{Moles of Solute (mol)}}{\text{Volume of Solution (L)}}" display={true} />
+                )}
+                {activeUnit === "molality" && (
+                  <MathFormula expression="m = \frac{\text{Moles of Solute (mol)}}{\text{Mass of Solvent (kg)}}" display={true} />
+                )}
+              </div>
             </div>
-            <select
-              value={selectedSolute.id}
-              onChange={(e) => {
-                const s = SOLUTE_PRESETS.find((item) => item.id === e.target.value);
+
+            {/* Solute Preset Picker */}
+            <div className="flex items-center justify-between gap-2.5 bg-white border border-slate-200/80 rounded-xl p-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className="w-3.5 h-3.5 rounded-sm shadow-2xs shrink-0"
+                  style={{ backgroundColor: selectedSolute.color }}
+                />
+                <span className="text-xs font-semibold text-slate-700 truncate">
+                  Solute:
+                </span>
+              </div>
+              <select
+                value={selectedSolute.id}
+                onChange={(e) => {
+                  const s = SOLUTE_PRESETS.find((item) => item.id === e.target.value);
                 if (s) {
                   setSelectedSolute(s);
                   handleInputChange();
@@ -1184,22 +1185,23 @@ export function UniversalConcentrationSimulator({
               <span>{validationError}</span>
             </div>
           )}
+          </div>
 
           {/* Action Buttons: Equals Button & Clear */}
-          <div className="pt-2 space-y-2">
+          <div className="pt-1.5 space-y-2">
             <button
               type="button"
               onClick={handleCalculate}
-              className="w-full py-3 px-5 rounded-xl font-bold text-sm text-white bg-[#C0222E] hover:bg-[#a61a24] active:scale-98 transition-all flex items-center justify-center gap-2.5 shadow-sm cursor-pointer"
+              className="w-full h-11 py-2 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#C0222E] hover:bg-[#a61a24] active:scale-98 transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <Equal className="w-5 h-5 stroke-[2.5]" />
+              <Equal className="w-4 h-4 stroke-[2.5]" />
               <span>Calculate Concentration</span>
             </button>
 
             <button
               type="button"
               onClick={handleClear}
-              className="w-full py-2 px-4 rounded-xl font-semibold text-xs text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition-colors flex items-center justify-center gap-2"
+              className="w-full h-9 py-1.5 px-3 rounded-lg font-semibold text-xs text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition-colors flex items-center justify-center gap-1.5"
             >
               <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
               <span>Clear Values</span>
@@ -1208,9 +1210,9 @@ export function UniversalConcentrationSimulator({
         </div>
 
         {/* ============================================================== */}
-        {/* CENTRE PANEL: Interactive 3D Beaker (5 cols on lg) */}
+        {/* CENTRE PANEL: Interactive 3D Beaker (48%) */}
         {/* ============================================================== */}
-        <div className="lg:col-span-5 flex flex-col items-center">
+        <div className="flex flex-col items-center justify-center bg-slate-50/40 border border-slate-200/80 rounded-2xl p-2.5 sm:p-3 self-stretch">
           <ConcentrationBeaker3D
             liquidLevel={calculatedOutput?.liquidLevel ?? 0.6}
             concentrationRatio={calculatedOutput?.concentrationRatio ?? 0.5}
@@ -1229,9 +1231,9 @@ export function UniversalConcentrationSimulator({
         </div>
 
         {/* ============================================================== */}
-        {/* RIGHT PANEL: Concentration Meter (2 cols on lg) */}
+        {/* RIGHT PANEL: Concentration Meter (16%) */}
         {/* ============================================================== */}
-        <div className="lg:col-span-2 flex flex-col items-center justify-center bg-slate-50/50 border border-slate-200/80 rounded-2xl p-4 self-stretch">
+        <div className="flex flex-col items-center justify-center bg-slate-50/50 border border-slate-200/80 rounded-2xl p-2.5 sm:p-3 self-stretch">
           <ConcentrationMeter
             value={calculatedOutput?.concentration ?? 0}
             formattedValue={calculatedOutput?.formattedValue ?? "—"}
@@ -1264,10 +1266,10 @@ export function UniversalConcentrationSimulator({
       {/* ============================================================== */}
       {/* 3. STEP-BY-STEP CALCULATION DISPLAY */}
       {/* ============================================================== */}
-      <div className="pt-4 border-t border-[#E5E5E5]">
+      <div className="pt-3.5 border-t border-[#E5E5E5]">
         {isCalculated && calculatedOutput ? (
-          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-6 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#E5E5E5]">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
@@ -1285,9 +1287,9 @@ export function UniversalConcentrationSimulator({
               )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
               {/* Step 1: Given Values */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+              <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
                 <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
                   Step 1 – Given Values:
                 </span>
@@ -1306,7 +1308,7 @@ export function UniversalConcentrationSimulator({
               </div>
 
               {/* Step 2: Intermediate Working */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+              <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
                 <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
                   Step 2 – Intermediate Working:
                 </span>
@@ -1357,7 +1359,7 @@ export function UniversalConcentrationSimulator({
           </div>
         ) : (
           /* Placeholder Guide before calculation */
-          <div className="p-6 bg-slate-50 border border-dashed border-slate-300 rounded-2xl text-center space-y-1.5">
+          <div className="p-4 sm:p-5 bg-slate-50 border border-dashed border-slate-300 rounded-2xl text-center space-y-1">
             <p className="text-xs font-semibold text-slate-700">
               No calculation has been submitted yet.
             </p>
