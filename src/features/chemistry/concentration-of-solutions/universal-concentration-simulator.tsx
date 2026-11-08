@@ -1,20 +1,10 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import { MathFormula } from "@/components/ui/math-formula";
 import { ConcentrationBeaker3D } from "./components/concentration-beaker-3d";
 import { ConcentrationMeter } from "./components/concentration-meter";
-import { VerticalSlider } from "./components/vertical-slider";
 import { ConcentrationUnitKey } from "./types";
-import {
-  calculateMassPercentage,
-  calculateVolumePercentage,
-  calculateMassByVolumePercentage,
-  calculatePPM,
-  calculateMoleFraction,
-  calculateMolarity,
-  calculateMolality,
-} from "./utils/concentration-calculations";
 import { SubsectionTitle, CaptionText } from "@/components/ui/typography";
 import {
   RotateCcw,
@@ -25,6 +15,13 @@ import {
   Bookmark,
   Layers,
   HelpCircle,
+  Trash2,
+  Plus,
+  AlertCircle,
+  FlaskConical,
+  Scale,
+  Thermometer,
+  Info,
 } from "lucide-react";
 
 interface SoluteOption {
@@ -47,6 +44,27 @@ const SOLUTE_PRESETS: SoluteOption[] = [
   { id: "kcl", name: "Potassium Chloride (KCl)", color: "#059669", molarMass: 74.55 },
 ];
 
+export interface CalculatedState {
+  concentration: number;
+  formattedValue: string;
+  unitLabel: string;
+  maxScale: number;
+  liquidLevel: number;
+  concentrationRatio: number;
+  isBinary: boolean;
+  moleFractionA?: number;
+  isIllustrative: boolean;
+  illustrativeNote?: string;
+  valueLabel: string;
+  // Step-by-Step Calculation items
+  givenSteps: { label: string; value: string }[];
+  intermediateStep?: { label: string; formula: string; result: string };
+  formulaLatex: string;
+  substitutionLatex: string;
+  finalAnswerLatex: string;
+  interpretation: string;
+}
+
 export function UniversalConcentrationSimulator({
   initialUnit = "molarity",
   selectedUnit,
@@ -58,7 +76,7 @@ export function UniversalConcentrationSimulator({
 }) {
   const [activeUnit, setActiveUnit] = useState<ConcentrationUnitKey>(selectedUnit || initialUnit);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (selectedUnit) {
       setActiveUnit(selectedUnit);
     }
@@ -67,302 +85,533 @@ export function UniversalConcentrationSimulator({
   const handleUnitSelect = (unit: ConcentrationUnitKey) => {
     setActiveUnit(unit);
     onUnitChange?.(unit);
+    setValidationError(null);
+    setIsOutdated(true);
   };
+
   const [selectedSolute, setSelectedSolute] = useState<SoluteOption>(SOLUTE_PRESETS[0]);
   const [showValues, setShowValues] = useState<boolean>(true);
-  const [showDetailedSteps, setShowDetailedSteps] = useState<boolean>(false);
+  const [isCalculated, setIsCalculated] = useState<boolean>(false);
+  const [isOutdated, setIsOutdated] = useState<boolean>(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [loadedPresetMessage, setLoadedPresetMessage] = useState<string | null>(null);
 
-  // --- Live Slider States for all 7 modes ---
+  // --- Student Input States for all 7 Modes ---
   // Mode 1: Mass % (w/w)
-  const [massSoluteG, setMassSoluteG] = useState<number>(10);
-  const [massSolventG, setMassSolventG] = useState<number>(90);
+  const [massSoluteStr, setMassSoluteStr] = useState<string>("10");
+  const [massSolventStr, setMassSolventStr] = useState<string>("90");
 
   // Mode 2: Volume % (v/v)
-  const [volSoluteMl, setVolSoluteMl] = useState<number>(10);
-  const [volSolutionMl, setVolSolutionMl] = useState<number>(100);
+  const [volSoluteStr, setVolSoluteStr] = useState<string>("10");
+  const [volSolutionStr, setVolSolutionStr] = useState<string>("100");
 
   // Mode 3: Mass by Volume % (w/v)
-  const [mvSoluteG, setMvSoluteG] = useState<number>(5);
-  const [mvSolutionMl, setMvSolutionMl] = useState<number>(100);
+  const [mvSoluteStr, setMvSoluteStr] = useState<string>("5");
+  const [mvSolutionStr, setMvSolutionStr] = useState<string>("100");
 
   // Mode 4: PPM
-  const [ppmCompQty, setPpmCompQty] = useState<number>(0.006); // 6 mg
-  const [ppmTotalQty, setPpmTotalQty] = useState<number>(1030); // 1030 g seawater
-  const [ppmMode, setPpmMode] = useState<"mass" | "volume">("mass");
+  const [ppmCompStr, setPpmCompStr] = useState<string>("0.006");
+  const [ppmTotalStr, setPpmTotalStr] = useState<string>("1030");
+  const [ppmBasis, setPpmBasis] = useState<"mass" | "volume">("mass");
 
   // Mode 5: Mole Fraction
-  const [molesA, setMolesA] = useState<number>(2.0);
-  const [molesB, setMolesB] = useState<number>(3.0);
+  const [moleComponents, setMoleComponents] = useState<
+    { id: string; name: string; molesStr: string }[]
+  >([
+    { id: "comp-a", name: "Component A", molesStr: "2.0" },
+    { id: "comp-b", name: "Component B", molesStr: "3.0" },
+  ]);
 
   // Mode 6: Molarity (M)
-  const [molarityMoles, setMolarityMoles] = useState<number>(0.5);
-  const [molarityVolL, setMolarityVolL] = useState<number>(1.0);
+  const [molarityMolesStr, setMolarityMolesStr] = useState<string>("0.25");
+  const [molarityVolStr, setMolarityVolStr] = useState<string>("1.0");
+  const [molarityVolUnit, setMolarityVolUnit] = useState<"L" | "mL">("L");
 
   // Mode 7: Molality (m)
-  const [molalityMoles, setMolalityMoles] = useState<number>(1.0);
-  const [molalitySolventKg, setMolalitySolventKg] = useState<number>(1.0);
+  const [molalityMolesStr, setMolalityMolesStr] = useState<string>("1.0");
+  const [molalitySolventStr, setMolalitySolventStr] = useState<string>("1.0");
+  const [molalitySolventUnit, setMolalitySolventUnit] = useState<"kg" | "g">("kg");
 
-  // --- Dynamic Calculations based on active formula ---
-  const currentCalc = useMemo(() => {
+  // Stored Calculation Output
+  const [calculatedOutput, setCalculatedOutput] = useState<CalculatedState | null>(null);
+
+  // Mark result as outdated whenever an input changes
+  const handleInputChange = () => {
+    if (isCalculated) {
+      setIsOutdated(true);
+    }
+    setValidationError(null);
+    setLoadedPresetMessage(null);
+  };
+
+  // Perform Calculation on clicking "="
+  const handleCalculate = () => {
+    setValidationError(null);
+    setLoadedPresetMessage(null);
+
     switch (activeUnit) {
       case "mass-percent": {
-        const total = massSoluteG + massSolventG;
-        const res = calculateMassPercentage({
-          soluteMassG: massSoluteG,
-          totalSolutionMassG: total,
-        });
-        const concentration = res.value || 0;
-        return {
-          concentration,
-          formatted: `${concentration.toFixed(2)}% (w/w)`,
+        const mSolute = parseFloat(massSoluteStr);
+        const mSolvent = parseFloat(massSolventStr);
+
+        if (isNaN(mSolute) || isNaN(mSolvent)) {
+          setValidationError("Please enter valid numerical values for both solute and solvent mass.");
+          return;
+        }
+        if (mSolute < 0 || mSolvent <= 0) {
+          setValidationError("Masses must be positive and solvent mass must be greater than zero.");
+          return;
+        }
+
+        const totalMass = mSolute + mSolvent;
+        const percentage = (mSolute / totalMass) * 100;
+
+        setCalculatedOutput({
+          concentration: percentage,
+          formattedValue: `${percentage.toFixed(2)}% (w/w)`,
           unitLabel: "% (w/w)",
           maxScale: 100,
-          liquidLevel: Math.min(1.0, Math.max(0.15, total / 250)),
-          concentrationRatio: concentration / 100,
+          liquidLevel: Math.min(1.0, Math.max(0.2, totalMass / 200)),
+          concentrationRatio: percentage / 100,
+          isBinary: false,
+          isIllustrative: false,
+          valueLabel: `Total Solution: ${totalMass.toFixed(1)} g | ${percentage.toFixed(2)}% (w/w)`,
+          givenSteps: [
+            { label: "Mass of Solute (m_solute)", value: `${mSolute} g` },
+            { label: "Mass of Solvent (m_solvent)", value: `${mSolvent} g` },
+          ],
+          intermediateStep: {
+            label: "Calculate Total Mass of Solution",
+            formula: "m_{\\text{solution}} = m_{\\text{solute}} + m_{\\text{solvent}}",
+            result: `${mSolute} + ${mSolvent} = ${totalMass.toFixed(2)}\\text{ g}`,
+          },
           formulaLatex:
             "\\text{Mass } \\% (w/w) = \\frac{\\text{Mass of Solute}}{\\text{Total Mass of Solution}} \\times 100",
-          givenText: `m_{\\text{solute}} = ${massSoluteG}\\text{ g}, \\quad m_{\\text{solvent}} = ${massSolventG}\\text{ g} \\implies m_{\\text{solution}} = ${total}\\text{ g}`,
-          substitutionLatex: `\\text{Mass } \\% = \\frac{${massSoluteG}}{${total}} \\times 100 = \\mathbf{${concentration.toFixed(2)}\\%\\text{ (w/w)}}`,
-          interpretation: `Every 100 g of this solution contains exactly ${concentration.toFixed(2)} g of ${selectedSolute.name}.`,
-          valueLabel: `Total Solution: ${total} g | ${concentration.toFixed(2)}% w/w`,
-        };
-      }
-      case "volume-percent": {
-        const res = calculateVolumePercentage({
-          soluteVolumeMl: volSoluteMl,
-          totalSolutionVolumeMl: volSolutionMl,
+          substitutionLatex: `\\text{Mass } \\% = \\frac{${mSolute}}{${totalMass.toFixed(2)}} \\times 100`,
+          finalAnswerLatex: `\\mathbf{${percentage.toFixed(2)}\\%\\text{ (w/w)}}`,
+          interpretation: `Every 100 g of this solution contains exactly ${percentage.toFixed(2)} g of dissolved ${selectedSolute.name}.`,
         });
-        const concentration = res.value || 0;
-        return {
-          concentration,
-          formatted: `${concentration.toFixed(2)}% (v/v)`,
+        break;
+      }
+
+      case "volume-percent": {
+        const vSolute = parseFloat(volSoluteStr);
+        const vSolution = parseFloat(volSolutionStr);
+
+        if (isNaN(vSolute) || isNaN(vSolution)) {
+          setValidationError("Please enter valid numerical values for solute volume and total solution volume.");
+          return;
+        }
+        if (vSolute < 0 || vSolution <= 0) {
+          setValidationError("Volumes must be positive and total solution volume must be greater than zero.");
+          return;
+        }
+        if (vSolute > vSolution) {
+          setValidationError("Solute volume cannot exceed measured total solution volume.");
+          return;
+        }
+
+        const percentage = (vSolute / vSolution) * 100;
+
+        setCalculatedOutput({
+          concentration: percentage,
+          formattedValue: `${percentage.toFixed(2)}% (v/v)`,
           unitLabel: "% (v/v)",
           maxScale: 100,
-          liquidLevel: Math.min(1.0, Math.max(0.15, volSolutionMl / 200)),
-          concentrationRatio: concentration / 100,
+          liquidLevel: Math.min(1.0, Math.max(0.15, vSolution / 200)),
+          concentrationRatio: percentage / 100,
+          isBinary: false,
+          isIllustrative: false,
+          valueLabel: `Solution Volume: ${vSolution.toFixed(1)} mL | ${percentage.toFixed(2)}% (v/v)`,
+          givenSteps: [
+            { label: "Volume of Solute (V_solute)", value: `${vSolute} mL` },
+            { label: "Measured Total Volume (V_solution)", value: `${vSolution} mL` },
+          ],
+          intermediateStep: {
+            label: "Physical Solution Volume Verification",
+            formula: "V_{\\text{total}} = \\text{Measured final volume of liquid solution}",
+            result: `${vSolution}\\text{ mL}`,
+          },
           formulaLatex:
             "\\text{Volume } \\% (v/v) = \\frac{\\text{Volume of Solute}}{\\text{Total Volume of Solution}} \\times 100",
-          givenText: `V_{\\text{solute}} = ${volSoluteMl}\\text{ mL}, \\quad V_{\\text{solution}} = ${volSolutionMl}\\text{ mL}`,
-          substitutionLatex: `\\text{Volume } \\% = \\frac{${volSoluteMl}}{${volSolutionMl}} \\times 100 = \\mathbf{${concentration.toFixed(2)}\\%\\text{ (v/v)}}`,
-          interpretation: `Every 100 mL of this solution contains ${concentration.toFixed(2)} mL of dissolved ${selectedSolute.name}.`,
-          valueLabel: `Volume: ${volSolutionMl} mL | ${concentration.toFixed(2)}% v/v`,
-        };
+          substitutionLatex: `\\text{Volume } \\% = \\frac{${vSolute}}{${vSolution}} \\times 100`,
+          finalAnswerLatex: `\\mathbf{${percentage.toFixed(2)}\\%\\text{ (v/v)}}`,
+          interpretation: `Every 100 mL of this solution contains ${percentage.toFixed(2)} mL of dissolved ${selectedSolute.name}.`,
+        });
+        break;
       }
+
       case "mass-by-volume": {
-        const res = calculateMassByVolumePercentage({
-          soluteMassG: mvSoluteG,
-          solutionVolumeMl: mvSolutionMl,
-        });
-        const concentration = res.value || 0;
-        return {
-          concentration,
-          formatted: `${concentration.toFixed(2)}% (w/v)`,
+        const mSolute = parseFloat(mvSoluteStr);
+        const vSolution = parseFloat(mvSolutionStr);
+
+        if (isNaN(mSolute) || isNaN(vSolution)) {
+          setValidationError("Please enter valid numerical values for solute mass and solution volume.");
+          return;
+        }
+        if (mSolute < 0 || vSolution <= 0) {
+          setValidationError("Mass of solute and solution volume must be positive.");
+          return;
+        }
+
+        const percentage = (mSolute / vSolution) * 100;
+
+        setCalculatedOutput({
+          concentration: percentage,
+          formattedValue: `${percentage.toFixed(2)}% (w/v)`,
           unitLabel: "% (w/v)",
-          maxScale: 30, // Normal clinical range (0 to 30%)
-          liquidLevel: Math.min(1.0, Math.max(0.15, mvSolutionMl / 200)),
-          concentrationRatio: concentration / 30,
+          maxScale: Math.max(30, percentage * 1.25),
+          liquidLevel: Math.min(1.0, Math.max(0.15, vSolution / 200)),
+          concentrationRatio: Math.min(1.0, percentage / 25),
+          isBinary: false,
+          isIllustrative: false,
+          valueLabel: `Volume: ${vSolution.toFixed(1)} mL | ${percentage.toFixed(2)}% (w/v)`,
+          givenSteps: [
+            { label: "Mass of Solute in grams", value: `${mSolute} g` },
+            { label: "Volume of Solution in mL", value: `${vSolution} mL` },
+          ],
+          intermediateStep: {
+            label: "Volumetric Concentration Basis",
+            formula: "\\text{Mass by volume specifies grams of solute dissolved per 100 mL of solution}",
+            result: `\\frac{${mSolute}\\text{ g}}{${vSolution}\\text{ mL}} \\times 100`,
+          },
           formulaLatex:
-            "\\text{Mass by Volume } \\% (w/v) = \\frac{\\text{Mass of Solute in g}}{\\text{Volume of Solution in mL}} \\times 100",
-          givenText: `m_{\\text{solute}} = ${mvSoluteG}\\text{ g}, \\quad V_{\\text{solution}} = ${mvSolutionMl}\\text{ mL}`,
-          substitutionLatex: `\\% (w/v) = \\frac{${mvSoluteG}}{${mvSolutionMl}} \\times 100 = \\mathbf{${concentration.toFixed(2)}\\%\\text{ (w/v)}}`,
-          interpretation: `Every 100 mL of this clinical solution contains ${concentration.toFixed(2)} g of dissolved solute.`,
-          valueLabel: `Volume: ${mvSolutionMl} mL | ${concentration.toFixed(2)}% w/v`,
-        };
-      }
-      case "ppm": {
-        const res = calculatePPM({
-          componentQuantity: ppmCompQty,
-          totalQuantity: ppmTotalQty,
-          mode: ppmMode,
+            "\\text{Mass by Volume } \\% (w/v) = \\frac{\\text{Mass of Solute (g)}}{\\text{Volume of Solution (mL)}} \\times 100",
+          substitutionLatex: `\\% (w/v) = \\frac{${mSolute}}{${vSolution}} \\times 100`,
+          finalAnswerLatex: `\\mathbf{${percentage.toFixed(2)}\\%\\text{ (w/v)}}`,
+          interpretation: `Every 100 mL of this medical/pharmaceutical solution contains exactly ${percentage.toFixed(2)} g of dissolved ${selectedSolute.name}.`,
         });
-        const concentration = res.value || 0;
-        return {
-          concentration,
-          formatted: `${concentration.toFixed(2)} ppm`,
-          unitLabel: "ppm",
-          maxScale: 20, // Trace scale up to 20 ppm
-          liquidLevel: 0.8, // Seawater or container fixed representative level
-          concentrationRatio: Math.min(1.0, concentration / 15),
-          formulaLatex:
-            "\\text{ppm} = \\frac{\\text{Parts of Component}}{\\text{Total Parts of Solution}} \\times 10^6",
-          givenText: `q_{\\text{solute}} = ${ppmCompQty}\\text{ g}, \\quad q_{\\text{sample}} = ${ppmTotalQty}\\text{ g}`,
-          substitutionLatex: `\\text{ppm} = \\frac{${ppmCompQty}}{${ppmTotalQty}} \\times 10^6 = \\mathbf{${concentration.toFixed(2)}\\text{ ppm}}`,
-          interpretation: `There are ${concentration.toFixed(2)} parts of solute per one million (10⁶) parts of total sample.`,
-          valueLabel: `Sample: ${ppmTotalQty} g | ${concentration.toFixed(2)} ppm`,
-        };
+        break;
       }
+
+      case "ppm": {
+        const comp = parseFloat(ppmCompStr);
+        const total = parseFloat(ppmTotalStr);
+
+        if (isNaN(comp) || isNaN(total)) {
+          setValidationError("Please enter valid numerical values for component and total mixture quantities.");
+          return;
+        }
+        if (comp < 0 || total <= 0) {
+          setValidationError("Quantities must be positive and total mixture quantity must be greater than zero.");
+          return;
+        }
+        if (comp > total) {
+          setValidationError("Component quantity cannot exceed total mixture quantity.");
+          return;
+        }
+
+        const ppmValue = (comp / total) * 1_000_000;
+        const unitSuffix = ppmBasis === "mass" ? "g" : "mL";
+
+        setCalculatedOutput({
+          concentration: ppmValue,
+          formattedValue: `${ppmValue.toFixed(2)} ppm`,
+          unitLabel: "ppm",
+          maxScale: Math.max(20, ppmValue * 1.25),
+          liquidLevel: 0.75,
+          concentrationRatio: Math.min(1.0, ppmValue / 20),
+          isBinary: false,
+          isIllustrative: true,
+          illustrativeNote: "* Magnified trace-particle representation (1 ppm = 1 in 10⁶)",
+          valueLabel: `Sample: ${total} ${unitSuffix} | ${ppmValue.toFixed(2)} ppm`,
+          givenSteps: [
+            { label: `Component Quantity (${ppmBasis} basis)`, value: `${comp} ${unitSuffix}` },
+            { label: `Total Mixture Quantity (${ppmBasis} basis)`, value: `${total} ${unitSuffix}` },
+          ],
+          intermediateStep: {
+            label: "Fractional Abundance Multiplied by 10⁶",
+            formula: "\\text{Fraction} = \\frac{q_{\\text{component}}}{q_{\\text{total}}}",
+            result: `\\frac{${comp}}{${total}} = ${(comp / total).toExponential(4)}`,
+          },
+          formulaLatex:
+            "\\text{Parts per million (ppm)} = \\frac{\\text{Quantity of Component}}{\\text{Total Quantity of Mixture}} \\times 10^6",
+          substitutionLatex: `\\text{ppm} = \\frac{${comp}}{${total}} \\times 10^6`,
+          finalAnswerLatex: `\\mathbf{${ppmValue.toFixed(2)}\\text{ ppm}}`,
+          interpretation: `There are ${ppmValue.toFixed(2)} parts of trace solute for every 1,000,000 (10⁶) parts of total mixture.`,
+        });
+        break;
+      }
+
       case "mole-fraction": {
-        const res = calculateMoleFraction([
-          { name: "A", moles: molesA },
-          { name: "B", moles: molesB },
-        ]);
-        const xA = res.value?.components[0]?.fraction || 0;
-        const xB = res.value?.components[1]?.fraction || 0;
-        return {
+        const parsed = moleComponents.map((c) => ({
+          ...c,
+          moles: parseFloat(c.molesStr),
+        }));
+
+        for (let i = 0; i < parsed.length; i++) {
+          if (isNaN(parsed[i].moles) || parsed[i].moles <= 0) {
+            setValidationError(`Please enter a valid positive number of moles for ${parsed[i].name}.`);
+            return;
+          }
+        }
+
+        const totalMoles = parsed.reduce((sum, c) => sum + c.moles, 0);
+        const fractions = parsed.map((c) => ({
+          name: c.name,
+          fraction: c.moles / totalMoles,
+        }));
+
+        const xA = fractions[0]?.fraction || 0;
+        const xB = fractions[1]?.fraction || 0;
+
+        setCalculatedOutput({
           concentration: xA,
-          formatted: `xA = ${xA.toFixed(3)}`,
+          formattedValue: `xA = ${xA.toFixed(3)}`,
           unitLabel: "Mole Fraction",
           maxScale: 1.0,
           liquidLevel: 0.75,
           concentrationRatio: xA,
-          formulaLatex: "x_A = \\frac{n_A}{n_A + n_B}, \\quad x_B = \\frac{n_B}{n_A + n_B}",
-          givenText: `n_A = ${molesA.toFixed(2)}\\text{ mol}, \\quad n_B = ${molesB.toFixed(2)}\\text{ mol} \\implies n_{\\text{total}} = ${(molesA + molesB).toFixed(2)}\\text{ mol}`,
-          substitutionLatex: `x_A = \\frac{${molesA}}{${(molesA + molesB).toFixed(2)}} = \\mathbf{${xA.toFixed(3)}}, \\quad x_B = \\mathbf{${xB.toFixed(3)}} \\quad (\\sum x = 1.000)`,
-          interpretation: `Component A constitutes ${(xA * 100).toFixed(1)}% of total moles in the mixture; sum of fractions is exactly unity (1).`,
-          valueLabel: `xA = ${xA.toFixed(3)} | xB = ${xB.toFixed(3)}`,
-        };
-      }
-      case "molarity": {
-        const res = calculateMolarity({
-          moles: molarityMoles,
-          volume: molarityVolL,
-          volumeUnit: "L",
+          isBinary: true,
+          moleFractionA: xA,
+          isIllustrative: true,
+          illustrativeNote: "* Dual-color particles display relative molar abundance",
+          valueLabel: `xA: ${xA.toFixed(3)} | xB: ${xB.toFixed(3)} | ∑x = 1.000`,
+          givenSteps: parsed.map((c, i) => ({
+            label: `Moles of ${c.name} (n_${String.fromCharCode(65 + i)})`,
+            value: `${c.moles.toFixed(2)} mol`,
+          })),
+          intermediateStep: {
+            label: "Calculate Total Moles in Mixture",
+            formula: "n_{\\text{total}} = n_A + n_B" + (parsed.length > 2 ? " + \\dots" : ""),
+            result: `${parsed.map((c) => c.moles.toFixed(2)).join(" + ")} = ${totalMoles.toFixed(2)}\\text{ mol}`,
+          },
+          formulaLatex:
+            "x_i = \\frac{n_i}{\\sum n_j}, \\quad \\sum x_i = 1",
+          substitutionLatex: `x_A = \\frac{${parsed[0].moles}}{${totalMoles.toFixed(2)}} = \\mathbf{${xA.toFixed(3)}}, \\quad x_B = \\frac{${parsed[1].moles}}{${totalMoles.toFixed(2)}} = \\mathbf{${xB.toFixed(3)}}`,
+          finalAnswerLatex: `x_A = \\mathbf{${xA.toFixed(3)}}, \\quad x_B = \\mathbf{${xB.toFixed(3)}} \\quad (\\sum x = 1.000)`,
+          interpretation: `Component A represents ${(xA * 100).toFixed(1)}% of all molecules in the solution. Mole fraction is strictly dimensionless and temperature-independent.`,
         });
-        const concentration = res.value || 0;
-        return {
-          concentration,
-          formatted: `${concentration.toFixed(2)} M`,
+        break;
+      }
+
+      case "molarity": {
+        const moles = parseFloat(molarityMolesStr);
+        const rawVol = parseFloat(molarityVolStr);
+
+        if (isNaN(moles) || isNaN(rawVol)) {
+          setValidationError("Please enter valid numerical values for moles and solution volume.");
+          return;
+        }
+        if (moles < 0 || rawVol <= 0) {
+          setValidationError("Moles must be non-negative and solution volume must be greater than zero.");
+          return;
+        }
+
+        const volL = molarityVolUnit === "mL" ? rawVol / 1000 : rawVol;
+        const M = moles / volL;
+
+        setCalculatedOutput({
+          concentration: M,
+          formattedValue: `${M.toFixed(2)} M`,
           unitLabel: "Molarity",
-          maxScale: 4.0, // 0 to 4.0 M range
-          liquidLevel: Math.min(1.0, Math.max(0.15, molarityVolL / 2.0)),
-          concentrationRatio: Math.min(1.0, concentration / 3.0),
+          maxScale: Math.max(4.0, M * 1.25),
+          liquidLevel: Math.min(1.0, Math.max(0.15, volL / 2.0)),
+          concentrationRatio: Math.min(1.0, M / 3.0),
+          isBinary: false,
+          isIllustrative: false,
+          valueLabel: `Volume: ${volL.toFixed(2)} L | ${M.toFixed(2)} M`,
+          givenSteps: [
+            { label: "Moles of Solute (n)", value: `${moles} mol` },
+            { label: "Volume of Solution", value: `${rawVol} ${molarityVolUnit}` },
+          ],
+          intermediateStep:
+            molarityVolUnit === "mL"
+              ? {
+                  label: "Convert Volume to Litres",
+                  formula: "V_{\\text{L}} = \\frac{V_{\\text{mL}}}{1000}",
+                  result: `\\frac{${rawVol}}{1000} = ${volL.toFixed(3)}\\text{ L}`,
+                }
+              : undefined,
           formulaLatex:
             "M = \\frac{\\text{Moles of Solute (mol)}}{\\text{Volume of Solution in Litres (L)}}",
-          givenText: `n = ${molarityMoles}\\text{ mol}, \\quad V = ${molarityVolL}\\text{ L}`,
-          substitutionLatex: `M = \\frac{${molarityMoles}}{${molarityVolL}} = \\mathbf{${concentration.toFixed(2)}\\text{ mol L}^{-1} (M)}`,
-          interpretation: `One litre of this solution contains ${concentration.toFixed(2)} moles of dissolved ${selectedSolute.name}.`,
-          valueLabel: `Volume: ${molarityVolL} L | ${concentration.toFixed(2)} M`,
-        };
-      }
-      case "molality": {
-        const res = calculateMolality({
-          moles: molalityMoles,
-          solventMass: molalitySolventKg,
-          massUnit: "kg",
+          substitutionLatex: `M = \\frac{${moles}}{${volL.toFixed(2)}}`,
+          finalAnswerLatex: `\\mathbf{${M.toFixed(2)}\\text{ mol L}^{-1} (M)}`,
+          interpretation: `Every 1.0 litre of this solution contains exactly ${M.toFixed(2)} moles of dissolved ${selectedSolute.name}. Molarity is temperature-dependent because liquid volume expands with temperature.`,
         });
-        const concentration = res.value || 0;
-        return {
-          concentration,
-          formatted: `${concentration.toFixed(2)} m`,
+        break;
+      }
+
+      case "molality": {
+        const moles = parseFloat(molalityMolesStr);
+        const rawMass = parseFloat(molalitySolventStr);
+
+        if (isNaN(moles) || isNaN(rawMass)) {
+          setValidationError("Please enter valid numerical values for moles and solvent mass.");
+          return;
+        }
+        if (moles < 0 || rawMass <= 0) {
+          setValidationError("Moles must be non-negative and solvent mass must be greater than zero.");
+          return;
+        }
+
+        const massKg = molalitySolventUnit === "g" ? rawMass / 1000 : rawMass;
+        const m = moles / massKg;
+
+        setCalculatedOutput({
+          concentration: m,
+          formattedValue: `${m.toFixed(2)} m`,
           unitLabel: "Molality",
-          maxScale: 4.0, // 0 to 4.0 m range
-          liquidLevel: Math.min(1.0, Math.max(0.15, molalitySolventKg / 2.0)),
-          concentrationRatio: Math.min(1.0, concentration / 3.0),
+          maxScale: Math.max(4.0, m * 1.25),
+          liquidLevel: Math.min(1.0, Math.max(0.15, massKg / 2.0)),
+          concentrationRatio: Math.min(1.0, m / 3.0),
+          isBinary: false,
+          isIllustrative: true,
+          illustrativeNote: "* Solvent mass does not dictate beaker volume; particles represent molal concentration",
+          valueLabel: `Solvent: ${massKg.toFixed(2)} kg | ${m.toFixed(2)} m`,
+          givenSteps: [
+            { label: "Moles of Solute (n)", value: `${moles} mol` },
+            { label: "Mass of Pure Solvent", value: `${rawMass} ${molalitySolventUnit}` },
+          ],
+          intermediateStep:
+            molalitySolventUnit === "g"
+              ? {
+                  label: "Convert Solvent Mass to Kilograms",
+                  formula: "m_{\\text{kg}} = \\frac{m_{\\text{g}}}{1000}",
+                  result: `\\frac{${rawMass}}{1000} = ${massKg.toFixed(3)}\\text{ kg}`,
+                }
+              : undefined,
           formulaLatex:
             "m = \\frac{\\text{Moles of Solute (mol)}}{\\text{Mass of Solvent in kg}}",
-          givenText: `n = ${molalityMoles}\\text{ mol}, \\quad m_{\\text{solvent}} = ${molalitySolventKg}\\text{ kg}`,
-          substitutionLatex: `m = \\frac{${molalityMoles}}{${molalitySolventKg}} = \\mathbf{${concentration.toFixed(2)}\\text{ mol kg}^{-1} (m)}`,
-          interpretation: `Every 1.0 kg of solvent contains ${concentration.toFixed(2)} moles of solute. Temperature-independent!`,
-          valueLabel: `Solvent: ${molalitySolventKg} kg | ${concentration.toFixed(2)} m`,
-        };
+          substitutionLatex: `m = \\frac{${moles}}{${massKg.toFixed(2)}}`,
+          finalAnswerLatex: `\\mathbf{${m.toFixed(2)}\\text{ mol kg}^{-1} (m)}`,
+          interpretation: `Every 1.0 kg of solvent contains ${m.toFixed(2)} moles of solute. Since mass is invariant under temperature changes, molality is completely temperature-independent!`,
+        });
+        break;
       }
     }
-  }, [
-    activeUnit,
-    massSoluteG,
-    massSolventG,
-    volSoluteMl,
-    volSolutionMl,
-    mvSoluteG,
-    mvSolutionMl,
-    ppmCompQty,
-    ppmTotalQty,
-    ppmMode,
-    molesA,
-    molesB,
-    molarityMoles,
-    molarityVolL,
-    molalityMoles,
-    molalitySolventKg,
-    selectedSolute,
-  ]);
 
-  // Reset to default
-  const handleReset = () => {
-    switch (activeUnit) {
-      case "mass-percent":
-        setMassSoluteG(10);
-        setMassSolventG(90);
-        break;
-      case "volume-percent":
-        setVolSoluteMl(10);
-        setVolSolutionMl(100);
-        break;
-      case "mass-by-volume":
-        setMvSoluteG(5);
-        setMvSolutionMl(100);
-        break;
-      case "ppm":
-        setPpmCompQty(0.006);
-        setPpmTotalQty(1030);
-        break;
-      case "mole-fraction":
-        setMolesA(2.0);
-        setMolesB(3.0);
-        break;
-      case "molarity":
-        setMolarityMoles(0.5);
-        setMolarityVolL(1.0);
-        break;
-      case "molality":
-        setMolalityMoles(1.0);
-        setMolalitySolventKg(1.0);
-        break;
-    }
+    setIsCalculated(true);
+    setIsOutdated(false);
   };
 
-  // NCERT Preset Loader
+  // Reset / Clear Button
+  const handleClear = () => {
+    switch (activeUnit) {
+      case "mass-percent":
+        setMassSoluteStr("");
+        setMassSolventStr("");
+        break;
+      case "volume-percent":
+        setVolSoluteStr("");
+        setVolSolutionStr("");
+        break;
+      case "mass-by-volume":
+        setMvSoluteStr("");
+        setMvSolutionStr("");
+        break;
+      case "ppm":
+        setPpmCompStr("");
+        setPpmTotalStr("");
+        break;
+      case "mole-fraction":
+        setMoleComponents([
+          { id: "comp-a", name: "Component A", molesStr: "" },
+          { id: "comp-b", name: "Component B", molesStr: "" },
+        ]);
+        break;
+      case "molarity":
+        setMolarityMolesStr("");
+        setMolarityVolStr("");
+        break;
+      case "molality":
+        setMolalityMolesStr("");
+        setMolalitySolventStr("");
+        break;
+    }
+    setValidationError(null);
+    setIsCalculated(false);
+    setIsOutdated(false);
+    setCalculatedOutput(null);
+    setLoadedPresetMessage(null);
+  };
+
+  // Load Example Dropdown (Populates inputs, DOES NOT calculate automatically)
   const handlePresetChange = (presetKey: string) => {
+    setIsCalculated(false);
+    setIsOutdated(false);
+    setValidationError(null);
+
     switch (presetKey) {
       case "ncert-glucose-mass":
         handleUnitSelect("mass-percent");
         setSelectedSolute(SOLUTE_PRESETS.find((s) => s.id === "glucose") || SOLUTE_PRESETS[0]);
-        setMassSoluteG(10);
-        setMassSolventG(90);
+        setMassSoluteStr("10");
+        setMassSolventStr("90");
+        setLoadedPresetMessage("Loaded 10% Glucose by mass: Solute = 10 g, Solvent = 90 g. Click = to evaluate.");
         break;
       case "ncert-ethanol-vol":
         handleUnitSelect("volume-percent");
         setSelectedSolute(SOLUTE_PRESETS.find((s) => s.id === "drink-mix") || SOLUTE_PRESETS[0]);
-        setVolSoluteMl(10);
-        setVolSolutionMl(100);
+        setVolSoluteStr("10");
+        setVolSolutionStr("100");
+        setLoadedPresetMessage("Loaded 10% Ethanol by volume: Solute = 10 mL, Solution = 100 mL. Click = to evaluate.");
         break;
       case "ncert-antifreeze":
         handleUnitSelect("volume-percent");
         setSelectedSolute(SOLUTE_PRESETS.find((s) => s.id === "copper-sulfate") || SOLUTE_PRESETS[0]);
-        setVolSoluteMl(35);
-        setVolSolutionMl(100);
+        setVolSoluteStr("35");
+        setVolSolutionStr("100");
+        setLoadedPresetMessage("Loaded 35% Antifreeze by volume: Solute = 35 mL, Solution = 100 mL. Click = to evaluate.");
         break;
       case "ncert-glucose-mv":
         handleUnitSelect("mass-by-volume");
         setSelectedSolute(SOLUTE_PRESETS.find((s) => s.id === "glucose") || SOLUTE_PRESETS[0]);
-        setMvSoluteG(5);
-        setMvSolutionMl(100);
+        setMvSoluteStr("5");
+        setMvSolutionStr("100");
+        setLoadedPresetMessage("Loaded 5% Medical Glucose (w/v): Solute = 5 g, Solution = 100 mL. Click = to evaluate.");
         break;
       case "ncert-seawater-ppm":
         handleUnitSelect("ppm");
         setSelectedSolute(SOLUTE_PRESETS.find((s) => s.id === "copper-sulfate") || SOLUTE_PRESETS[0]);
-        setPpmCompQty(0.006);
-        setPpmTotalQty(1030);
+        setPpmBasis("mass");
+        setPpmCompStr("0.006");
+        setPpmTotalStr("1030");
+        setLoadedPresetMessage("Loaded Seawater Dissolved Oxygen: Component = 0.006 g, Seawater = 1030 g. Click = to evaluate.");
         break;
       case "ncert-mole-fraction":
         handleUnitSelect("mole-fraction");
         setSelectedSolute(SOLUTE_PRESETS.find((s) => s.id === "drink-mix") || SOLUTE_PRESETS[0]);
-        setMolesA(2.0);
-        setMolesB(3.0);
+        setMoleComponents([
+          { id: "comp-a", name: "Component A", molesStr: "2.0" },
+          { id: "comp-b", name: "Component B", molesStr: "3.0" },
+        ]);
+        setLoadedPresetMessage("Loaded Binary Mole Mixture: n_A = 2.0 mol, n_B = 3.0 mol. Click = to evaluate.");
         break;
       case "ncert-naoh-molarity":
         handleUnitSelect("molarity");
         setSelectedSolute(SOLUTE_PRESETS.find((s) => s.id === "naoh") || SOLUTE_PRESETS[0]);
-        setMolarityMoles(0.25);
-        setMolarityVolL(1.0);
+        setMolarityMolesStr("0.25");
+        setMolarityVolStr("1.0");
+        setMolarityVolUnit("L");
+        setLoadedPresetMessage("Loaded 0.25 M NaOH: Moles = 0.25 mol, Volume = 1.0 L. Click = to evaluate.");
         break;
       case "ncert-kcl-molality":
         handleUnitSelect("molality");
         setSelectedSolute(SOLUTE_PRESETS.find((s) => s.id === "kcl") || SOLUTE_PRESETS[0]);
-        setMolalityMoles(1.0);
-        setMolalitySolventKg(1.0);
+        setMolalityMolesStr("1.00");
+        setMolalitySolventStr("1.0");
+        setMolalitySolventUnit("kg");
+        setLoadedPresetMessage("Loaded 1.00 m KCl: Moles = 1.00 mol, Solvent = 1.0 kg. Click = to evaluate.");
         break;
     }
+  };
+
+  // Helper for adding components in mole fraction mode
+  const handleAddComponent = () => {
+    if (moleComponents.length >= 4) return;
+    const nextChar = String.fromCharCode(65 + moleComponents.length);
+    setMoleComponents([
+      ...moleComponents,
+      { id: `comp-${nextChar.toLowerCase()}`, name: `Component ${nextChar}`, molesStr: "1.0" },
+    ]);
+    handleInputChange();
+  };
+
+  const handleRemoveComponent = (idx: number) => {
+    if (moleComponents.length <= 2) return;
+    setMoleComponents(moleComponents.filter((_, i) => i !== idx));
+    handleInputChange();
   };
 
   return (
@@ -370,25 +619,25 @@ export function UniversalConcentrationSimulator({
       id="concentration-simulator"
       className="bg-white border border-[#E5E5E5] rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm scroll-mt-20"
     >
-      {/* 1. TOP HEADER & FORMULA SELECTOR */}
+      {/* 1. TOP HEADER & FORMULA TABS */}
       <div className="space-y-4 pb-4 border-b border-[#E5E5E5]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#C0222E] animate-pulse" />
               <span className="text-xs font-bold uppercase tracking-wider text-[#C0222E]">
-                Learnova Interactive 3D Simulator
+                Learnova Student Input Simulator
               </span>
             </div>
             <SubsectionTitle className="mt-1">
               Universal Interactive Concentration Simulator
             </SubsectionTitle>
             <CaptionText className="text-[#555555]">
-              Directly manipulate solute and solution volumes in 3D. Real-time calculations and visual feedback across all seven concentration units.
+              Select a concentration formula, enter your experimental quantities, and press <strong className="text-slate-900">=</strong> to compute results and observe live 3D beaker visual feedback.
             </CaptionText>
           </div>
 
-          {/* NCERT Presets Dropdown */}
+          {/* Load Example Dropdown */}
           <div className="flex items-center gap-2 shrink-0">
             <Bookmark className="w-4 h-4 text-[#C0222E]" />
             <select
@@ -397,21 +646,21 @@ export function UniversalConcentrationSimulator({
               className="text-xs font-medium px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-slate-800 focus:outline-none cursor-pointer"
             >
               <option value="" disabled>
-                Try an NCERT Example...
+                Load Example...
               </option>
               <option value="ncert-glucose-mass">10% Glucose by Mass (w/w)</option>
               <option value="ncert-ethanol-vol">10% Ethanol by Volume (v/v)</option>
               <option value="ncert-antifreeze">35% Ethylene Glycol Antifreeze (v/v)</option>
               <option value="ncert-glucose-mv">5% Medical Glucose (w/v)</option>
               <option value="ncert-seawater-ppm">Dissolved Oxygen in Seawater (5.83 ppm)</option>
-              <option value="ncert-mole-fraction">Binary Mixture Mole Fraction (xA=0.4, xB=0.6)</option>
+              <option value="ncert-mole-fraction">Binary Mole Fraction (xA=0.4, xB=0.6)</option>
               <option value="ncert-naoh-molarity">0.25 M NaOH Solution</option>
               <option value="ncert-kcl-molality">1.00 m KCl Solution (1 kg water)</option>
             </select>
           </div>
         </div>
 
-        {/* 7 Formula Selector Buttons */}
+        {/* 7 Formula Selector Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
           {[
             { key: "mass-percent", label: "Mass % (w/w)" },
@@ -437,364 +686,686 @@ export function UniversalConcentrationSimulator({
         </div>
       </div>
 
-      {/* 2. MAIN SIMULATION AREA: LEFT SLIDERS + CENTRE 3D BEAKER + RIGHT METER */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        {/* LEFT PANEL: 2 Vertical Sliders (3 cols) */}
-        <div className="lg:col-span-3 flex justify-around sm:justify-center sm:gap-6 bg-slate-50/70 border border-slate-200/80 rounded-2xl p-3">
-          {activeUnit === "mass-percent" && (
-            <>
-              <VerticalSlider
-                label="Solute Amount"
-                sublabel="(grams)"
-                topLabel="lots"
-                bottomLabel="none"
-                value={massSoluteG}
-                min={0}
-                max={50}
-                step={1}
-                unit="g"
-                onChange={setMassSoluteG}
+      {/* Preset Loaded Notification Banner */}
+      {loadedPresetMessage && (
+        <div className="bg-amber-50/80 border border-amber-200 p-3 rounded-xl flex items-center justify-between text-xs text-amber-900 animate-fadeIn">
+          <div className="flex items-center gap-2">
+            <Info className="w-4 h-4 text-amber-700 shrink-0" />
+            <span>{loadedPresetMessage}</span>
+          </div>
+          <button
+            onClick={() => setLoadedPresetMessage(null)}
+            className="text-[11px] font-bold text-amber-800 hover:underline shrink-0 ml-2"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* 2. THREE-PANEL UNIVERSAL SIMULATION WORKSPACE */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* ============================================================== */}
+        {/* LEFT PANEL: Student Input Workspace (5 cols on lg) */}
+        {/* ============================================================== */}
+        <div className="lg:col-span-5 bg-slate-50/70 border border-slate-200/90 rounded-2xl p-5 space-y-5">
+          {/* Active Formula Mathematical Header */}
+          <div className="bg-white border border-slate-200/80 rounded-xl p-3 text-center space-y-1 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              Active Target Formula
+            </span>
+            <div className="font-mono text-xs text-slate-900 py-0.5">
+              {activeUnit === "mass-percent" && (
+                <MathFormula expression="\text{Mass } \% = \frac{\text{Mass of Solute}}{\text{Total Solution Mass}} \times 100" display={true} />
+              )}
+              {activeUnit === "volume-percent" && (
+                <MathFormula expression="\text{Volume } \% = \frac{\text{Volume of Solute}}{\text{Total Solution Volume}} \times 100" display={true} />
+              )}
+              {activeUnit === "mass-by-volume" && (
+                <MathFormula expression="\text{Mass/Vol } \% = \frac{\text{Mass of Solute (g)}}{\text{Solution Volume (mL)}} \times 100" display={true} />
+              )}
+              {activeUnit === "ppm" && (
+                <MathFormula expression="\text{ppm} = \frac{\text{Component Quantity}}{\text{Total Mixture Quantity}} \times 10^6" display={true} />
+              )}
+              {activeUnit === "mole-fraction" && (
+                <MathFormula expression="x_i = \frac{n_i}{\sum n_j}, \quad x_A + x_B = 1" display={true} />
+              )}
+              {activeUnit === "molarity" && (
+                <MathFormula expression="M = \frac{\text{Moles of Solute (mol)}}{\text{Volume of Solution (L)}}" display={true} />
+              )}
+              {activeUnit === "molality" && (
+                <MathFormula expression="m = \frac{\text{Moles of Solute (mol)}}{\text{Mass of Solvent (kg)}}" display={true} />
+              )}
+            </div>
+          </div>
+
+          {/* Solute Preset Picker */}
+          <div className="flex items-center justify-between gap-3 bg-white border border-slate-200/80 rounded-xl p-2.5">
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                className="w-3.5 h-3.5 rounded-sm shadow-2xs shrink-0"
+                style={{ backgroundColor: selectedSolute.color }}
               />
-              <VerticalSlider
-                label="Solvent Water"
-                sublabel="(grams)"
-                topLabel="full"
-                bottomLabel="low"
-                value={massSolventG}
-                min={20}
-                max={200}
-                step={5}
-                unit="g"
-                onChange={setMassSolventG}
-              />
-            </>
+              <span className="text-xs font-semibold text-slate-700 truncate">
+                Solute:
+              </span>
+            </div>
+            <select
+              value={selectedSolute.id}
+              onChange={(e) => {
+                const s = SOLUTE_PRESETS.find((item) => item.id === e.target.value);
+                if (s) {
+                  setSelectedSolute(s);
+                  handleInputChange();
+                }
+              }}
+              className="text-xs font-medium px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none cursor-pointer max-w-[200px]"
+            >
+              {SOLUTE_PRESETS.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Dynamic Input Fields depending on activeUnit */}
+          <div className="space-y-3.5">
+            {/* Mode 1: Mass % (w/w) */}
+            {activeUnit === "mass-percent" && (
+              <>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Mass of Solute (m_solute)</span>
+                    <span className="text-slate-400 font-normal">grams (g)</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    placeholder="e.g. 10"
+                    value={massSoluteStr}
+                    onChange={(e) => {
+                      setMassSoluteStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Mass of Solvent Water (m_solvent)</span>
+                    <span className="text-slate-400 font-normal">grams (g)</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    step="0.5"
+                    placeholder="e.g. 90"
+                    value={massSolventStr}
+                    onChange={(e) => {
+                      setMassSolventStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                {/* Auto Calculated Total Solution Mass */}
+                <div className="p-2.5 bg-blue-50/70 border border-blue-200 rounded-xl text-xs text-blue-900 flex items-center justify-between">
+                  <span className="font-medium">Total Solution Mass:</span>
+                  <span className="font-mono font-bold">
+                    {(parseFloat(massSoluteStr) || 0) + (parseFloat(massSolventStr) || 0)} g
+                  </span>
+                </div>
+              </>
+            )}
+
+            {/* Mode 2: Volume % (v/v) */}
+            {activeUnit === "volume-percent" && (
+              <>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Volume of Solute (V_solute)</span>
+                    <span className="text-slate-400 font-normal">mL</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    placeholder="e.g. 10"
+                    value={volSoluteStr}
+                    onChange={(e) => {
+                      setVolSoluteStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Measured Total Volume of Solution (V_solution)</span>
+                    <span className="text-slate-400 font-normal">mL</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="e.g. 100"
+                    value={volSolutionStr}
+                    onChange={(e) => {
+                      setVolSolutionStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                  <p className="text-[10px] text-slate-500 italic mt-0.5">
+                    * Measured final volume. Liquid volumes in chemistry are not always strictly additive.
+                  </p>
+                </div>
+              </>
+            )}
+
+            {/* Mode 3: Mass by Volume % (w/v) */}
+            {activeUnit === "mass-by-volume" && (
+              <>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Mass of Solute in grams</span>
+                    <span className="text-slate-400 font-normal">g</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    placeholder="e.g. 5"
+                    value={mvSoluteStr}
+                    onChange={(e) => {
+                      setMvSoluteStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Final Solution Volume</span>
+                    <span className="text-slate-400 font-normal">mL</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="e.g. 100"
+                    value={mvSolutionStr}
+                    onChange={(e) => {
+                      setMvSolutionStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+              </>
+            )}
+
+            {/* Mode 4: PPM */}
+            {activeUnit === "ppm" && (
+              <>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 block">
+                    Measurement Basis:
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPpmBasis("mass");
+                        handleInputChange();
+                      }}
+                      className={`py-1.5 px-3 rounded-lg text-xs font-medium border text-center transition-all ${
+                        ppmBasis === "mass"
+                          ? "bg-slate-900 text-white border-slate-900"
+                          : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                      }`}
+                    >
+                      Mass Basis (g/g)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPpmBasis("volume");
+                        handleInputChange();
+                      }}
+                      className={`py-1.5 px-3 rounded-lg text-xs font-medium border text-center transition-all ${
+                        ppmBasis === "volume"
+                          ? "bg-slate-900 text-white border-slate-900"
+                          : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                      }`}
+                    >
+                      Volume Basis (mL/mL)
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Component Quantity</span>
+                    <span className="text-slate-400 font-normal">{ppmBasis === "mass" ? "grams" : "mL"}</span>
+                  </label>
+                  <input
+                    type="number"
+                    step="0.0001"
+                    placeholder="e.g. 0.006"
+                    value={ppmCompStr}
+                    onChange={(e) => {
+                      setPpmCompStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Total Quantity of Mixture</span>
+                    <span className="text-slate-400 font-normal">{ppmBasis === "mass" ? "grams" : "mL"}</span>
+                  </label>
+                  <input
+                    type="number"
+                    step="1"
+                    placeholder="e.g. 1030"
+                    value={ppmTotalStr}
+                    onChange={(e) => {
+                      setPpmTotalStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+              </>
+            )}
+
+            {/* Mode 5: Mole Fraction */}
+            {activeUnit === "mole-fraction" && (
+              <>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-800">
+                      Components Moles (n_i)
+                    </span>
+                    {moleComponents.length < 4 && (
+                      <button
+                        type="button"
+                        onClick={handleAddComponent}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C0222E] hover:underline"
+                      >
+                        <Plus className="w-3 h-3" />
+                        <span>Add Component</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {moleComponents.map((comp, idx) => (
+                    <div key={comp.id} className="flex items-center gap-2">
+                      <div className="flex-1 space-y-0.5">
+                        <label className="text-[11px] text-slate-500 font-medium">
+                          {comp.name} Moles (mol)
+                        </label>
+                        <input
+                          type="number"
+                          step="0.1"
+                          placeholder="e.g. 2.0"
+                          value={comp.molesStr}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setMoleComponents(
+                              moleComponents.map((c, i) =>
+                                i === idx ? { ...c, molesStr: val } : c
+                              )
+                            );
+                            handleInputChange();
+                          }}
+                          className="w-full text-xs font-mono px-3 py-1.5 bg-white border border-slate-300 rounded-lg focus:border-[#C0222E] focus:outline-none"
+                        />
+                      </div>
+                      {moleComponents.length > 2 && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveComponent(idx)}
+                          className="mt-4 p-1.5 text-slate-400 hover:text-red-600 rounded"
+                          title="Remove Component"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="p-2.5 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs text-emerald-950 flex items-center justify-between">
+                  <span className="font-medium">Total Moles (\sum n):</span>
+                  <span className="font-mono font-bold">
+                    {moleComponents
+                      .reduce((sum, c) => sum + (parseFloat(c.molesStr) || 0), 0)
+                      .toFixed(2)}{" "}
+                    mol
+                  </span>
+                </div>
+              </>
+            )}
+
+            {/* Mode 6: Molarity (M) */}
+            {activeUnit === "molarity" && (
+              <>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Moles of Solute (n)</span>
+                    <span className="text-slate-400 font-normal">mol</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.05"
+                    placeholder="e.g. 0.25"
+                    value={molarityMolesStr}
+                    onChange={(e) => {
+                      setMolarityMolesStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 block">
+                    Volume of Solution:
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="number"
+                      min="0.01"
+                      step="0.1"
+                      placeholder="e.g. 1.0"
+                      value={molarityVolStr}
+                      onChange={(e) => {
+                        setMolarityVolStr(e.target.value);
+                        handleInputChange();
+                      }}
+                      className="flex-1 text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                    />
+                    <select
+                      value={molarityVolUnit}
+                      onChange={(e) => {
+                        setMolarityVolUnit(e.target.value as "L" | "mL");
+                        handleInputChange();
+                      }}
+                      className="w-20 text-xs font-semibold px-2 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none"
+                    >
+                      <option value="L">L</option>
+                      <option value="mL">mL</option>
+                    </select>
+                  </div>
+                  {molarityVolUnit === "mL" && (
+                    <span className="text-[10px] text-slate-500 font-mono block">
+                      = {((parseFloat(molarityVolStr) || 0) / 1000).toFixed(3)} L
+                    </span>
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* Mode 7: Molality (m) */}
+            {activeUnit === "molality" && (
+              <>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 flex justify-between">
+                    <span>Moles of Solute (n)</span>
+                    <span className="text-slate-400 font-normal">mol</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.05"
+                    placeholder="e.g. 1.0"
+                    value={molalityMolesStr}
+                    onChange={(e) => {
+                      setMolalityMolesStr(e.target.value);
+                      handleInputChange();
+                    }}
+                    className="w-full text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-800 block">
+                    Mass of Pure Solvent:
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="number"
+                      min="0.01"
+                      step="0.1"
+                      placeholder="e.g. 1.0"
+                      value={molalitySolventStr}
+                      onChange={(e) => {
+                        setMolalitySolventStr(e.target.value);
+                        handleInputChange();
+                      }}
+                      className="flex-1 text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:border-[#C0222E] focus:outline-none transition-colors"
+                    />
+                    <select
+                      value={molalitySolventUnit}
+                      onChange={(e) => {
+                        setMolalitySolventUnit(e.target.value as "kg" | "g");
+                        handleInputChange();
+                      }}
+                      className="w-20 text-xs font-semibold px-2 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none"
+                    >
+                      <option value="kg">kg</option>
+                      <option value="g">g</option>
+                    </select>
+                  </div>
+                  {molalitySolventUnit === "g" && (
+                    <span className="text-[10px] text-slate-500 font-mono block">
+                      = {((parseFloat(molalitySolventStr) || 0) / 1000).toFixed(3)} kg
+                    </span>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Validation Error Message Box */}
+          {validationError && (
+            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-[#C0222E] shrink-0 mt-0.5" />
+              <span>{validationError}</span>
+            </div>
           )}
 
-          {activeUnit === "volume-percent" && (
-            <>
-              <VerticalSlider
-                label="Solute Volume"
-                sublabel="(mL)"
-                topLabel="lots"
-                bottomLabel="none"
-                value={volSoluteMl}
-                min={0}
-                max={Math.min(volSolutionMl, 100)}
-                step={1}
-                unit="mL"
-                onChange={setVolSoluteMl}
-              />
-              <VerticalSlider
-                label="Solution Volume"
-                sublabel="(mL)"
-                topLabel="full"
-                bottomLabel="low"
-                value={volSolutionMl}
-                min={30}
-                max={200}
-                step={5}
-                unit="mL"
-                onChange={setVolSolutionMl}
-              />
-            </>
-          )}
+          {/* Action Buttons: Equals Button & Clear */}
+          <div className="pt-2 space-y-2">
+            <button
+              type="button"
+              onClick={handleCalculate}
+              className="w-full py-3 px-5 rounded-xl font-bold text-sm text-white bg-[#C0222E] hover:bg-[#a61a24] active:scale-98 transition-all flex items-center justify-center gap-2.5 shadow-sm cursor-pointer"
+            >
+              <Equal className="w-5 h-5 stroke-[2.5]" />
+              <span>Calculate Concentration</span>
+            </button>
 
-          {activeUnit === "mass-by-volume" && (
-            <>
-              <VerticalSlider
-                label="Solute Mass"
-                sublabel="(grams)"
-                topLabel="lots"
-                bottomLabel="none"
-                value={mvSoluteG}
-                min={0}
-                max={30}
-                step={0.5}
-                unit="g"
-                onChange={setMvSoluteG}
-              />
-              <VerticalSlider
-                label="Solution Volume"
-                sublabel="(mL)"
-                topLabel="full"
-                bottomLabel="low"
-                value={mvSolutionMl}
-                min={30}
-                max={200}
-                step={5}
-                unit="mL"
-                onChange={setMvSolutionMl}
-              />
-            </>
-          )}
-
-          {activeUnit === "ppm" && (
-            <>
-              <VerticalSlider
-                label="Trace Solute"
-                sublabel="(grams)"
-                topLabel="lots"
-                bottomLabel="zero"
-                value={ppmCompQty}
-                min={0.001}
-                max={0.02}
-                step={0.001}
-                unit="g"
-                onChange={setPpmCompQty}
-              />
-              <VerticalSlider
-                label="Sample Water"
-                sublabel="(grams)"
-                topLabel="full"
-                bottomLabel="low"
-                value={ppmTotalQty}
-                min={200}
-                max={2000}
-                step={20}
-                unit="g"
-                onChange={setPpmTotalQty}
-              />
-            </>
-          )}
-
-          {activeUnit === "mole-fraction" && (
-            <>
-              <VerticalSlider
-                label="Component A"
-                sublabel="(moles)"
-                topLabel="lots"
-                bottomLabel="zero"
-                value={molesA}
-                min={0.1}
-                max={5.0}
-                step={0.1}
-                unit="mol"
-                onChange={setMolesA}
-              />
-              <VerticalSlider
-                label="Component B"
-                sublabel="(moles)"
-                topLabel="lots"
-                bottomLabel="low"
-                value={molesB}
-                min={0.5}
-                max={8.0}
-                step={0.1}
-                unit="mol"
-                onChange={setMolesB}
-              />
-            </>
-          )}
-
-          {activeUnit === "molarity" && (
-            <>
-              <VerticalSlider
-                label="Solute Amount"
-                sublabel="(moles)"
-                topLabel="lots"
-                bottomLabel="none"
-                value={molarityMoles}
-                min={0.0}
-                max={2.0}
-                step={0.05}
-                unit="mol"
-                onChange={setMolarityMoles}
-              />
-              <VerticalSlider
-                label="Solution Volume"
-                sublabel="(Liters)"
-                topLabel="full"
-                bottomLabel="low"
-                value={molarityVolL}
-                min={0.2}
-                max={2.0}
-                step={0.05}
-                unit="L"
-                onChange={setMolarityVolL}
-              />
-            </>
-          )}
-
-          {activeUnit === "molality" && (
-            <>
-              <VerticalSlider
-                label="Solute Amount"
-                sublabel="(moles)"
-                topLabel="lots"
-                bottomLabel="none"
-                value={molalityMoles}
-                min={0.0}
-                max={2.0}
-                step={0.05}
-                unit="mol"
-                onChange={setMolalityMoles}
-              />
-              <VerticalSlider
-                label="Solvent Mass"
-                sublabel="(kg water)"
-                topLabel="heavy"
-                bottomLabel="light"
-                value={molalitySolventKg}
-                min={0.2}
-                max={2.0}
-                step={0.05}
-                unit="kg"
-                onChange={setMolalitySolventKg}
-              />
-            </>
-          )}
+            <button
+              type="button"
+              onClick={handleClear}
+              className="w-full py-2 px-4 rounded-xl font-semibold text-xs text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition-colors flex items-center justify-center gap-2"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+              <span>Clear Values</span>
+            </button>
+          </div>
         </div>
 
-        {/* CENTRE: Large 3D Glass Beaker (6 cols) */}
-        <div className="lg:col-span-6 flex flex-col items-center">
+        {/* ============================================================== */}
+        {/* CENTRE PANEL: Interactive 3D Beaker (5 cols on lg) */}
+        {/* ============================================================== */}
+        <div className="lg:col-span-5 flex flex-col items-center">
           <ConcentrationBeaker3D
-            liquidLevel={currentCalc.liquidLevel}
-            concentrationRatio={currentCalc.concentrationRatio}
+            liquidLevel={calculatedOutput?.liquidLevel ?? 0.6}
+            concentrationRatio={calculatedOutput?.concentrationRatio ?? 0.5}
             soluteColor={selectedSolute.color}
             soluteName={selectedSolute.name}
             showValues={showValues}
-            valueLabel={currentCalc.valueLabel}
-            isBinary={activeUnit === "mole-fraction"}
-            moleFractionA={currentCalc.concentration}
+            valueLabel={calculatedOutput?.valueLabel}
+            isBinary={calculatedOutput?.isBinary ?? false}
+            moleFractionA={calculatedOutput?.moleFractionA ?? 0.4}
+            isCalculated={isCalculated}
+            emptyMessage="Enter values and press = to visualise your solution."
+            isIllustrative={calculatedOutput?.isIllustrative ?? false}
+            illustrativeNote={calculatedOutput?.illustrativeNote}
+            isOutdated={isOutdated}
           />
         </div>
 
-        {/* RIGHT PANEL: Vertical Concentration Meter (3 cols) */}
-        <div className="lg:col-span-3 flex justify-center bg-slate-50/70 border border-slate-200/80 rounded-2xl p-3">
+        {/* ============================================================== */}
+        {/* RIGHT PANEL: Concentration Meter (2 cols on lg) */}
+        {/* ============================================================== */}
+        <div className="lg:col-span-2 flex flex-col items-center justify-center bg-slate-50/50 border border-slate-200/80 rounded-2xl p-4 self-stretch">
           <ConcentrationMeter
-            value={currentCalc.concentration}
-            formattedValue={currentCalc.formatted}
-            unitLabel={currentCalc.unitLabel}
-            maxScale={currentCalc.maxScale}
+            value={calculatedOutput?.concentration ?? 0}
+            formattedValue={calculatedOutput?.formattedValue ?? "—"}
+            unitLabel={
+              calculatedOutput?.unitLabel ??
+              (activeUnit === "mass-percent"
+                ? "% (w/w)"
+                : activeUnit === "volume-percent"
+                ? "% (v/v)"
+                : activeUnit === "mass-by-volume"
+                ? "% (w/v)"
+                : activeUnit === "ppm"
+                ? "ppm"
+                : activeUnit === "mole-fraction"
+                ? "x"
+                : activeUnit === "molarity"
+                ? "M"
+                : "m")
+            }
+            maxScale={calculatedOutput?.maxScale ?? 100}
             minScale={0}
             soluteColor={selectedSolute.color}
             showValues={showValues}
+            isCalculated={isCalculated}
+            isOutdated={isOutdated}
           />
         </div>
       </div>
 
-      {/* 3. BOTTOM CONTROL BAR: Values Toggle + Solute Dropdown + Orange Reset Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200/80">
-        <div className="flex items-center gap-6 flex-wrap">
-          {/* Solution Values Checkbox */}
-          <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-800 select-none">
-            <input
-              type="checkbox"
-              checked={showValues}
-              onChange={(e) => setShowValues(e.target.checked)}
-              className="w-4 h-4 rounded text-[#C0222E] focus:ring-0 cursor-pointer"
-            />
-            <span>Solution Values</span>
-          </label>
-
-          {/* Solute Dropdown Selector */}
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-slate-700">Solute:</span>
-            <div className="flex items-center gap-2 bg-white border border-slate-300 rounded-xl px-3 py-1.5 shadow-2xs">
-              <span
-                className="w-3.5 h-3.5 rounded-sm shrink-0"
-                style={{ backgroundColor: selectedSolute.color }}
-              />
-              <select
-                value={selectedSolute.id}
-                onChange={(e) => {
-                  const s = SOLUTE_PRESETS.find((p) => p.id === e.target.value);
-                  if (s) setSelectedSolute(s);
-                }}
-                className="font-medium text-slate-800 bg-transparent focus:outline-none cursor-pointer"
-              >
-                {SOLUTE_PRESETS.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Circular Orange Reset Button (inspired by reference image) */}
-        <button
-          onClick={handleReset}
-          className="w-10 h-10 rounded-full bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 border border-amber-600 text-white shadow-md flex items-center justify-center transition-transform active:scale-90"
-          title="Reset Sliders to Default"
-        >
-          <RotateCcw className="w-5 h-5 stroke-[2.5]" />
-        </button>
-      </div>
-
-      {/* 4. MATHEMATICAL EXPLANATION & LIVE STEPS PANEL */}
-      <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
-              Active Formula & Real-Time Arithmetic
-            </span>
-            <h4 className="text-sm font-bold text-slate-900 mt-0.5">
-              Live Evaluation: {currentCalc.formatted}
-            </h4>
-          </div>
-
-          {/* Equal Button: Show Detailed Steps */}
-          <button
-            onClick={() => setShowDetailedSteps(!showDetailedSteps)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white border border-slate-300 hover:border-black rounded-xl text-xs font-bold text-slate-800 shadow-2xs transition-colors"
-          >
-            <Equal className="w-4 h-4 text-[#C0222E]" />
-            <span>{showDetailedSteps ? "Hide Detailed Steps" : "= Show Detailed Steps"}</span>
-          </button>
-        </div>
-
-        {/* KaTeX General Formula & Given Substitution */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-          <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
-            <span className="text-[10px] text-slate-400 font-sans uppercase font-bold block">
-              General Formula:
-            </span>
-            <MathFormula expression={currentCalc.formulaLatex} display={false} />
-          </div>
-
-          <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
-            <span className="text-[10px] text-slate-400 font-sans uppercase font-bold block">
-              Current Substitution:
-            </span>
-            <MathFormula expression={currentCalc.substitutionLatex} display={false} />
-          </div>
-        </div>
-
-        {/* Detailed Breakdown when "=" is clicked */}
-        {showDetailedSteps && (
-          <div className="p-4 bg-white border border-blue-200 rounded-xl space-y-2 text-xs font-mono animate-in fade-in duration-200">
-            <span className="text-[10px] text-blue-600 font-sans uppercase font-bold block">
-              Step-by-Step Dimensional Working:
-            </span>
-            <div className="space-y-1.5 text-slate-700">
-              <div>
-                <strong>1. Given:</strong>{" "}
-                <MathFormula expression={currentCalc.givenText} display={false} />
-              </div>
-              <div>
-                <strong>2. Arithmetic Operation:</strong>{" "}
-                <MathFormula expression={currentCalc.substitutionLatex} display={false} />
-              </div>
-              <div>
-                <strong>3. Final Result:</strong>{" "}
-                <span className="font-bold text-[#C0222E] text-sm">
-                  {currentCalc.formatted}
+      {/* ============================================================== */}
+      {/* 3. STEP-BY-STEP CALCULATION DISPLAY */}
+      {/* ============================================================== */}
+      <div className="pt-4 border-t border-[#E5E5E5]">
+        {isCalculated && calculatedOutput ? (
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5E5E5]">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  Step-by-Step Calculation Results
                 </span>
               </div>
+              {isOutdated ? (
+                <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 animate-pulse">
+                  Values modified (Press = to recalculate)
+                </span>
+              ) : (
+                <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  Calculated from entered values
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              {/* Step 1: Given Values */}
+              <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+                <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
+                  Step 1 – Given Values:
+                </span>
+                <ul className="space-y-1 font-mono text-slate-700">
+                  {calculatedOutput.givenSteps.map((g, idx) => (
+                    <li key={idx} className="flex justify-between">
+                      <span className="text-slate-500">{g.label}:</span>
+                      <span className="font-bold text-slate-900">{g.value}</span>
+                    </li>
+                  ))}
+                  <li className="flex justify-between border-t border-slate-100 pt-1">
+                    <span className="text-slate-500">Selected Solute:</span>
+                    <span className="font-semibold text-slate-800">{selectedSolute.name}</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Step 2: Intermediate Working */}
+              <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+                <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
+                  Step 2 – Intermediate Working:
+                </span>
+                {calculatedOutput.intermediateStep ? (
+                  <div className="space-y-1.5 text-slate-700">
+                    <p className="font-medium text-slate-600">
+                      {calculatedOutput.intermediateStep.label}:
+                    </p>
+                    <div className="font-mono bg-slate-50 p-2 rounded-lg text-slate-900">
+                      <MathFormula expression={calculatedOutput.intermediateStep.result} display={true} />
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-slate-600 italic">
+                    Units are already standard. Ready for direct formula substitution.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Step 3: Formula & Numerical Substitution */}
+            <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
+              <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
+                Step 3 – Apply Formula & Direct Numerical Substitution:
+              </span>
+              <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-center font-mono">
+                <MathFormula expression={calculatedOutput.substitutionLatex} display={true} />
+              </div>
+            </div>
+
+            {/* Step 4: Final Answer & Interpretation */}
+            <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-2 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-emerald-950 uppercase tracking-wide text-xs">
+                  Step 4 – Final Answer:
+                </span>
+                <span className="font-mono text-base font-extrabold text-emerald-900">
+                  {calculatedOutput.formattedValue}
+                </span>
+              </div>
+              <div className="font-mono text-center py-1">
+                <MathFormula expression={`\\text{Concentration} = ${calculatedOutput.finalAnswerLatex}`} display={true} />
+              </div>
+              <p className="text-emerald-900 font-medium pt-1 border-t border-emerald-200/60">
+                <strong>Conceptual Interpretation:</strong> {calculatedOutput.interpretation}
+              </p>
             </div>
           </div>
-        )}
-
-        {/* Pedagogical Interpretation */}
-        <div className="flex items-start gap-2.5 p-3.5 bg-red-50/50 border border-red-200/70 rounded-xl text-xs text-slate-800 leading-relaxed">
-          <Sparkles className="w-4 h-4 text-[#C0222E] shrink-0 mt-0.5" />
-          <div>
-            <span className="font-bold text-[#C0222E]">Conceptual Meaning: </span>
-            <span>{currentCalc.interpretation}</span>
+        ) : (
+          /* Placeholder Guide before calculation */
+          <div className="p-6 bg-slate-50 border border-dashed border-slate-300 rounded-2xl text-center space-y-1.5">
+            <p className="text-xs font-semibold text-slate-700">
+              No calculation has been submitted yet.
+            </p>
+            <p className="text-[11px] text-slate-500 max-w-md mx-auto">
+              Enter numerical values in the left workspace and press the <strong className="text-slate-900 font-mono px-1 py-0.5 bg-slate-200 rounded text-xs">=</strong> button to calculate concentration, reveal detailed working, and visualise your 3D solution.
+            </p>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

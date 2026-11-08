@@ -10,6 +10,8 @@ interface ConcentrationMeterProps {
   minScale?: number;
   soluteColor?: string;
   showValues?: boolean;
+  isCalculated?: boolean;
+  isOutdated?: boolean;
 }
 
 export function ConcentrationMeter({
@@ -20,9 +22,13 @@ export function ConcentrationMeter({
   minScale = 0,
   soluteColor = "#C0222E",
   showValues = true,
+  isCalculated = true,
+  isOutdated = false,
 }: ConcentrationMeterProps) {
   // Normalized percentage of meter height (0% to 100%)
-  const clampedRatio = Math.max(0, Math.min(1.0, (value - minScale) / (maxScale - minScale)));
+  const clampedRatio = isCalculated
+    ? Math.max(0, Math.min(1.0, (value - minScale) / (maxScale - minScale)))
+    : 0;
   const percentageHeight = clampedRatio * 100;
 
   return (
@@ -32,7 +38,7 @@ export function ConcentrationMeter({
         <span className="text-xs font-bold text-slate-900 block leading-tight">
           Concentration
         </span>
-        <span className="text-[11px] font-medium text-slate-500 font-sans block">
+        <span className="text-[11px] font-medium text-slate-500 font-sans block truncate max-w-[110px]">
           ({unitLabel})
         </span>
       </div>
@@ -41,28 +47,33 @@ export function ConcentrationMeter({
       <span className="text-[11px] font-sans text-slate-600 mb-1 font-medium">high</span>
 
       {/* Vertical Gradient Bar with Arrow Pointer */}
-      <div className="relative w-8 h-64 sm:h-72 border-2 border-slate-400 bg-white rounded-sm shadow-inner flex flex-col justify-end">
+      <div className="relative w-8 h-64 sm:h-72 border-2 border-slate-400 bg-white rounded-sm shadow-inner flex flex-col justify-end overflow-visible">
         {/* Background Color Gradient */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 transition-opacity duration-300"
           style={{
-            background: `linear-gradient(to top, rgba(255,255,255,0.1) 0%, rgba(254, 202, 202, 0.4) 30%, ${soluteColor} 100%)`,
+            background: isCalculated
+              ? `linear-gradient(to top, rgba(255,255,255,0.1) 0%, rgba(254, 202, 202, 0.4) 30%, ${soluteColor} 100%)`
+              : `linear-gradient(to top, #f8fafc 0%, #f1f5f9 100%)`,
+            opacity: isCalculated ? (isOutdated ? 0.6 : 1.0) : 0.25,
           }}
         />
 
         {/* Dynamic Pointer Arrow on the Right */}
         <div
-          className="absolute -right-7 -translate-y-1/2 flex items-center transition-all duration-150 ease-out z-20 pointer-events-none"
+          className={`absolute -right-7 -translate-y-1/2 flex items-center transition-all duration-300 ease-out z-20 pointer-events-none ${
+            isCalculated ? "opacity-100" : "opacity-40"
+          }`}
           style={{ bottom: `${percentageHeight}%` }}
         >
           {/* Arrow pointing left toward meter */}
           <div
             className="w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-r-[12px] shadow-sm"
-            style={{ borderRightColor: "#FCA5A5" }}
+            style={{ borderRightColor: isCalculated ? "#FCA5A5" : "#cbd5e1" }}
           />
           <div
             className="w-4 h-4 rounded-r-sm shadow-sm flex items-center justify-center -ml-0.5"
-            style={{ backgroundColor: "#FCA5A5" }}
+            style={{ backgroundColor: isCalculated ? "#FCA5A5" : "#cbd5e1" }}
           />
         </div>
       </div>
@@ -72,10 +83,25 @@ export function ConcentrationMeter({
 
       {/* Numerical Value Readout */}
       {showValues && (
-        <div className="mt-3 text-center bg-slate-50 border border-slate-200/90 px-2.5 py-1.5 rounded-xl shadow-2xs w-full">
-          <span className="text-sm font-bold font-mono text-[#C0222E] block truncate">
-            {formattedValue}
-          </span>
+        <div className="mt-3 text-center bg-slate-50 border border-slate-200/90 px-2 py-1.5 rounded-xl shadow-2xs w-full">
+          {isCalculated ? (
+            <>
+              <span className={`text-xs sm:text-sm font-bold font-mono block truncate ${
+                isOutdated ? "text-amber-600 line-through opacity-70" : "text-[#C0222E]"
+              }`}>
+                {formattedValue}
+              </span>
+              {isOutdated && (
+                <span className="text-[9px] font-bold text-amber-600 uppercase tracking-tight block">
+                  Click = to update
+                </span>
+              )}
+            </>
+          ) : (
+            <span className="text-xs font-mono text-slate-400 block italic">
+              Pending =
+            </span>
+          )}
         </div>
       )}
     </div>

@@ -14,6 +14,11 @@ interface ConcentrationBeaker3DProps {
   valueLabel?: string;
   isBinary?: boolean; // When mole fraction mode, show both A and B particles
   moleFractionA?: number;
+  isCalculated?: boolean;
+  emptyMessage?: string;
+  isIllustrative?: boolean;
+  illustrativeNote?: string;
+  isOutdated?: boolean;
 }
 
 export function ConcentrationBeaker3D({
@@ -25,6 +30,11 @@ export function ConcentrationBeaker3D({
   valueLabel,
   isBinary = false,
   moleFractionA = 0.4,
+  isCalculated = true,
+  emptyMessage = "Enter values and press = to visualise your solution.",
+  isIllustrative = false,
+  illustrativeNote,
+  isOutdated = false,
 }: ConcentrationBeaker3DProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [showParticles, setShowParticles] = useState<boolean>(true);
@@ -280,6 +290,15 @@ export function ConcentrationBeaker3D({
   useEffect(() => {
     if (!liquidMeshRef.current || !liquidSurfaceRef.current) return;
 
+    if (!isCalculated) {
+      liquidMeshRef.current.visible = false;
+      liquidSurfaceRef.current.visible = false;
+      return;
+    }
+
+    liquidMeshRef.current.visible = true;
+    liquidSurfaceRef.current.visible = true;
+
     const beakerMaxHeight = 2.4;
     // Map liquidLevel (0.1 to 1.0) to physical height (0.2 to 2.1)
     const targetHeight = Math.max(0.2, Math.min(2.1, liquidLevel * (beakerMaxHeight * 0.88)));
@@ -303,7 +322,7 @@ export function ConcentrationBeaker3D({
     const surfaceMat = liquidSurfaceRef.current.material as THREE.MeshStandardMaterial;
     surfaceMat.color = baseColor;
     surfaceMat.opacity = effectiveAlpha + 0.1;
-  }, [liquidLevel, concentrationRatio, soluteColor]);
+  }, [liquidLevel, concentrationRatio, soluteColor, isCalculated]);
 
   // Update Particles inside liquid
   useEffect(() => {
@@ -316,7 +335,7 @@ export function ConcentrationBeaker3D({
     }
     particlesDataRef.current = [];
 
-    if (!showParticles) return;
+    if (!isCalculated || !showParticles) return;
 
     // Particle count: scaled between 15 and 80 based on concentration
     const particleCount = isBinary
@@ -359,7 +378,7 @@ export function ConcentrationBeaker3D({
         type: isTypeA ? "A" : "B",
       });
     }
-  }, [concentrationRatio, liquidLevel, showParticles, soluteColor, isBinary, moleFractionA]);
+  }, [concentrationRatio, liquidLevel, showParticles, soluteColor, isBinary, moleFractionA, isCalculated]);
 
   const resetCamera = () => {
     if (cameraRef.current && controlsRef.current) {
@@ -407,56 +426,58 @@ export function ConcentrationBeaker3D({
             {/* Beaker Shadow on Table */}
             <ellipse cx="150" cy="342" rx="90" ry="10" fill="#000000" opacity="0.06" />
 
-            {/* Liquid Group clipped inside beaker */}
-            <g clipPath="url(#beakerInnerClip)">
-              {/* Liquid Body */}
-              <rect
-                x="65"
-                y={liquidY}
-                width="170"
-                height={liquidFillHeight + 20}
-                fill={soluteColor}
-                opacity={liquidOpacity}
-                className="transition-all duration-300 ease-out"
-              />
+            {/* Liquid Group clipped inside beaker (only when calculated) */}
+            {isCalculated && (
+              <g clipPath="url(#beakerInnerClip)">
+                {/* Liquid Body */}
+                <rect
+                  x="65"
+                  y={liquidY}
+                  width="170"
+                  height={liquidFillHeight + 20}
+                  fill={soluteColor}
+                  opacity={liquidOpacity}
+                  className="transition-all duration-300 ease-out"
+                />
 
-              {/* Liquid Surface Ellipse (Meniscus) */}
-              <ellipse
-                cx="150"
-                cy={liquidY}
-                rx="82"
-                ry="9"
-                fill={soluteColor}
-                opacity={Math.min(1.0, liquidOpacity + 0.15)}
-                className="transition-all duration-300 ease-out"
-              />
+                {/* Liquid Surface Ellipse (Meniscus) */}
+                <ellipse
+                  cx="150"
+                  cy={liquidY}
+                  rx="82"
+                  ry="9"
+                  fill={soluteColor}
+                  opacity={Math.min(1.0, liquidOpacity + 0.15)}
+                  className="transition-all duration-300 ease-out"
+                />
 
-              {/* Floating Solute Particles inside liquid */}
-              {showParticles &&
-                Array.from({
-                  length: isBinary ? 36 : Math.max(6, Math.min(48, Math.round(concentrationRatio * 44))),
-                }).map((_, i) => {
-                  const seed = (i * 9301 + 49297) % 233280;
-                  const rndX = (seed / 233280);
-                  const seedY = (i * 49297 + 9301) % 233280;
-                  const rndY = (seedY / 233280);
-                  const px = 82 + rndX * 136;
-                  const py = liquidY + 12 + rndY * Math.max(10, liquidFillHeight - 20);
-                  const isA = isBinary ? i < Math.round(36 * moleFractionA) : true;
-                  return (
-                    <circle
-                      key={i}
-                      cx={px}
-                      cy={py}
-                      r={isBinary ? 3.5 : 3.0}
-                      fill={isA ? (isBinary ? soluteColor : "#ffffff") : "#0284C7"}
-                      opacity={isA ? (isBinary ? 0.9 : 0.85) : 0.9}
-                      stroke={isBinary ? "#ffffff" : "none"}
-                      strokeWidth={isBinary ? 0.8 : 0}
-                    />
-                  );
-                })}
-            </g>
+                {/* Floating Solute Particles inside liquid */}
+                {showParticles &&
+                  Array.from({
+                    length: isBinary ? 36 : Math.max(6, Math.min(48, Math.round(concentrationRatio * 44))),
+                  }).map((_, i) => {
+                    const seed = (i * 9301 + 49297) % 233280;
+                    const rndX = (seed / 233280);
+                    const seedY = (i * 49297 + 9301) % 233280;
+                    const rndY = (seedY / 233280);
+                    const px = 82 + rndX * 136;
+                    const py = liquidY + 12 + rndY * Math.max(10, liquidFillHeight - 20);
+                    const isA = isBinary ? i < Math.round(36 * moleFractionA) : true;
+                    return (
+                      <circle
+                        key={i}
+                        cx={px}
+                        cy={py}
+                        r={isBinary ? 3.5 : 3.0}
+                        fill={isA ? (isBinary ? soluteColor : "#ffffff") : "#0284C7"}
+                        opacity={isA ? (isBinary ? 0.9 : 0.85) : 0.9}
+                        stroke={isBinary ? "#ffffff" : "none"}
+                        strokeWidth={isBinary ? 0.8 : 0}
+                      />
+                    );
+                  })}
+              </g>
+            )}
 
             {/* Glass Beaker Body Outline */}
             {/* Spout on Top-Left, Flanged Rim, Cylindrical Walls, Flat Rounded Base */}
@@ -479,19 +500,50 @@ export function ConcentrationBeaker3D({
         </div>
       )}
 
-      {/* Floating Solute Badge on Beaker (inspired by reference "Drink mix") */}
-      <div className="absolute top-1/2 -translate-y-6 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md px-5 py-2 rounded-xl border border-slate-300 shadow-sm flex items-center gap-2 pointer-events-none z-10">
-        <span
-          className="w-3.5 h-3.5 rounded-sm shadow-2xs shrink-0"
-          style={{ backgroundColor: soluteColor }}
-        />
-        <span className="text-sm font-bold font-sans text-slate-800 tracking-wide select-none">
-          {soluteName}
-        </span>
-      </div>
+      {/* Floating Solute Badge on Beaker (After calculation) */}
+      {isCalculated ? (
+        <div className="absolute top-1/2 -translate-y-6 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md px-5 py-2 rounded-xl border border-slate-300 shadow-sm flex items-center gap-2 pointer-events-none z-10">
+          <span
+            className="w-3.5 h-3.5 rounded-sm shadow-2xs shrink-0"
+            style={{ backgroundColor: soluteColor }}
+          />
+          <span className="text-sm font-bold font-sans text-slate-800 tracking-wide select-none">
+            {soluteName}
+          </span>
+        </div>
+      ) : (
+        /* Empty / Before calculation State Overlay */
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none z-10">
+          <div className="bg-white/95 backdrop-blur-md px-5 py-4 rounded-2xl border border-slate-200/90 shadow-sm max-w-[250px] space-y-2">
+            <div className="w-8 h-8 rounded-full bg-red-50 text-[#C0222E] flex items-center justify-center mx-auto border border-red-100">
+              <Sparkles className="w-4 h-4" />
+            </div>
+            <p className="text-xs font-semibold text-slate-800 leading-snug">
+              {emptyMessage}
+            </p>
+            <span className="text-[10px] text-slate-500 block">
+              Enter quantities on the left & click <span className="font-mono font-bold text-[#C0222E] bg-slate-100 px-1 py-0.5 rounded">=</span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* Inputs Modified Warning Badge */}
+      {isCalculated && isOutdated && (
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full text-[10px] font-semibold shadow-xs flex items-center gap-1.5 z-20 pointer-events-none">
+          <span>⚠️ Inputs modified — click = to recalculate</span>
+        </div>
+      )}
+
+      {/* Illustrative particle density footnote */}
+      {isCalculated && isIllustrative && (
+        <div className="absolute bottom-6 right-3 bg-white/90 backdrop-blur-xs text-slate-600 border border-slate-200/80 px-2 py-0.5 rounded text-[9px] font-sans z-10 pointer-events-none shadow-2xs">
+          {illustrativeNote || "* Particle display is illustrative"}
+        </div>
+      )}
 
       {/* Liquid Measurement Readings (when "Solution Values" is checked) */}
-      {showValues && valueLabel && (
+      {isCalculated && showValues && valueLabel && (
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md px-4 py-1.5 rounded-full text-white font-mono text-xs font-semibold shadow-md pointer-events-none z-10 select-none">
           {valueLabel}
         </div>
