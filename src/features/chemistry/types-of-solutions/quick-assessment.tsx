@@ -153,7 +153,7 @@ export function QuickAssessment() {
             Topic Mastery Assessment
           </SubsectionTitle>
           <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-            Evaluate your exam readiness with five curated multiple-choice questions aligned with NCERT textbook definitions.
+            Test how well you understand the basic concepts of solutions. These questions are based on NCERT definitions and important concepts. Read each question carefully and select the correct answer.
           </CaptionText>
         </div>
 

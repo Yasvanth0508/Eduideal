@@ -2,12 +2,12 @@ import { TopicContent } from "@/types/content";
 
 export const henrysLawContent: TopicContent = {
   metadata: {
-    id: "chem-c01-t04",
+    id: "chem-c01-t05",
     chapterId: "chem-c01",
     subjectId: "chemistry",
     slug: "solubility-of-gases-in-liquids",
     title: "Solubility of Gases in Liquids (Henry's Law)",
-    order: 4,
+    order: 5,
     description:
       "NCERT Section 1.3.2: Study the effect of pressure on gas solubility via 3D Figure 1.1, master Henry's law (p = KH * x), explore applications in carbonated soft drinks, scuba diving bends, and high-altitude anoxia, and understand why gas solubility decreases with temperature.",
     estimatedMinutes: 25,

@@ -2,12 +2,12 @@ import { TopicContent } from "@/types/content";
 
 export const solubilityContent: TopicContent = {
   metadata: {
-    id: "chem-c01-t03",
+    id: "chem-c01-t04",
     chapterId: "chem-c01",
     subjectId: "chemistry",
     slug: "solubility",
     title: "Solubility",
-    order: 3,
+    order: 4,
     description:
       "Explore solubility definitions, 'like dissolves like', 3D dissolution and crystallisation simulations, dynamic equilibrium, saturated vs unsaturated solutions, and Le Chatelier temperature and pressure effects.",
     estimatedMinutes: 20,

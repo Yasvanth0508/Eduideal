@@ -11,10 +11,12 @@ import { getTopicContentBlocks } from "@/server/services/content-service";
 import { ContentBlockRenderer } from "@/components/lesson/content-block-renderer";
 import { TopicSidebar } from "@/components/navigation/topic-sidebar";
 import { EmptyLessonState } from "@/components/lesson/empty-lesson-state";
+import { IntroductionToSolutionsLesson } from "@/features/chemistry/introduction-to-solutions/introduction-to-solutions-lesson";
 import { TypesOfSolutionsLesson } from "@/features/chemistry/types-of-solutions/types-of-solutions-lesson";
 import { ConcentrationOfSolutionsLesson } from "@/features/chemistry/concentration-of-solutions/concentration-of-solutions-lesson";
 import { SolubilityLesson } from "@/features/chemistry/solubility/solubility-lesson";
 import { HenrysLawLesson } from "@/features/chemistry/henrys-law/henrys-law-lesson";
+import { VapourPressureLesson } from "@/features/chemistry/vapour-pressure/vapour-pressure-lesson";
 import { ReadingColumn } from "@/components/ui/typography";
 
 interface TopicDetailViewProps {
@@ -127,8 +129,12 @@ export async function TopicDetailView({
 
           {/* Lesson Content Area */}
           <div className="flex-1 bg-white">
-            {/* Custom Interactive Master Lesson for Types of Solutions */
-            topicSlug === "types-of-solutions" || topicSlug === "introduction-to-solutions" ? (
+            {/* Custom Interactive Lessons */}
+            {topicSlug === "introduction-to-solutions" ? (
+              <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+                <IntroductionToSolutionsLesson />
+              </section>
+            ) : topicSlug === "types-of-solutions" ? (
               <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
                 <TypesOfSolutionsLesson />
               </section>
@@ -143,6 +149,10 @@ export async function TopicDetailView({
             ) : topicSlug === "solubility-of-gases-in-liquids" || topicSlug === "henrys-law" || topicSlug === "solubility-of-gases" ? (
               <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
                 <HenrysLawLesson />
+              </section>
+            ) : topicSlug === "vapour-pressure-of-liquid-solutions" || topicSlug === "vapour-pressure" || topicSlug === "raoults-law" ? (
+              <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+                <VapourPressureLesson />
               </section>
             ) : isLessonActive ? (
               <section className="py-6 sm:py-8 px-4 sm:px-8">

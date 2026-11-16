@@ -59,6 +59,22 @@ export function SodaBottleSimulation3D() {
   const [selectedPressure, setSelectedPressure] = useState<number>(4.2); // atm (1.0 to 6.0)
   const [currentHeadspaceP, setCurrentHeadspaceP] = useState<number>(1.0); // live pressure inside active bottle
   const [machinePhase, setMachinePhase] = useState<MachinePhase>("BOTTLE_ENTERING");
+  const machinePhaseRef = useRef<MachinePhase>("BOTTLE_ENTERING");
+  const selectedPressureRef = useRef<number>(4.2);
+  const isPlayingRef = useRef<boolean>(true);
+
+  const updatePhase = (phase: MachinePhase) => {
+    machinePhaseRef.current = phase;
+    setMachinePhase(phase);
+  };
+
+  useEffect(() => {
+    selectedPressureRef.current = selectedPressure;
+  }, [selectedPressure]);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
   const [opMode, setOpMode] = useState<OperationMode>("high_pressure");
   const [bottlesProcessedCount, setBottlesProcessedCount] = useState<number>(14);
 
@@ -471,7 +487,7 @@ export function SodaBottleSimulation3D() {
 
       controls.update();
 
-      if (!isPlaying) {
+      if (!isPlayingRef.current) {
         renderer.render(scene, camera);
         return;
       }
@@ -484,7 +500,7 @@ export function SodaBottleSimulation3D() {
       // State Machine Sequence:
       // BOTTLE_ENTERING (1.6s) -> CHAMBER_SEALING (0.8s) -> CO2_INJECTION (2.5s)
       // -> DISSOLUTION_EQUILIBRIUM (1.5s) -> CHAMBER_OPENING (0.8s) -> BOTTLE_EXITING (1.6s)
-      if (machinePhase === "BOTTLE_ENTERING") {
+      if (machinePhaseRef.current === "BOTTLE_ENTERING") {
         // Move conveyor forward until a bottle reaches exactly x = 0
         const conveyorSpeed = 1.1; // units/sec
         let bottleArrivedAtCenter = false;
@@ -524,10 +540,10 @@ export function SodaBottleSimulation3D() {
         setCurrentHeadspaceP(1.0);
 
         if (bottleArrivedAtCenter || elapsed > 2.0) {
-          setMachinePhase("CHAMBER_SEALING");
+          updatePhase("CHAMBER_SEALING");
           phaseStartTimeRef.current = now;
         }
-      } else if (machinePhase === "CHAMBER_SEALING") {
+      } else if (machinePhaseRef.current === "CHAMBER_SEALING") {
         // Chamber door slides down to y = 0.5
         if (chamberDoorRef.current) {
           chamberDoorRef.current.position.y += (0.45 - chamberDoorRef.current.position.y) * 0.15;
@@ -538,14 +554,14 @@ export function SodaBottleSimulation3D() {
         }
 
         if (elapsed > 0.8) {
-          setMachinePhase("CO2_INJECTION");
+          updatePhase("CO2_INJECTION");
           phaseStartTimeRef.current = now;
         }
-      } else if (machinePhase === "CO2_INJECTION") {
+      } else if (machinePhaseRef.current === "CO2_INJECTION") {
         // Pumping CO2 at high pressure!
         // Pressure rises toward selected target (e.g. 4.2 atm)
         const progress = Math.min(1.0, elapsed / 2.2);
-        const liveP = 1.0 + (selectedPressure - 1.0) * progress;
+        const liveP = 1.0 + (selectedPressureRef.current - 1.0) * progress;
         setCurrentHeadspaceP(Math.round(liveP * 10) / 10);
 
         // Animate gas particles rushing through pipe
@@ -559,19 +575,19 @@ export function SodaBottleSimulation3D() {
 
         // Gradually reveal more dissolved particles inside active bottle
         if (activeBottle) {
-          const targetParticleCount = Math.round(6 + (selectedPressure / 6.0) * 20 * progress);
+          const targetParticleCount = Math.round(6 + (selectedPressureRef.current / 6.0) * 20 * progress);
           activeBottle.particles.forEach((p, idx) => {
             p.mesh.visible = idx < targetParticleCount;
           });
         }
 
         if (elapsed > 2.4) {
-          setMachinePhase("DISSOLUTION_EQUILIBRIUM");
+          updatePhase("DISSOLUTION_EQUILIBRIUM");
           phaseStartTimeRef.current = now;
         }
-      } else if (machinePhase === "DISSOLUTION_EQUILIBRIUM") {
+      } else if (machinePhaseRef.current === "DISSOLUTION_EQUILIBRIUM") {
         // High pressure maintained, dynamic equilibrium reached
-        setCurrentHeadspaceP(selectedPressure);
+        setCurrentHeadspaceP(selectedPressureRef.current);
 
         // Hide pipe gas stream
         pipeGasParticlesRef.current.forEach((gp) => {
@@ -587,10 +603,10 @@ export function SodaBottleSimulation3D() {
         }
 
         if (elapsed > 1.4) {
-          setMachinePhase("CHAMBER_OPENING");
+          updatePhase("CHAMBER_OPENING");
           phaseStartTimeRef.current = now;
         }
-      } else if (machinePhase === "CHAMBER_OPENING") {
+      } else if (machinePhaseRef.current === "CHAMBER_OPENING") {
         // Retract nozzle head up
         if (nozzleHeadRef.current) {
           nozzleHeadRef.current.position.y += (0.78 - nozzleHeadRef.current.position.y) * 0.15;
@@ -603,13 +619,13 @@ export function SodaBottleSimulation3D() {
         if (elapsed > 0.8) {
           if (activeBottle) {
             activeBottle.isProcessed = true;
-            activeBottle.carbonationLevel = selectedPressure / 6.0;
+            activeBottle.carbonationLevel = selectedPressureRef.current / 6.0;
           }
           setBottlesProcessedCount((prev) => prev + 1);
-          setMachinePhase("BOTTLE_EXITING");
+          updatePhase("BOTTLE_EXITING");
           phaseStartTimeRef.current = now;
         }
-      } else if (machinePhase === "BOTTLE_EXITING") {
+      } else if (machinePhaseRef.current === "BOTTLE_EXITING") {
         // Conveyor moves forward to advance bottles
         const conveyorSpeed = 1.1;
         bottlesRef.current.forEach((b) => {
@@ -628,10 +644,10 @@ export function SodaBottleSimulation3D() {
         });
 
         if (elapsed > 1.4) {
-          setMachinePhase("BOTTLE_ENTERING");
+          updatePhase("BOTTLE_ENTERING");
           phaseStartTimeRef.current = now;
         }
-      } else if (machinePhase === "PRESSURE_RELEASE") {
+      } else if (machinePhaseRef.current === "PRESSURE_RELEASE") {
         // Special mode: Unsealing / De-capping effect (Effervescence!)
         setCurrentHeadspaceP(1.0);
         if (chamberDoorRef.current) {
@@ -674,9 +690,11 @@ export function SodaBottleSimulation3D() {
       if (rendererRef.current?.domElement && container) {
         container.removeChild(rendererRef.current.domElement);
       }
+      const ext = rendererRef.current?.getContext().getExtension("WEBGL_lose_context");
+      ext?.loseContext();
       rendererRef.current?.dispose();
     };
-  }, [isPlaying, selectedPressure, machinePhase]);
+  }, []);
 
   return (
     <div className="bg-white border border-[#E5E5E5] rounded-2xl overflow-hidden shadow-xs space-y-4">

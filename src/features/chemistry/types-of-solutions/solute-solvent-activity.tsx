@@ -35,92 +35,92 @@ const MIXTURES: MixtureItem[] = [
   {
     id: 1,
     title: "1. Table Salt in Water",
-    context: "A spoonful of common salt (NaCl) is stirred into a 250 mL glass of drinking water.",
+    context: "A spoonful of common salt (NaCl) is added to 250 mL of water.",
     componentA: {
       name: "Salt (NaCl)",
-      description: "Solid crystals present in smaller quantity (approx. 5g)",
+      description: "Present in a smaller amount. Gets dissolved in water.",
       role: "solute",
     },
     componentB: {
       name: "Water (H₂O)",
-      description: "Liquid medium present in much larger quantity (250g)",
+      description: "Present in a larger amount. Dissolves the salt.",
       role: "solvent",
     },
     explanation:
-      "Water is present in the largest quantity and determines the final liquid state of the solution. Therefore, Water is the solvent and Salt is the solute.",
-    cbseTip: "The solvent always dictates the macroscopic physical phase of the resulting homogeneous mixture.",
+      "Water is present in a much larger amount than salt. Therefore: Water is the solvent, and Salt is the solute.",
+    cbseTip: "The solvent is generally the component present in the largest amount and determines the physical state of the solution.",
   },
   {
     id: 2,
     title: "2. Sugar in Water",
-    context: "Granulated cane sugar (sucrose) is dissolved in warm water to prepare syrup.",
+    context: "Granulated cane sugar is dissolved in water to make a sweet solution.",
     componentA: {
       name: "Cane Sugar",
-      description: "Solid molecular compound dissolved in smaller quantity",
+      description: "Present in a smaller amount. Gets dissolved in water.",
       role: "solute",
     },
     componentB: {
       name: "Water",
-      description: "Aqueous bulk liquid medium",
+      description: "Present in a larger amount. Dissolves the sugar.",
       role: "solvent",
     },
     explanation:
-      "Sugar dissolves by forming intermolecular hydrogen bonds with water molecules. Water is the bulk component (solvent), while sugar is the dissolved component (solute).",
-    cbseTip: "Even in concentrated syrups, water remains the solvent as long as it constitutes the continuous phase.",
+      "Water dissolves the sugar and is present in a larger amount. Therefore: Water is the solvent, and Sugar is the solute.",
+    cbseTip: "The physical state of the solvent determines whether the final solution is solid, liquid or gas.",
   },
   {
     id: 3,
     title: "3. Ethanol in Water",
-    context: "A lab solution containing 10 mL ethanol mixed thoroughly with 90 mL water.",
+    context: "A solution containing 10 mL ethanol mixed thoroughly with 90 mL water.",
     componentA: {
       name: "Ethanol (C₂H₅OH)",
-      description: "Liquid alcohol component present in lesser volume (10 mL)",
+      description: "Present in a smaller amount (10 mL).",
       role: "solute",
     },
     componentB: {
       name: "Water (H₂O)",
-      description: "Liquid aqueous component present in larger volume (90 mL)",
+      description: "Present in a larger amount (90 mL).",
       role: "solvent",
     },
     explanation:
-      "When both components are in the same physical state (liquid + liquid), the component in the larger proportion is the solvent. Here, 90 mL water > 10 mL ethanol.",
-    cbseTip: "When physical states are identical, relative quantity alone determines solute vs solvent.",
+      "When both components are in the same physical state (liquid + liquid), the component in the larger amount is the solvent. Here, 90 mL water > 10 mL ethanol.",
+    cbseTip: "Liquids that mix completely with each other are called miscible liquids.",
   },
   {
     id: 4,
     title: "4. Oxygen & Nitrogen in Clean Air",
-    context: "Atmospheric air consists primarily of ~78% Nitrogen (N₂) and ~21% Oxygen (O₂) by volume.",
+    context: "Atmospheric air consists of approximately 78% Nitrogen (N₂) and 21% Oxygen (O₂).",
     componentA: {
       name: "Oxygen (O₂)",
-      description: "Vital diatomic gas making up approx. 21% by volume",
+      description: "Present in a smaller amount (approx. 21%).",
       role: "solute",
     },
     componentB: {
       name: "Nitrogen (N₂)",
-      description: "Inert diatomic gas making up approx. 78% of atmosphere",
+      description: "Present in the largest amount (approx. 78%).",
       role: "solvent",
     },
     explanation:
-      "Air is a gaseous solution. Because Nitrogen makes up ~78% of the mixture, it is the solvent. Oxygen (~21%), along with argon and CO₂, are the solutes.",
-    cbseTip: "A frequent CBSE assertion-reason question: Air is a solution where Nitrogen acts as the gaseous solvent.",
+      "Air is a gaseous solution. Nitrogen is present in the largest amount (~78%), so it acts as the solvent. Oxygen (~21%) is the solute.",
+    cbseTip: "Air is a gaseous solution where Nitrogen acts as the gaseous solvent.",
   },
   {
     id: 5,
     title: "5. Copper in Gold (22-Carat Gold)",
-    context: "Jewelry-grade 22-carat gold consists of 22 parts gold alloyed with 2 parts copper for hardness.",
+    context: "22-carat gold consists of 22 parts gold alloyed with 2 parts copper for hardness.",
     componentA: {
       name: "Copper (Cu)",
-      description: "Transition metal alloyed in smaller proportion (2 parts out of 24)",
+      description: "Present in a smaller amount (2 parts out of 24).",
       role: "solute",
     },
     componentB: {
       name: "Gold (Au)",
-      description: "Precious metal making up the vast majority (22 parts out of 24)",
+      description: "Present in the largest amount (22 parts out of 24).",
       role: "solvent",
     },
     explanation:
-      "This is a solid-in-solid solution (substitutional alloy). Gold is present in the largest quantity (approx. 91.6% by weight) and acts as the solvent, while Copper acts as the solute.",
-    cbseTip: "Alloys are true solid solutions because atoms of solute occupy lattice positions uniformly throughout.",
+      "Gold is present in the largest amount (~91.6%), so it is the solvent. Copper is the solute. Together they form a uniform solid solution (alloy).",
+    cbseTip: "Alloys are solid solutions because the atoms are mixed uniformly.",
   },
 ];
 
@@ -209,10 +209,10 @@ export function SoluteSolventActivity() {
             </MetadataText>
           </div>
           <SubsectionTitle className="text-black">
-            Solute vs. Solvent Classification
+            4. Solute vs. Solvent Classification Activity
           </SubsectionTitle>
           <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-            Identify which component dissolves (solute) and which component is present in larger quantity (solvent).
+            Let us identify the solute and solvent in different mixtures. Remember: The solute is the substance that gets dissolved, and the solvent is usually present in the larger amount.
           </CaptionText>
         </div>
 

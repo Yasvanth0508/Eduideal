@@ -212,12 +212,12 @@ export function HenrysLawTableViewer() {
                   <td className="py-2.5 px-3 font-mono text-slate-700">
                     {row.temperatureK} K ({row.temperatureC}°C)
                   </td>
-                  <td className="py-2.5 px-3 font-mono font-bold text-slate-900">
+                  <td className="py-2.5 px-3 font-mono font-bold text-slate-900" suppressHydrationWarning>
                     {row.kH_kbar < 0.001
                       ? row.kH_kbar.toExponential(2)
                       : row.kH_kbar.toLocaleString()}
                   </td>
-                  <td className="py-2.5 px-3 font-mono text-slate-600">
+                  <td className="py-2.5 px-3 font-mono text-slate-600" suppressHydrationWarning>
                     {row.kH_bar.toLocaleString()} bar
                   </td>
                   <td className="py-2.5 px-4">

@@ -12,10 +12,12 @@ import {
 } from "@/lib/validation/content-schema";
 import { chemistryChapter01 } from "./class-12/chemistry/chapter-01/chapter";
 import { topic01Content } from "./class-12/chemistry/chapter-01/topics/topic-01";
+import { introductionToSolutionsContent } from "./class-12/chemistry/chapter-01/topics/introduction-to-solutions";
 import { typesOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/types-of-solutions";
 import { concentrationOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/concentration-of-solutions";
 import { solubilityContent } from "./class-12/chemistry/chapter-01/topics/solubility";
 import { henrysLawContent } from "./class-12/chemistry/chapter-01/topics/henrys-law";
+import { vapourPressureContent } from "./class-12/chemistry/chapter-01/topics/vapour-pressure-of-liquid-solutions";
 
 export type TopicLoader = () => Promise<TopicContent> | TopicContent;
 
@@ -299,21 +301,33 @@ contentRegistry.registerSubject({
 
 contentRegistry.registerChapter(chemistryChapter01);
 
-// Register Topic 1: Types of Solutions
+// Register Topic 1: Introduction to Solutions
+contentRegistry.registerTopic(
+  introductionToSolutionsContent.metadata,
+  () => introductionToSolutionsContent
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "introduction-to-solutions",
+  introductionToSolutionsContent.metadata.id
+);
+
+// Register Topic 2: Types of Solutions
 contentRegistry.registerTopic(
   typesOfSolutionsContent.metadata,
   () => typesOfSolutionsContent
 );
 
-// Register URL alias without creating a duplicate topic entry in the sidebar
 contentRegistry.registerTopicAlias(
   "chemistry",
   "solutions",
-  "introduction-to-solutions",
+  "types-of-solutions",
   typesOfSolutionsContent.metadata.id
 );
 
-// Register Topic 2: Expressing Concentration of Solutions
+// Register Topic 3: Expressing Concentration of Solutions
 contentRegistry.registerTopic(
   concentrationOfSolutionsContent.metadata,
   () => concentrationOfSolutionsContent
@@ -364,6 +378,33 @@ contentRegistry.registerTopicAlias(
   "solutions",
   "solubility-of-gases",
   henrysLawContent.metadata.id
+);
+
+// Register Topic 5: Vapour Pressure of Liquid Solutions
+contentRegistry.registerTopic(
+  vapourPressureContent.metadata,
+  () => vapourPressureContent
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "vapour-pressure-of-liquid-solutions",
+  vapourPressureContent.metadata.id
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "vapour-pressure",
+  vapourPressureContent.metadata.id
+);
+
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "solutions",
+  "raoults-law",
+  vapourPressureContent.metadata.id
 );
 
 // Register Demo Topic: Colligative Properties (Accessible by slug/test, not in primary chapter.topicIds)

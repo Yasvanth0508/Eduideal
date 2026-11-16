@@ -85,10 +85,10 @@ const COMBINATIONS: Record<string, CombinationDetail> = {
   },
   "Solid-Liquid": {
     example: "Glucose (C₆H₁₂O₆) dissolved in Water (H₂O)",
-    chemicalFormula: "C₆H₁₂O₆(aq)",
+    chemicalFormula: "C₆H₁₂O₆ in H₂O",
     explanation:
-      "Crystalline solid glucose dissolves as its polar hydroxyl (-OH) groups form extensive hydrogen bonds with surrounding water molecules.",
-    solventRole: "Water provides the continuous liquid medium and builds hydration shells around each glucose ring.",
+      "Glucose is a solid substance. When it is added to water: (1) Glucose particles separate from the solid crystal. (2) Water molecules surround the glucose molecules. (3) Hydrogen bonding helps glucose interact with water. (4) Glucose molecules spread throughout the water.",
+    solventRole: "Water acts as the solvent because it provides the liquid medium in which glucose dissolves. The final mixture is a homogeneous solution.",
     soluteColor: 0x10b981, // Emerald (Glucose)
     solventColor: 0x0284c7, // Deep Blue (Water)
     soluteLabel: "Glucose (Solid Solute)",
@@ -428,7 +428,7 @@ export function NineTypes3DExplorer() {
           Nine Types of Solutions (3D Model)
         </SubsectionTitle>
         <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-          Select any <strong>Solvent State</strong> and <strong>Solute State</strong> to watch the 3D atomic/molecular interaction adapt in real time to match NCERT Table 1.1.
+          Choose the physical state of the solvent and solute. Observe how their particles are arranged in the resulting solution.
         </CaptionText>
 
         {/* 2-Axis Selector Controls */}
@@ -437,7 +437,7 @@ export function NineTypes3DExplorer() {
           <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs">
             <label className="type-metadata font-bold text-sky-900 uppercase tracking-wider block mb-2 flex items-center gap-1.5 text-[11px]">
               <span className="w-2 h-2 rounded-full bg-sky-500" />
-              <span>1. Choose Solvent State (Determines Solution Phase)</span>
+              <span>Step 1: Choose Solvent State</span>
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(["Gas", "Liquid", "Solid"] as MatterState[]).map((state) => {
@@ -463,7 +463,7 @@ export function NineTypes3DExplorer() {
           <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
             <label className="type-metadata font-bold text-purple-900 uppercase tracking-wider block mb-2 flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-purple-500" />
-              <span>2. Choose Solute Physical State (Dissolved Species)</span>
+              <span>Step 2: Choose Solute State</span>
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(["Gas", "Liquid", "Solid"] as MatterState[]).map((state) => {

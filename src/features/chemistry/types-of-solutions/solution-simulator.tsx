@@ -36,7 +36,7 @@ const SOLUTES: Record<SoluteType, SoluteInfo> = {
     ionColorA: "#a855f7",
     ionNameB: "Cl⁻ (Chloride ion)",
     ionColorB: "#22c55e",
-    description: "Ionic crystal that dissociates into hydrated Na⁺ and Cl⁻ ions in water.",
+    description: "When dissolved in water, it separates into sodium ions (Na⁺) and chloride ions (Cl⁻).",
   },
   sugar: {
     id: "sugar",
@@ -45,7 +45,7 @@ const SOLUTES: Record<SoluteType, SoluteInfo> = {
     color: "#f59e0b",
     ionNameA: "Sucrose Molecule",
     ionColorA: "#fbbf24",
-    description: "Covalent molecular crystal held by hydrogen bonds with water molecules.",
+    description: "Sugar molecules spread throughout the water. Sugar does not break into ions when it dissolves.",
   },
   glucose: {
     id: "glucose",
@@ -54,7 +54,7 @@ const SOLUTES: Record<SoluteType, SoluteInfo> = {
     color: "#06b6d4",
     ionNameA: "Glucose Monomer",
     ionColorA: "#22d3ee",
-    description: "Polar monosaccharide that forms extensive H-bonds with aqueous solvent.",
+    description: "Glucose molecules spread throughout the water.",
   },
 };
 
@@ -402,10 +402,10 @@ export function SolutionSimulator() {
       <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <SubsectionTitle className="text-black">
-            Solution Formation Simulator
+            2. Solution Formation Simulator
           </SubsectionTitle>
           <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-            Observe how solute particles dissociate and disperse uniformly into the solvent to produce a true <strong>homogeneous binary solution</strong>.
+            Observe how a solute mixes with a solvent to form a solution. When we add a substance to a suitable solvent and stir it, its particles spread throughout the solvent to form an evenly distributed homogeneous solution.
           </CaptionText>
         </div>
 
@@ -607,14 +607,62 @@ export function SolutionSimulator() {
             </div>
 
             {dissolutionProgress === 100 && (
-              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-xs text-emerald-800">
+              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-xs text-emerald-800">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block font-bold">Homogeneous Solution Formed:</strong>
-                  The solute particles are uniformly dispersed at the molecular scale. Any sample taken from any part of the beaker possesses identical composition and physical properties!
+                <div className="space-y-1">
+                  <strong className="block font-bold">Final Observation:</strong>
+                  <p>
+                    The solute particles are evenly distributed throughout the solution.
+                  </p>
+                  <p>
+                    This means that a small sample taken from the top, middle or bottom of a properly mixed solution has approximately the same composition.
+                  </p>
+                  <p className="font-semibold text-emerald-950 pt-1 border-t border-emerald-200/60">
+                    Important Concept: A homogeneous solution has uniform composition throughout the mixture.
+                  </p>
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      </div>
+
+      {/* Explanatory Walkthrough Below Simulator */}
+      <div className="p-5 sm:p-6 border-t border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Explain the Two Views */}
+          <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
+            <h4 className="text-xs font-bold text-black uppercase tracking-wider">
+              Explain the Two Views
+            </h4>
+            <div className="space-y-2 text-xs sm:text-sm text-[#444444]">
+              <div>
+                <strong className="text-black">Macroscopic View:</strong>
+                <p className="text-[#555555] mt-0.5">
+                  This shows what we can see with our eyes, such as the beaker and the liquid.
+                </p>
+              </div>
+              <div className="pt-1.5 border-t border-slate-100">
+                <strong className="text-black">Molecular View:</strong>
+                <p className="text-[#555555] mt-0.5">
+                  This shows how tiny particles of the solute and solvent are arranged and mixed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* What Happens During Dissolution? */}
+          <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
+            <h4 className="text-xs font-bold text-black uppercase tracking-wider">
+              What Happens During Dissolution?
+            </h4>
+            <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-[#444444]">
+              <li>The solute is added to the solvent.</li>
+              <li>The solute particles separate from one another.</li>
+              <li>Solvent molecules surround the solute particles.</li>
+              <li>The solute particles spread throughout the solvent.</li>
+              <li>A homogeneous solution is formed.</li>
+            </ol>
           </div>
         </div>
       </div>

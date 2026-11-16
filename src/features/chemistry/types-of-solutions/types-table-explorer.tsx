@@ -39,7 +39,7 @@ const TABLE_DATA: Record<
   gaseous: {
     title: "Gaseous Solutions",
     description:
-      "The solvent is in the gaseous state. The resulting homogeneous solution always exists as a gas, regardless of the solute's initial physical state.",
+      "The solvent is a gas. Examples include: Gas in gas, Liquid in gas, and Solid in gas.",
     solventState: "Gas",
     icon: Wind,
     rows: [
@@ -47,13 +47,13 @@ const TABLE_DATA: Record<
         id: "g-g",
         solute: "Gas",
         solvent: "Gas",
-        example: "Mixture of oxygen (O₂) and nitrogen (N₂) gases",
+        example: "Mixture of oxygen (O₂) and nitrogen (N₂) gases (Air)",
         explanation:
-          "Both gases interdiffuse completely due to large intermolecular distances and high kinetic energies, forming an ideal homogeneous gaseous solution (clean atmospheric air).",
+          "Oxygen and nitrogen gases mix evenly to form clean atmospheric air.",
         molecularDetail:
-          "Molecules of O₂ and N₂ move randomly and freely in three dimensions with negligible intermolecular attractions at standard conditions.",
+          "Both gases mix freely in all directions because gas particles are far apart.",
         practicalApplication:
-          "Respiratory air, anesthesia gas mixtures (nitrous oxide + oxygen), and industrial inert gas shielding.",
+          "Atmospheric air that living organisms breathe.",
       },
       {
         id: "l-g",
@@ -61,11 +61,11 @@ const TABLE_DATA: Record<
         solvent: "Gas",
         example: "Chloroform (CHCl₃) mixed with nitrogen gas",
         explanation:
-          "Volatile chloroform liquid vaporizes into nitrogen gas. The chloroform molecules exist as dispersed vapor within the continuous gaseous nitrogen medium.",
+          "Volatile chloroform liquid evaporates into nitrogen gas.",
         molecularDetail:
-          "Evaporated liquid molecules are completely separated and enveloped by nitrogen molecules in the gas phase.",
+          "Evaporated chloroform molecules spread evenly throughout the nitrogen gas medium.",
         practicalApplication:
-          "Inhalation anesthetics vaporized in carrier gas stream, atmospheric humidity (water vapor in air).",
+          "Inhalation anesthetic vapors carried by nitrogen gas.",
       },
       {
         id: "s-g",
@@ -73,18 +73,18 @@ const TABLE_DATA: Record<
         solvent: "Gas",
         example: "Camphor in nitrogen gas",
         explanation:
-          "Camphor undergoes sublimation (direct solid-to-gas transition). Camphor molecules sublime into nitrogen gas to form a uniform vapor phase.",
+          "Solid camphor sublimes directly into vapor in nitrogen gas.",
         molecularDetail:
-          "Sublimated camphor molecules disperse individually into the gas phase without forming macroscopic aerosol droplets.",
+          "Camphor particles change directly from solid to vapor and mix with the gas.",
         practicalApplication:
-          "Sublimation purification techniques, aromatic vaporizers, and insect-repellent vapor dispersion.",
+          "Camphor vaporizers and fragrance dispersion.",
       },
     ],
   },
   liquid: {
     title: "Liquid Solutions",
     description:
-      "The solvent is in the liquid state. Liquid solutions are the most common in physical chemistry and form the focus of CBSE Class 12 (Raoult's Law & Colligative Properties).",
+      "The solvent is a liquid. Examples include: Gas in liquid, Liquid in liquid, and Solid in liquid. Liquid solutions are especially important in Class 12 Chemistry because topics such as Henry's Law, Raoult's Law and Colligative Properties deal with liquid solutions.",
     solventState: "Liquid",
     icon: Droplets,
     rows: [
@@ -94,11 +94,11 @@ const TABLE_DATA: Record<
         solvent: "Liquid",
         example: "Oxygen (O₂) dissolved in water",
         explanation:
-          "Gas molecules dissolve in liquid solvent. The dissolved oxygen maintains aquatic life. Governed quantitatively by Henry's Law (solubility proportional to partial pressure).",
+          "Oxygen gas dissolves in water. This dissolved oxygen is important for aquatic animals because they need oxygen to survive.",
         molecularDetail:
-          "Non-polar O₂ molecules are physically trapped between water molecules and stabilized by weak dipole-induced dipole forces.",
+          "Oxygen molecules fit between water molecules.",
         practicalApplication:
-          "Aquatic respiration, carbonated soda beverages (CO₂ in water), and oxygenation in fermentation bioreactors.",
+          "Important Point: The solubility of gases in liquids is explained using Henry's Law.",
       },
       {
         id: "l-l",
@@ -106,11 +106,11 @@ const TABLE_DATA: Record<
         solvent: "Liquid",
         example: "Ethanol (C₂H₅OH) dissolved in water",
         explanation:
-          "Two miscible liquids mix in all proportions to form a completely homogeneous single-phase liquid solution with hydrogen bonding.",
+          "Ethanol and water can mix completely. They form a uniform liquid solution. The attraction between ethanol and water molecules helps them mix.",
         molecularDetail:
-          "Ethanol forms strong intermolecular hydrogen bonds with water molecules, completely breaking its self-association to blend uniformly.",
+          "Ethanol and water molecules attract each other and blend evenly.",
         practicalApplication:
-          "Antiseptic sanitizers, pharmaceutical tinctures, antifreeze solutions (ethylene glycol in water).",
+          "Important Point: Liquids that mix completely with each other are called miscible liquids.",
       },
       {
         id: "s-l",
@@ -118,18 +118,18 @@ const TABLE_DATA: Record<
         solvent: "Liquid",
         example: "Glucose (C₆H₁₂O₆) dissolved in water",
         explanation:
-          "Solid solute dissolves in liquid solvent. The solid crystal lattice breaks down and solute molecules become solvated by solvent molecules.",
+          "Glucose is a solid substance. When added to water: Glucose particles separate from the solid, water molecules surround the glucose molecules, and glucose spreads throughout the water. A uniform solution is formed.",
         molecularDetail:
-          "Water dipoles surround each hydroxyl (-OH) group on the glucose molecule, forming a multi-layered hydration shell.",
+          "Water molecules surround each dissolved glucose molecule.",
         practicalApplication:
-          "Intravenous saline/dextrose drips, cellular cytoplasm, oral rehydration therapy (ORS).",
+          "Important Point: The dissolved glucose molecules are distributed throughout the water.",
       },
     ],
   },
   solid: {
     title: "Solid Solutions",
     description:
-      "The solvent is in the solid state. Solid solutions exhibit uniform composition and atomic/molecular dispersion throughout the solid crystal lattice.",
+      "The solvent is a solid. Examples include: Gas in solid, Liquid in solid, and Solid in solid.",
     solventState: "Solid",
     icon: Layers,
     rows: [
@@ -139,11 +139,11 @@ const TABLE_DATA: Record<
         solvent: "Solid",
         example: "Solution of hydrogen (H₂) in palladium (Pd)",
         explanation:
-          "Hydrogen gas molecules dissociate into atomic hydrogen and fit into the interstitial voids (empty spaces) of the palladium metal lattice (interstitial solid solution).",
+          "Hydrogen gas dissolves into solid palladium metal.",
         molecularDetail:
-          "Atomic hydrogen atoms occupy tetrahedral and octahedral interstices within the face-centered cubic (FCC) palladium crystal lattice.",
+          "Small hydrogen atoms fit into the empty spaces of the palladium solid lattice.",
         practicalApplication:
-          "Hydrogen storage for fuel cells, ultra-pure hydrogen membrane filtration, and catalytic hydrogenation in organic synthesis.",
+          "Hydrogen purification and clean energy storage.",
       },
       {
         id: "l-s",
@@ -151,23 +151,23 @@ const TABLE_DATA: Record<
         solvent: "Solid",
         example: "Amalgam of mercury (Hg) with sodium (Na)",
         explanation:
-          "Liquid mercury dissolves into solid sodium metal to form a homogeneous intermetallic solid amalgam.",
+          "Liquid mercury dissolves into solid sodium metal.",
         molecularDetail:
-          "Mercury atoms form metallic bonds with sodium atoms, creating an ordered solid matrix with reduced chemical reactivity.",
+          "Mercury atoms mix uniformly with sodium atoms to form a solid amalgam.",
         practicalApplication:
-          "Dental amalgams, sodium amalgam (Na-Hg) as a controlled reducing agent in organic laboratory syntheses.",
+          "Used in laboratory chemical reactions.",
       },
       {
         id: "s-s",
         solute: "Solid",
         solvent: "Solid",
-        example: "Copper (Cu) dissolved in gold (Au)",
+        example: "Copper (Cu) dissolved in gold (Au) — 22-Carat Gold",
         explanation:
-          "A substitutional solid solution (alloy). Copper atoms substitute for gold atoms in the face-centered cubic (FCC) crystal lattice without changing the crystal structure.",
+          "Copper metal mixes with gold metal to form a solid solution (alloy).",
         molecularDetail:
-          "Copper atoms (solute) replace gold atoms (solvent) at regular crystal lattice points because their atomic radii differ by less than 15% (Hume-Rothery rule).",
+          "Copper atoms take the place of some gold atoms in the solid structure.",
         practicalApplication:
-          "22-carat gold jewelry (hardened for durability), brass (copper + zinc), bronze (copper + tin), and surgical stainless steels.",
+          "Alloys such as 22-carat gold, brass (copper + zinc), and bronze (copper + tin).",
       },
     ],
   },
@@ -185,10 +185,10 @@ export function TypesTableExplorer() {
       {/* Header Banner */}
       <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA]">
         <SubsectionTitle className="text-black">
-          Table 1.1: Types of Solutions
+          Table 1.1: Nine Types of Solutions
         </SubsectionTitle>
         <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-          Explore the 9 distinct binary solution states classified by NCERT Table 1.1. The <strong>solvent state always determines the physical state</strong> of the final solution.
+          There are nine possible types of binary solutions (3 solute states × 3 solvent states = 9). <strong>Important Rule: The physical state of the solvent determines the physical state of the final solution.</strong>
         </CaptionText>
 
         {/* Category Tabs */}
@@ -306,7 +306,7 @@ export function TypesTableExplorer() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
                 <div className="font-semibold text-xs text-black">
-                  Microscopic Mechanism
+                  Particle Behavior
                 </div>
                 <p className="text-xs text-[#555555] leading-relaxed">
                   {selectedRow.molecularDetail}
@@ -315,7 +315,7 @@ export function TypesTableExplorer() {
 
               <div className="p-3.5 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
                 <div className="font-semibold text-xs text-black">
-                  Practical Application
+                  Important Points & Examples
                 </div>
                 <p className="text-xs text-[#555555] leading-relaxed">
                   {selectedRow.practicalApplication}

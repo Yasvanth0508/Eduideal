@@ -34,9 +34,9 @@ const MODES: Record<StateMode, ModeInfo> = {
     label: "Gas Phase",
     badge: "Gas Phase",
     badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
-    arrangement: "Particles are distributed far apart with large empty spaces.",
-    movement: "High translational kinetic energy; rapid, random 3D motion in straight paths until colliding.",
-    intermolecular: "Negligible attractive forces; particles overcome intermolecular bonds.",
+    arrangement: "Gas particles are very far apart. There is a lot of empty space between them.",
+    movement: "Gas particles move very quickly in random directions.",
+    intermolecular: "The attraction between gas particles is very weak compared with solids and liquids.",
     particleCount: 28,
   },
   liquid: {
@@ -44,9 +44,9 @@ const MODES: Record<StateMode, ModeInfo> = {
     label: "Liquid Phase",
     badge: "Liquid Phase",
     badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
-    arrangement: "Particles are relatively close together with short-range order.",
-    movement: "Moderate kinetic energy; particles slide, roll, and tumble over one another continuously.",
-    intermolecular: "Intermediate attractive forces; strong enough to maintain a fixed volume, but fluid.",
+    arrangement: "Liquid particles are closer together than gas particles, but they are not arranged in fixed positions.",
+    movement: "Particles can move around and slide past one another.",
+    intermolecular: "There are attractive forces between liquid particles, but they can still move freely.",
     particleCount: 64,
   },
   solid: {
@@ -54,9 +54,9 @@ const MODES: Record<StateMode, ModeInfo> = {
     label: "Solid Phase",
     badge: "Solid Phase",
     badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
-    arrangement: "Closely packed particles in a highly ordered 3D crystalline lattice.",
-    movement: "Low kinetic energy; particles only vibrate around their fixed lattice equilibrium positions.",
-    intermolecular: "Maximum attractive forces; holds particles in fixed positions with definite shape and volume.",
+    arrangement: "Solid particles are packed closely together.",
+    movement: "Particles cannot move freely from one place to another. They mainly vibrate around fixed positions.",
+    intermolecular: "The attractive forces between particles keep them closely packed.",
     particleCount: 64, // 4x4x4 lattice
   },
   solution: {
@@ -64,9 +64,9 @@ const MODES: Record<StateMode, ModeInfo> = {
     label: "Binary Solution",
     badge: "Binary Solution",
     badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
-    arrangement: "Two distinct particle species (Solvent = Cyan, Solute = Red) uniformly intermixed.",
-    movement: "Solute particles are solvated and dispersed evenly throughout the fluid solvent matrix.",
-    intermolecular: "Favorable solute-solvent intermolecular attractions overcome solute-solute lattice forces.",
+    arrangement: "Solute particles are distributed evenly throughout the solvent.",
+    movement: "Particles can move depending on the physical state of the solvent.",
+    intermolecular: "A true homogeneous solution has uniform composition throughout.",
     particleCount: 72,
   },
 };
@@ -428,7 +428,7 @@ export function Molecular3DExplorer() {
           Molecular Particle Explorer
         </SubsectionTitle>
         <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-          Observe how particle distance, arrangement, and mobility differ between pure gas, liquid, solid, and a uniform <strong>homogeneous solution</strong>.
+          Different physical states have different particle arrangements and movements. Observe how particles behave in gases, liquids, solids and solutions.
         </CaptionText>
 
         {/* State Mode Selectors */}
@@ -522,7 +522,7 @@ export function Molecular3DExplorer() {
 
           <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
             <div className="text-[11px] font-bold text-sky-700 uppercase tracking-wider">
-              Mobility & Kinetic Energy
+              Movement
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               {modeInfo.movement}
@@ -531,7 +531,7 @@ export function Molecular3DExplorer() {
 
           <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
             <div className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
-              Intermolecular Forces
+              Attractive Forces
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               {modeInfo.intermolecular}

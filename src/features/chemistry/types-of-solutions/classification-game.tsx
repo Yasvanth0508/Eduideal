@@ -41,12 +41,12 @@ const QUESTION_BANK: QuestionItem[] = [
   {
     id: 2,
     substance: "Clean Atmospheric Air",
-    context: "The everyday breathable mixture of 78% nitrogen, 21% oxygen, and trace gases.",
+    context: "Air contains approximately 78% Nitrogen, 21% Oxygen, and small amounts of other gases.",
     solutionType: "Gaseous Solution",
     soluteState: "Gas",
     solventState: "Gas",
     explanation:
-      "Air is a gaseous solution. Nitrogen (~78%) is the solvent gas, while oxygen, argon, and carbon dioxide are the gaseous solutes.",
+      "Nitrogen is present in the largest amount, so it acts as the solvent. Oxygen and the other gases are present in smaller amounts. Since the solvent is a gas, the final solution is also gaseous.",
   },
   {
     id: 3,
@@ -183,7 +183,7 @@ export function ClassificationGame() {
             Solution Classification Practice
           </SubsectionTitle>
           <CaptionText className="text-[#555555] mt-1 max-w-2xl">
-            Identify the macroscopic <strong>Solution Type</strong> along with the physical states of both <strong>Solute</strong> and <strong>Solvent</strong> for each real-world substance.
+            Identify the type of solution formed by different real-world mixtures. For each question, select: 1. The physical state of the final solution, 2. The physical state of the solute, 3. The physical state of the solvent.
           </CaptionText>
         </div>
 

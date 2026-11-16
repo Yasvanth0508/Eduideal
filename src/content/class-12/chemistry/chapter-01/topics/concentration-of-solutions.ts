@@ -2,12 +2,12 @@ import { TopicContent } from "@/types/content";
 
 export const concentrationOfSolutionsContent: TopicContent = {
   metadata: {
-    id: "chem-c01-t02",
+    id: "chem-c01-t03",
     chapterId: "chem-c01",
     subjectId: "chemistry",
     slug: "concentration-of-solutions",
     title: "Expressing Concentration of Solutions",
-    order: 2,
+    order: 3,
     description:
       "Explore qualitative vs quantitative concentration methods: mass %, volume %, mass by volume %, ppm, mole fraction, molarity, and molality.",
     estimatedMinutes: 20,
