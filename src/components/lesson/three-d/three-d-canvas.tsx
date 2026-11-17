@@ -167,7 +167,7 @@ export function ThreeDCanvas({
             <span>{badge}</span>
           </span>
           <SubsectionTitle className="tracking-tight">{title}</SubsectionTitle>
-          {subtitle && <CaptionText className="text-[#555555] mt-0.5">{subtitle}</CaptionText>}
+          {subtitle && <CaptionText className="text-black mt-0.5">{subtitle}</CaptionText>}
         </div>
 
         {/* Action Controls */}
@@ -177,7 +177,7 @@ export function ThreeDCanvas({
             className={`px-3 py-1.5 rounded-xl type-button transition-all flex items-center gap-1.5 cursor-pointer ${
               isAutoRotating
                 ? "bg-neutral-900 text-white"
-                : "bg-neutral-100 text-[#555555] hover:bg-neutral-200"
+                : "bg-neutral-100 text-black hover:bg-neutral-200"
             }`}
             title="Toggle Auto Rotation"
           >
@@ -186,7 +186,7 @@ export function ThreeDCanvas({
           </button>
           <button
             onClick={handleResetCamera}
-            className="p-2 rounded-xl border border-[#E5E5E5] hover:bg-neutral-50 text-[#555555] transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-[#E5E5E5] hover:bg-neutral-50 text-black transition-colors cursor-pointer"
             title="Reset Camera View"
           >
             <RotateCcw className="w-3.5 h-3.5" />

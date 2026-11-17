@@ -48,10 +48,10 @@ export function TemperatureSolubilityExplorer() {
               Thermodynamic Explorer
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Effect of Temperature: Le Chatelier's Principle
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Investigate how heat of solution (Δ_sol H) determines whether solubility increases or decreases with temperature.
           </p>
         </div>
@@ -62,8 +62,8 @@ export function TemperatureSolubilityExplorer() {
             onClick={() => setMode("endothermic")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               mode === "endothermic"
-                ? "bg-white text-slate-900 shadow-2xs font-bold"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-black shadow-2xs font-bold"
+                : "text-black hover:text-black"
             }`}
           >
             Endothermic (Δ_sol H &gt; 0)
@@ -72,8 +72,8 @@ export function TemperatureSolubilityExplorer() {
             onClick={() => setMode("exothermic")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               mode === "exothermic"
-                ? "bg-white text-slate-900 shadow-2xs font-bold"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-black shadow-2xs font-bold"
+                : "text-black hover:text-black"
             }`}
           >
             Exothermic (Δ_sol H &lt; 0)
@@ -87,10 +87,10 @@ export function TemperatureSolubilityExplorer() {
         <div className="bg-[#FAFAFA] border border-slate-200/90 rounded-xl p-3 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs px-2 mb-1">
             <div className="flex items-center gap-3">
-              <span className="font-semibold text-slate-800 text-[11px]">
+              <span className="font-semibold text-black text-[11px]">
                 {mode === "endothermic" ? "Endothermic Dissolution Curve" : "Exothermic Dissolution Curve"}
               </span>
-              <span className="text-[10px] font-mono text-slate-500">
+              <span className="text-[10px] font-mono text-black">
                 (T = {temperature}°C ⟶ S ≈ {currentSolubility} g/100g)
               </span>
             </div>
@@ -200,7 +200,7 @@ export function TemperatureSolubilityExplorer() {
             </svg>
           </div>
 
-          <span className="text-[10px] text-slate-400 font-mono px-2 pt-1 text-center block">
+          <span className="text-[10px] text-black font-mono px-2 pt-1 text-center block">
             * Conceptual Le Chatelier solubility trends. Actual curves vary by solute species.
           </span>
         </div>
@@ -211,7 +211,7 @@ export function TemperatureSolubilityExplorer() {
             {/* Slider Widget */}
             <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-800 flex items-center gap-1">
+                <span className="font-semibold text-black flex items-center gap-1">
                   <Thermometer className="w-3.5 h-3.5 text-[#C0222E]" />
                   <span>Adjust Temperature:</span>
                 </span>
@@ -228,7 +228,7 @@ export function TemperatureSolubilityExplorer() {
                 onChange={(e) => setTemperature(parseInt(e.target.value, 10))}
                 className="w-full accent-[#C0222E] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+              <div className="flex justify-between text-[10px] text-black font-mono">
                 <span>0°C (Ice)</span>
                 <span>50°C</span>
                 <span>100°C (Boiling)</span>
@@ -238,18 +238,18 @@ export function TemperatureSolubilityExplorer() {
             {/* Calculated Values Readout */}
             <div className="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between text-xs">
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase block">
+                <span className="text-[10px] font-bold text-black uppercase block">
                   Corresponding Solubility
                 </span>
-                <span className="font-mono text-base font-bold text-slate-900">
+                <span className="font-mono text-base font-bold text-black">
                   {currentSolubility} g
                 </span>
-                <span className="text-[10px] text-slate-500 font-mono">
+                <span className="text-[10px] text-black font-mono">
                   per 100 g solvent
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] font-bold text-slate-400 uppercase block">
+                <span className="text-[10px] font-bold text-black uppercase block">
                   Trend at {temperature}°C
                 </span>
                 <span
@@ -274,17 +274,17 @@ export function TemperatureSolubilityExplorer() {
 
             {/* Le Chatelier Directional Reaction Analysis */}
             <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1.5 text-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
                 Le Chatelier Equilibrium Logic:
               </span>
-              <div className="p-2 bg-slate-50 rounded font-mono text-[11px] text-slate-900 text-center">
+              <div className="p-2 bg-slate-50 rounded font-mono text-[11px] text-black text-center">
                 {mode === "endothermic" ? (
                   <MathFormula expression="\text{Solute} + \text{Solvent} + \text{Heat} \rightleftharpoons \text{Solution}" display={false} />
                 ) : (
                   <MathFormula expression="\text{Solute} + \text{Solvent} \rightleftharpoons \text{Solution} + \text{Heat}" display={false} />
                 )}
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+              <p className="text-[11px] text-black leading-relaxed">
                 {mode === "endothermic"
                   ? "Since dissolution is endothermic (Δ_sol H > 0), the system absorbs thermal energy. Supplying heat shifts the equilibrium forward to consume heat, dissolving more solid."
                   : "Since dissolution is exothermic (Δ_sol H < 0), heat is released as a product. Supplying heat shifts the equilibrium in reverse to consume heat, precipitating solute."}
@@ -292,7 +292,7 @@ export function TemperatureSolubilityExplorer() {
             </div>
           </div>
 
-          <div className="p-2 bg-slate-100 rounded-lg text-[10px] font-mono text-slate-600 text-center">
+          <div className="p-2 bg-slate-100 rounded-lg text-[10px] font-mono text-black text-center">
             Examples: Endothermic (KNO₃, NaCl) • Exothermic (Ce₂(SO₄)₃)
           </div>
         </div>

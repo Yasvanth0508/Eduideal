@@ -15,7 +15,7 @@ const DynamicGraphBlockRenderer = dynamic(
   () => import("./graph-block-renderer").then((m) => m.GraphBlockRenderer),
   {
     loading: () => (
-      <div className="w-full h-[360px] my-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-center type-caption text-[#555555] animate-pulse">
+      <div className="w-full h-[360px] my-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-center type-caption text-black animate-pulse">
         Loading scientific graph module...
       </div>
     ),
@@ -27,7 +27,7 @@ const DynamicThreeDBlockRenderer = dynamic(
   () => import("./three-d-block-renderer").then((m) => m.ThreeDBlockRenderer),
   {
     loading: () => (
-      <div className="w-full h-[360px] my-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-center type-caption text-[#555555] animate-pulse">
+      <div className="w-full h-[360px] my-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-center type-caption text-black animate-pulse">
         Loading 3D visualization engine...
       </div>
     ),

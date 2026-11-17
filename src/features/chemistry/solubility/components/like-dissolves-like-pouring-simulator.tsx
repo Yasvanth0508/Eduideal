@@ -354,7 +354,7 @@ export function LikeDissolvesLikePouringSimulator() {
   const rodTiltAngle = Math.sin(stirAngle) * 8;
 
   return (
-    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 space-y-6 shadow-xs max-w-5xl mx-auto w-full">
+    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 space-y-6 shadow-xs w-full">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E5E5E5]">
         <div>
@@ -364,10 +364,10 @@ export function LikeDissolvesLikePouringSimulator() {
               Interactive Laboratory Experiment
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Like Dissolves Like: Laboratory Pouring Simulation
           </h3>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Select a solute and solvent to observe realistic pouring, dynamic stirring, and molecular solubility behavior in the central beaker.
           </p>
         </div>
@@ -381,7 +381,7 @@ export function LikeDissolvesLikePouringSimulator() {
                   ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                   : "bg-amber-50 text-amber-800 border-amber-200"
                 : stage === "idle"
-                ? "bg-slate-50 text-slate-700 border-slate-200"
+                ? "bg-slate-50 text-black border-slate-200"
                 : "bg-red-50 text-[#C0222E] border-red-200 animate-pulse"
             }`}
           >
@@ -917,10 +917,10 @@ export function LikeDissolvesLikePouringSimulator() {
         {/* Left Column: Test Tube 1 (Solute Selection) */}
         <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
           <div className="flex items-center justify-between">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block">
+            <label className="text-[11px] font-bold uppercase tracking-wider text-black block">
               SELECT SOLUTE (TUBE 1)
             </label>
-            <span className="text-[10px] font-medium px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-600">
+            <span className="text-[10px] font-medium px-2 py-0.5 bg-white border border-slate-200 rounded text-black">
               {solute.type === "ionic"
                 ? "Ionic Solid"
                 : solute.type === "polar-covalent"
@@ -937,7 +937,7 @@ export function LikeDissolvesLikePouringSimulator() {
                 if (stage === "completed") handleReset();
               }}
               disabled={stage !== "idle" && stage !== "completed"}
-              className="w-full appearance-none bg-white border border-slate-300 rounded-lg py-2 pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs hover:border-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#C0222E]/20 focus:border-[#C0222E] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full appearance-none bg-white border border-slate-300 rounded-lg py-2 pl-3 pr-8 text-xs font-semibold text-black shadow-2xs hover:border-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#C0222E]/20 focus:border-[#C0222E] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {SOLUTE_OPTIONS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -945,12 +945,12 @@ export function LikeDissolvesLikePouringSimulator() {
                 </option>
               ))}
             </select>
-            <ChevronDown className="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-4 h-4 text-black absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-600 bg-white px-2.5 py-1.5 rounded border border-slate-200/80">
+          <div className="flex items-center justify-between text-[11px] text-black bg-white px-2.5 py-1.5 rounded border border-slate-200/80">
             <span>Formula:</span>
-            <span className="font-mono font-semibold text-slate-900">
+            <span className="font-mono font-semibold text-black">
               <MathFormula expression={solute.formulaLatex} display={false} />
             </span>
           </div>
@@ -970,14 +970,14 @@ export function LikeDissolvesLikePouringSimulator() {
             <div className="flex items-center gap-2 w-full justify-center">
               <button
                 onClick={handleReplay}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-700 rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-slate-50 border border-slate-300 text-xs font-semibold text-black rounded-lg transition-colors cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 REPLAY
               </button>
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-black rounded-lg transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 RESET
@@ -986,14 +986,14 @@ export function LikeDissolvesLikePouringSimulator() {
           ) : (
             <button
               disabled
-              className="w-full sm:w-auto min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-slate-200 text-slate-500 text-xs font-bold uppercase tracking-wider rounded-xl cursor-not-allowed"
+              className="w-full sm:w-auto min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-slate-200 text-black text-xs font-bold uppercase tracking-wider rounded-xl cursor-not-allowed"
             >
               <div className="w-3.5 h-3.5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" />
               RUNNING EXPERIMENT...
             </button>
           )}
 
-          <span className="text-[11px] text-slate-500 text-center block">
+          <span className="text-[11px] text-black text-center block">
             {stage === "idle" && "Press POUR to tilt vessels and initiate mixing."}
             {stage === "tilting" && "Tilting vessels towards mixing beaker..."}
             {stage === "pouring" && "Liquids flowing into central beaker..."}
@@ -1006,10 +1006,10 @@ export function LikeDissolvesLikePouringSimulator() {
         {/* Right Column: Test Tube 2 (Solvent Selection) */}
         <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
           <div className="flex items-center justify-between">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block">
+            <label className="text-[11px] font-bold uppercase tracking-wider text-black block">
               SELECT SOLVENT (TUBE 2)
             </label>
-            <span className="text-[10px] font-medium px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-600">
+            <span className="text-[10px] font-medium px-2 py-0.5 bg-white border border-slate-200 rounded text-black">
               {solvent.polarity === "polar"
                 ? "Polar Solvent"
                 : "Non-Polar Organic"}
@@ -1024,7 +1024,7 @@ export function LikeDissolvesLikePouringSimulator() {
                 if (stage === "completed") handleReset();
               }}
               disabled={stage !== "idle" && stage !== "completed"}
-              className="w-full appearance-none bg-white border border-slate-300 rounded-lg py-2 pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs hover:border-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#C0222E]/20 focus:border-[#C0222E] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full appearance-none bg-white border border-slate-300 rounded-lg py-2 pl-3 pr-8 text-xs font-semibold text-black shadow-2xs hover:border-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#C0222E]/20 focus:border-[#C0222E] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {SOLVENT_OPTIONS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -1032,12 +1032,12 @@ export function LikeDissolvesLikePouringSimulator() {
                 </option>
               ))}
             </select>
-            <ChevronDown className="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-4 h-4 text-black absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-600 bg-white px-2.5 py-1.5 rounded border border-slate-200/80">
+          <div className="flex items-center justify-between text-[11px] text-black bg-white px-2.5 py-1.5 rounded border border-slate-200/80">
             <span>Formula:</span>
-            <span className="font-mono font-semibold text-slate-900">
+            <span className="font-mono font-semibold text-black">
               <MathFormula expression={solvent.formulaLatex} display={false} />
             </span>
           </div>
@@ -1065,7 +1065,7 @@ export function LikeDissolvesLikePouringSimulator() {
                   <XCircle className="w-5 h-5 text-amber-700 shrink-0" />
                 )}
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
                     OBSERVATION & OUTCOME
                   </span>
                   <span
@@ -1080,11 +1080,11 @@ export function LikeDissolvesLikePouringSimulator() {
 
               {/* Solute & Solvent tags */}
               <div className="flex items-center gap-1.5 text-xs">
-                <span className="px-2.5 py-1 bg-white rounded-md border border-slate-200 font-medium text-slate-800">
+                <span className="px-2.5 py-1 bg-white rounded-md border border-slate-200 font-medium text-black">
                   Solute: <strong>{solute.name}</strong>
                 </span>
-                <span className="text-slate-400">+</span>
-                <span className="px-2.5 py-1 bg-white rounded-md border border-slate-200 font-medium text-slate-800">
+                <span className="text-black">+</span>
+                <span className="px-2.5 py-1 bg-white rounded-md border border-slate-200 font-medium text-black">
                   Solvent: <strong>{solvent.name}</strong>
                 </span>
               </div>
@@ -1093,19 +1093,19 @@ export function LikeDissolvesLikePouringSimulator() {
             {/* Scientific Explanation & Intermolecular Interactions */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
                   INTERMOLECULAR FORCES & MECHANISM:
                 </span>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-black leading-relaxed">
                   {interaction.scientificExplanation}
                 </p>
               </div>
 
               <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
                   THERMODYNAMIC RATIONALE:
                 </span>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-black leading-relaxed">
                   {interaction.molecularReason}
                 </p>
               </div>
@@ -1114,11 +1114,11 @@ export function LikeDissolvesLikePouringSimulator() {
             {/* Key Concept Box */}
             <div className="p-3 bg-white/90 border border-slate-200/80 rounded-lg flex items-start gap-2.5">
               <Info className="w-4 h-4 text-[#C0222E] shrink-0 mt-0.5" />
-              <div className="text-xs text-slate-800 space-y-0.5">
-                <span className="font-bold text-slate-900 block">
+              <div className="text-xs text-black space-y-0.5">
+                <span className="font-bold text-black block">
                   KEY CONCEPT: &quot;Like Dissolves Like&quot;
                 </span>
-                <p className="text-slate-600">
+                <p className="text-black">
                   Polar solutes dissolve in polar solvents (forming ion-dipole or hydrogen bonds), while non-polar solutes dissolve in non-polar solvents (via compatible London dispersion forces). Incompatible interactions prevent dissolution.
                 </p>
               </div>

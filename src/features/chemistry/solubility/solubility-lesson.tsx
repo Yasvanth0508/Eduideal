@@ -34,7 +34,7 @@ import {
 
 export function SolubilityLesson() {
   return (
-    <article className="space-y-8 sm:space-y-10 text-slate-800 leading-relaxed max-w-5xl mx-auto w-full">
+    <article className="space-y-8 sm:space-y-10 text-black leading-relaxed w-full">
       {/* ============================================================== */}
       {/* 1. LESSON HEADER & METADATA */}
       {/* ============================================================== */}
@@ -44,19 +44,19 @@ export function SolubilityLesson() {
             <span className="w-1.5 h-1.5 rounded-full bg-[#C0222E]" />
             NCERT Section 1.3
           </span>
-          <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+          <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-black border border-slate-200">
             CBSE Class 12 Chemistry
           </span>
-          <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+          <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-black border border-slate-200">
             Chapter 1: Solutions
           </span>
         </div>
 
-        <LessonTitle className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <LessonTitle className="text-2xl sm:text-3xl font-extrabold text-black tracking-tight">
           1.3 Solubility
         </LessonTitle>
 
-        <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
+        <p className="text-sm sm:text-base text-black max-w-3xl leading-relaxed">
           Master the foundational principles governing the dissolution of substances: explore why &apos;like dissolves like&apos; at the molecular scale, visualize dynamic equilibrium in 3D, compare saturated and unsaturated systems, and understand the thermodynamic effects of temperature and pressure.
         </p>
       </header>
@@ -68,7 +68,7 @@ export function SolubilityLesson() {
         <div className="grid grid-cols-1 md:grid-cols-[62fr_38fr] gap-6 items-center">
           {/* Definition Box */}
           <div className="space-y-3">
-            <SectionTitle className="text-xl sm:text-2xl font-bold text-slate-900">
+            <SectionTitle className="text-xl sm:text-2xl font-bold text-black">
               Definition of Solubility
             </SectionTitle>
 
@@ -76,12 +76,12 @@ export function SolubilityLesson() {
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#C0222E] block">
                 NCERT Core Definition
               </span>
-              <p className="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
+              <p className="text-sm sm:text-base font-semibold text-black leading-snug">
                 Solubility of a substance is its maximum amount that can be dissolved in a specified amount of solvent at a specified temperature.
               </p>
             </div>
 
-            <BodyParagraph className="text-slate-700 text-xs sm:text-sm">
+            <BodyParagraph className="text-black text-xs sm:text-sm">
               Solubility represents a quantitative limit under specified physical conditions. Every chemical system reaches a point where the solvent cannot hold additional dissolved solute, creating a dynamic state between dissolved and undissolved phases.
             </BodyParagraph>
           </div>
@@ -116,10 +116,10 @@ export function SolubilityLesson() {
                 <ellipse cx="80" cy="160" rx="35" ry="4" fill="#6366f1" />
               </svg>
             </div>
-            <span className="text-[11px] font-semibold text-slate-800 block">
+            <span className="text-[11px] font-semibold text-black block">
               Reference: Saturated Solution with Undissolved Crystals
             </span>
-            <CaptionText className="text-[10px] text-slate-500">
+            <CaptionText className="text-[10px] text-black">
               Clear solution in dynamic equilibrium with excess solid at the bottom.
             </CaptionText>
           </div>
@@ -127,7 +127,7 @@ export function SolubilityLesson() {
 
         {/* Small Concept Card: What Determines Solubility? (4 compact blocks) */}
         <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-700 block">
+          <span className="text-xs font-bold uppercase tracking-wider text-black block">
             What Determines Solubility? Four Key Parameters:
           </span>
 
@@ -137,9 +137,9 @@ export function SolubilityLesson() {
                 <span className="w-6 h-6 rounded-lg bg-red-50 text-[#C0222E] flex items-center justify-center font-bold text-xs border border-red-100">
                   1
                 </span>
-                <span className="text-xs font-bold text-slate-900">Nature of Solute</span>
+                <span className="text-xs font-bold text-black">Nature of Solute</span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-snug">
+              <p className="text-[11px] text-black leading-snug">
                 Ionic, polar covalent, or non-polar molecular structure dictates lattice enthalpy and bond characteristics.
               </p>
             </div>
@@ -149,9 +149,9 @@ export function SolubilityLesson() {
                 <span className="w-6 h-6 rounded-lg bg-red-50 text-[#C0222E] flex items-center justify-center font-bold text-xs border border-red-100">
                   2
                 </span>
-                <span className="text-xs font-bold text-slate-900">Nature of Solvent</span>
+                <span className="text-xs font-bold text-black">Nature of Solvent</span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-snug">
+              <p className="text-[11px] text-black leading-snug">
                 Dielectric constant, dipole moment, and ability to form hydrogen bonds determine solvation enthalpy.
               </p>
             </div>
@@ -161,9 +161,9 @@ export function SolubilityLesson() {
                 <span className="w-6 h-6 rounded-lg bg-red-50 text-[#C0222E] flex items-center justify-center font-bold text-xs border border-red-100">
                   3
                 </span>
-                <span className="text-xs font-bold text-slate-900">Temperature</span>
+                <span className="text-xs font-bold text-black">Temperature</span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-snug">
+              <p className="text-[11px] text-black leading-snug">
                 Governed by Le Chatelier&apos;s principle: increases solubility for endothermic systems, decreases for exothermic.
               </p>
             </div>
@@ -173,9 +173,9 @@ export function SolubilityLesson() {
                 <span className="w-6 h-6 rounded-lg bg-red-50 text-[#C0222E] flex items-center justify-center font-bold text-xs border border-red-100">
                   4
                 </span>
-                <span className="text-xs font-bold text-slate-900">Pressure</span>
+                <span className="text-xs font-bold text-black">Pressure</span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-snug">
+              <p className="text-[11px] text-black leading-snug">
                 Virtually zero effect on solids in liquids due to incompressibility, but critical for gases in liquids.
               </p>
             </div>
@@ -188,10 +188,10 @@ export function SolubilityLesson() {
       {/* ============================================================== */}
       <section className="space-y-5">
         <div className="space-y-2">
-          <SectionTitle className="text-xl sm:text-2xl font-bold text-slate-900">
+          <SectionTitle className="text-xl sm:text-2xl font-bold text-black">
             1.3.1 Solubility of a Solid in a Liquid
           </SectionTitle>
-          <BodyParagraph className="text-slate-700 text-xs sm:text-sm">
+          <BodyParagraph className="text-black text-xs sm:text-sm">
             Every solid does not dissolve in a given liquid. While sodium chloride and sugar dissolve readily in water, naphthalene and anthracene do not. Conversely, naphthalene and anthracene dissolve readily in benzene, whereas sodium chloride and sugar do not.
           </BodyParagraph>
         </div>
@@ -202,10 +202,10 @@ export function SolubilityLesson() {
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#C0222E] block">
               Fundamental Rule of Solubility
             </span>
-            <span className="text-sm sm:text-base font-extrabold text-slate-900">
+            <span className="text-sm sm:text-base font-extrabold text-black">
               &quot;Like Dissolves Like&quot;
             </span>
-            <p className="text-xs text-slate-700">
+            <p className="text-xs text-black">
               Polar solutes dissolve in polar solvents, and non-polar solutes dissolve in non-polar solvents. A solute dissolves if intermolecular interactions are similar in both components.
             </p>
           </div>
@@ -225,10 +225,10 @@ export function SolubilityLesson() {
                 Water Layer
               </div>
             </div>
-            <span className="text-xs font-bold text-slate-800 block">
+            <span className="text-xs font-bold text-black block">
               Polar vs Non-Polar Immiscibility
             </span>
-            <CaptionText className="text-[10px] text-slate-500">
+            <CaptionText className="text-[10px] text-black">
               Water and oil form two distinct phases due to hydrogen bond exclusion.
             </CaptionText>
           </div>
@@ -237,13 +237,13 @@ export function SolubilityLesson() {
             <div className="h-28 bg-white border border-slate-200 rounded-lg flex items-center justify-center p-2">
               <div className="w-20 h-20 rounded-full bg-indigo-50 border-2 border-dashed border-indigo-300 flex flex-col items-center justify-center">
                 <span className="text-xs font-bold text-indigo-700">NaCl</span>
-                <span className="text-[9px] text-slate-500">⟶ Na⁺ + Cl⁻</span>
+                <span className="text-[9px] text-black">⟶ Na⁺ + Cl⁻</span>
               </div>
             </div>
-            <span className="text-xs font-bold text-slate-800 block">
+            <span className="text-xs font-bold text-black block">
               NaCl Dissolution in Water
             </span>
-            <CaptionText className="text-[10px] text-slate-500">
+            <CaptionText className="text-[10px] text-black">
               Ion-dipole hydration forces overcome ionic lattice energy.
             </CaptionText>
           </div>
@@ -254,16 +254,16 @@ export function SolubilityLesson() {
                 <div className="w-9 h-9 rounded-full border-2 border-slate-700 flex items-center justify-center text-[9px] font-mono font-bold">
                   C₁₀H₈
                 </div>
-                <span className="text-xs font-bold text-slate-400">+</span>
+                <span className="text-xs font-bold text-black">+</span>
                 <div className="w-9 h-9 rounded-full border-2 border-stone-600 flex items-center justify-center text-[9px] font-mono font-bold">
                   C₆H₆
                 </div>
               </div>
             </div>
-            <span className="text-xs font-bold text-slate-800 block">
+            <span className="text-xs font-bold text-black block">
               Naphthalene in Benzene
             </span>
-            <CaptionText className="text-[10px] text-slate-500">
+            <CaptionText className="text-[10px] text-black">
               Non-polar aromatic dispersion interactions drive rapid dissolution.
             </CaptionText>
           </div>
@@ -275,23 +275,23 @@ export function SolubilityLesson() {
       {/* ============================================================== */}
       <section className="space-y-5">
         <div className="space-y-2">
-          <SectionTitle className="text-xl sm:text-2xl font-bold text-slate-900">
+          <SectionTitle className="text-xl sm:text-2xl font-bold text-black">
             Dissolution & Crystallisation
           </SectionTitle>
-          <BodyParagraph className="text-slate-700 text-xs sm:text-sm">
+          <BodyParagraph className="text-black text-xs sm:text-sm">
             When a solid solute is added to a solvent, solute particles enter solution and its concentration increases — a process called <strong>dissolution</strong>. Simultaneously, dissolved solute particles collide with undissolved solid solute particles and separate out of solution — a process called <strong>crystallisation</strong>.
           </BodyParagraph>
         </div>
 
         {/* Dynamic Equilibrium Chemical Equation Display */}
         <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-center space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
             NCERT Equation 1.10 – Dynamic Equilibrium
           </span>
           <div className="py-1">
             <MathFormula expression="\text{Solute} + \text{Solvent} \rightleftharpoons \text{Solution}" display={true} />
           </div>
-          <span className="text-[11px] text-slate-500 font-sans block">
+          <span className="text-[11px] text-black font-sans block">
             At dynamic equilibrium, Rate of Dissolution = Rate of Crystallisation
           </span>
         </div>
@@ -305,10 +305,10 @@ export function SolubilityLesson() {
       {/* ============================================================== */}
       <section className="space-y-5">
         <div className="space-y-2">
-          <SectionTitle className="text-xl sm:text-2xl font-bold text-slate-900">
+          <SectionTitle className="text-xl sm:text-2xl font-bold text-black">
             Dynamic Equilibrium: A Continuous Two-Way Process
           </SectionTitle>
-          <BodyParagraph className="text-slate-700 text-xs sm:text-sm">
+          <BodyParagraph className="text-black text-xs sm:text-sm">
             Dynamic equilibrium does not mean that dissolution and crystallisation have stopped. Both forward and reverse processes continue at exactly equal rates: the number of solute particles going into solution per second equals the number of particles separating out per second.
           </BodyParagraph>
         </div>
@@ -322,10 +322,10 @@ export function SolubilityLesson() {
       {/* ============================================================== */}
       <section className="space-y-5">
         <div className="space-y-2">
-          <SectionTitle className="text-xl sm:text-2xl font-bold text-slate-900">
+          <SectionTitle className="text-xl sm:text-2xl font-bold text-black">
             Saturated & Unsaturated Solutions
           </SectionTitle>
-          <BodyParagraph className="text-slate-700 text-xs sm:text-sm">
+          <BodyParagraph className="text-black text-xs sm:text-sm">
             A solution in which no more solute can be dissolved at the same temperature and pressure is called a <strong>saturated solution</strong>. An <strong>unsaturated solution</strong> is one in which more solute can be dissolved at the same temperature.
           </BodyParagraph>
         </div>
@@ -339,10 +339,10 @@ export function SolubilityLesson() {
       {/* ============================================================== */}
       <section className="space-y-5">
         <div className="space-y-2">
-          <SectionTitle className="text-xl sm:text-2xl font-bold text-slate-900">
+          <SectionTitle className="text-xl sm:text-2xl font-bold text-black">
             Effect of Temperature: Le Chatelier&apos;s Principle
           </SectionTitle>
-          <BodyParagraph className="text-slate-700 text-xs sm:text-sm">
+          <BodyParagraph className="text-black text-xs sm:text-sm">
             The solubility of a solid in a liquid is significantly affected by temperature changes. Because the solution is in dynamic equilibrium, it must strictly follow <strong>Le Chatelier&apos;s Principle</strong>:
           </BodyParagraph>
         </div>
@@ -387,10 +387,10 @@ export function SolubilityLesson() {
       {/* ============================================================== */}
       <section className="space-y-5">
         <div className="space-y-2">
-          <SectionTitle className="text-xl sm:text-2xl font-bold text-slate-900">
+          <SectionTitle className="text-xl sm:text-2xl font-bold text-black">
             Effect of Pressure on Solid Solubility
           </SectionTitle>
-          <BodyParagraph className="text-slate-700 text-xs sm:text-sm">
+          <BodyParagraph className="text-black text-xs sm:text-sm">
             Pressure does not have any significant effect on the solubility of solids in liquids. It is so because <strong>solids and liquids are highly incompressible</strong> and practically remain unaffected by changes in pressure.
           </BodyParagraph>
         </div>
@@ -405,12 +405,12 @@ export function SolubilityLesson() {
       <section className="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3.5">
         <div className="flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-[#C0222E]" />
-          <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900">
+          <h4 className="text-sm font-bold uppercase tracking-wider text-black">
             Important Points to Remember (NCERT Section 1.3 Review)
           </h4>
         </div>
 
-        <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+        <ul className="space-y-2 text-xs sm:text-sm text-black">
           <li className="flex items-start gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C0222E] mt-2 shrink-0" />
             <span>
@@ -464,9 +464,9 @@ export function SolubilityLesson() {
       {/* ============================================================== */}
       {/* 11. LESSON SUMMARY FOOTER */}
       {/* ============================================================== */}
-      <footer className="p-4 bg-slate-100 rounded-xl border border-slate-200 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <footer className="p-4 bg-slate-100 rounded-xl border border-slate-200 text-xs text-black flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <span>NCERT Class 12 Chemistry • Unit 1: Solutions • Section 1.3 Solubility</span>
-        <span className="font-mono text-[11px] text-slate-500">Learnova Digital STEM Curriculum</span>
+        <span className="font-mono text-[11px] text-black">Learnova Digital STEM Curriculum</span>
       </footer>
     </article>
   );

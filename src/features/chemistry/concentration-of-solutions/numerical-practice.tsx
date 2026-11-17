@@ -71,7 +71,7 @@ export function NumericalPractice() {
     <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xs">
       {/* Filters & Navigation Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
-        <div className="text-xs font-semibold text-slate-700">
+        <div className="text-xs font-semibold text-black">
           Showing Question {currentIdx + 1} of {filtered.length}
         </div>
 
@@ -84,7 +84,7 @@ export function NumericalPractice() {
               setCurrentIdx(0);
               setIsSubmitted(false);
             }}
-            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium focus:outline-none"
+            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-black font-medium focus:outline-none"
           >
             <option value="all">All Concentration Units</option>
             <option value="mass-percent">Mass % (w/w)</option>
@@ -103,7 +103,7 @@ export function NumericalPractice() {
               setCurrentIdx(0);
               setIsSubmitted(false);
             }}
-            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium focus:outline-none"
+            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-black font-medium focus:outline-none"
           >
             <option value="all">All Difficulties</option>
             <option value="easy">Easy</option>
@@ -132,24 +132,24 @@ export function NumericalPractice() {
               {question.difficulty}
             </span>
           </div>
-          <span className="text-xs font-mono text-slate-500">
+          <span className="text-xs font-mono text-black">
             Question {currentIdx + 1} of {filtered.length}
           </span>
         </div>
 
-        <p className="text-sm font-semibold text-slate-900 leading-relaxed">
+        <p className="text-sm font-semibold text-black leading-relaxed">
           {question.question}
         </p>
 
-        <div className="bg-white p-3 rounded-lg border border-slate-200 text-xs text-slate-600 font-mono">
-          <span className="font-bold text-slate-800">Given: </span>
+        <div className="bg-white p-3 rounded-lg border border-slate-200 text-xs text-black font-mono">
+          <span className="font-bold text-black">Given: </span>
           {question.given}
         </div>
 
         {/* Input & Check */}
         <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-700">Your Answer:</span>
+            <span className="text-xs font-semibold text-black">Your Answer:</span>
             <div className="relative">
               <input
                 type="number"
@@ -162,7 +162,7 @@ export function NumericalPractice() {
                 placeholder="Enter value"
                 className="w-32 px-3 py-1.5 bg-white border border-[#E5E5E5] rounded-lg text-sm font-mono focus:outline-none focus:ring-1 focus:ring-black text-right"
               />
-              <span className="ml-2 text-xs font-mono font-bold text-slate-500">
+              <span className="ml-2 text-xs font-mono font-bold text-black">
                 {question.unit}
               </span>
             </div>
@@ -241,7 +241,7 @@ export function NumericalPractice() {
         {/* Step-by-Step Worked Solution */}
         {showSolution && (
           <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2 text-xs font-mono animate-in fade-in duration-200">
-            <span className="font-bold text-slate-800 uppercase tracking-wider text-[11px] block">
+            <span className="font-bold text-black uppercase tracking-wider text-[11px] block">
               Step-by-Step Worked Solution:
             </span>
             <div className="space-y-1.5 pt-1">
@@ -260,7 +260,7 @@ export function NumericalPractice() {
         <button
           onClick={handlePrev}
           disabled={currentIdx === 0}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-slate-700 transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-black transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Previous Question</span>

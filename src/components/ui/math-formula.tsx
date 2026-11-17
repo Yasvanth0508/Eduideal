@@ -67,7 +67,7 @@ export function MathFormula({
   if (display) {
     return (
       <div
-        className={`w-full overflow-x-auto py-2 text-center text-neutral-900 select-all my-3 ${className}`}
+        className={`w-full overflow-x-auto py-2 text-center text-black select-all my-3 ${className}`}
         aria-label={ariaLabel || expression}
       >
         <div

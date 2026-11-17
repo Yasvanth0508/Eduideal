@@ -49,17 +49,17 @@ export function TemperatureGasSolubilitySimulation() {
               Section 1.3.2 • Thermodynamic Principle
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Effect of Temperature on Gas Solubility: Exothermic Dissolution
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Gas dissolution behaves like condensation, evolving heat (<MathFormula expression="\Delta_{\text{sol}} H < 0" display={false} />). By Le Chatelier&apos;s principle, warming the water expels dissolved gas.
           </p>
         </div>
 
         <button
           onClick={handleReset}
-          className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg transition-colors cursor-pointer self-start sm:self-auto"
+          className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg transition-colors cursor-pointer self-start sm:self-auto"
           title="Reset Temperature"
         >
           <RotateCcw className="w-4 h-4" />
@@ -72,10 +72,10 @@ export function TemperatureGasSolubilitySimulation() {
           {/* Tank Visualizer */}
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200 text-xs">
-              <span className="font-bold text-slate-800">
+              <span className="font-bold text-black">
                 Aqueous Dissolution Tank (1 L Water)
               </span>
-              <span className="font-mono font-bold text-slate-700">
+              <span className="font-mono font-bold text-black">
                 T = {tempC}°C ({tempK} K)
               </span>
             </div>
@@ -91,7 +91,7 @@ export function TemperatureGasSolubilitySimulation() {
                       className="w-2.5 h-2.5 rounded-full bg-sky-300 border border-sky-400 opacity-70"
                     />
                   ))}
-                  <span className="text-[10px] text-slate-500 font-semibold">
+                  <span className="text-[10px] text-black font-semibold">
                     Escaping gas
                   </span>
                 </div>
@@ -107,7 +107,7 @@ export function TemperatureGasSolubilitySimulation() {
                     : "bg-amber-100/60 h-32"
                 }`}
               >
-                <div className="absolute top-1 left-2 text-[10px] font-bold text-slate-700">
+                <div className="absolute top-1 left-2 text-[10px] font-bold text-black">
                   Dissolved Oxygen ({dissolvedO2_mgL} mg/L)
                 </div>
 
@@ -132,7 +132,7 @@ export function TemperatureGasSolubilitySimulation() {
 
             {/* Aquatic Life Metric */}
             <div className="p-2.5 bg-white rounded-lg border border-slate-200 flex items-center justify-between text-xs">
-              <span className="text-slate-600 flex items-center gap-1.5">
+              <span className="text-black flex items-center gap-1.5">
                 <Fish className="w-4 h-4 text-sky-600" />
                 Aquatic Habitability Index:
               </span>
@@ -157,7 +157,7 @@ export function TemperatureGasSolubilitySimulation() {
           {/* Interactive Temperature vs Solubility Graph */}
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200 text-xs">
-              <span className="font-bold text-slate-800">
+              <span className="font-bold text-black">
                 Solubility vs Temperature Isotherm
               </span>
               <span className="text-[11px] text-red-600 font-bold flex items-center gap-1">
@@ -221,7 +221,7 @@ export function TemperatureGasSolubilitySimulation() {
               </svg>
             </div>
 
-            <p className="text-[11px] text-slate-600 leading-relaxed">
+            <p className="text-[11px] text-black leading-relaxed">
               Unlike most solid solutes whose solubility rises with temperature, gas solubility strictly decreases with heat.
             </p>
           </div>
@@ -231,7 +231,7 @@ export function TemperatureGasSolubilitySimulation() {
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-4">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-slate-800 flex items-center gap-1.5">
+              <span className="font-bold text-black flex items-center gap-1.5">
                 <Thermometer className="w-4 h-4 text-[#C0222E]" />
                 Adjust Water Temperature:
               </span>
@@ -248,7 +248,7 @@ export function TemperatureGasSolubilitySimulation() {
               onChange={(e) => setTempC(Number(e.target.value))}
               className="w-full accent-[#C0222E] cursor-pointer h-2 bg-slate-200 rounded-lg"
             />
-            <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+            <div className="flex justify-between text-[10px] text-black font-mono">
               <span>0°C (Ice Cold • 14.6 mg/L)</span>
               <span>20°C (NCERT Reference • 9.1 mg/L)</span>
               <span>50°C (Warm)</span>
@@ -258,13 +258,13 @@ export function TemperatureGasSolubilitySimulation() {
 
           {/* Quick Presets */}
           <div className="flex items-center gap-2 flex-wrap pt-1 border-t border-slate-200">
-            <span className="text-[11px] font-semibold text-slate-500 mr-1">Scenarios:</span>
+            <span className="text-[11px] font-semibold text-black mr-1">Scenarios:</span>
             <button
               onClick={() => setTempC(4)}
               className={`px-3 py-1.5 text-xs rounded-lg border transition-all cursor-pointer ${
                 tempC === 4
                   ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                  : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                  : "bg-white border-slate-200 text-black hover:bg-slate-100"
               }`}
             >
               Cold Freshwater Stream (4°C)
@@ -274,7 +274,7 @@ export function TemperatureGasSolubilitySimulation() {
               className={`px-3 py-1.5 text-xs rounded-lg border transition-all cursor-pointer ${
                 tempC === 20
                   ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                  : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                  : "bg-white border-slate-200 text-black hover:bg-slate-100"
               }`}
             >
               Room Temperature (20°C / 293 K)
@@ -284,7 +284,7 @@ export function TemperatureGasSolubilitySimulation() {
               className={`px-3 py-1.5 text-xs rounded-lg border transition-all cursor-pointer ${
                 tempC === 35
                   ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                  : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                  : "bg-white border-slate-200 text-black hover:bg-slate-100"
               }`}
             >
               Thermal Industrial Discharge (35°C)
@@ -294,7 +294,7 @@ export function TemperatureGasSolubilitySimulation() {
               className={`px-3 py-1.5 text-xs rounded-lg border transition-all cursor-pointer ${
                 tempC === 80
                   ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                  : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                  : "bg-white border-slate-200 text-black hover:bg-slate-100"
               }`}
             >
               Hot Water Degassing (80°C)
@@ -303,7 +303,7 @@ export function TemperatureGasSolubilitySimulation() {
         </div>
 
         {/* NCERT Le Chatelier Principle Explanation */}
-        <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2 text-xs text-slate-700 leading-relaxed mb-6">
+        <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2 text-xs text-black leading-relaxed mb-6">
           <span className="font-bold uppercase tracking-wider text-[11px] text-[#C0222E] block">
             NCERT Thermodynamic Explanation &amp; Aquatic Ecology:
           </span>

@@ -59,11 +59,11 @@ export function DualLayerConcept({
       {/* Optional Concept Header Banner */}
       {title && (
         <div className="px-5 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 className="font-bold text-sm sm:text-base text-slate-900 tracking-tight">
+          <h3 className="font-bold text-sm sm:text-base text-black tracking-tight">
             {title}
           </h3>
           {ncertReference && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-200/80 text-slate-700">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-200/80 text-black">
               <BookOpen className="w-3 h-3 text-[#C0222E]" />
               {ncertReference}
             </span>
@@ -80,13 +80,13 @@ export function DualLayerConcept({
             <span className="text-base leading-none">📖</span>
             Original NCERT Content
           </span>
-          <span className="text-[11px] text-slate-400 font-medium">
+          <span className="text-[11px] text-black font-medium">
             (Exact verbatim textbook wording &amp; laws)
           </span>
         </div>
 
         {/* NCERT Content Body */}
-        <div className="text-slate-900 text-sm sm:text-[15px] leading-relaxed font-serif pl-3 sm:pl-4 border-l-3 border-amber-500/80 italic space-y-2.5">
+        <div className="text-black text-sm sm:text-[15px] leading-relaxed pl-3 sm:pl-4 border-l-3 border-amber-500/80 space-y-2.5 font-normal">
           {originalContent}
         </div>
       </div>
@@ -100,20 +100,20 @@ export function DualLayerConcept({
             <span className="text-base leading-none">💡</span>
             Understand It Simply
           </span>
-          <span className="text-[11px] text-slate-500 font-medium">
+          <span className="text-[11px] text-black font-medium">
             (Beginner-friendly breakdown, analogies &amp; intuition)
           </span>
         </div>
 
         {/* Simple Explanation Body */}
-        <div className="text-slate-700 text-sm leading-relaxed space-y-3 font-sans">
+        <div className="text-black text-sm leading-relaxed space-y-3 font-sans">
           {simpleExplanation}
         </div>
 
         {/* Difficult Terminology Glossary */}
         {terminology && terminology.length > 0 && (
           <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-800">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black">
               <HelpCircle className="w-3.5 h-3.5 text-teal-600" />
               <span>Scientific Vocabulary for Beginners</span>
             </div>
@@ -121,7 +121,7 @@ export function DualLayerConcept({
               {terminology.map((t, i) => (
                 <div key={i} className="p-2.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
                   <span className="font-bold text-teal-800 block mb-0.5">{t.term}</span>
-                  <span className="text-slate-600 text-[11px] leading-normal">{t.meaning}</span>
+                  <span className="text-black text-[11px] leading-normal">{t.meaning}</span>
                 </div>
               ))}
             </div>
@@ -132,12 +132,12 @@ export function DualLayerConcept({
         {formulaBreakdown && (
           <div className="mt-4 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-900">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black">
                 <Calculator className="w-4 h-4 text-[#C0222E]" />
                 <span>Formula Breakdown &amp; Physical Meaning</span>
               </div>
               {formulaBreakdown.equationNumber && (
-                <span className="text-[11px] font-mono font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
+                <span className="text-[11px] font-mono font-semibold text-black bg-white px-2 py-0.5 rounded border border-slate-200">
                   {formulaBreakdown.equationNumber}
                 </span>
               )}
@@ -150,26 +150,26 @@ export function DualLayerConcept({
 
             {/* Step 2: Individual Variable Breakdown */}
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
                 Individual Variable Breakdown:
               </span>
               <div className="overflow-x-auto border border-slate-200 rounded-lg">
                 <table className="w-full text-left text-xs bg-white">
-                  <thead className="bg-slate-100 text-slate-700 font-bold uppercase text-[10px] tracking-wider border-b border-slate-200">
+                  <thead className="bg-slate-100 text-black font-bold uppercase text-[10px] tracking-wider border-b border-slate-200">
                     <tr>
                       <th className="p-2 w-20">Symbol</th>
                       <th className="p-2 w-44">Name</th>
                       <th className="p-2">Physical Description</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tbody className="divide-y divide-slate-100 text-black">
                     {formulaBreakdown.variables.map((v, idx) => (
                       <tr key={idx}>
                         <td className="p-2 font-mono font-bold text-teal-700">
                           <MathFormula expression={v.symbol} display={false} />
                         </td>
-                        <td className="p-2 font-semibold text-slate-900">{v.name}</td>
-                        <td className="p-2 text-slate-600 text-[11px]">{v.description}</td>
+                        <td className="p-2 font-semibold text-black">{v.name}</td>
+                        <td className="p-2 text-black text-[11px]">{v.description}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -188,10 +188,10 @@ export function DualLayerConcept({
             {/* Step 4-6: Numerical Calculation Example */}
             {formulaBreakdown.numericalExample && (
               <div className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-2.5 shadow-2xs">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800 block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
                   Numerical Step-by-Step Demonstration: {formulaBreakdown.numericalExample.title}
                 </span>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-black">
                   <strong>Given values:</strong> {formulaBreakdown.numericalExample.givens}
                 </p>
 
@@ -201,8 +201,8 @@ export function DualLayerConcept({
                       key={stepIdx}
                       className="p-2 bg-slate-50 rounded-lg border border-slate-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1"
                     >
-                      <span className="font-semibold text-slate-700">{s.label}:</span>
-                      <span className="font-mono text-slate-900">
+                      <span className="font-semibold text-black">{s.label}:</span>
+                      <span className="font-mono text-black">
                         {s.formula} = <strong className="text-teal-700">{s.result}</strong>
                       </span>
                     </div>

@@ -52,14 +52,14 @@ export function FormulaSelectionChallenge() {
       {/* Top Controls Bar */}
       <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5]">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-slate-700">
+          <span className="text-xs font-semibold text-black">
             Problem {currentIdx + 1} of {SELECTION_CHALLENGES.length}
           </span>
         </div>
 
         <button
           onClick={handleReset}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-slate-50 text-[#333333] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-slate-50 text-black transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Reset</span>
@@ -69,21 +69,21 @@ export function FormulaSelectionChallenge() {
       {/* Problem Scenario */}
       <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-5 space-y-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-black block mb-1">
             Problem Scenario:
           </span>
-          <p className="text-sm text-slate-800 leading-relaxed font-medium">
+          <p className="text-sm text-black leading-relaxed font-medium">
             {problem.scenario}
           </p>
         </div>
 
         {/* Given Data Chips */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs font-bold text-slate-500">Given Data:</span>
+          <span className="text-xs font-bold text-black">Given Data:</span>
           {problem.givenData.map((d, i) => (
             <span
               key={i}
-              className="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-mono text-slate-700 shadow-2xs"
+              className="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-mono text-black shadow-2xs"
             >
               <strong>{d.label}:</strong> {d.value}
             </span>
@@ -93,7 +93,7 @@ export function FormulaSelectionChallenge() {
 
       {/* Target Question */}
       <div>
-        <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-3">
+        <label className="text-xs font-bold uppercase tracking-wider text-black block mb-3">
           {problem.targetPrompt}
         </label>
 
@@ -126,9 +126,9 @@ export function FormulaSelectionChallenge() {
                     >
                       {isSelected ? "•" : ""}
                     </span>
-                    <span className="font-bold text-slate-900 text-sm">{opt.unitName}</span>
+                    <span className="font-bold text-black text-sm">{opt.unitName}</span>
                   </div>
-                  <div className="font-mono text-slate-600 pl-6">
+                  <div className="font-mono text-black pl-6">
                     <MathFormula expression={opt.formulaLatex} display={false} />
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export function FormulaSelectionChallenge() {
             )}
           </div>
 
-          <p className="text-xs text-slate-700">{selectedOption?.explanation}</p>
+          <p className="text-xs text-black">{selectedOption?.explanation}</p>
 
           <div className="bg-white p-3 rounded-lg border border-slate-200 space-y-1.5 font-mono text-xs">
             {problem.solutionSteps.map((st, i) => (

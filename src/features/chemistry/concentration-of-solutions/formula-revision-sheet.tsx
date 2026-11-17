@@ -27,21 +27,21 @@ export function FormulaRevisionSheet() {
     <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xs print:border-none print:shadow-none">
       {/* Action Bar */}
       <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5] print:hidden">
-        <span className="text-xs font-semibold text-slate-700">
+        <span className="text-xs font-semibold text-black">
           7 Core Concentration Formulas
         </span>
 
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={handleCopyAll}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white hover:bg-slate-50 text-black transition-colors"
           >
             {copiedAll ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedAll ? "Copied All!" : "Copy Formula Sheet"}</span>
           </button>
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-slate-50 text-slate-700 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E5E5] bg-white hover:bg-slate-50 text-black transition-colors"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Sheet</span>
@@ -58,7 +58,7 @@ export function FormulaRevisionSheet() {
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                <span className="text-xs font-bold text-black flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-red-100 text-[#C0222E] flex items-center justify-center text-[10px] font-mono">
                     {idx + 1}
                   </span>
@@ -79,10 +79,10 @@ export function FormulaRevisionSheet() {
                 <MathFormula expression={f.formulaLatex} display={true} className="text-xs" />
               </div>
 
-              <p className="text-[11px] text-slate-600 leading-relaxed">{f.definition}</p>
+              <p className="text-[11px] text-black leading-relaxed">{f.definition}</p>
             </div>
 
-            <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-mono text-slate-500">
+            <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-mono text-black">
               <span>Standard Unit: <strong>{f.unit}</strong></span>
               <span className="text-[#C0222E] font-semibold">{f.symbol}</span>
             </div>

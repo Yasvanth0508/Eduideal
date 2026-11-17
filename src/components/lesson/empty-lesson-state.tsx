@@ -76,7 +76,7 @@ export function EmptyLessonState({
 
             {/* Context breadcrumb chip if names exist */}
             {(subjectName || chapterName || topicName) && (
-              <div className="flex flex-wrap items-center justify-center gap-1.5 type-metadata text-[#555555] font-medium">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 type-metadata text-black font-medium">
                 {subjectName && <span className="capitalize">{subjectName}</span>}
                 {chapterName && (
                   <>
@@ -93,7 +93,7 @@ export function EmptyLessonState({
               </div>
             )}
 
-            <p className="type-caption text-[#555555] leading-relaxed max-w-lg mx-auto">
+            <p className="type-caption text-black leading-relaxed max-w-lg mx-auto">
               {description || defaultDescription}
             </p>
           </div>

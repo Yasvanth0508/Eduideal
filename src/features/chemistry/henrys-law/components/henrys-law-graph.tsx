@@ -61,10 +61,10 @@ export function HenrysLawGraph() {
               NCERT Figure 1.2 • Interactive Isotherm
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Solubility of HCl Gas in Cyclohexane at 293 K
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             A plot of partial pressure (p) versus mole fraction (x) produces a linear slope representing Henry&apos;s constant (KH).
           </p>
         </div>
@@ -74,7 +74,7 @@ export function HenrysLawGraph() {
             setKhTorr(41000);
             setActiveMoleFraction(0.015);
           }}
-          className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg transition-colors cursor-pointer self-start sm:self-auto"
+          className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg transition-colors cursor-pointer self-start sm:self-auto"
           title="Reset Graph"
         >
           <RotateCcw className="w-4 h-4" />
@@ -269,7 +269,7 @@ export function HenrysLawGraph() {
         {/* Mole Fraction Slider */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-800">
+            <span className="font-bold text-black">
               Drag Point on Line (Mole Fraction x):
             </span>
             <span className="font-mono font-bold text-[#C0222E]">
@@ -285,7 +285,7 @@ export function HenrysLawGraph() {
             onChange={(e) => setActiveMoleFraction(parseFloat(e.target.value))}
             className="w-full accent-[#C0222E] cursor-pointer h-2 bg-slate-200 rounded-lg"
           />
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+          <div className="flex justify-between text-[10px] text-black font-mono">
             <span>x = 0.001</span>
             <span>x = 0.010</span>
             <span>x = 0.022</span>
@@ -295,7 +295,7 @@ export function HenrysLawGraph() {
         {/* Slope (KH) Adjuster */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-800">
+            <span className="font-bold text-black">
               Adjust Slope (Henry&apos;s Constant KH):
             </span>
             <span className="font-mono font-bold text-emerald-700">
@@ -311,7 +311,7 @@ export function HenrysLawGraph() {
             onChange={(e) => setKhTorr(parseInt(e.target.value, 10))}
             className="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-200 rounded-lg"
           />
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+          <div className="flex justify-between text-[10px] text-black font-mono">
             <span>Low Slope (High Solubility)</span>
             <span>Steep Slope (Low Solubility)</span>
           </div>
@@ -323,7 +323,7 @@ export function HenrysLawGraph() {
         <span className="font-bold uppercase tracking-wider text-[11px] text-[#C0222E] block">
           NCERT Scientific Takeaway:
         </span>
-        <p className="text-slate-700 leading-relaxed">
+        <p className="text-black leading-relaxed">
           The linear graph passing through the origin demonstrates that partial pressure of gas is strictly proportional to its mole fraction in solution at constant temperature (293 K).
           The slope of the line equals the Henry&apos;s law constant:
         </p>

@@ -120,20 +120,20 @@ export function RaoultsLawGraph({
               Interactive Graph • NCERT Figure 1.3
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Variation of Vapour Pressure with Mole Fraction
           </h3>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Real-time mathematical plotting of Line I (<MathFormula expression="p_1" display={false} />), Line II (<MathFormula expression="p_2" display={false} />), and Line III (<MathFormula expression="p_{\text{total}}" display={false} />) for an ideal binary solution.
           </p>
         </div>
 
         <button
           onClick={handleReset}
-          className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
+          className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
           title="Reset to default values (100 kPa & 150 kPa)"
         >
-          <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+          <RotateCcw className="w-3.5 h-3.5 text-black" />
           <span>Reset to Default Values</span>
         </button>
       </div>
@@ -141,7 +141,7 @@ export function RaoultsLawGraph({
       <div className="px-5 sm:px-6 space-y-4">
         {/* Graph Legend & Line Visibility Toggles */}
         <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-slate-200 text-xs">
-          <span className="font-bold text-slate-700 text-[11px] uppercase tracking-wider">
+          <span className="font-bold text-black text-[11px] uppercase tracking-wider">
             Toggle Graph Lines:
           </span>
           <div className="flex items-center gap-2 flex-wrap">
@@ -151,7 +151,7 @@ export function RaoultsLawGraph({
               className={`px-2.5 py-1 rounded-md border text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 showLine1
                   ? "bg-teal-50 border-teal-500 text-teal-800"
-                  : "bg-white border-slate-200 text-slate-400 opacity-60"
+                  : "bg-white border-slate-200 text-black opacity-60"
               }`}
             >
               <span className="w-3 h-0.5 bg-teal-600 border-dashed" />
@@ -165,7 +165,7 @@ export function RaoultsLawGraph({
               className={`px-2.5 py-1 rounded-md border text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 showLine2
                   ? "bg-indigo-50 border-indigo-500 text-indigo-800"
-                  : "bg-white border-slate-200 text-slate-400 opacity-60"
+                  : "bg-white border-slate-200 text-black opacity-60"
               }`}
             >
               <span className="w-3 h-0.5 bg-indigo-600 border-dashed" />
@@ -179,7 +179,7 @@ export function RaoultsLawGraph({
               className={`px-2.5 py-1 rounded-md border text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 showLineTotal
                   ? "bg-emerald-50 border-emerald-600 text-emerald-800"
-                  : "bg-white border-slate-200 text-slate-400 opacity-60"
+                  : "bg-white border-slate-200 text-black opacity-60"
               }`}
             >
               <span className="w-3.5 h-1 bg-emerald-600 rounded" />
@@ -450,7 +450,7 @@ export function RaoultsLawGraph({
           <div className="lg:col-span-4 space-y-3.5 flex flex-col justify-between">
             {/* Live Information Box / Tooltip Panel */}
             <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block border-b border-slate-200 pb-1.5 flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-black block border-b border-slate-200 pb-1.5 flex items-center justify-between">
                 <span>Current State Tooltip:</span>
                 <span className="font-mono text-[#C0222E]">x2 = {x2.toFixed(3)}</span>
               </span>
@@ -458,12 +458,12 @@ export function RaoultsLawGraph({
               {/* Total Vapour Pressure Highlight */}
               <div className="p-3 bg-white rounded-xl border border-emerald-300 shadow-xs">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-800">Total Vapour Pressure p(total):</span>
+                  <span className="font-bold text-black">Total Vapour Pressure p(total):</span>
                   <span className="font-mono text-base font-extrabold text-emerald-700">
                     {pTotal} {unit}
                   </span>
                 </div>
-                <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                <div className="text-[10px] text-black font-mono mt-0.5">
                   p(total) = p1 + p2 = {p1} + {p2} = {pTotal} {unit}
                 </div>
               </div>
@@ -477,7 +477,7 @@ export function RaoultsLawGraph({
                   <span className="font-mono text-sm font-bold text-teal-700 block mt-0.5">
                     {p1} {unit}
                   </span>
-                  <span className="text-[10px] text-slate-500 block font-mono">
+                  <span className="text-[10px] text-black block font-mono">
                     x1 = {x1.toFixed(3)}
                   </span>
                 </div>
@@ -489,7 +489,7 @@ export function RaoultsLawGraph({
                   <span className="font-mono text-sm font-bold text-indigo-700 block mt-0.5">
                     {p2} {unit}
                   </span>
-                  <span className="text-[10px] text-slate-500 block font-mono">
+                  <span className="text-[10px] text-black block font-mono">
                     x2 = {x2.toFixed(3)}
                   </span>
                 </div>
@@ -498,7 +498,7 @@ export function RaoultsLawGraph({
 
             {/* Interactive Graph Controls */}
             <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 text-xs">
-              <span className="font-bold text-[11px] uppercase tracking-wider text-slate-700 block border-b border-slate-200 pb-1 flex items-center gap-1.5">
+              <span className="font-bold text-[11px] uppercase tracking-wider text-black block border-b border-slate-200 pb-1 flex items-center gap-1.5">
                 <Sliders className="w-3.5 h-3.5 text-[#C0222E]" />
                 <span>Interactive Controls:</span>
               </span>
@@ -506,7 +506,7 @@ export function RaoultsLawGraph({
               {/* Mole Fraction Slider (x2) */}
               <div className="space-y-1">
                 <div className="flex justify-between items-center">
-                  <label htmlFor="graphX2Slider" className="font-bold text-slate-800">
+                  <label htmlFor="graphX2Slider" className="font-bold text-black">
                     Mole Fraction x2 (Component 2):
                   </label>
                   <span className="font-mono font-bold text-[#C0222E]">{x2.toFixed(3)}</span>
@@ -525,7 +525,7 @@ export function RaoultsLawGraph({
                   }}
                   className="w-full accent-[#C0222E] cursor-pointer h-2 bg-slate-200 rounded-lg"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+                <div className="flex justify-between text-[10px] text-black font-mono">
                   <span>Pure 1 (x2=0)</span>
                   <span>Equimolar (0.5)</span>
                   <span>Pure 2 (x2=1)</span>
@@ -598,14 +598,14 @@ export function RaoultsLawGraph({
         </div>
 
         {/* Graph Explanations Below the Graph */}
-        <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs text-slate-700">
+        <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs text-black">
           <div className="flex items-center gap-2">
             <Info className="w-4 h-4 text-[#C0222E] shrink-0" />
-            <span className="font-bold text-[11px] uppercase tracking-wider text-slate-900">
+            <span className="font-bold text-[11px] uppercase tracking-wider text-black">
               Key Graph Observations (NCERT Figure 1.3):
             </span>
           </div>
-          <ol className="list-decimal pl-5 space-y-1 text-slate-700">
+          <ol className="list-decimal pl-5 space-y-1 text-black">
             <li>
               <strong>Component 1 partial pressure (<MathFormula expression="p_1" display={false} />)</strong> decreases as its mole fraction decreases from <MathFormula expression="x_1 = 1" display={false} /> to <MathFormula expression="x_1 = 0" display={false} /> (Line I).
             </li>

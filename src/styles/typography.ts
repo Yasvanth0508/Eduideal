@@ -23,7 +23,9 @@ export const typographyTokens = {
   // Font Families
   fonts: {
     ui: 'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    code: 'var(--font-jetbrains-mono), monospace',
+    heading: 'var(--font-outfit), "Outfit", "Gilroy", var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    display: 'var(--font-outfit), "Outfit", "Gilroy", var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    code: 'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     math: '"KaTeX_Main", "KaTeX_Math", "Times New Roman", serif',
   },
 
@@ -33,6 +35,8 @@ export const typographyTokens = {
     medium: 500,
     semibold: 600,
     bold: 700,
+    extrabold: 800,
+    black: 900,
   },
 
   // Type Scale (Desktop & Mobile with rem + px)
@@ -140,6 +144,8 @@ export function getTypographyCssVariables(): Record<string, string> {
 
   return {
     "--font-ui": fonts.ui,
+    "--font-heading": fonts.heading,
+    "--font-display": fonts.display,
     "--font-code": fonts.code,
     "--font-math": fonts.math,
 

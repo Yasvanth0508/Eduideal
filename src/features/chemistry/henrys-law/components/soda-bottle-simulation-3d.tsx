@@ -707,10 +707,10 @@ export function SodaBottleSimulation3D() {
               Industrial Manufacturing Simulation • Henry&apos;s Law
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Automated Pressurized CO2 Bottling Production Line
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Bottles continuously enter an airtight chamber where overhead compressors inject high-pressure CO2, dissolving gas directly into solution.
           </p>
         </div>
@@ -719,14 +719,14 @@ export function SodaBottleSimulation3D() {
         <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+            className="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-black transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5 text-amber-600" /> : <Play className="w-3.5 h-3.5 text-emerald-600" />}
             <span>{isPlaying ? "Pause Line" : "Resume Line"}</span>
           </button>
           <button
             onClick={handleReset}
-            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg transition-colors cursor-pointer"
             title="Reset Production Line"
           >
             <RotateCcw className="w-4 h-4" />
@@ -743,7 +743,7 @@ export function SodaBottleSimulation3D() {
           <div className="absolute top-3 left-3 flex flex-col gap-2 pointer-events-none">
             {/* Machine Phase Badge */}
             <div className="bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700 text-xs shadow-md">
-              <span className="text-slate-400 font-sans block text-[9px] font-bold uppercase tracking-wider">
+              <span className="text-black font-sans block text-[9px] font-bold uppercase tracking-wider">
                 Active Chamber State
               </span>
               <span className="text-white font-mono font-bold text-xs flex items-center gap-1.5 mt-0.5">
@@ -754,7 +754,7 @@ export function SodaBottleSimulation3D() {
 
             {/* Gauge Reading */}
             <div className="bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700 text-xs shadow-md">
-              <span className="text-slate-400 font-sans block text-[9px] font-bold uppercase tracking-wider">
+              <span className="text-black font-sans block text-[9px] font-bold uppercase tracking-wider">
                 Headspace Pressure (p)
               </span>
               <div className="flex items-baseline gap-1 mt-0.5">
@@ -762,7 +762,7 @@ export function SodaBottleSimulation3D() {
                   {currentHeadspaceP.toFixed(1)}
                 </span>
                 <span className="text-slate-300 font-mono text-xs">atm</span>
-                <span className="text-slate-500 font-mono text-[10px] ml-1">
+                <span className="text-black font-mono text-[10px] ml-1">
                   ({Math.round(currentHeadspaceP * 1.013)} bar)
                 </span>
               </div>
@@ -770,7 +770,7 @@ export function SodaBottleSimulation3D() {
 
             {/* Dissolved Mole Fraction */}
             <div className="bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700 text-xs shadow-md">
-              <span className="text-slate-400 font-sans block text-[9px] font-bold uppercase tracking-wider">
+              <span className="text-black font-sans block text-[9px] font-bold uppercase tracking-wider">
                 Dissolved CO2 (x)
               </span>
               <div className="text-emerald-400 font-mono font-bold text-xs mt-0.5">
@@ -781,7 +781,7 @@ export function SodaBottleSimulation3D() {
 
           {/* Upper Right Production Counter */}
           <div className="absolute top-3 right-3 bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700 text-xs shadow-md pointer-events-none text-right">
-            <span className="text-slate-400 font-sans block text-[9px] font-bold uppercase tracking-wider">
+            <span className="text-black font-sans block text-[9px] font-bold uppercase tracking-wider">
               Bottles Carbonated
             </span>
             <span className="text-white font-mono font-bold text-sm">
@@ -790,7 +790,7 @@ export function SodaBottleSimulation3D() {
           </div>
 
           {/* Bottom Right Controls Help */}
-          <div className="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded text-[10px] text-slate-400 border border-slate-700 pointer-events-none">
+          <div className="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded text-[10px] text-black border border-slate-700 pointer-events-none">
             Drag to Rotate Camera • Scroll to Zoom
           </div>
         </div>
@@ -799,7 +799,7 @@ export function SodaBottleSimulation3D() {
         <div className="p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-4">
           {/* Mode Selector Tabs (Modes A, B, C) */}
           <div className="space-y-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
               Industrial Experiment Modes:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -817,12 +817,12 @@ export function SodaBottleSimulation3D() {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#C0222E]">
                     Mode A
                   </span>
-                  <span className="text-[11px] font-mono text-slate-500">1.8 atm</span>
+                  <span className="text-[11px] font-mono text-black">1.8 atm</span>
                 </div>
-                <span className="text-xs font-bold text-slate-900 block mt-0.5">
+                <span className="text-xs font-bold text-black block mt-0.5">
                   Low Pressure Injection
                 </span>
-                <span className="text-[11px] text-slate-600 block leading-tight mt-0.5">
+                <span className="text-[11px] text-black block leading-tight mt-0.5">
                   Fewer CO2 particles dissolve; comparatively light carbonation.
                 </span>
               </button>
@@ -841,12 +841,12 @@ export function SodaBottleSimulation3D() {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#C0222E]">
                     Mode B (Standard)
                   </span>
-                  <span className="text-[11px] font-mono text-slate-500">4.5 atm</span>
+                  <span className="text-[11px] font-mono text-black">4.5 atm</span>
                 </div>
-                <span className="text-xs font-bold text-slate-900 block mt-0.5">
+                <span className="text-xs font-bold text-black block mt-0.5">
                   High Pressure Packaging
                 </span>
-                <span className="text-[11px] text-slate-600 block leading-tight mt-0.5">
+                <span className="text-[11px] text-black block leading-tight mt-0.5">
                   High CO2 partial pressure forces high mole fraction into solution.
                 </span>
               </button>
@@ -865,12 +865,12 @@ export function SodaBottleSimulation3D() {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
                     Mode C
                   </span>
-                  <span className="text-[11px] font-mono text-slate-500">1.0 atm</span>
+                  <span className="text-[11px] font-mono text-black">1.0 atm</span>
                 </div>
-                <span className="text-xs font-bold text-slate-900 block mt-0.5">
+                <span className="text-xs font-bold text-black block mt-0.5">
                   Pressure Release (Effervescence)
                 </span>
-                <span className="text-[11px] text-slate-600 block leading-tight mt-0.5">
+                <span className="text-[11px] text-black block leading-tight mt-0.5">
                   Simulates opening cap: sudden pressure drop triggers vigorous fizzing!
                 </span>
               </button>
@@ -880,7 +880,7 @@ export function SodaBottleSimulation3D() {
           {/* Stepper Slider for Exact Pressure */}
           <div className="space-y-2 pt-2 border-t border-slate-200">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-slate-800 flex items-center gap-1.5">
+              <span className="font-bold text-black flex items-center gap-1.5">
                 <Gauge className="w-4 h-4 text-[#C0222E]" />
                 Compressor Delivery Pressure (p):
               </span>
@@ -902,7 +902,7 @@ export function SodaBottleSimulation3D() {
               className="w-full accent-[#C0222E] cursor-pointer h-2 bg-slate-200 rounded-lg"
             />
 
-            <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+            <div className="flex justify-between text-[10px] text-black font-mono">
               <span>1.0 atm (Atmospheric)</span>
               <span>3.0 atm (Medium)</span>
               <span>4.5 atm (NCERT Commercial Standard)</span>
@@ -914,7 +914,7 @@ export function SodaBottleSimulation3D() {
         {/* Real-Time Henry's Law Mathematical Card */}
         <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold uppercase tracking-wider text-black">
               Henry&apos;s Law Quantitative Balance
             </span>
             <span className="text-[10px] bg-red-50 text-[#C0222E] font-bold px-2 py-0.5 rounded border border-red-200 font-mono">
@@ -924,23 +924,23 @@ export function SodaBottleSimulation3D() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="text-[10px] font-bold uppercase text-slate-500 block">
+              <span className="text-[10px] font-bold uppercase text-black block">
                 Applied Partial Pressure
               </span>
-              <span className="font-mono text-base font-bold text-slate-900 block mt-0.5">
+              <span className="font-mono text-base font-bold text-black block mt-0.5">
                 p = {currentHeadspaceP.toFixed(1)} atm
               </span>
-              <span className="text-[10px] text-slate-500">Compressor injection state</span>
+              <span className="text-[10px] text-black">Compressor injection state</span>
             </div>
 
             <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="text-[10px] font-bold uppercase text-slate-500 block">
+              <span className="text-[10px] font-bold uppercase text-black block">
                 Henry&apos;s Constant (CO2, 298 K)
               </span>
-              <span className="font-mono text-base font-bold text-slate-900 block mt-0.5">
+              <span className="font-mono text-base font-bold text-black block mt-0.5">
                 KH = 1.67 kbar
               </span>
-              <span className="text-[10px] text-slate-500">1,648 atm in water</span>
+              <span className="text-[10px] text-black">1,648 atm in water</span>
             </div>
 
             <div className="p-2.5 bg-sky-50 rounded-lg border border-sky-200">
@@ -960,10 +960,10 @@ export function SodaBottleSimulation3D() {
           <span className="font-bold uppercase tracking-wider text-[11px] text-[#C0222E] block">
             Application of Henry&apos;s Law – Carbonated Drinks
           </span>
-          <p className="text-slate-800 font-semibold text-sm">
+          <p className="text-black font-semibold text-sm">
             To increase the solubility of <MathFormula expression="\text{CO}_2" display={false} /> in soft drinks and soda water, the bottle is sealed under high pressure.
           </p>
-          <p className="text-slate-700">
+          <p className="text-black">
             At higher <MathFormula expression="\text{CO}_2" display={false} /> partial pressure, more <MathFormula expression="\text{CO}_2" display={false} /> dissolves in the liquid in accordance with Henry&apos;s law (<MathFormula expression="p = K_{\text{H}} \cdot x" display={false} />).
             When the bottle is opened, pressure decreases abruptly to atmospheric pressure (<MathFormula expression="1.0\text{ atm}" display={false} />) and dissolved <MathFormula expression="\text{CO}_2" display={false} /> escapes as rising effervescent bubbles.
           </p>

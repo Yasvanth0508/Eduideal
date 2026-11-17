@@ -35,16 +35,16 @@ export function ConcentrationMeter({
     <div className="flex flex-col items-center select-none w-full max-w-[120px] py-1">
       {/* Title */}
       <div className="text-center mb-1.5">
-        <span className="text-xs font-bold text-slate-900 block leading-tight">
+        <span className="text-xs font-bold text-black block leading-tight">
           Concentration
         </span>
-        <span className="text-[10px] font-medium text-slate-500 font-sans block truncate max-w-[105px]">
+        <span className="text-[10px] font-medium text-black font-sans block truncate max-w-[105px]">
           ({unitLabel})
         </span>
       </div>
 
       {/* Top Label: "high" */}
-      <span className="text-[10px] font-sans text-slate-500 mb-1 font-medium">high</span>
+      <span className="text-[10px] font-sans text-black mb-1 font-medium">high</span>
 
       {/* Vertical Gradient Bar with Arrow Pointer */}
       <div className="relative w-7 sm:w-8 h-52 sm:h-60 border-2 border-slate-400 bg-white rounded-sm shadow-inner flex flex-col justify-end overflow-visible">
@@ -79,7 +79,7 @@ export function ConcentrationMeter({
       </div>
 
       {/* Bottom Label: "zero" */}
-      <span className="text-[10px] font-sans text-slate-500 mt-1 font-medium">zero</span>
+      <span className="text-[10px] font-sans text-black mt-1 font-medium">zero</span>
 
       {/* Numerical Value Readout */}
       {showValues && (
@@ -98,7 +98,7 @@ export function ConcentrationMeter({
               )}
             </>
           ) : (
-            <span className="text-xs font-mono text-slate-400 block italic">
+            <span className="text-xs font-mono text-black block font-normal">
               Pending =
             </span>
           )}

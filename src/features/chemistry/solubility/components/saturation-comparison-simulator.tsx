@@ -425,7 +425,7 @@ export function SaturationComparisonSimulator() {
     : "saturated";
 
   return (
-    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 space-y-5 shadow-xs max-w-5xl mx-auto w-full">
+    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 space-y-5 shadow-xs w-full">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#E5E5E5]">
         <div>
@@ -435,10 +435,10 @@ export function SaturationComparisonSimulator() {
               Interactive Laboratory Experiment
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Saturated vs Unsaturated Solution Simulator
           </h3>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Click the spoon or buttons to scoop solid solute and watch it fly into the beaker. Observe dynamic dissolution, saturation limit, and crystallisation.
           </p>
         </div>
@@ -448,7 +448,7 @@ export function SaturationComparisonSimulator() {
           {isSpoonAnimating && (
             <button
               onClick={togglePause}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-700 rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-black rounded-lg transition-colors cursor-pointer"
             >
               {isPaused ? <Play className="w-3.5 h-3.5 text-emerald-600" /> : <Pause className="w-3.5 h-3.5 text-amber-600" />}
               <span>{isPaused ? "Resume" : "Pause"}</span>
@@ -457,9 +457,9 @@ export function SaturationComparisonSimulator() {
 
           <button
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 rounded-lg transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-black rounded-lg transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+            <RotateCcw className="w-3.5 h-3.5 text-black" />
             <span>Reset Experiment</span>
           </button>
         </div>
@@ -1038,10 +1038,10 @@ export function SaturationComparisonSimulator() {
         {/* Spoon Addition Buttons */}
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
               ANIMATED SPOON CONTROLS:
             </span>
-            <span className="text-[10px] text-slate-500 font-medium">
+            <span className="text-[10px] text-black font-medium">
               (Click spoon or buttons to scoop & fly into beaker)
             </span>
           </div>
@@ -1050,7 +1050,7 @@ export function SaturationComparisonSimulator() {
             <button
               onClick={() => startSpoonAddition(1)}
               disabled={isSpoonAnimating}
-              className="px-4 py-2 bg-white hover:bg-red-50 hover:border-[#C0222E] disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-xl text-xs font-bold text-slate-900 transition-all cursor-pointer shadow-2xs flex items-center gap-2 group"
+              className="px-4 py-2 bg-white hover:bg-red-50 hover:border-[#C0222E] disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-xl text-xs font-bold text-black transition-all cursor-pointer shadow-2xs flex items-center gap-2 group"
             >
               <Plus className="w-4 h-4 text-[#C0222E] group-hover:scale-110 transition-transform" />
               <span>Scoop +1 g & Pour</span>
@@ -1059,7 +1059,7 @@ export function SaturationComparisonSimulator() {
             <button
               onClick={() => startSpoonAddition(2)}
               disabled={isSpoonAnimating}
-              className="px-4 py-2 bg-white hover:bg-red-50 hover:border-[#C0222E] disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-xl text-xs font-bold text-slate-900 transition-all cursor-pointer shadow-2xs flex items-center gap-2 group"
+              className="px-4 py-2 bg-white hover:bg-red-50 hover:border-[#C0222E] disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 rounded-xl text-xs font-bold text-black transition-all cursor-pointer shadow-2xs flex items-center gap-2 group"
             >
               <Plus className="w-4 h-4 text-[#C0222E] group-hover:scale-110 transition-transform" />
               <span>Scoop +2 g & Pour</span>
@@ -1077,7 +1077,7 @@ export function SaturationComparisonSimulator() {
         </div>
 
         {/* Spoon Status / Instruction Text */}
-        <div className="text-xs text-slate-600 max-w-sm">
+        <div className="text-xs text-black max-w-sm">
           {isSpoonAnimating ? (
             <span className="text-[#C0222E] font-semibold flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#C0222E] animate-ping" />
@@ -1089,7 +1089,7 @@ export function SaturationComparisonSimulator() {
               {animStage === "returning" && `Spoon returning to initial position...`}
             </span>
           ) : (
-            <span className="flex items-center gap-1.5 text-slate-600">
+            <span className="flex items-center gap-1.5 text-black">
               <ArrowRight className="w-3.5 h-3.5 text-[#C0222E] shrink-0" />
               <span>
                 Click the <strong>Spoon</strong> (defaults to +1 g) or buttons to watch the spoon scoop powder, fly high, and pour into the beaker!
@@ -1105,13 +1105,13 @@ export function SaturationComparisonSimulator() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Card 1: Total Solute Added */}
         <div className="p-3.5 bg-[#FAFAFA] border border-slate-200 rounded-xl space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
             TOTAL SOLUTE ADDED
           </span>
-          <span className="font-mono text-lg sm:text-xl font-bold text-slate-900 block">
+          <span className="tabular-nums text-lg sm:text-xl font-bold text-black block">
             {totalAddedMass} g
           </span>
-          <span className="text-[10px] text-slate-500 block">in 100 g water solvent</span>
+          <span className="text-[10px] text-black block">in 100 g water solvent</span>
         </div>
 
         {/* Card 2: Dissolved Solute */}
@@ -1119,7 +1119,7 @@ export function SaturationComparisonSimulator() {
           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">
             DISSOLVED SOLUTE
           </span>
-          <span className="font-mono text-lg sm:text-xl font-bold text-emerald-900 block">
+          <span className="tabular-nums text-lg sm:text-xl font-bold text-emerald-900 block">
             {dissolvedMass} g
           </span>
           <span className="text-[10px] text-emerald-700 block">actively solvated in solution</span>
@@ -1135,32 +1135,32 @@ export function SaturationComparisonSimulator() {
         >
           <span
             className={`text-[10px] font-bold uppercase tracking-wider block ${
-              hasExcessSolid ? "text-amber-900" : "text-slate-500"
+              hasExcessSolid ? "text-amber-900" : "text-black"
             }`}
           >
             UNDISSOLVED SOLUTE
           </span>
           <span
-            className={`font-mono text-lg sm:text-xl font-bold block ${
-              hasExcessSolid ? "text-amber-900" : "text-slate-700"
+            className={`tabular-nums text-lg sm:text-xl font-bold block ${
+              hasExcessSolid ? "text-amber-900" : "text-black"
             }`}
           >
             {undissolvedMass} g
           </span>
-          <span className="text-[10px] text-slate-500 block">
+          <span className="text-[10px] text-black block">
             {hasExcessSolid ? "sediment bed at bottom" : "zero excess sediment"}
           </span>
         </div>
 
         {/* Card 4: Solubility Limit */}
         <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
             SOLUBILITY LIMIT ({temperature}°C)
           </span>
-          <span className="font-mono text-lg sm:text-xl font-bold text-[#C0222E] block">
+          <span className="tabular-nums text-lg sm:text-xl font-bold text-[#C0222E] block">
             {saturationLimit} g
           </span>
-          <span className="text-[10px] text-slate-500 block">per 100 g H₂O at {temperature}°C</span>
+          <span className="text-[10px] text-black block">per 100 g H₂O at {temperature}°C</span>
         </div>
       </div>
 
@@ -1171,7 +1171,7 @@ export function SaturationComparisonSimulator() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
           <div className="flex items-center gap-2">
             <Thermometer className="w-5 h-5 text-[#C0222E]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-black">
               Laboratory Solution Thermostat (20°C — 80°C)
             </span>
           </div>
@@ -1183,7 +1183,7 @@ export function SaturationComparisonSimulator() {
               className={`px-3 py-1 rounded-md text-xs font-semibold border transition-all cursor-pointer ${
                 temperature === 20
                   ? "bg-sky-100 text-sky-900 border-sky-300 shadow-2xs font-bold"
-                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                  : "bg-white text-black border-slate-200 hover:bg-slate-100"
               }`}
             >
               <Snowflake className="w-3 h-3 inline mr-1 text-sky-600" />
@@ -1195,7 +1195,7 @@ export function SaturationComparisonSimulator() {
               className={`px-3 py-1 rounded-md text-xs font-semibold border transition-all cursor-pointer ${
                 temperature === 50
                   ? "bg-amber-100 text-amber-900 border-amber-300 shadow-2xs font-bold"
-                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                  : "bg-white text-black border-slate-200 hover:bg-slate-100"
               }`}
             >
               Warm (50°C)
@@ -1206,7 +1206,7 @@ export function SaturationComparisonSimulator() {
               className={`px-3 py-1 rounded-md text-xs font-semibold border transition-all cursor-pointer ${
                 temperature === 80
                   ? "bg-red-100 text-[#C0222E] border-red-300 shadow-2xs font-bold"
-                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                  : "bg-white text-black border-slate-200 hover:bg-slate-100"
               }`}
             >
               <Flame className="w-3 h-3 inline mr-1 text-[#C0222E]" />
@@ -1218,14 +1218,14 @@ export function SaturationComparisonSimulator() {
         {/* Continuous Slider with Thermometer Bar */}
         <div className="space-y-2 pt-1">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-600">
+            <span className="font-semibold text-black">
               Adjust Heat Input:
             </span>
             <div className="flex items-center gap-1.5">
               <span className="font-mono text-lg font-extrabold text-[#C0222E]">
                 {temperature}°C
               </span>
-              <span className="text-[11px] text-slate-500 font-medium">
+              <span className="text-[11px] text-black font-medium">
                 (Capacity: {saturationLimit} g / 100 g H₂O)
               </span>
             </div>
@@ -1244,7 +1244,7 @@ export function SaturationComparisonSimulator() {
           </div>
 
           {/* Scale Labels */}
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+          <div className="flex justify-between text-[10px] text-black font-mono">
             <span>20°C (Limit: 25.0 g)</span>
             <span>35°C</span>
             <span>50°C (Limit: 40.0 g)</span>
@@ -1255,7 +1255,7 @@ export function SaturationComparisonSimulator() {
 
         {/* Dynamic Temperature Effect Feedback Message */}
         {temperatureNote && (
-          <div className="p-3 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 flex items-start gap-2">
+          <div className="p-3 bg-white border border-slate-200 rounded-xl text-xs text-black flex items-start gap-2">
             <Sparkles className="w-4 h-4 text-[#C0222E] shrink-0 mt-0.5" />
             <p className="leading-relaxed">{temperatureNote}</p>
           </div>
@@ -1265,10 +1265,10 @@ export function SaturationComparisonSimulator() {
       {/* ============================================================== */}
       {/* 6. CONCEPTUAL SUMMARY CARD */}
       {/* ============================================================== */}
-      <div className="p-4 bg-white border border-slate-200 rounded-xl flex items-start gap-3 text-xs text-slate-700">
+      <div className="p-4 bg-white border border-slate-200 rounded-xl flex items-start gap-3 text-xs text-black">
         <Info className="w-4 h-4 text-[#C0222E] shrink-0 mt-0.5" />
         <div className="space-y-1 leading-relaxed">
-          <span className="font-bold text-slate-900 block">
+          <span className="font-bold text-black block">
             NCERT Section 1.3.1 Conceptual Takeaway:
           </span>
           <p>

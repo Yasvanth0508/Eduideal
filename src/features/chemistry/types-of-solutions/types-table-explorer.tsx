@@ -187,7 +187,7 @@ export function TypesTableExplorer() {
         <SubsectionTitle className="text-black">
           Table 1.1: Nine Types of Solutions
         </SubsectionTitle>
-        <CaptionText className="text-[#555555] mt-1 max-w-2xl">
+        <CaptionText className="text-black mt-1 max-w-2xl">
           There are nine possible types of binary solutions (3 solute states × 3 solvent states = 9). <strong>Important Rule: The physical state of the solvent determines the physical state of the final solution.</strong>
         </CaptionText>
 
@@ -207,7 +207,7 @@ export function TypesTableExplorer() {
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
                     ? "bg-[#C0222E] text-white shadow-xs"
-                    : "bg-white text-[#555555] hover:text-black border border-[#E5E5E5] hover:bg-slate-50"
+                    : "bg-white text-black hover:text-black border border-[#E5E5E5] hover:bg-slate-50"
                 }`}
               >
                 <CatIcon className="w-4 h-4" />
@@ -221,7 +221,7 @@ export function TypesTableExplorer() {
       {/* Category Overview */}
       <div className="px-6 sm:px-8 py-5 bg-slate-50/60 border-b border-[#E5E5E5] flex items-start gap-3">
         <Icon className="w-5 h-5 text-[#C0222E] shrink-0 mt-0.5" />
-        <p className="text-sm text-[#555555] leading-relaxed">
+        <p className="text-sm text-black leading-relaxed">
           <strong className="text-black">{category.title}:</strong> {category.description}
         </p>
       </div>
@@ -230,7 +230,7 @@ export function TypesTableExplorer() {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold text-[#555555] uppercase tracking-wider">
+            <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-xs font-semibold text-black uppercase tracking-wider">
               <th className="py-3 px-4">Solute</th>
               <th className="py-3 px-4">Solvent</th>
               <th className="py-3 px-4">NCERT Common Example</th>
@@ -250,7 +250,7 @@ export function TypesTableExplorer() {
                 </td>
 
                 {/* Solvent */}
-                <td className="py-3.5 px-4 text-sm text-[#555555]">
+                <td className="py-3.5 px-4 text-sm text-black">
                   {row.solvent}
                 </td>
 
@@ -259,7 +259,7 @@ export function TypesTableExplorer() {
                   <div className="font-semibold text-black text-sm group-hover:text-[#C0222E] transition-colors">
                     {row.example}
                   </div>
-                  <div className="text-xs text-[#666666] line-clamp-1 mt-0.5">
+                  <div className="text-xs text-black line-clamp-1 mt-0.5">
                     {row.explanation}
                   </div>
                 </td>
@@ -288,7 +288,7 @@ export function TypesTableExplorer() {
         <div className="p-5 sm:p-6 border-t border-[#E5E5E5] bg-[#FAFAFA] relative animate-fadeIn">
           <button
             onClick={() => setSelectedRow(null)}
-            className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-black hover:bg-slate-200 transition-all cursor-pointer"
+            className="absolute top-4 right-4 p-1.5 rounded-lg text-black hover:text-black hover:bg-slate-200 transition-all cursor-pointer"
             aria-label="Close details"
           >
             <X className="w-4 h-4" />
@@ -308,7 +308,7 @@ export function TypesTableExplorer() {
                 <div className="font-semibold text-xs text-black">
                   Particle Behavior
                 </div>
-                <p className="text-xs text-[#555555] leading-relaxed">
+                <p className="text-xs text-black leading-relaxed">
                   {selectedRow.molecularDetail}
                 </p>
               </div>
@@ -317,7 +317,7 @@ export function TypesTableExplorer() {
                 <div className="font-semibold text-xs text-black">
                   Important Points & Examples
                 </div>
-                <p className="text-xs text-[#555555] leading-relaxed">
+                <p className="text-xs text-black leading-relaxed">
                   {selectedRow.practicalApplication}
                 </p>
               </div>

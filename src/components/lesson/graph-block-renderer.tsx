@@ -14,7 +14,7 @@ import {
 const ReactECharts = dynamic(() => import("echarts-for-react"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[360px] flex items-center justify-center bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] type-caption text-[#555555]">
+    <div className="w-full h-[360px] flex items-center justify-center bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] type-caption text-black">
       Loading scientific graph...
     </div>
   ),
@@ -136,7 +136,7 @@ export function GraphBlockRenderer({ block, config: propConfig }: GraphBlockRend
           <SubsectionTitle className="tracking-tight">
             {config.title}
           </SubsectionTitle>
-          <CaptionText className="text-[#555555] mt-0.5">
+          <CaptionText className="text-black mt-0.5">
             {config.description}
           </CaptionText>
         </div>
@@ -179,7 +179,7 @@ export function GraphBlockRenderer({ block, config: propConfig }: GraphBlockRend
                       className="w-full accent-[#C0222E] h-1.5 bg-slate-200 rounded-lg cursor-pointer"
                     />
 
-                    <div className="flex justify-between type-metadata font-mono text-[#555555]">
+                    <div className="flex justify-between type-metadata font-mono text-black">
                       <span>
                         {param.min} {param.unit}
                       </span>
@@ -192,7 +192,7 @@ export function GraphBlockRenderer({ block, config: propConfig }: GraphBlockRend
               })}
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-[#E5E5E5] flex items-start gap-2 type-caption text-slate-600">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-[#E5E5E5] flex items-start gap-2 type-caption text-black">
               <Info className="w-4 h-4 text-[#C0222E] flex-shrink-0 mt-0.5" />
               <span>
                 Move sliders to observe real-time curves and slope changes.
@@ -215,12 +215,12 @@ export function GraphBlockRenderer({ block, config: propConfig }: GraphBlockRend
               lazyUpdate={true}
             />
           ) : (
-            <div className="w-full h-[380px] flex items-center justify-center type-caption text-[#555555]">
+            <div className="w-full h-[380px] flex items-center justify-center type-caption text-black">
               Initializing scientific graph visualization...
             </div>
           )}
 
-          <div className="mt-3 pt-3 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between type-metadata text-[#555555] gap-2">
+          <div className="mt-3 pt-3 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between type-metadata text-black gap-2">
             <span>
               X-Axis: <strong className="text-black">{config.xAxisLabel || "Independent"}</strong>
             </span>

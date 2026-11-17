@@ -230,10 +230,10 @@ export function HenrysLawCalculator() {
               Universal Interactive Calculator
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Henry&apos;s Law Formula Workspace
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Calculate partial pressure (p), mole fraction solubility (x), or Henry&apos;s constant (KH) with automatic unit conversion.
           </p>
         </div>
@@ -241,7 +241,7 @@ export function HenrysLawCalculator() {
         <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
           <button
             onClick={handleReset}
-            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg transition-colors cursor-pointer"
             title="Reset to default"
           >
             <RotateCcw className="w-4 h-4" />
@@ -251,7 +251,7 @@ export function HenrysLawCalculator() {
 
       {/* Mode Selector Tabs */}
       <div className="space-y-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
           Select What You Want to Calculate:
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -263,15 +263,15 @@ export function HenrysLawCalculator() {
             }}
             className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
               calcMode === "pressure"
-                ? "bg-red-50/40 border-[#C0222E] text-slate-900 ring-1 ring-[#C0222E]"
-                : "bg-slate-50/60 border-slate-200 text-slate-700 hover:bg-slate-100"
+                ? "bg-red-50/40 border-[#C0222E] text-black ring-1 ring-[#C0222E]"
+                : "bg-slate-50/60 border-slate-200 text-black hover:bg-slate-100"
             }`}
           >
             <span className="text-[10px] font-bold uppercase tracking-wider block text-[#C0222E]">
               Mode 1
             </span>
             <span className="text-xs font-bold block mt-0.5">Partial Pressure (p)</span>
-            <span className="text-[11px] text-slate-500 font-mono">p = KH × x</span>
+            <span className="text-[11px] text-black font-mono">p = KH × x</span>
           </button>
 
           <button
@@ -282,15 +282,15 @@ export function HenrysLawCalculator() {
             }}
             className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
               calcMode === "moleFraction"
-                ? "bg-red-50/40 border-[#C0222E] text-slate-900 ring-1 ring-[#C0222E]"
-                : "bg-slate-50/60 border-slate-200 text-slate-700 hover:bg-slate-100"
+                ? "bg-red-50/40 border-[#C0222E] text-black ring-1 ring-[#C0222E]"
+                : "bg-slate-50/60 border-slate-200 text-black hover:bg-slate-100"
             }`}
           >
             <span className="text-[10px] font-bold uppercase tracking-wider block text-[#C0222E]">
               Mode 2
             </span>
             <span className="text-xs font-bold block mt-0.5">Mole Fraction Solubility (x)</span>
-            <span className="text-[11px] text-slate-500 font-mono">x = p / KH</span>
+            <span className="text-[11px] text-black font-mono">x = p / KH</span>
           </button>
 
           <button
@@ -301,15 +301,15 @@ export function HenrysLawCalculator() {
             }}
             className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
               calcMode === "constant"
-                ? "bg-red-50/40 border-[#C0222E] text-slate-900 ring-1 ring-[#C0222E]"
-                : "bg-slate-50/60 border-slate-200 text-slate-700 hover:bg-slate-100"
+                ? "bg-red-50/40 border-[#C0222E] text-black ring-1 ring-[#C0222E]"
+                : "bg-slate-50/60 border-slate-200 text-black hover:bg-slate-100"
             }`}
           >
             <span className="text-[10px] font-bold uppercase tracking-wider block text-[#C0222E]">
               Mode 3
             </span>
             <span className="text-xs font-bold block mt-0.5">Henry&apos;s Constant (KH)</span>
-            <span className="text-[11px] text-slate-500 font-mono">KH = p / x</span>
+            <span className="text-[11px] text-black font-mono">KH = p / x</span>
           </button>
         </div>
       </div>
@@ -320,9 +320,9 @@ export function HenrysLawCalculator() {
           {/* Partial Pressure Input (hidden if calculating pressure) */}
           {calcMode !== "pressure" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-800 flex items-center justify-between">
+              <label className="text-xs font-bold text-black flex items-center justify-between">
                 <span>Partial Pressure (p):</span>
-                <span className="text-[10px] text-slate-500 font-normal">Vapour phase pressure</span>
+                <span className="text-[10px] text-black font-normal">Vapour phase pressure</span>
               </label>
               <div className="flex gap-2">
                 <input
@@ -331,12 +331,12 @@ export function HenrysLawCalculator() {
                   value={pressureVal}
                   onChange={(e) => setPressureVal(e.target.value)}
                   placeholder="e.g. 1.0"
-                  className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-semibold text-slate-900 focus:outline-none focus:border-[#C0222E]"
+                  className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-semibold text-black focus:outline-none focus:border-[#C0222E]"
                 />
                 <select
                   value={pressureUnit}
                   onChange={(e) => setPressureUnit(e.target.value as any)}
-                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#C0222E] cursor-pointer"
+                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-black focus:outline-none focus:border-[#C0222E] cursor-pointer"
                 >
                   <option value="bar">bar</option>
                   <option value="kbar">kbar</option>
@@ -350,9 +350,9 @@ export function HenrysLawCalculator() {
           {/* Henry's Law Constant Input (hidden if calculating constant) */}
           {calcMode !== "constant" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-800 flex items-center justify-between">
+              <label className="text-xs font-bold text-black flex items-center justify-between">
                 <span>Henry&apos;s Constant (KH):</span>
-                <span className="text-[10px] text-slate-500 font-normal">System characteristic</span>
+                <span className="text-[10px] text-black font-normal">System characteristic</span>
               </label>
               <div className="flex gap-2">
                 <input
@@ -361,12 +361,12 @@ export function HenrysLawCalculator() {
                   value={khVal}
                   onChange={(e) => setKhVal(e.target.value)}
                   placeholder="e.g. 50.0"
-                  className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-semibold text-slate-900 focus:outline-none focus:border-[#C0222E]"
+                  className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-semibold text-black focus:outline-none focus:border-[#C0222E]"
                 />
                 <select
                   value={khUnit}
                   onChange={(e) => setKhUnit(e.target.value as any)}
-                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#C0222E] cursor-pointer"
+                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-black focus:outline-none focus:border-[#C0222E] cursor-pointer"
                 >
                   <option value="kbar">kbar</option>
                   <option value="bar">bar</option>
@@ -380,9 +380,9 @@ export function HenrysLawCalculator() {
           {/* Mole Fraction Input (hidden if calculating moleFraction) */}
           {calcMode !== "moleFraction" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-800 flex items-center justify-between">
+              <label className="text-xs font-bold text-black flex items-center justify-between">
                 <span>Mole Fraction (x):</span>
-                <span className="text-[10px] text-slate-500 font-normal">Dimensionless (0 to 1.0)</span>
+                <span className="text-[10px] text-black font-normal">Dimensionless (0 to 1.0)</span>
               </label>
               <input
                 type="number"
@@ -392,7 +392,7 @@ export function HenrysLawCalculator() {
                 value={moleFractionVal}
                 onChange={(e) => setMoleFractionVal(e.target.value)}
                 placeholder="e.g. 0.02"
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-semibold text-slate-900 focus:outline-none focus:border-[#C0222E]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-semibold text-black focus:outline-none focus:border-[#C0222E]"
               />
             </div>
           )}
@@ -400,13 +400,13 @@ export function HenrysLawCalculator() {
           {/* Output Unit Selector if calculating Pressure */}
           {calcMode === "pressure" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-800 block">
+              <label className="text-xs font-bold text-black block">
                 Target Output Pressure Unit:
               </label>
               <select
                 value={pressureUnit}
                 onChange={(e) => setPressureUnit(e.target.value as any)}
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#C0222E] cursor-pointer"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-semibold text-black focus:outline-none focus:border-[#C0222E] cursor-pointer"
               >
                 <option value="kbar">kbar</option>
                 <option value="bar">bar</option>
@@ -419,13 +419,13 @@ export function HenrysLawCalculator() {
           {/* Output Unit Selector if calculating Constant */}
           {calcMode === "constant" && (
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-800 block">
+              <label className="text-xs font-bold text-black block">
                 Target Output Constant Unit:
               </label>
               <select
                 value={khUnit}
                 onChange={(e) => setKhUnit(e.target.value as any)}
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#C0222E] cursor-pointer"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-semibold text-black focus:outline-none focus:border-[#C0222E] cursor-pointer"
               >
                 <option value="kbar">kbar</option>
                 <option value="bar">bar</option>
@@ -448,25 +448,25 @@ export function HenrysLawCalculator() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
           {/* Preset Buttons */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-semibold text-slate-500 mr-1">Presets:</span>
+            <span className="text-[11px] font-semibold text-black mr-1">Presets:</span>
             <button
               type="button"
               onClick={() => handleLoadPreset("ncert")}
-              className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+              className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-black transition-colors cursor-pointer"
             >
               NCERT Example (50 kbar, 0.02)
             </button>
             <button
               type="button"
               onClick={() => handleLoadPreset("o2")}
-              className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+              className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-black transition-colors cursor-pointer"
             >
               Dissolved O2 in Water (293 K)
             </button>
             <button
               type="button"
               onClick={() => handleLoadPreset("co2")}
-              className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+              className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-black transition-colors cursor-pointer"
             >
               Carbonated Beverage CO2
             </button>
@@ -488,14 +488,14 @@ export function HenrysLawCalculator() {
         <div className="p-4 sm:p-5 bg-white border border-slate-200 rounded-xl space-y-4 animate-fadeIn">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
                 Calculated Value:
               </span>
               <div className="flex items-baseline gap-2 mt-0.5">
                 <span className="text-2xl font-extrabold text-[#C0222E] font-mono">
                   {result.calculatedValue}
                 </span>
-                <span className="text-xs font-semibold text-slate-700">{result.unit}</span>
+                <span className="text-xs font-semibold text-black">{result.unit}</span>
               </div>
             </div>
             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 self-start sm:self-auto">
@@ -506,12 +506,12 @@ export function HenrysLawCalculator() {
 
           {/* Step-by-Step KaTeX Substitution */}
           <div className="space-y-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
               Step-by-Step Scientific Solution:
             </span>
             <div className="p-3 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5">
               {result.steps.map((step, idx) => (
-                <div key={idx} className="text-xs text-slate-800">
+                <div key={idx} className="text-xs text-black">
                   <MathFormula expression={step} display={false} />
                 </div>
               ))}
@@ -519,8 +519,8 @@ export function HenrysLawCalculator() {
           </div>
 
           {/* Physical Meaning */}
-          <div className="text-xs text-slate-600 leading-relaxed bg-slate-50/50 p-3 rounded-lg border border-slate-200">
-            <span className="font-bold text-slate-800">Physical Interpretation: </span>
+          <div className="text-xs text-black leading-relaxed bg-slate-50/50 p-3 rounded-lg border border-slate-200">
+            <span className="font-bold text-black">Physical Interpretation: </span>
             {result.explanation}
           </div>
         </div>

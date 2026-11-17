@@ -175,14 +175,14 @@ export function ClassificationGame() {
       <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <MetadataText className="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-[#555555] border border-[#E5E5E5] text-[11px]">
+            <MetadataText className="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-black border border-[#E5E5E5] text-[11px]">
               Round {currentIdx + 1} of {questions.length}
             </MetadataText>
           </div>
           <SubsectionTitle className="text-black">
             Solution Classification Practice
           </SubsectionTitle>
-          <CaptionText className="text-[#555555] mt-1 max-w-2xl">
+          <CaptionText className="text-black mt-1 max-w-2xl">
             Identify the type of solution formed by different real-world mixtures. For each question, select: 1. The physical state of the final solution, 2. The physical state of the solute, 3. The physical state of the solvent.
           </CaptionText>
         </div>
@@ -191,7 +191,7 @@ export function ClassificationGame() {
         <div className="flex items-center gap-3 bg-white px-3.5 py-2 rounded-xl border border-[#E5E5E5] shadow-2xs shrink-0">
           <Trophy className="w-4 h-4 text-amber-500" />
           <div className="text-right">
-            <div className="text-[10px] font-semibold text-[#555555] uppercase tracking-wider">
+            <div className="text-[10px] font-semibold text-black uppercase tracking-wider">
               Score
             </div>
             <div className="text-xs font-black text-black tabular-nums">
@@ -209,19 +209,19 @@ export function ClassificationGame() {
               <span className="type-metadata font-bold text-[#C0222E] uppercase tracking-wider">
                 Target Substance
               </span>
-              <span className="text-xs text-[#555555]">
+              <span className="text-xs text-black">
                 Progress: {Math.round(((currentIdx + 1) / questions.length) * 100)}%
               </span>
             </div>
             <h3 className="type-h3 font-black text-black">{currentQ.substance}</h3>
-            <p className="type-body text-[#555555]">{currentQ.context}</p>
+            <p className="type-body text-black">{currentQ.context}</p>
           </div>
 
           {/* Classification Options */}
           <div className="space-y-4">
             {/* 1. Solution Type */}
             <div>
-              <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-1.5">
+              <div className="text-xs font-semibold text-black uppercase tracking-wider mb-1.5">
                 Overall Solution Type
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -253,7 +253,7 @@ export function ClassificationGame() {
 
             {/* 2. Solute State */}
             <div>
-              <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-1.5">
+              <div className="text-xs font-semibold text-black uppercase tracking-wider mb-1.5">
                 Solute State (Dissolved component)
               </div>
               <div className="grid grid-cols-3 gap-2.5">
@@ -279,7 +279,7 @@ export function ClassificationGame() {
 
             {/* 3. Solvent State */}
             <div>
-              <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-1.5">
+              <div className="text-xs font-semibold text-black uppercase tracking-wider mb-1.5">
                 Solvent State (Bulk medium)
               </div>
               <div className="grid grid-cols-3 gap-2.5">
@@ -315,7 +315,7 @@ export function ClassificationGame() {
                 className={`px-6 py-3 rounded-xl font-bold text-sm transition-all shadow-xs cursor-pointer ${
                   selectedSolutionType && selectedSoluteState && selectedSolventState
                     ? "bg-[#C0222E] text-white hover:bg-[#a61a24] active:scale-95"
-                    : "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
+                    : "bg-slate-100 text-black border border-slate-200 cursor-not-allowed"
                 }`}
               >
                 Submit Answer
@@ -367,7 +367,7 @@ export function ClassificationGame() {
           </div>
           <div>
             <h3 className="type-h2 font-bold text-black mb-2">Challenge Finished!</h3>
-            <p className="type-body text-[#555555] max-w-md mx-auto">
+            <p className="type-body text-black max-w-md mx-auto">
               You scored <strong className="text-black">{score} / {questions.length}</strong>!{" "}
               {score === 5
                 ? "Outstanding! You have mastered the NCERT classification of solutions."

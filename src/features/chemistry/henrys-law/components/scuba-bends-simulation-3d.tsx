@@ -829,10 +829,10 @@ export function ScubaBendsSimulation3D() {
               Application 2 • Henry&apos;s Law in Scuba Diving
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             3D Ocean Scuba Diving &amp; Decompression Sickness Simulator
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Directly control the diver&apos;s physical depth to observe seawater hydrostatic pressure, inspired nitrogen partial pressure, and decompression risks.
           </p>
         </div>
@@ -841,7 +841,7 @@ export function ScubaBendsSimulation3D() {
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg transition-colors cursor-pointer"
             title={isPlaying ? "Pause Simulation" : "Resume Simulation"}
           >
             {isPlaying ? (
@@ -853,7 +853,7 @@ export function ScubaBendsSimulation3D() {
 
           <button
             onClick={handleReset}
-            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg transition-colors cursor-pointer"
             title="Reset Experiment"
           >
             <RotateCcw className="w-4 h-4" />
@@ -881,18 +881,18 @@ export function ScubaBendsSimulation3D() {
             {/* Depth & Pressure Live Card */}
             <div className="bg-slate-900/90 backdrop-blur-md p-3 rounded-xl border border-white/10 text-white shadow-lg space-y-1 w-52 sm:w-56">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Current Depth:</span>
+                <span className="text-black">Current Depth:</span>
                 <span className="font-mono font-bold text-sky-400 text-sm">
                   {depthMeters} m
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Ambient Pressure:</span>
+                <span className="text-black">Ambient Pressure:</span>
                 <span className="font-mono font-bold text-emerald-400">
                   {ambientPressureAtm} atm
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono pt-1 border-t border-white/10">
+              <div className="flex items-center justify-between text-[11px] text-black font-mono pt-1 border-t border-white/10">
                 <span>Inspired pN₂:</span>
                 <span className="text-sky-300 font-bold">{pN2Atm} atm</span>
               </div>
@@ -951,7 +951,7 @@ export function ScubaBendsSimulation3D() {
                 />
               </div>
 
-              <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+              <div className="flex items-center justify-between text-[10px] text-black font-mono">
                 <span>Blood: {relativeBloodSaturation}x</span>
                 <span>Time: {exposureMinutes} min</span>
               </div>
@@ -978,7 +978,7 @@ export function ScubaBendsSimulation3D() {
             {/* Control 1: Diving Depth Slider (0 m to 50 m) */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-800 flex items-center gap-1.5">
+                <span className="font-bold text-black flex items-center gap-1.5">
                   <Gauge className="w-4 h-4 text-[#C0222E]" />
                   Diving Depth (Hydrostatic Pressure):
                 </span>
@@ -1001,7 +1001,7 @@ export function ScubaBendsSimulation3D() {
                 className="w-full accent-[#C0222E] cursor-pointer h-2 bg-slate-200 rounded-lg"
               />
 
-              <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+              <div className="flex justify-between text-[10px] text-black font-mono">
                 <span>0 m (1.0 atm)</span>
                 <span>20 m (3.0 atm)</span>
                 <span>40 m (5.0 atm)</span>
@@ -1012,7 +1012,7 @@ export function ScubaBendsSimulation3D() {
             {/* Control 2: Dive Exposure Time Slider (0 to 60 mins) */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-800 flex items-center gap-1.5">
+                <span className="font-bold text-black flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-sky-600" />
                   Dive Exposure Time (Tissue Loading):
                 </span>
@@ -1034,7 +1034,7 @@ export function ScubaBendsSimulation3D() {
                 className="w-full accent-sky-600 cursor-pointer h-2 bg-slate-200 rounded-lg"
               />
 
-              <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+              <div className="flex justify-between text-[10px] text-black font-mono">
                 <span>0 min</span>
                 <span>15 min</span>
                 <span>30 min</span>
@@ -1052,7 +1052,7 @@ export function ScubaBendsSimulation3D() {
                 type="button"
                 onClick={handleDescendStep}
                 disabled={depthMeters >= 50}
-                className="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-50 text-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
+                className="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-50 text-black rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
               >
                 <ArrowDown className="w-3.5 h-3.5 text-sky-600" />
                 <span>Descend (+5m)</span>
@@ -1062,7 +1062,7 @@ export function ScubaBendsSimulation3D() {
                 type="button"
                 onClick={handleAscendStep}
                 disabled={depthMeters <= 0}
-                className="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-50 text-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
+                className="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-50 text-black rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
               >
                 <ArrowUp className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Ascend (-5m)</span>
@@ -1071,7 +1071,7 @@ export function ScubaBendsSimulation3D() {
 
             {/* Tissue Compartment Selector */}
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-700">Compartment:</span>
+              <span className="text-xs font-bold text-black">Compartment:</span>
               <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-200">
                 <button
                   type="button"
@@ -1079,7 +1079,7 @@ export function ScubaBendsSimulation3D() {
                   className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer transition-colors ${
                     tissueCompartment === "fast"
                       ? "bg-slate-900 text-white"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-black hover:text-black"
                   }`}
                   title="Fast Tissue (Brain, Blood, Kidneys - Half-time: 5 min)"
                 >
@@ -1091,7 +1091,7 @@ export function ScubaBendsSimulation3D() {
                   className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer transition-colors ${
                     tissueCompartment === "slow"
                       ? "bg-slate-900 text-white"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-black hover:text-black"
                   }`}
                   title="Slow Tissue (Fat, Cartilage, Dense Connective - Half-time: 45 min)"
                 >
@@ -1108,7 +1108,7 @@ export function ScubaBendsSimulation3D() {
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                   activeAscentType === "safe"
                     ? "bg-emerald-600 text-white shadow-xs"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
+                    : "bg-white border border-slate-200 text-black hover:bg-emerald-50 hover:text-emerald-700"
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -1121,7 +1121,7 @@ export function ScubaBendsSimulation3D() {
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                   activeAscentType === "rapid"
                     ? "bg-[#C0222E] text-white shadow-xs"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-red-50 hover:text-[#C0222E]"
+                    : "bg-white border border-slate-200 text-black hover:bg-red-50 hover:text-[#C0222E]"
                 }`}
               >
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
@@ -1136,77 +1136,77 @@ export function ScubaBendsSimulation3D() {
         {/* ============================================================== */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-black block">
               Current Depth
             </span>
-            <span className="text-xs sm:text-sm font-mono font-bold text-slate-900 block">
+            <span className="text-xs sm:text-sm font-mono font-bold text-black block">
               {depthMeters} m
             </span>
-            <span className="text-[9px] text-slate-500">Hydrostatic zone</span>
+            <span className="text-[9px] text-black">Hydrostatic zone</span>
           </div>
 
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-black block">
               Ambient Pressure
             </span>
             <span className="text-xs sm:text-sm font-mono font-bold text-emerald-700 block">
               {ambientPressureAtm} atm
             </span>
-            <span className="text-[9px] text-slate-500">{ambientPressureKPa} kPa</span>
+            <span className="text-[9px] text-black">{ambientPressureKPa} kPa</span>
           </div>
 
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-black block">
               Inspired pN₂
             </span>
             <span className="text-xs sm:text-sm font-mono font-bold text-sky-700 block">
               {pN2Atm} atm
             </span>
-            <span className="text-[9px] text-slate-500">78% inspired mix</span>
+            <span className="text-[9px] text-black">78% inspired mix</span>
           </div>
 
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-black block">
               Exposure Time
             </span>
-            <span className="text-xs sm:text-sm font-mono font-bold text-slate-900 block">
+            <span className="text-xs sm:text-sm font-mono font-bold text-black block">
               {exposureMinutes} min
             </span>
-            <span className="text-[9px] text-slate-500">Underwater time</span>
+            <span className="text-[9px] text-black">Underwater time</span>
           </div>
 
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-black block">
               Blood N₂ Loading
             </span>
             <span className="text-xs sm:text-sm font-mono font-bold text-indigo-700 block">
               {relativeBloodSaturation}x
             </span>
-            <span className="text-[9px] text-slate-500">{bloodLoading} atm eq.</span>
+            <span className="text-[9px] text-black">{bloodLoading} atm eq.</span>
           </div>
 
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-black block">
               Tissue N₂ Loading
             </span>
             <span className="text-xs sm:text-sm font-mono font-bold text-purple-700 block">
               {relativeTissueSaturation}x
             </span>
-            <span className="text-[9px] text-slate-500">{tissueLoading} atm eq.</span>
+            <span className="text-[9px] text-black">{tissueLoading} atm eq.</span>
           </div>
 
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-black block">
               Ascent Rate
             </span>
-            <span className="text-xs sm:text-sm font-mono font-bold text-slate-900 block">
+            <span className="text-xs sm:text-sm font-mono font-bold text-black block">
               {ascentRate > 0 ? `+${ascentRate} m/min` : "0 m/min"}
             </span>
-            <span className="text-[9px] text-slate-500">Safe limit: &lt;9 m/min</span>
+            <span className="text-[9px] text-black">Safe limit: &lt;9 m/min</span>
           </div>
 
           <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-black block">
               Status
             </span>
             <span
@@ -1224,7 +1224,7 @@ export function ScubaBendsSimulation3D() {
                 ? "High Loading"
                 : "Equilibrium"}
             </span>
-            <span className="text-[9px] text-slate-500">
+            <span className="text-[9px] text-black">
               {activeAscentType === "safe" ? "Controlled" : activeAscentType === "rapid" ? "Rapid" : "Stationary"}
             </span>
           </div>
@@ -1259,11 +1259,11 @@ export function ScubaBendsSimulation3D() {
 
         {/* NCERT Principles Reference */}
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 text-xs">
-          <div className="flex items-center gap-2 font-bold text-slate-800">
+          <div className="flex items-center gap-2 font-bold text-black">
             <Info className="w-4 h-4 text-sky-600" />
             <span>Class 12 Chemistry NCERT Principle:</span>
           </div>
-          <p className="text-slate-600 leading-relaxed">
+          <p className="text-black leading-relaxed">
             According to Henry&apos;s law (<MathFormula expression="p = K_{\text{H}} x" display={false} />), at constant temperature, the amount of gas dissolved in a liquid increases with its partial pressure. Modern deep-sea divers breathe air diluted with helium (<MathFormula expression="11.7\%\text{ He}, 56.2\%\text{ N}_2, 32.1\%\text{ O}_2" display={false} />) because helium has very low blood solubility, mitigating both toxic nitrogen narcosis and the bends.
           </p>
         </div>

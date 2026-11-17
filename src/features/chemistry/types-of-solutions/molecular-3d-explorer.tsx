@@ -33,7 +33,7 @@ const MODES: Record<StateMode, ModeInfo> = {
     id: "gas",
     label: "Gas Phase",
     badge: "Gas Phase",
-    badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
+    badgeColor: "bg-slate-100 text-black border-slate-300",
     arrangement: "Gas particles are very far apart. There is a lot of empty space between them.",
     movement: "Gas particles move very quickly in random directions.",
     intermolecular: "The attraction between gas particles is very weak compared with solids and liquids.",
@@ -43,7 +43,7 @@ const MODES: Record<StateMode, ModeInfo> = {
     id: "liquid",
     label: "Liquid Phase",
     badge: "Liquid Phase",
-    badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
+    badgeColor: "bg-slate-100 text-black border-slate-300",
     arrangement: "Liquid particles are closer together than gas particles, but they are not arranged in fixed positions.",
     movement: "Particles can move around and slide past one another.",
     intermolecular: "There are attractive forces between liquid particles, but they can still move freely.",
@@ -53,7 +53,7 @@ const MODES: Record<StateMode, ModeInfo> = {
     id: "solid",
     label: "Solid Phase",
     badge: "Solid Phase",
-    badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
+    badgeColor: "bg-slate-100 text-black border-slate-300",
     arrangement: "Solid particles are packed closely together.",
     movement: "Particles cannot move freely from one place to another. They mainly vibrate around fixed positions.",
     intermolecular: "The attractive forces between particles keep them closely packed.",
@@ -63,7 +63,7 @@ const MODES: Record<StateMode, ModeInfo> = {
     id: "solution",
     label: "Binary Solution",
     badge: "Binary Solution",
-    badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
+    badgeColor: "bg-slate-100 text-black border-slate-300",
     arrangement: "Solute particles are distributed evenly throughout the solvent.",
     movement: "Particles can move depending on the physical state of the solvent.",
     intermolecular: "A true homogeneous solution has uniform composition throughout.",
@@ -427,7 +427,7 @@ export function Molecular3DExplorer() {
         <SubsectionTitle className="text-black">
           Molecular Particle Explorer
         </SubsectionTitle>
-        <CaptionText className="text-[#555555] mt-1 max-w-2xl">
+        <CaptionText className="text-black mt-1 max-w-2xl">
           Different physical states have different particle arrangements and movements. Observe how particles behave in gases, liquids, solids and solutions.
         </CaptionText>
 
@@ -449,7 +449,7 @@ export function Molecular3DExplorer() {
                 <div className="font-bold text-xs sm:text-sm truncate">{info.label}</div>
                 <div
                   className={`text-[10px] font-normal truncate ${
-                    isSelected ? "text-red-100" : "text-[#555555]"
+                    isSelected ? "text-red-100" : "text-black"
                   }`}
                 >
                   {m === "solution" ? "Solute + Solvent" : `${m.toUpperCase()} state`}
@@ -492,7 +492,7 @@ export function Molecular3DExplorer() {
               <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${modeInfo.badgeColor}`}>
                 {modeInfo.badge}
               </span>
-              <span className="text-slate-400 text-[11px]">Orbit: Drag | Zoom: Scroll</span>
+              <span className="text-black text-[11px]">Orbit: Drag | Zoom: Scroll</span>
             </div>
             {activeMode === "solution" ? (
               <div className="flex items-center gap-3 pt-1 text-[11px]">
@@ -515,7 +515,7 @@ export function Molecular3DExplorer() {
             <div className="text-[11px] font-bold text-[#C0222E] uppercase tracking-wider">
               Particle Arrangement
             </div>
-            <p className="text-xs text-[#555555] leading-relaxed">
+            <p className="text-xs text-black leading-relaxed">
               {modeInfo.arrangement}
             </p>
           </div>
@@ -524,7 +524,7 @@ export function Molecular3DExplorer() {
             <div className="text-[11px] font-bold text-sky-700 uppercase tracking-wider">
               Movement
             </div>
-            <p className="text-xs text-[#555555] leading-relaxed">
+            <p className="text-xs text-black leading-relaxed">
               {modeInfo.movement}
             </p>
           </div>
@@ -533,7 +533,7 @@ export function Molecular3DExplorer() {
             <div className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
               Attractive Forces
             </div>
-            <p className="text-xs text-[#555555] leading-relaxed">
+            <p className="text-xs text-black leading-relaxed">
               {modeInfo.intermolecular}
             </p>
           </div>

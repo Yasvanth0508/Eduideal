@@ -76,10 +76,10 @@ export function RaoultsLawCalculator({
               Interactive Widget 1 • Step-by-Step Numerical Engine
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Raoult&apos;s Law Calculator
           </h3>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Enter pure component vapour pressures and mole fractions to observe how Raoult&apos;s and Dalton&apos;s laws govern total vapour pressure and vapour-phase composition.
           </p>
         </div>
@@ -91,8 +91,8 @@ export function RaoultsLawCalculator({
               onClick={() => setUnit("kPa")}
               className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                 unit === "kPa"
-                  ? "bg-white text-slate-900 shadow-2xs font-bold"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-white text-black shadow-2xs font-bold"
+                  : "text-black hover:text-black"
               }`}
             >
               kPa
@@ -101,8 +101,8 @@ export function RaoultsLawCalculator({
               onClick={() => setUnit("mmHg")}
               className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                 unit === "mmHg"
-                  ? "bg-white text-slate-900 shadow-2xs font-bold"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-white text-black shadow-2xs font-bold"
+                  : "text-black hover:text-black"
               }`}
             >
               mmHg
@@ -111,10 +111,10 @@ export function RaoultsLawCalculator({
 
           <button
             onClick={handleReset}
-            className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Reset to default demonstration values (p°1 = 100, p°2 = 150)"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+            <RotateCcw className="w-3.5 h-3.5 text-black" />
             <span>Reset</span>
           </button>
         </div>
@@ -128,17 +128,17 @@ export function RaoultsLawCalculator({
               ======================================================== */}
           <div className="lg:col-span-4 bg-slate-50/70 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-black">
                 A. Input Panel
               </span>
-              <span className="text-[10px] text-slate-500 font-mono">Editable Fields</span>
+              <span className="text-[10px] text-black font-mono">Editable Fields</span>
             </div>
 
             {/* Pure Vapour Pressure Component 1 */}
             <div className="space-y-1.5">
               <label htmlFor="p1PureInput" className="flex items-center justify-between text-xs font-semibold text-teal-900">
                 <span>Pure Vapour Pressure <MathFormula expression="p_1^0" display={false} />:</span>
-                <span className="text-[11px] text-slate-500 font-mono">({unit})</span>
+                <span className="text-[11px] text-black font-mono">({unit})</span>
               </label>
               <div className="relative">
                 <input
@@ -161,7 +161,7 @@ export function RaoultsLawCalculator({
             <div className="space-y-1.5">
               <label htmlFor="p2PureInput" className="flex items-center justify-between text-xs font-semibold text-indigo-900">
                 <span>Pure Vapour Pressure <MathFormula expression="p_2^0" display={false} />:</span>
-                <span className="text-[11px] text-slate-500 font-mono">({unit})</span>
+                <span className="text-[11px] text-black font-mono">({unit})</span>
               </label>
               <div className="relative">
                 <input
@@ -183,7 +183,7 @@ export function RaoultsLawCalculator({
             {/* Mole Fraction Component 1 (x1) */}
             <div className="space-y-1.5 pt-1 border-t border-slate-200">
               <div className="flex items-center justify-between text-xs">
-                <label htmlFor="x1Input" className="font-semibold text-slate-800">
+                <label htmlFor="x1Input" className="font-semibold text-black">
                   Mole Fraction <MathFormula expression="x_1" display={false} /> (Liquid):
                 </label>
                 <span className="font-mono font-bold text-teal-700">{x1.toFixed(3)}</span>
@@ -196,7 +196,7 @@ export function RaoultsLawCalculator({
                 step="0.01"
                 value={x1}
                 onChange={(e) => handleX1Change(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#C0222E]/20 focus:border-[#C0222E] transition-all shadow-2xs"
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono font-bold text-black focus:outline-none focus:ring-2 focus:ring-[#C0222E]/20 focus:border-[#C0222E] transition-all shadow-2xs"
               />
               <input
                 type="range"
@@ -212,7 +212,7 @@ export function RaoultsLawCalculator({
             {/* Mole Fraction Component 2 (x2) */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <label htmlFor="x2Input" className="font-semibold text-slate-800">
+                <label htmlFor="x2Input" className="font-semibold text-black">
                   Mole Fraction <MathFormula expression="x_2" display={false} /> (Liquid):
                 </label>
                 <span className="font-mono font-bold text-indigo-700">{x2.toFixed(3)}</span>
@@ -225,7 +225,7 @@ export function RaoultsLawCalculator({
                 step="0.01"
                 value={x2}
                 onChange={(e) => handleX2Change(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#C0222E]/20 focus:border-[#C0222E] transition-all shadow-2xs"
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono font-bold text-black focus:outline-none focus:ring-2 focus:ring-[#C0222E]/20 focus:border-[#C0222E] transition-all shadow-2xs"
               />
               <input
                 type="range"
@@ -239,7 +239,7 @@ export function RaoultsLawCalculator({
             </div>
 
             {/* Validation Constraint Indicator */}
-            <div className="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between text-[11px] font-mono text-slate-600">
+            <div className="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between text-[11px] font-mono text-black">
               <span>Constraint:</span>
               <span className="font-bold text-emerald-700">
                 x1 + x2 = {x1.toFixed(3)} + {x2.toFixed(3)} = 1.000
@@ -252,10 +252,10 @@ export function RaoultsLawCalculator({
               ======================================================== */}
           <div className="lg:col-span-5 bg-slate-50/70 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-black">
                 B. Live Calculation Panel
               </span>
-              <span className="text-[10px] text-slate-500 font-mono">Progressive Steps</span>
+              <span className="text-[10px] text-black font-mono">Progressive Steps</span>
             </div>
 
             {/* Step 1: Component 1 Partial Pressure */}
@@ -265,9 +265,9 @@ export function RaoultsLawCalculator({
                   <span className="w-5 h-5 rounded-md bg-teal-100 text-teal-800 flex items-center justify-center text-[10px]">1</span>
                   <span>Step 1: Component 1 Partial Pressure (<MathFormula expression="p_1" display={false} />)</span>
                 </span>
-                <span className="text-[11px] font-mono font-normal text-slate-500">Raoult&apos;s Law</span>
+                <span className="text-[11px] font-mono font-normal text-black">Raoult&apos;s Law</span>
               </div>
-              <div className="p-2 bg-slate-50 rounded-lg font-mono text-xs text-slate-700 text-center">
+              <div className="p-2 bg-slate-50 rounded-lg font-mono text-xs text-black text-center">
                 <MathFormula
                   expression={`p_1 = p_1^0 \\times x_1 = ${p1Pure} \\times ${x1.toFixed(3)} = ${p1} \\text{ ${unit}}`}
                   display={false}
@@ -282,9 +282,9 @@ export function RaoultsLawCalculator({
                   <span className="w-5 h-5 rounded-md bg-indigo-100 text-indigo-800 flex items-center justify-center text-[10px]">2</span>
                   <span>Step 2: Component 2 Partial Pressure (<MathFormula expression="p_2" display={false} />)</span>
                 </span>
-                <span className="text-[11px] font-mono font-normal text-slate-500">Raoult&apos;s Law</span>
+                <span className="text-[11px] font-mono font-normal text-black">Raoult&apos;s Law</span>
               </div>
-              <div className="p-2 bg-slate-50 rounded-lg font-mono text-xs text-slate-700 text-center">
+              <div className="p-2 bg-slate-50 rounded-lg font-mono text-xs text-black text-center">
                 <MathFormula
                   expression={`p_2 = p_2^0 \\times x_2 = ${p2Pure} \\times ${x2.toFixed(3)} = ${p2} \\text{ ${unit}}`}
                   display={false}
@@ -319,10 +319,10 @@ export function RaoultsLawCalculator({
           <div className="lg:col-span-3 bg-slate-50/70 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
             <div>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                <span className="text-xs font-bold uppercase tracking-wider text-black">
                   C. Results Panel
                 </span>
-                <span className="text-[10px] text-slate-500 font-mono">Live Summary</span>
+                <span className="text-[10px] text-black font-mono">Live Summary</span>
               </div>
 
               {/* Total Vapour Pressure Card (Highlighted Primary Result) */}
@@ -330,10 +330,10 @@ export function RaoultsLawCalculator({
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#C0222E] block">
                   Total Vapour Pressure p(total)
                 </span>
-                <div className="text-2xl font-black font-mono text-slate-900">
-                  {pTotal} <span className="text-sm font-semibold text-slate-600">{unit}</span>
+                <div className="text-2xl font-black font-mono text-black">
+                  {pTotal} <span className="text-sm font-semibold text-black">{unit}</span>
                 </div>
-                <span className="text-[10px] text-slate-500 font-mono block">
+                <span className="text-[10px] text-black font-mono block">
                   Primary Equilibrium Pressure
                 </span>
               </div>
@@ -347,7 +347,7 @@ export function RaoultsLawCalculator({
                   <span className="text-sm font-mono font-bold text-teal-700 block mt-0.5">
                     {p1} {unit}
                   </span>
-                  <span className="text-[9px] text-slate-500 font-mono block">
+                  <span className="text-[9px] text-black font-mono block">
                     {pTotal > 0 ? ((p1 / pTotal) * 100).toFixed(1) : 0}% of total
                   </span>
                 </div>
@@ -359,7 +359,7 @@ export function RaoultsLawCalculator({
                   <span className="text-sm font-mono font-bold text-indigo-700 block mt-0.5">
                     {p2} {unit}
                   </span>
-                  <span className="text-[9px] text-slate-500 font-mono block">
+                  <span className="text-[9px] text-black font-mono block">
                     {pTotal > 0 ? ((p2 / pTotal) * 100).toFixed(1) : 0}% of total
                   </span>
                 </div>
@@ -367,7 +367,7 @@ export function RaoultsLawCalculator({
             </div>
 
             {/* Quick Status Note */}
-            <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-[11px] text-slate-600 leading-snug">
+            <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-[11px] text-black leading-snug">
               {p1Pure > p2Pure ? (
                 <span>Component 1 is more volatile (<MathFormula expression="p_1^0 > p_2^0" display={false} />).</span>
               ) : p2Pure > p1Pure ? (
@@ -386,14 +386,14 @@ export function RaoultsLawCalculator({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#C0222E]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
+              <span className="text-xs font-bold uppercase tracking-wider text-black">
                 Vapour-Phase Composition (Dalton&apos;s Law Analysis)
               </span>
             </div>
 
             <button
               onClick={() => setShowVapourComposition((prev) => !prev)}
-              className="px-3 py-1 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
+              className="px-3 py-1 bg-white hover:bg-slate-100 border border-slate-300 text-black rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
             >
               <span>{showVapourComposition ? "Hide Vapour Composition" : "Show Vapour Composition"}</span>
               {showVapourComposition ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -411,7 +411,7 @@ export function RaoultsLawCalculator({
                   <div className="font-mono text-sm font-bold text-teal-700">
                     y1 = p1 / p(total) = {p1} / {pTotal} = {y1.toFixed(3)}
                   </div>
-                  <span className="text-[10px] text-slate-500 block">
+                  <span className="text-[10px] text-black block">
                     {Math.round(y1 * 100)}% of vapour molecules
                   </span>
                 </div>
@@ -424,7 +424,7 @@ export function RaoultsLawCalculator({
                   <div className="font-mono text-sm font-bold text-indigo-700">
                     y2 = p2 / p(total) = {p2} / {pTotal} = {y2.toFixed(3)}
                   </div>
-                  <span className="text-[10px] text-slate-500 block">
+                  <span className="text-[10px] text-black block">
                     {Math.round(y2 * 100)}% of vapour molecules
                   </span>
                 </div>
@@ -437,7 +437,7 @@ export function RaoultsLawCalculator({
                   <div className="font-mono text-sm font-bold text-emerald-700">
                     y1 + y2 = {y1.toFixed(3)} + {y2.toFixed(3)} = 1.000
                   </div>
-                  <span className="text-[10px] text-slate-500 block">
+                  <span className="text-[10px] text-black block">
                     Satisfies Dalton&apos;s Law perfectly
                   </span>
                 </div>
@@ -445,7 +445,7 @@ export function RaoultsLawCalculator({
 
               {/* Proportional Composition Bar: Liquid vs Vapour Comparison */}
               <div className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-2.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
                   Phase Composition Contrast (Liquid vs. Vapour):
                 </span>
 
@@ -473,7 +473,7 @@ export function RaoultsLawCalculator({
                   </div>
                 </div>
 
-                <div className="text-[11px] text-slate-600 italic pt-1">
+                <div className="text-[11px] text-black font-normal pt-1">
                   Notice that the vapour phase is enriched in the more volatile component compared with the liquid phase (Konovalov&apos;s Rule).
                 </div>
               </div>

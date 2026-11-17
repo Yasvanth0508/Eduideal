@@ -13,19 +13,26 @@ describe("Typography Design System Tokens", () => {
       assert.ok(typographyTokens.fonts.ui.includes("var(--font-inter)"));
     });
 
-    it("should configure JetBrains Mono as the code font", () => {
-      assert.ok(typographyTokens.fonts.code.includes("var(--font-jetbrains-mono)"));
+    it("should configure Outfit as the display/heading font", () => {
+      assert.ok(typographyTokens.fonts.heading.includes("var(--font-outfit)"));
+      assert.ok(typographyTokens.fonts.display.includes("var(--font-outfit)"));
+    });
+
+    it("should configure standard normal font for code without dotted zeros", () => {
+      assert.ok(typographyTokens.fonts.code.includes("var(--font-inter)"));
     });
 
     it("should configure KaTeX math fonts", () => {
       assert.ok(typographyTokens.fonts.math.includes("KaTeX"));
     });
 
-    it("should define standard weights (400, 500, 600, 700)", () => {
+    it("should define standard weights (400, 500, 600, 700, 800, 900)", () => {
       assert.equal(typographyTokens.weights.regular, 400);
       assert.equal(typographyTokens.weights.medium, 500);
       assert.equal(typographyTokens.weights.semibold, 600);
       assert.equal(typographyTokens.weights.bold, 700);
+      assert.equal(typographyTokens.weights.extrabold, 800);
+      assert.equal(typographyTokens.weights.black, 900);
     });
   });
 
@@ -121,6 +128,8 @@ describe("Typography Design System Tokens", () => {
     it("should generate all CSS custom properties for :root", () => {
       const vars = getTypographyCssVariables();
       assert.ok(vars["--font-ui"]);
+      assert.ok(vars["--font-heading"]);
+      assert.ok(vars["--font-display"]);
       assert.ok(vars["--font-code"]);
       assert.equal(vars["--text-base"], "1.0625rem");
       assert.equal(vars["--text-lesson"], "2.375rem");

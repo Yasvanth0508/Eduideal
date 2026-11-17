@@ -16,7 +16,7 @@ export function LessonTitle({
   ...props
 }: TypographyComponentProps) {
   return (
-    <Component className={`type-lesson-title text-neutral-900 ${className}`} {...props}>
+    <Component className={`type-lesson-title font-heading text-black ${className}`} {...props}>
       {children}
     </Component>
   );
@@ -32,7 +32,7 @@ export function PageTitle({
   ...props
 }: TypographyComponentProps) {
   return (
-    <Component className={`type-h1 text-neutral-900 ${className}`} {...props}>
+    <Component className={`type-h1 font-heading text-black ${className}`} {...props}>
       {children}
     </Component>
   );
@@ -48,7 +48,7 @@ export function SectionTitle({
   ...props
 }: TypographyComponentProps) {
   return (
-    <Component className={`type-h2 text-neutral-900 ${className}`} {...props}>
+    <Component className={`type-h2 font-heading text-black ${className}`} {...props}>
       {children}
     </Component>
   );
@@ -64,7 +64,7 @@ export function SubsectionTitle({
   ...props
 }: TypographyComponentProps) {
   return (
-    <Component className={`type-h3 text-neutral-900 ${className}`} {...props}>
+    <Component className={`type-h3 font-heading text-black ${className}`} {...props}>
       {children}
     </Component>
   );
@@ -80,7 +80,7 @@ export function Heading4({
   ...props
 }: TypographyComponentProps) {
   return (
-    <Component className={`type-h4 text-neutral-900 ${className}`} {...props}>
+    <Component className={`type-h4 font-heading text-black ${className}`} {...props}>
       {children}
     </Component>
   );
@@ -96,7 +96,7 @@ export function BodyParagraph({
   ...props
 }: TypographyComponentProps) {
   return (
-    <Component className={`type-body text-neutral-700 ${className}`} {...props}>
+    <Component className={`type-body text-black ${className}`} {...props}>
       {children}
     </Component>
   );
@@ -144,7 +144,7 @@ export function CaptionText({
   ...props
 }: TypographyComponentProps) {
   return (
-    <Component className={`type-caption text-neutral-500 ${className}`} {...props}>
+    <Component className={`type-caption text-black ${className}`} {...props}>
       {children}
     </Component>
   );
@@ -160,14 +160,14 @@ export function MetadataText({
   ...props
 }: TypographyComponentProps) {
   return (
-    <Component className={`type-metadata text-neutral-500 ${className}`} {...props}>
+    <Component className={`type-metadata text-black ${className}`} {...props}>
       {children}
     </Component>
   );
 }
 
 /**
- * Code Snippets: JetBrains Mono, 14-15px desktop / 13-14px mobile, weight 400-500
+ * Code Snippets: Standard UI / Code font, 14-15px desktop / 13-14px mobile, weight 400-500
  */
 export function CodeSnippet({
   children,

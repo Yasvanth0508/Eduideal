@@ -1041,10 +1041,10 @@ export function AltitudeAnoxiaSimulation3D() {
               Application 3 • High Altitude &amp; Tissue Anoxia
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Barometric Pressure, Oxygen Partial Pressure &amp; 3D Himalayan Climber Simulation
           </h3>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Demonstrate Henry&apos;s law at high altitudes: as total barometric pressure decreases, oxygen partial pressure (<MathFormula expression="p_{\text{O}_2}" display={false} />) drops, diminishing dissolved oxygen in blood and causing anoxia.
           </p>
         </div>
@@ -1052,10 +1052,10 @@ export function AltitudeAnoxiaSimulation3D() {
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <button
             onClick={handleReset}
-            className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
+            className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
             title="Reset to Sea Level"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-600" />
+            <RotateCcw className="w-3.5 h-3.5 text-black" />
             <span>Reset</span>
           </button>
         </div>
@@ -1071,7 +1071,7 @@ export function AltitudeAnoxiaSimulation3D() {
           <div className="absolute top-3.5 left-3.5 z-10 flex flex-col gap-2 max-w-[280px] sm:max-w-[320px] pointer-events-none">
             <div className="bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-slate-200/80 shadow-md">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-black flex items-center gap-1">
                   <Mountain className="w-3.5 h-3.5 text-[#C0222E]" />
                   Mountaineer Altitude:
                 </span>
@@ -1079,13 +1079,13 @@ export function AltitudeAnoxiaSimulation3D() {
                   {altitude.toLocaleString()} m ({Math.round(altitude * 3.28084).toLocaleString()} ft)
                 </span>
               </div>
-              <div className="mt-1 pt-1 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-700 font-mono">
+              <div className="mt-1 pt-1 border-t border-slate-100 flex items-center justify-between text-[11px] text-black font-mono">
                 <span>Barometric P:</span>
                 <span className="font-bold">
                   {pAtm.toFixed(3)} atm ({pKPa.toFixed(1)} kPa)
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-700 font-mono">
+              <div className="flex items-center justify-between text-[11px] text-black font-mono">
                 <span>Ambient pO2:</span>
                 <span className="font-bold text-[#C0222E]">
                   {ambientPO2Atm.toFixed(3)} atm ({ambientPO2mmHg.toFixed(1)} mmHg)
@@ -1118,11 +1118,11 @@ export function AltitudeAnoxiaSimulation3D() {
           {/* Canvas Floating HUD Overlay (Top-Right): Magnified Alveolar Oxygen Diffusion Inset */}
           <div className="absolute top-3.5 right-3.5 z-10 hidden sm:flex flex-col gap-1.5 w-60 bg-white/95 backdrop-blur-md p-3 rounded-xl border border-slate-200/90 shadow-md text-xs pointer-events-auto">
             <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-              <span className="font-bold text-[10px] uppercase tracking-wider text-slate-700 flex items-center gap-1">
+              <span className="font-bold text-[10px] uppercase tracking-wider text-black flex items-center gap-1">
                 <Activity className="w-3.5 h-3.5 text-[#C0222E]" />
                 Alveolar O2 Diffusion
               </span>
-              <span className="text-[10px] font-mono text-slate-500">
+              <span className="text-[10px] font-mono text-black">
                 20.9% O2 in dry air
               </span>
             </div>
@@ -1151,13 +1151,13 @@ export function AltitudeAnoxiaSimulation3D() {
             </div>
 
             <div className="space-y-0.5 text-[11px]">
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-black">
                 <span>Henry&apos;s Driving Gradient:</span>
-                <span className="font-mono font-bold text-slate-900">
+                <span className="font-mono font-bold text-black">
                   {supplementalO2 ? "Optimal (160 mmHg)" : `${ambientPO2mmHg.toFixed(0)} mmHg`}
                 </span>
               </div>
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-black">
                 <span>Conceptual O2 Availability:</span>
                 <span className="font-mono font-bold text-[#C0222E]">
                   {conceptualO2Availability}%
@@ -1213,64 +1213,64 @@ export function AltitudeAnoxiaSimulation3D() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
           {/* Metric 1: Current Altitude */}
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
               Current Altitude
             </span>
-            <span className="text-base font-extrabold text-slate-900 font-mono block mt-0.5">
+            <span className="text-base font-extrabold text-black font-mono block mt-0.5">
               {altitude.toLocaleString()} m
             </span>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[10px] text-black font-mono">
               {Math.round(altitude * 3.28084).toLocaleString()} ft ASL
             </span>
           </div>
 
           {/* Metric 2: Barometric Pressure */}
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
               Barometric Pressure
             </span>
-            <span className="text-base font-extrabold text-slate-900 font-mono block mt-0.5">
+            <span className="text-base font-extrabold text-black font-mono block mt-0.5">
               {pAtm.toFixed(3)} atm
             </span>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[10px] text-black font-mono">
               {pKPa.toFixed(1)} kPa • {Math.round(pAtm * 760)} mmHg
             </span>
           </div>
 
           {/* Metric 3: Oxygen Partial Pressure */}
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
               Oxygen Partial Pressure
             </span>
             <span className="text-base font-extrabold text-[#C0222E] font-mono block mt-0.5">
               {ambientPO2Atm.toFixed(3)} atm
             </span>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[10px] text-black font-mono">
               {ambientPO2mmHg.toFixed(1)} mmHg ({ambientPO2KPa.toFixed(1)} kPa)
             </span>
           </div>
 
           {/* Metric 4: Oxygen Fraction in Air */}
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
               O2 Fraction In Air
             </span>
             <span className="text-base font-extrabold text-emerald-700 font-mono block mt-0.5">
               20.9%
             </span>
-            <span className="text-[10px] text-slate-500 block">
+            <span className="text-[10px] text-black block">
               Constant in troposphere
             </span>
           </div>
 
           {/* Metric 5: Climber Status */}
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl col-span-2 sm:col-span-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
               Climber Status
             </span>
             <div className="flex items-center gap-1.5 mt-1">
               <span className={`w-2 h-2 rounded-full ${climberStatus.badgeBg}`} />
-              <span className="text-[11px] font-bold text-slate-800 line-clamp-1">
+              <span className="text-[11px] font-bold text-black line-clamp-1">
                 {isEmergencyActive
                   ? "Ataxia / Collapse"
                   : altitude >= 8000
@@ -1282,20 +1282,20 @@ export function AltitudeAnoxiaSimulation3D() {
                   : "Optimal Respiration"}
               </span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">
+            <span className="text-[10px] text-black block mt-0.5">
               {supplementalO2 ? "Protected with O2 Mask" : "Breathing Ambient Air"}
             </span>
           </div>
 
           {/* Metric 6: Conceptual O2 Availability */}
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl col-span-2 sm:col-span-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
               Oxygen Availability
             </span>
             <span className="text-base font-extrabold text-[#C0222E] font-mono block mt-0.5">
               {conceptualO2Availability}%
             </span>
-            <span className="text-[10px] text-slate-500 block">
+            <span className="text-[10px] text-black block">
               Educational driving force
             </span>
           </div>
@@ -1306,7 +1306,7 @@ export function AltitudeAnoxiaSimulation3D() {
           {/* 4a. Range Slider */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-slate-800 flex items-center gap-1.5">
+              <span className="font-bold text-black flex items-center gap-1.5">
                 <Mountain className="w-4 h-4 text-[#C0222E]" />
                 Direct Altitude Control (0 m to 8,848 m):
               </span>
@@ -1329,7 +1329,7 @@ export function AltitudeAnoxiaSimulation3D() {
               className="w-full accent-[#C0222E] cursor-pointer h-2.5 bg-slate-200 rounded-lg"
             />
 
-            <div className="flex justify-between text-[10px] text-slate-500 font-mono pt-0.5">
+            <div className="flex justify-between text-[10px] text-black font-mono pt-0.5">
               <span>0 m (Sea Level)</span>
               <span>2,200 m (Shimla)</span>
               <span>5,364 m (Everest Base Camp)</span>
@@ -1344,7 +1344,7 @@ export function AltitudeAnoxiaSimulation3D() {
               <button
                 onClick={() => handleStepClimb(500)}
                 disabled={altitude >= 8848}
-                className="px-3 py-1.5 bg-white hover:bg-slate-100 disabled:opacity-40 border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-3 py-1.5 bg-white hover:bg-slate-100 disabled:opacity-40 border border-slate-200 text-black text-xs font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <ArrowUp className="w-3.5 h-3.5 text-[#C0222E]" />
                 <span>Climb (+500m)</span>
@@ -1353,7 +1353,7 @@ export function AltitudeAnoxiaSimulation3D() {
               <button
                 onClick={() => handleStepClimb(-500)}
                 disabled={altitude <= 0}
-                className="px-3 py-1.5 bg-white hover:bg-slate-100 disabled:opacity-40 border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-3 py-1.5 bg-white hover:bg-slate-100 disabled:opacity-40 border border-slate-200 text-black text-xs font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <ArrowDown className="w-3.5 h-3.5 text-blue-600" />
                 <span>Descend (-500m)</span>
@@ -1361,7 +1361,7 @@ export function AltitudeAnoxiaSimulation3D() {
 
               <button
                 onClick={handleTogglePlay}
-                className="px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-black text-xs font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
               >
                 {isPlaying ? (
                   <>
@@ -1384,7 +1384,7 @@ export function AltitudeAnoxiaSimulation3D() {
                 className={`px-3.5 py-1.5 text-xs font-bold rounded-lg border transition-all flex items-center gap-1.5 cursor-pointer shadow-xs ${
                   supplementalO2
                     ? "bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700"
-                    : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50"
+                    : "bg-white border-slate-300 text-black hover:bg-slate-50"
                 }`}
               >
                 <ShieldCheck className="w-4 h-4" />
@@ -1404,7 +1404,7 @@ export function AltitudeAnoxiaSimulation3D() {
 
           {/* 4c. Selectable Landmark Buttons */}
           <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold text-slate-500 mr-1">
+            <span className="text-[11px] font-semibold text-black mr-1">
               Selectable Mountain Landmarks:
             </span>
             {LANDMARKS.map((lm) => {
@@ -1416,7 +1416,7 @@ export function AltitudeAnoxiaSimulation3D() {
                   className={`px-3 py-1.5 text-xs rounded-lg border transition-all cursor-pointer font-medium ${
                     isSelected
                       ? "bg-[#C0222E] text-white border-[#C0222E] font-bold shadow-xs"
-                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                      : "bg-white border-slate-200 text-black hover:bg-slate-100"
                   }`}
                 >
                   {lm.name} ({lm.altitudeMeters.toLocaleString()}m)
@@ -1433,16 +1433,16 @@ export function AltitudeAnoxiaSimulation3D() {
             className={`p-4 rounded-xl border transition-all ${
               !supplementalO2
                 ? "bg-white border-[#C0222E]/40 ring-1 ring-[#C0222E]/20 shadow-xs"
-                : "bg-slate-50/70 border-slate-200 text-slate-600"
+                : "bg-slate-50/70 border-slate-200 text-black"
             }`}
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="w-2 h-2 rounded-full bg-amber-500" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-black">
                 MODE A – Without Supplemental Oxygen
               </h4>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-black leading-relaxed">
               The mountaineer inspires natural ambient tropospheric air. Dry air maintains constant{" "}
               <strong>20.9% oxygen</strong>. However, because ambient barometric pressure decreases from{" "}
               <MathFormula expression="1.00\text{ atm}" display={false} /> to{" "}
@@ -1454,7 +1454,7 @@ export function AltitudeAnoxiaSimulation3D() {
                 display={false}
               />
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
+            <p className="text-[11px] text-black leading-relaxed">
               By Henry&apos;s law (<MathFormula expression="p = K_{\text{H}} \cdot x" display={false} />), the diminished partial pressure removes the driving force across the alveolar membrane, starving arterial hemoglobin and triggering severe weakness and anoxia.
             </p>
           </div>
@@ -1464,16 +1464,16 @@ export function AltitudeAnoxiaSimulation3D() {
             className={`p-4 rounded-xl border transition-all ${
               supplementalO2
                 ? "bg-white border-emerald-500/40 ring-1 ring-emerald-500/20 shadow-xs"
-                : "bg-slate-50/70 border-slate-200 text-slate-600"
+                : "bg-slate-50/70 border-slate-200 text-black"
             }`}
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="w-2 h-2 rounded-full bg-emerald-600" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-black">
                 MODE B – With Supplemental Oxygen (Mask &amp; Cylinder)
               </h4>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-black leading-relaxed">
               The mountaineer breathes gas enriched by an oxygen cylinder and regulator. The oxygen fraction inside the mask (<MathFormula expression="F_{\text{i}}\text{O}_2" display={false} />) increases from 20.9% to ~68%.
             </p>
             <div className="my-2 p-2 bg-emerald-50/50 border border-emerald-200 rounded-lg text-center font-mono text-xs text-emerald-950">
@@ -1482,17 +1482,17 @@ export function AltitudeAnoxiaSimulation3D() {
                 display={false}
               />
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
+            <p className="text-[11px] text-black leading-relaxed">
               <strong>Crucial NCERT Distinction:</strong> Supplemental oxygen does <em>not</em> change or restore atmospheric pressure (<MathFormula expression="P_{\text{amb}} = 0.31\text{ atm}" display={false} /> remains low). Instead, raising the oxygen fraction elevates <MathFormula expression="p_{\text{O}_2}" display={false} /> back to sea-level equivalent, restoring the Henry&apos;s law diffusion gradient into blood!
             </p>
           </div>
         </div>
 
         {/* 6. Standard Atmosphere Pressure Model & Educational Explanation */}
-        <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2.5 text-xs text-slate-700 leading-relaxed">
+        <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2.5 text-xs text-black leading-relaxed">
           <div className="flex items-center gap-2">
             <Info className="w-4 h-4 text-[#C0222E] shrink-0" />
-            <span className="font-bold text-[11px] uppercase tracking-wider text-slate-900">
+            <span className="font-bold text-[11px] uppercase tracking-wider text-black">
               Standard-Atmosphere Scientific Model &amp; NCERT Principles
             </span>
           </div>
@@ -1510,11 +1510,11 @@ export function AltitudeAnoxiaSimulation3D() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-[11px]">
             <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-              <strong className="text-slate-900 block mb-1">Constant Gas Proportion:</strong>
+              <strong className="text-black block mb-1">Constant Gas Proportion:</strong>
               Air remains composed of approximately 20.9% oxygen, 78.1% nitrogen, and 0.9% argon at all altitudes within the troposphere. The molecular ratio does not change.
             </div>
             <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-              <strong className="text-slate-900 block mb-1">Henry&apos;s Law Diffusion Gradient:</strong>
+              <strong className="text-black block mb-1">Henry&apos;s Law Diffusion Gradient:</strong>
               Because <MathFormula expression="p = K_{\text{H}} \cdot x" display={false} />, the rate of gas dissolution is directly proportional to partial pressure. When <MathFormula expression="p_{\text{O}_2}" display={false} /> drops from 159 mmHg to 49 mmHg, the chemical driving force into blood collapses, resulting in tissue <strong>anoxia</strong>.
             </div>
           </div>

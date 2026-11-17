@@ -8,6 +8,8 @@ import { RaoultsLawCalculator } from "./components/raoults-law-calculator";
 import { RaoultsLawGraph } from "./components/raoults-law-graph";
 import { SolidInLiquidVisualizer } from "./components/solid-in-liquid-visualizer";
 import { BookOpen, Sparkles, HelpCircle } from "lucide-react";
+import { TopicQuizLayout } from "@/components/quiz";
+import { VAPOUR_PRESSURE_QUIZ_QUESTIONS } from "./data/vapour-pressure-quiz-data";
 
 export function VapourPressureLesson() {
   // Shared state between the Calculator and Graph (single source of truth)
@@ -18,7 +20,7 @@ export function VapourPressureLesson() {
   const [unit, setUnit] = useState<string>("kPa"); // Default unit: kPa
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-2 space-y-10 sm:space-y-12 text-slate-800">
+    <div className="w-full px-4 sm:px-8 py-2 space-y-10 sm:space-y-12 text-black">
       {/* ========================================================
           TOPIC TITLE & DUAL-LAYER SYSTEM NOTICE BANNER
           ======================================================== */}
@@ -29,21 +31,21 @@ export function VapourPressureLesson() {
             Topic 5 • NCERT Class 12 Chemistry • Solutions
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-black tracking-tight">
           Vapour Pressure of Liquid Solutions
         </h1>
-        <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
+        <p className="text-sm text-black max-w-3xl leading-relaxed">
           Master the thermodynamics of binary volatile liquid solutions, dynamic vapour-liquid equilibrium, Raoult&apos;s Law, Dalton&apos;s law of partial pressures, and vapour-phase composition.
         </p>
 
         {/* System Architecture Indicator */}
         <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-900 flex items-center gap-1.5">
+            <span className="font-bold text-black flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-[#C0222E]" />
               Dual-Layer Pedagogical Architecture:
             </span>
-            <span className="text-slate-600">
+            <span className="text-black">
               Preserving original NCERT textbook sentences paired with intuitive beginner explanations.
             </span>
           </div>
@@ -68,10 +70,10 @@ export function VapourPressureLesson() {
             01
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold text-black">
               Section 1: Introduction to Liquid Solutions
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-black">
               NCERT Section 1.4 • Classification and properties of binary liquid systems
             </p>
           </div>
@@ -95,7 +97,7 @@ export function VapourPressureLesson() {
               <p>
                 Let&apos;s break down what this opening paragraph means for a student learning this for the first time:
               </p>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+              <ul className="list-disc pl-5 space-y-1.5 text-xs text-black">
                 <li>
                   <strong>Solvent is always a liquid:</strong> Whenever we talk about &quot;liquid solutions&quot;, the bulk liquid doing the dissolving is always liquid water, alcohol, benzene, etc.
                 </li>
@@ -112,11 +114,11 @@ export function VapourPressureLesson() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                   <strong className="text-teal-800 block mb-1">1. Liquids in Liquids:</strong>
-                  <span className="text-slate-600">Both components are volatile liquids (e.g., Benzene + Toluene). Both can evaporate and create vapour pressure.</span>
+                  <span className="text-black">Both components are volatile liquids (e.g., Benzene + Toluene). Both can evaporate and create vapour pressure.</span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                   <strong className="text-indigo-800 block mb-1">2. Solids in Liquids:</strong>
-                  <span className="text-slate-600">A non-volatile solid (like glucose or salt) dissolved in a liquid (water). The solid cannot evaporate!</span>
+                  <span className="text-black">A non-volatile solid (like glucose or salt) dissolved in a liquid (water). The solid cannot evaporate!</span>
                 </div>
               </div>
             </div>
@@ -140,10 +142,10 @@ export function VapourPressureLesson() {
             02
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold text-black">
               Section 2: Vapour Pressure of Liquid-Liquid Solutions
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-black">
               NCERT Section 1.4.1 • Closed vessel dynamics, equilibrium, and fundamental variables
             </p>
           </div>
@@ -167,7 +169,7 @@ export function VapourPressureLesson() {
               <p>
                 Imagine pouring two liquids (Liquid 1 and Liquid 2) into a flask, sealing the cap tightly, and watching what happens:
               </p>
-              <ol className="list-decimal pl-5 space-y-1.5 text-xs text-slate-700">
+              <ol className="list-decimal pl-5 space-y-1.5 text-xs text-black">
                 <li>
                   <strong>Evaporation starts:</strong> Molecules at the surface of both liquids absorb thermal energy and break away into the empty space above as vapour.
                 </li>
@@ -181,7 +183,7 @@ export function VapourPressureLesson() {
                   <strong>Partial Pressures:</strong> Each volatile liquid contributes its own portion of the pressure. Liquid 1 creates partial pressure <MathFormula expression="p_1" display={false} />, and Liquid 2 creates partial pressure <MathFormula expression="p_2" display={false} />.
                 </li>
               </ol>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-black">
                 How much pressure each liquid produces depends directly on how many molecules of that liquid are present in the mixture—measured by its liquid mole fraction (<MathFormula expression="x_1" display={false} /> and <MathFormula expression="x_2" display={false} />).
               </p>
             </div>
@@ -224,10 +226,10 @@ export function VapourPressureLesson() {
             03
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold text-black">
               Section 3: Raoult&apos;s Law &amp; Dalton&apos;s Law
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-black">
               NCERT Equations 1.12 to 1.16 • Quantitative proportionality and total pressure derivation
             </p>
           </div>
@@ -265,7 +267,7 @@ export function VapourPressureLesson() {
           simpleExplanation={
             <div className="space-y-3">
               <p>Let&apos;s break down this fundamental law step by step:</p>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+              <ul className="list-disc pl-5 space-y-1.5 text-xs text-black">
                 <li>
                   <strong>What Raoult discovered:</strong> If you double the concentration of Liquid 1 in the solution (doubling its mole fraction <MathFormula expression="x_1" display={false} />), you double the number of its molecules on the liquid surface. As a result, twice as many molecules escape into the vapour, doubling its partial pressure <MathFormula expression="p_1" display={false} />!
                 </li>
@@ -329,7 +331,7 @@ export function VapourPressureLesson() {
           simpleExplanation={
             <div className="space-y-3">
               <p>Here is how the textbook derives the total vapour pressure formula step by step:</p>
-              <ol className="list-decimal pl-5 space-y-1.5 text-xs text-slate-700">
+              <ol className="list-decimal pl-5 space-y-1.5 text-xs text-black">
                 <li>
                   <strong>Start with Dalton&apos;s Law:</strong> Total pressure is simply the sum of individual pressures: <MathFormula expression="p(\text{total}) = p_1 + p_2" display={false} />.
                 </li>
@@ -345,7 +347,7 @@ export function VapourPressureLesson() {
                   <MathFormula expression="p(\text{total}) = p_1^0(1 - x_2) + p_2^0 x_2 = p_1^0 - p_1^0 x_2 + p_2^0 x_2 = p_1^0 + (p_2^0 - p_1^0)x_2" display={false} />.
                 </li>
               </ol>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-black">
                 Notice that this has the standard straight-line equation form <MathFormula expression="y = c + m x" display={false} />: the y-intercept is <MathFormula expression="p_1^0" display={false} />, the slope is <MathFormula expression="(p_2^0 - p_1^0)" display={false} />, and the variable is <MathFormula expression="x_2" display={false} />.
               </p>
             </div>
@@ -409,10 +411,10 @@ export function VapourPressureLesson() {
             04
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold text-black">
               Section 4: Conclusions from Raoult&apos;s Law
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-black">
               NCERT Section 1.4.1 Page 10 • Three essential textbook deductions from Equation 1.16
             </p>
           </div>
@@ -440,20 +442,20 @@ export function VapourPressureLesson() {
               <p>Here is what these three textbook conclusions mean in plain English:</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-xs">
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                  <span className="font-bold text-slate-900 block text-xs">Conclusion (i): Only 1 Value Needed</span>
-                  <p className="text-slate-600 leading-relaxed">
+                  <span className="font-bold text-black block text-xs">Conclusion (i): Only 1 Value Needed</span>
+                  <p className="text-black leading-relaxed">
                     You don&apos;t need to measure both mole fractions! Because <MathFormula expression="x_1 + x_2 = 1" display={false} />, if you know just <MathFormula expression="x_2" display={false} />, you automatically know the total vapour pressure.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                  <span className="font-bold text-slate-900 block text-xs">Conclusion (ii): Straight-Line Plot</span>
-                  <p className="text-slate-600 leading-relaxed">
+                  <span className="font-bold text-black block text-xs">Conclusion (ii): Straight-Line Plot</span>
+                  <p className="text-black leading-relaxed">
                     On a graph of total vapour pressure vs. mole fraction, the plot is a perfectly straight line with no curve, because <MathFormula expression="x_2" display={false} /> appears only to the first power.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                  <span className="font-bold text-slate-900 block text-xs">Conclusion (iii): Up or Down Slope</span>
-                  <p className="text-slate-600 leading-relaxed">
+                  <span className="font-bold text-black block text-xs">Conclusion (iii): Up or Down Slope</span>
+                  <p className="text-black leading-relaxed">
                     If Liquid 2 is more volatile (<MathFormula expression="p_2^0 > p_1^0" display={false} />), adding more Liquid 2 pushes total pressure up. Adding more of the less volatile liquid pushes total pressure down.
                   </p>
                 </div>
@@ -482,7 +484,7 @@ export function VapourPressureLesson() {
             </>
           }
           simpleExplanation={
-            <div className="space-y-2 text-xs text-slate-700">
+            <div className="space-y-2 text-xs text-black">
               <p>Look at the three lines plotted on the graph below:</p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>
@@ -523,10 +525,10 @@ export function VapourPressureLesson() {
             05
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold text-black">
               Section 5: Composition of Vapour Phase
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-black">
               NCERT Equations 1.17 to 1.19 Pages 10-11 • Vapour mole fractions and Konovalov&apos;s Rule
             </p>
           </div>
@@ -568,7 +570,7 @@ export function VapourPressureLesson() {
                 <span className="font-bold text-indigo-950 uppercase tracking-wider text-[10px] block">
                   Konovalov&apos;s Rule (Crucial for Competitive Exams):
                 </span>
-                <p className="text-slate-700 leading-relaxed">
+                <p className="text-black leading-relaxed">
                   The vapour phase is <strong>always richer in the more volatile component</strong> than the liquid phase!
                   <br />
                   For instance, if Liquid 2 is more volatile (<MathFormula expression="p_2^0 > p_1^0" display={false} />), its mole fraction in the vapour will always be higher than its mole fraction in the liquid (<MathFormula expression="y_2 > x_2" display={false} />). This is the exact principle that makes fractional distillation possible.
@@ -623,10 +625,10 @@ export function VapourPressureLesson() {
             06
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold text-black">
               Section 6: Raoult&apos;s Law as a Special Case of Henry&apos;s Law
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-black">
               NCERT Section 1.4.2 Page 12 • Unification of gas-liquid and liquid-liquid solution equilibria
             </p>
           </div>
@@ -667,10 +669,10 @@ export function VapourPressureLesson() {
                 </div>
               </div>
 
-              <p className="text-xs text-slate-700">
+              <p className="text-xs text-black">
                 Notice that both laws state the exact same physical relationship: <strong>Pressure is directly proportional to liquid mole fraction (<MathFormula expression="p \propto x" display={false} />)</strong>. The only distinction is what constant is used in front!
               </p>
-              <p className="text-xs text-slate-700">
+              <p className="text-xs text-black">
                 If the proportionality constant <MathFormula expression="K_H" display={false} /> equals the pure component vapour pressure <MathFormula expression="p_1^0" display={false} />, Henry&apos;s Law turns directly into Raoult&apos;s Law.
               </p>
             </div>
@@ -699,10 +701,10 @@ export function VapourPressureLesson() {
             07
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold text-black">
               Section 7: Vapour Pressure of Solutions of Solids in Liquids
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-black">
               NCERT Section 1.4.3 Pages 12-13 • Non-volatile solutes, surface area blockage, and Equation 1.20
             </p>
           </div>
@@ -727,10 +729,10 @@ export function VapourPressureLesson() {
               <p>
                 <strong>Why does adding sugar or salt to water lower its vapour pressure?</strong>
               </p>
-              <p className="text-xs text-slate-700">
+              <p className="text-xs text-black">
                 Think of the surface of the liquid as an exit doorway:
               </p>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+              <ul className="list-disc pl-5 space-y-1.5 text-xs text-black">
                 <li>
                   <strong>In pure water:</strong> 100% of the surface doorway is made of water molecules. Water molecules are free to jump out into the air at full speed.
                 </li>
@@ -784,7 +786,7 @@ export function VapourPressureLesson() {
               <p>
                 <strong>Two profound rules to remember:</strong>
               </p>
-              <ol className="list-decimal pl-5 space-y-1.5 text-xs text-slate-700">
+              <ol className="list-decimal pl-5 space-y-1.5 text-xs text-black">
                 <li>
                   <strong>Identity doesn&apos;t matter, only count matters!</strong> Adding 1 mole of sugar molecules or 1 mole of urea molecules lowers water&apos;s vapour pressure by the exact same amount. The water molecules only care about how many surface spots are blocked, not what the blocking molecule is called! This introduces the concept of <em>colligative properties</em>.
                 </li>
@@ -830,6 +832,17 @@ export function VapourPressureLesson() {
 
         {/* Interactive Fig 1.4 Beaker Simulation and Fig 1.5 Linear Graph */}
         <SolidInLiquidVisualizer />
+      </section>
+
+      {/* ========================================================
+          PRACTICE QUESTIONS – TOPIC MULTIPLE CHOICE ASSESSMENT
+          ======================================================== */}
+      <section className="pt-8 border-t border-[#E5E5E5]">
+        <TopicQuizLayout
+          title="Topic 6 Practice: Vapour Pressure & Raoult's Law"
+          subtitle="8 multiple-choice questions on volatile binary solutions, Raoult's law equations, vapour phase compositions, and colligative lowering."
+          questions={VAPOUR_PRESSURE_QUIZ_QUESTIONS}
+        />
       </section>
     </div>
   );

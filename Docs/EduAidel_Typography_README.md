@@ -5,9 +5,13 @@
   -----------------------------------------------------------------------
   Purpose                 Font                    Weights
   ----------------------- ----------------------- -----------------------
-  UI, headings,           **Inter**               400, 500, 600, 700
-  paragraphs, buttons,                            
-  navigation                                      
+  Headings, titles,       **Outfit** (geometric   600, 700, 800, 900
+  hero text, large bold   sans, fallback: Gilroy) 
+  elements                                        
+
+  UI, body paragraphs,    **Inter**               400, 500, 600, 700
+  buttons, navigation,                            
+  captions                                        
 
   Code and technical      **JetBrains Mono**      400, 500
   identifiers                                     
@@ -16,8 +20,7 @@
                           bundled math fonts      
   -----------------------------------------------------------------------
 
-Use Inter as the default font. Add JetBrains Mono only for code. Avoid
-decorative fonts in lesson content.
+Use **Outfit** (modern geometric display sans-serif) for all headings, large text, and prominent titles with tight letter-tracking (-0.025em to -0.035em) and crisp line-heights. Use **Inter** as the default font for body paragraphs, forms, and general UI readability. Add **JetBrains Mono** for code and technical identifiers. Avoid decorative fonts in lesson content.
 
 ## 2. Type scale
 

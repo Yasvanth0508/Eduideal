@@ -30,7 +30,7 @@ export function PressureComparisonViewer() {
   const pistonDeltaY = ((pressureAtm - 1) / 99) * 3.5;
 
   return (
-    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 space-y-6 shadow-xs max-w-5xl mx-auto w-full">
+    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 space-y-6 shadow-xs w-full">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E5E5E5]">
         <div>
@@ -40,19 +40,19 @@ export function PressureComparisonViewer() {
               NCERT Section 1.3.1 Factor 4
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Effect of Pressure on Solid Solubility in Liquids
           </h3>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-black mt-0.5">
             Compare two identical solution cylinders: at 1 atm (standard) versus elevated pressure (up to 100 atm) to observe why condensed phases are pressure-invariant.
           </p>
         </div>
 
         <button
           onClick={() => setPressureAtm(1)}
-          className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 rounded-lg transition-colors cursor-pointer"
+          className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-black rounded-lg transition-colors cursor-pointer"
         >
-          <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+          <RotateCcw className="w-3.5 h-3.5 text-black" />
           <span>Reset to 1 atm</span>
         </button>
       </div>
@@ -64,16 +64,16 @@ export function PressureComparisonViewer() {
         {/* Stage Header Labels */}
         <div className="grid grid-cols-2 gap-4 pb-2 border-b border-slate-200 text-center">
           <div>
-            <span className="text-xs font-bold text-slate-900 block">
+            <span className="text-xs font-bold text-black block">
               CYLINDER A: Initial Condition
             </span>
-            <span className="text-[11px] font-mono font-semibold text-slate-500">
+            <span className="text-[11px] font-mono font-semibold text-black">
               Standard Atmospheric Pressure (1.0 atm)
             </span>
           </div>
 
           <div>
-            <span className="text-xs font-bold text-slate-900 block">
+            <span className="text-xs font-bold text-black block">
               CYLINDER B: Applied Pressure
             </span>
             <span className="text-[11px] font-mono font-semibold text-[#C0222E]">
@@ -359,10 +359,10 @@ export function PressureComparisonViewer() {
         <div className="p-3 bg-white border border-slate-200 rounded-xl flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span className="text-xs font-bold text-slate-900">
+            <span className="text-xs font-bold text-black">
               Visual Observation:
             </span>
-            <span className="text-xs text-slate-700">
+            <span className="text-xs text-black">
               Even under <strong>{pressureAtm} atm</strong> of external pressure, liquid level and particle density remain virtually identical to 1 atm.
             </span>
           </div>
@@ -380,13 +380,13 @@ export function PressureComparisonViewer() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Gauge className="w-4 h-4 text-[#C0222E]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-black">
               Adjust Applied External Pressure (Piston Load):
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-500 font-medium">Applied Load:</span>
+            <span className="text-xs text-black font-medium">Applied Load:</span>
             <span className="font-mono text-base font-extrabold text-[#C0222E] bg-white px-2.5 py-0.5 rounded border border-slate-300">
               {pressureAtm} atm
             </span>
@@ -404,7 +404,7 @@ export function PressureComparisonViewer() {
             onChange={(e) => setPressureAtm(parseInt(e.target.value, 10))}
             className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#C0222E]"
           />
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+          <div className="flex justify-between text-[10px] text-black font-mono">
             <span>1 atm (Standard)</span>
             <span>25 atm</span>
             <span>50 atm</span>
@@ -415,7 +415,7 @@ export function PressureComparisonViewer() {
 
         {/* Quick Pressure Preset Buttons */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-[11px] font-semibold text-slate-600 mr-1">
+          <span className="text-[11px] font-semibold text-black mr-1">
             Quick Presets:
           </span>
           {[
@@ -430,7 +430,7 @@ export function PressureComparisonViewer() {
               className={`px-3 py-1 rounded-md text-xs font-semibold border transition-all cursor-pointer ${
                 pressureAtm === preset.val
                   ? "bg-[#C0222E] text-white border-[#C0222E] shadow-2xs font-bold"
-                  : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                  : "bg-white text-black border-slate-300 hover:bg-slate-100"
               }`}
             >
               {preset.label}
@@ -443,13 +443,13 @@ export function PressureComparisonViewer() {
       {/* 3. BEFORE-AND-AFTER COMPARISON TABLE */}
       {/* ============================================================== */}
       <div className="space-y-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-800 block">
+        <span className="text-xs font-bold uppercase tracking-wider text-black block">
           Direct Before-and-After Parameter Comparison:
         </span>
 
         <div className="overflow-x-auto border border-slate-200 rounded-xl">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+            <thead className="bg-slate-100 text-black font-bold border-b border-slate-200">
               <tr>
                 <th className="p-3">Physical Parameter</th>
                 <th className="p-3">Cylinder A (1 atm)</th>
@@ -458,30 +458,30 @@ export function PressureComparisonViewer() {
                 <th className="p-3">Scientific Verdict</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-slate-800">
+            <tbody className="divide-y divide-slate-200 text-black">
               <tr>
                 <td className="p-3 font-semibold">Applied External Pressure</td>
-                <td className="p-3 font-mono text-slate-600">1.0 atm</td>
+                <td className="p-3 font-mono text-black">1.0 atm</td>
                 <td className="p-3 font-mono font-bold text-[#C0222E]">{pressureAtm}.0 atm</td>
-                <td className="p-3 font-mono font-bold text-slate-900">
+                <td className="p-3 font-mono font-bold text-black">
                   +{pressureAtm - 1} atm ({pressureAtm}× change)
                 </td>
                 <td className="p-3 text-amber-800 font-medium">Massive Pressure Increase</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold">Solution Volume</td>
-                <td className="p-3 font-mono text-slate-600">100.00 mL</td>
-                <td className="p-3 font-mono font-semibold text-slate-900">{currentVolume} mL</td>
-                <td className="p-3 font-mono text-slate-700">
+                <td className="p-3 font-mono text-black">100.00 mL</td>
+                <td className="p-3 font-mono font-semibold text-black">{currentVolume} mL</td>
+                <td className="p-3 font-mono text-black">
                   -{volumeChangePct}% ({((100 - currentVolume)).toFixed(2)} mL)
                 </td>
                 <td className="p-3 text-emerald-800 font-medium">Negligible Compression (Incompressible)</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold">Dissolved Solute (NaCl)</td>
-                <td className="p-3 font-mono text-slate-600">36.00 g / 100 g H₂O</td>
-                <td className="p-3 font-mono font-semibold text-slate-900">{currentSolubility} g / 100 g H₂O</td>
-                <td className="p-3 font-mono text-slate-700">
+                <td className="p-3 font-mono text-black">36.00 g / 100 g H₂O</td>
+                <td className="p-3 font-mono font-semibold text-black">{currentSolubility} g / 100 g H₂O</td>
+                <td className="p-3 font-mono text-black">
                   +{solubilityChange} g (&lt; 0.1%)
                 </td>
                 <td className="p-3 text-emerald-800 font-medium">Practically Invariant</td>
@@ -509,7 +509,7 @@ export function PressureComparisonViewer() {
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#C0222E] block">
             NCERT Section 1.3.1 Core Principle:
           </span>
-          <p className="text-xs text-slate-700 leading-relaxed">
+          <p className="text-xs text-black leading-relaxed">
             <strong>Solids and liquids are highly incompressible.</strong> Because the dissolution of a solid in a liquid produces almost zero volume change (<MathFormula expression="\Delta V \approx 0" display={false} />), the pressure-volume work term (<MathFormula expression="W = -P\Delta V \approx 0" display={false} />) is practically zero. Therefore, increasing external pressure has practically no significant effect on the solubility of solids in liquids.
           </p>
         </div>
@@ -518,11 +518,11 @@ export function PressureComparisonViewer() {
         <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2">
           <div className="flex items-center gap-1.5">
             <Info className="w-4 h-4 text-[#C0222E]" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-black">
               Crucial Contrast with Gases (Henry&apos;s Law):
             </span>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-black leading-relaxed">
             While pressure has practically no effect on <strong>solids in liquids</strong> due to incompressibility, pressure exerts a profound, direct effect on <strong>gases in liquids</strong>, where gas solubility is directly proportional to partial pressure (<MathFormula expression="p = K_{\text{H}} x" display={false} />, Section 1.3.2).
           </p>
         </div>

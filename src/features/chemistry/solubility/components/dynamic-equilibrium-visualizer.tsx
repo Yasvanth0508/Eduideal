@@ -73,10 +73,10 @@ export function DynamicEquilibriumVisualizer() {
               Rate vs Time Graph
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Dynamic Equilibrium Rate Visualiser
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Watch the rate of dissolution and rate of crystallisation converge to reach dynamic equilibrium.
           </p>
         </div>
@@ -101,9 +101,9 @@ export function DynamicEquilibriumVisualizer() {
           </button>
           <button
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 rounded-lg transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-black rounded-lg transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+            <RotateCcw className="w-3.5 h-3.5 text-black" />
             <span>Reset</span>
           </button>
         </div>
@@ -117,14 +117,14 @@ export function DynamicEquilibriumVisualizer() {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-0.5 bg-[#C0222E] inline-block" />
-                <span className="font-semibold text-slate-800 text-[11px]">Rate of Dissolution</span>
+                <span className="font-semibold text-black text-[11px]">Rate of Dissolution</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-0.5 bg-[#0284C7] inline-block" />
-                <span className="font-semibold text-slate-800 text-[11px]">Rate of Crystallisation</span>
+                <span className="font-semibold text-black text-[11px]">Rate of Crystallisation</span>
               </div>
             </div>
-            <span className="text-[10px] font-mono text-slate-500">
+            <span className="text-[10px] font-mono text-black">
               Time: {timeStep}%
             </span>
           </div>
@@ -234,7 +234,7 @@ export function DynamicEquilibriumVisualizer() {
             </svg>
           </div>
 
-          <span className="text-[10px] text-slate-400 font-mono px-2 pt-1 text-center block">
+          <span className="text-[10px] text-black font-mono px-2 pt-1 text-center block">
             * Conceptual illustrative rate curves representing Le Chatelier equilibrium convergence.
           </span>
         </div>
@@ -242,7 +242,7 @@ export function DynamicEquilibriumVisualizer() {
         {/* Live Dynamic Readings & Concept Card */}
         <div className="bg-slate-50/70 border border-slate-200/90 rounded-xl p-4 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
               Current Process Rates
             </span>
 
@@ -250,29 +250,29 @@ export function DynamicEquilibriumVisualizer() {
             <div className="space-y-2">
               <div className="bg-white border border-slate-200 rounded-lg p-2.5 flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-semibold text-slate-700 block">
+                  <span className="text-[11px] font-semibold text-black block">
                     Rate of Dissolution:
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[10px] text-black font-mono">
                     Solute ⟶ Solution
                   </span>
                 </div>
                 <span className="font-mono text-sm font-bold text-[#C0222E]">
-                  {rateDissolution} <span className="text-[10px] font-normal text-slate-400">units</span>
+                  {rateDissolution} <span className="text-[10px] font-normal text-black">units</span>
                 </span>
               </div>
 
               <div className="bg-white border border-slate-200 rounded-lg p-2.5 flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-semibold text-slate-700 block">
+                  <span className="text-[11px] font-semibold text-black block">
                     Rate of Crystallisation:
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[10px] text-black font-mono">
                     Solution ⟶ Solid
                   </span>
                 </div>
                 <span className="font-mono text-sm font-bold text-[#0284C7]">
-                  {rateCrystallisation} <span className="text-[10px] font-normal text-slate-400">units</span>
+                  {rateCrystallisation} <span className="text-[10px] font-normal text-black">units</span>
                 </span>
               </div>
             </div>
@@ -308,10 +308,10 @@ export function DynamicEquilibriumVisualizer() {
 
           {/* Core Takeaway Box */}
           <div className="p-2.5 bg-white border border-slate-200 rounded-lg text-xs space-y-1">
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">
+            <span className="text-[10px] font-bold uppercase text-black block">
               Crucial NCERT Concept
             </span>
-            <p className="text-[11px] text-slate-700 leading-snug">
+            <p className="text-[11px] text-black leading-snug">
               Dynamic equilibrium does <strong>not</strong> mean chemical processes stop. Dissolution and precipitation continue indefinitely at exactly equal rates!
             </p>
           </div>

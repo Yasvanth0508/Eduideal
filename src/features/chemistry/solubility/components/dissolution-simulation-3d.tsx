@@ -378,10 +378,10 @@ export function DissolutionSimulation3D() {
               Core 3D Chemistry Simulation
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Dissolution, Crystallisation & Dynamic Equilibrium Simulator
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Observe solid solute detachment, ionic hydration shells, and the transition to dynamic saturation equilibrium.
           </p>
         </div>
@@ -392,8 +392,8 @@ export function DissolutionSimulation3D() {
             onClick={() => setSoluteMode("nacl")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               soluteMode === "nacl"
-                ? "bg-white text-slate-900 shadow-2xs font-bold"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-black shadow-2xs font-bold"
+                : "text-black hover:text-black"
             }`}
           >
             Sodium Chloride (NaCl)
@@ -402,8 +402,8 @@ export function DissolutionSimulation3D() {
             onClick={() => setSoluteMode("sugar")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               soluteMode === "sugar"
-                ? "bg-white text-slate-900 shadow-2xs font-bold"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-black shadow-2xs font-bold"
+                : "text-black hover:text-black"
             }`}
           >
             Sugar (Molecular C₁₂H₂₂O₁₁)
@@ -436,7 +436,7 @@ export function DissolutionSimulation3D() {
                 {/* Crystal Bed */}
                 <ellipse cx="150" cy="336" rx="50" ry="10" fill={soluteMode === "nacl" ? "#6366f1" : "#d97706"} />
               </svg>
-              <span className="text-xs text-slate-500 font-mono mt-2">
+              <span className="text-xs text-black font-mono mt-2">
                 Stage {stage}: {stage === 1 ? "Before Dissolution" : stage === 2 ? "Dissolution in Progress" : "Dynamic Equilibrium"}
               </span>
             </div>
@@ -448,7 +448,7 @@ export function DissolutionSimulation3D() {
               className="w-3 h-3 rounded-sm shadow-2xs"
               style={{ backgroundColor: soluteMode === "nacl" ? "#6366F1" : "#D97706" }}
             />
-            <span className="text-xs font-bold text-slate-800">
+            <span className="text-xs font-bold text-black">
               {soluteMode === "nacl" ? "NaCl (Ionic Crystal)" : "Sugar (Molecular Solute)"}
             </span>
           </div>
@@ -463,24 +463,24 @@ export function DissolutionSimulation3D() {
           {/* Ion/Molecule Legend (when showLabels is true) */}
           {showLabels && (
             <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200 text-[11px] font-sans space-y-1 shadow-2xs pointer-events-none z-10">
-              <span className="font-bold text-slate-700 block text-[10px] uppercase">
+              <span className="font-bold text-black block text-[10px] uppercase">
                 Particle Key
               </span>
               {soluteMode === "nacl" ? (
                 <>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block" />
-                    <span className="text-slate-700">Na⁺ cation (Hydrated)</span>
+                    <span className="text-black">Na⁺ cation (Hydrated)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
-                    <span className="text-slate-700">Cl⁻ anion (Hydrated)</span>
+                    <span className="text-black">Cl⁻ anion (Hydrated)</span>
                   </div>
                 </>
               ) : (
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
-                  <span className="text-slate-700">Intact sugar molecule</span>
+                  <span className="text-black">Intact sugar molecule</span>
                 </div>
               )}
             </div>
@@ -490,14 +490,14 @@ export function DissolutionSimulation3D() {
           <div className="absolute top-4 right-4 flex items-center gap-1.5 z-20">
             <button
               onClick={() => setShowLabels(!showLabels)}
-              className="p-1.5 rounded-lg bg-white/90 hover:bg-white text-slate-600 hover:text-black border border-slate-200 shadow-2xs transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-white/90 hover:bg-white text-black hover:text-black border border-slate-200 shadow-2xs transition-colors cursor-pointer"
               title={showLabels ? "Hide Particle Labels" : "Show Particle Labels"}
             >
               {showLabels ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             </button>
             <button
               onClick={handleResetCamera}
-              className="p-1.5 rounded-lg bg-white/90 hover:bg-white text-slate-600 hover:text-black border border-slate-200 shadow-2xs transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-white/90 hover:bg-white text-black hover:text-black border border-slate-200 shadow-2xs transition-colors cursor-pointer"
               title="Reset 3D Camera View"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -505,7 +505,7 @@ export function DissolutionSimulation3D() {
           </div>
 
           {/* Drag to rotate footer note */}
-          <div className="absolute bottom-2 right-4 text-[10px] font-mono text-slate-400 select-none pointer-events-none">
+          <div className="absolute bottom-2 right-4 text-[10px] font-mono text-black select-none pointer-events-none">
             Drag to rotate 3D beaker • Scroll to zoom
           </div>
         </div>
@@ -514,7 +514,7 @@ export function DissolutionSimulation3D() {
         <div className="bg-slate-50/70 border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-black">
                 Simulation Stages
               </span>
               <span className="text-xs font-mono font-bold text-[#C0222E]">
@@ -535,7 +535,7 @@ export function DissolutionSimulation3D() {
                   className={`py-2 px-1 text-center rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                     stage === item.s
                       ? "bg-[#C0222E] text-white border-[#C0222E] shadow-2xs"
-                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                      : "bg-white text-black border-slate-200 hover:bg-slate-100"
                   }`}
                 >
                   {item.label}
@@ -545,13 +545,13 @@ export function DissolutionSimulation3D() {
 
             {/* Detailed Stage Explanation Card */}
             <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
-              <span className="text-xs font-bold text-slate-900 block">
+              <span className="text-xs font-bold text-black block">
                 {stage === 1 && "Stage 1: Solid Solute Added to Pure Solvent"}
                 {stage === 2 && "Stage 2: Active Dissolution in Progress"}
                 {stage === 3 && "Stage 3: State of Dynamic Equilibrium"}
               </span>
 
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-black leading-relaxed">
                 {stage === 1 &&
                   "A solid crystal lattice rests at the bottom of the beaker. Water molecules bombard the crystal faces, preparing to overcome lattice enthalpy via solvation forces."}
                 {stage === 2 &&
@@ -563,7 +563,7 @@ export function DissolutionSimulation3D() {
               </p>
 
               {/* Chemical Equation Badge */}
-              <div className="p-2 bg-slate-50 border border-slate-100 rounded-lg text-center font-mono text-xs font-semibold text-slate-800">
+              <div className="p-2 bg-slate-50 border border-slate-100 rounded-lg text-center font-mono text-xs font-semibold text-black">
                 {stage === 1 && "Solute(solid) + Solvent ⟶ Dissolution begins"}
                 {stage === 2 && "Rate(dissolution) > Rate(crystallisation)"}
                 {stage === 3 && "Solute + Solvent ⇌ Solution (Equilibrium)"}
@@ -584,7 +584,7 @@ export function DissolutionSimulation3D() {
             <button
               onClick={() => setStage((prev) => (prev > 1 ? ((prev - 1) as SimulationStage) : prev))}
               disabled={stage === 1}
-              className="flex-1 py-2 px-3 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 cursor-pointer"
+              className="flex-1 py-2 px-3 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-black hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Previous</span>

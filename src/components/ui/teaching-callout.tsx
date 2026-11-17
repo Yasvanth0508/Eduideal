@@ -133,7 +133,7 @@ export function TeachingCallout({
         )}
       </div>
 
-      <div className="text-slate-800 leading-relaxed space-y-2 pl-0.5">
+      <div className="text-black leading-relaxed space-y-2 pl-0.5">
         {children}
       </div>
     </aside>

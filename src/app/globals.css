@@ -19,9 +19,9 @@
 
   /* Typography Colors */
   --text-primary: #000000;
-  --text-secondary: #555555;
-  --text-muted: #64748B;
-  --text-dark: #0f172a;
+  --text-secondary: #000000;
+  --text-muted: #000000;
+  --text-dark: #000000;
 
   /* Dark Theme / Footer */
   --footer-bg: #020617;
@@ -30,11 +30,13 @@
 
   /* Centralized Typography Tokens (Source: src/styles/typography.ts / EduAidel_Typography_README.md) */
   --font-ui: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-code: var(--font-jetbrains-mono), monospace;
+  --font-heading: var(--font-outfit), "Outfit", "Gilroy", var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-heading);
+  --font-code: var(--font-ui);
   --font-math: "KaTeX_Main", "KaTeX_Math", "Times New Roman", serif;
 
   --font-sans: var(--font-ui);
-  --font-mono: var(--font-code);
+  --font-mono: var(--font-ui);
 
   --text-xs: 0.8125rem;      /* 13px - metadata, badges */
   --text-sm: 0.875rem;       /* 14px - captions, labels */
@@ -70,9 +72,11 @@
   --color-text-muted: var(--text-muted);
 
   --font-sans: var(--font-ui);
-  --font-mono: var(--font-code);
+  --font-heading: var(--font-heading);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-ui);
   --font-ui: var(--font-ui);
-  --font-code: var(--font-code);
+  --font-code: var(--font-ui);
   --font-math: var(--font-math);
 
   --text-xs: var(--text-xs);
@@ -102,20 +106,59 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Enforce clear, highly readable normal font style across lesson texts */
+em, i, cite, address {
+  font-style: normal;
+}
+
+/* =========================================================================
+   Universal Geometric Bold Heading Rules
+   ========================================================================= */
+h1, h2, h3, h4, h5, h6,
+.font-heading,
+.font-display {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
 /* =========================================================================
    Centralized Typography Utility & Component Classes
    ========================================================================= */
 
-/* Reading Standard Column (680-760px standard, 60-80 chars) */
+/* Reading Standard Column (Stretched edge-to-edge) */
 .reading-column {
-  max-width: var(--reading-width);
-  margin-inline: auto;
+  max-width: 100%;
   width: 100%;
 }
 
-/* Long-form Lesson Content (Source: EduAidel_Typography_README.md Section 7) */
+/* Long-form Lesson Content (Stretched edge-to-edge) */
 .lesson-content {
-  max-width: var(--reading-width);
+  max-width: 100%;
+  width: 100%;
   font-family: var(--font-ui);
   font-size: var(--text-base);
   line-height: var(--leading-body);
@@ -134,25 +177,28 @@ body {
 }
 
 .lesson-content h1 {
+  font-family: var(--font-heading);
   font-size: var(--text-3xl);
-  line-height: var(--leading-heading);
-  font-weight: 700;
+  line-height: 1.15;
+  font-weight: 800;
   margin-block: var(--spacing-heading-top) var(--spacing-heading-to-p);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 @media (max-width: 640px) {
   .lesson-content h1 {
     font-size: 1.75rem; /* 28px */
+    line-height: 1.2;
   }
 }
 
 .lesson-content h2 {
+  font-family: var(--font-heading);
   font-size: var(--text-2xl);
-  line-height: var(--leading-heading);
-  font-weight: 600;
+  line-height: 1.2;
+  font-weight: 700;
   margin-block: var(--spacing-heading-top) var(--spacing-heading-to-p);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
 }
 
 @media (max-width: 640px) {
@@ -162,11 +208,12 @@ body {
 }
 
 .lesson-content h3 {
+  font-family: var(--font-heading);
   font-size: var(--text-xl);
-  line-height: var(--leading-heading);
-  font-weight: 600;
+  line-height: 1.25;
+  font-weight: 700;
   margin-block: 1.5rem var(--spacing-heading-to-p);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 640px) {
@@ -176,10 +223,12 @@ body {
 }
 
 .lesson-content h4 {
+  font-family: var(--font-heading);
   font-size: var(--text-lg);
-  line-height: var(--leading-heading);
+  line-height: 1.3;
   font-weight: 600;
   margin-block: 1.25rem 0.5rem;
+  letter-spacing: -0.015em;
 }
 
 @media (max-width: 640px) {
@@ -207,37 +256,39 @@ body {
 
 /* Individual Semantic Type Utility Classes */
 .type-lesson-title {
-  font-family: var(--font-ui);
+  font-family: var(--font-heading);
   font-size: var(--text-lesson);
-  line-height: var(--leading-heading);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 @media (max-width: 640px) {
   .type-lesson-title {
     font-size: var(--text-lesson-mobile);
+    line-height: 1.2;
   }
 }
 
 .type-h1 {
-  font-family: var(--font-ui);
+  font-family: var(--font-heading);
   font-size: var(--text-3xl);
-  line-height: var(--leading-heading);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 @media (max-width: 640px) {
   .type-h1 {
     font-size: 1.75rem; /* 28px */
+    line-height: 1.2;
   }
 }
 
 .type-h2 {
-  font-family: var(--font-ui);
+  font-family: var(--font-heading);
   font-size: var(--text-2xl);
-  line-height: var(--leading-heading);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 @media (max-width: 640px) {
   .type-h2 {
@@ -246,11 +297,11 @@ body {
 }
 
 .type-h3 {
-  font-family: var(--font-ui);
+  font-family: var(--font-heading);
   font-size: var(--text-xl);
-  line-height: var(--leading-heading);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 @media (max-width: 640px) {
   .type-h3 {
@@ -259,10 +310,11 @@ body {
 }
 
 .type-h4 {
-  font-family: var(--font-ui);
+  font-family: var(--font-heading);
   font-size: var(--text-lg);
-  line-height: var(--leading-heading);
+  line-height: 1.3;
   font-weight: 600;
+  letter-spacing: -0.015em;
 }
 @media (max-width: 640px) {
   .type-h4 {

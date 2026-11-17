@@ -20,8 +20,8 @@ export function ImageBlockRenderer({ block }: ImageBlockRendererProps) {
 
   if (!imageData || !imageData.url) {
     return (
-      <div className="w-full p-8 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center type-caption text-[#555555] flex flex-col items-center gap-3">
-        <ImageIcon className="w-8 h-8 text-slate-400" />
+      <div className="w-full p-8 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center type-caption text-black flex flex-col items-center gap-3">
+        <ImageIcon className="w-8 h-8 text-black" />
         <p>No image URL specified for this block.</p>
       </div>
     );
@@ -40,7 +40,7 @@ export function ImageBlockRenderer({ block }: ImageBlockRendererProps) {
             </h3>
           </div>
           {block.description && (
-            <MetadataText className="text-[#555555]">{block.description}</MetadataText>
+            <MetadataText className="text-black">{block.description}</MetadataText>
           )}
         </div>
       )}
@@ -53,14 +53,14 @@ export function ImageBlockRenderer({ block }: ImageBlockRendererProps) {
         }}
       >
         {!isLoaded && !hasError && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-100 animate-pulse type-caption text-[#555555]">
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-100 animate-pulse type-caption text-black">
             <ImageIcon className="w-6 h-6 mr-2 opacity-50 animate-bounce" />
             <span>Loading image...</span>
           </div>
         )}
 
         {hasError ? (
-          <div className="p-8 text-center type-caption text-[#555555] flex flex-col items-center gap-2">
+          <div className="p-8 text-center type-caption text-black flex flex-col items-center gap-2">
             <AlertCircle className="w-6 h-6 text-amber-500" />
             <p>Unable to load image resource.</p>
             <span className="type-metadata font-mono truncate max-w-xs">{url}</span>
@@ -83,7 +83,7 @@ export function ImageBlockRenderer({ block }: ImageBlockRendererProps) {
 
       {caption && (
         <figcaption className="px-6 py-3.5 bg-white border-t border-[#E5E5E5] text-center font-medium">
-          <CaptionText className="text-[#555555]">{caption}</CaptionText>
+          <CaptionText className="text-black">{caption}</CaptionText>
         </figcaption>
       )}
     </figure>

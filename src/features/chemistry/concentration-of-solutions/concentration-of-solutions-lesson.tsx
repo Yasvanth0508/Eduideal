@@ -7,7 +7,6 @@ import {
   SectionTitle,
   SubsectionTitle,
   BodyParagraph,
-  ReadingColumn,
   CaptionText,
 } from "@/components/ui/typography";
 import { UniversalConcentrationSimulator } from "./universal-concentration-simulator";
@@ -46,17 +45,17 @@ export function ConcentrationOfSolutionsLesson() {
       {/* SECTION 01: Introduction to Concentration */}
       {/* ============================================================== */}
       <section className="space-y-6">
-        <ReadingColumn className="space-y-4">
+        <div className="w-full space-y-4">
           <SectionTitle>1. Expressing Concentration of Solutions</SectionTitle>
 
           <div className="p-4 bg-slate-50 border-l-4 border-[#C0222E] rounded-r-xl">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#C0222E] block mb-1">
               NCERT Core Principle
             </span>
-            <p className="text-sm italic font-serif text-slate-800 leading-relaxed">
+            <p className="text-sm text-black leading-relaxed font-normal">
               “Composition of a solution can be described by expressing its concentration. The latter can be expressed either qualitatively or quantitatively. For example, qualitatively we can say that the solution is dilute (i.e., relatively very small quantity of solute) or it is concentrated (i.e., relatively very large quantity of solute).”
             </p>
-            <span className="text-[11px] text-slate-500 block mt-2">
+            <span className="text-[11px] text-black block mt-2">
               NCERT Class 12 Chemistry, Chapter 1, Section 1.2
             </span>
           </div>
@@ -75,7 +74,7 @@ export function ConcentrationOfSolutionsLesson() {
                 <Scale className="w-4 h-4" />
                 <span className="text-xs font-bold uppercase tracking-wider">Mass-Based Units</span>
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed">
+              <p className="text-xs text-black leading-relaxed">
                 Includes <strong>Mass %</strong>, <strong>ppm</strong>, <strong>Mole Fraction</strong>, and <strong>Molality</strong>. Since mass is invariant under temperature fluctuations, these values remain strictly <strong>constant across temperature changes</strong>.
               </p>
             </div>
@@ -85,12 +84,12 @@ export function ConcentrationOfSolutionsLesson() {
                 <Thermometer className="w-4 h-4" />
                 <span className="text-xs font-bold uppercase tracking-wider">Volume-Based Units</span>
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed">
+              <p className="text-xs text-black leading-relaxed">
                 Includes <strong>Volume %</strong>, <strong>Mass by Volume %</strong>, and <strong>Molarity</strong>. Because liquids undergo thermal expansion and contraction, these concentration values are <strong>functions of temperature</strong>.
               </p>
             </div>
           </div>
-        </ReadingColumn>
+        </div>
       </section>
 
       {/* ============================================================== */}
@@ -107,7 +106,7 @@ export function ConcentrationOfSolutionsLesson() {
       {/* SECTION 02: Percentage Concentration */}
       {/* ============================================================== */}
       <section className="space-y-6 pt-6 border-t border-[#E5E5E5]">
-        <ReadingColumn className="space-y-4">
+        <div className="w-full space-y-4">
           <SectionTitle>2. Percentage Concentrations</SectionTitle>
           <BodyParagraph>
             Concentration expressed as a percentage represents the parts of solute per 100 parts of solution. NCERT defines three distinct percentage expressions depending on the physical states of solute and solvent.
@@ -116,7 +115,7 @@ export function ConcentrationOfSolutionsLesson() {
           {/* 2.1 Mass Percentage */}
           <div className="bg-white border border-[#E5E5E5] p-5 rounded-2xl space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <SubsectionTitle className="text-sm font-bold text-slate-900">
+              <SubsectionTitle className="text-sm font-bold text-black">
                 (i) Mass Percentage (w/w)
               </SubsectionTitle>
               <button
@@ -139,17 +138,17 @@ export function ConcentrationOfSolutionsLesson() {
               />
             </div>
 
-            <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-slate-700">
-              <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
+            <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-black">
+              <span className="font-bold text-black block text-xs uppercase tracking-wide">
                 NCERT Textbook Example & Application:
               </span>
               <p>
                 A <strong>10% glucose solution in water by mass</strong> means that <strong>10 g of glucose</strong> is dissolved in <strong>90 g of water</strong>, resulting in exactly <strong>100 g of solution</strong>:
               </p>
-              <div className="font-mono text-slate-800 text-center py-1">
+              <div className="font-mono text-black text-center py-1">
                 <MathFormula expression="\text{Mass } \% = \frac{10\text{ g}}{10\text{ g} + 90\text{ g}} \times 100 = 10\%" display={true} />
               </div>
-              <p className="text-slate-600">
+              <p className="text-black">
                 <strong>Industrial Application:</strong> Commercial bleaching solution contains <strong>3.62 mass percentage</strong> of sodium hypochlorite in water.
               </p>
             </div>
@@ -158,7 +157,7 @@ export function ConcentrationOfSolutionsLesson() {
           {/* 2.2 Volume Percentage */}
           <div className="bg-white border border-[#E5E5E5] p-5 rounded-2xl space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <SubsectionTitle className="text-sm font-bold text-slate-900">
+              <SubsectionTitle className="text-sm font-bold text-black">
                 (ii) Volume Percentage (v/v)
               </SubsectionTitle>
               <button
@@ -181,8 +180,8 @@ export function ConcentrationOfSolutionsLesson() {
               />
             </div>
 
-            <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-slate-700">
-              <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
+            <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-black">
+              <span className="font-bold text-black block text-xs uppercase tracking-wide">
                 NCERT Applications:
               </span>
               <ul className="list-disc pl-5 space-y-1">
@@ -199,7 +198,7 @@ export function ConcentrationOfSolutionsLesson() {
           {/* 2.3 Mass by Volume Percentage */}
           <div className="bg-white border border-[#E5E5E5] p-5 rounded-2xl space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <SubsectionTitle className="text-sm font-bold text-slate-900">
+              <SubsectionTitle className="text-sm font-bold text-black">
                 (iii) Mass by Volume Percentage (w/v)
               </SubsectionTitle>
               <button
@@ -222,18 +221,18 @@ export function ConcentrationOfSolutionsLesson() {
               />
             </div>
 
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-black">
               For example, standard medical saline for intravenous infusion is <strong>0.9% (w/v) NaCl</strong>, meaning 0.9 g of pharmaceutical-grade sodium chloride is dissolved in sterile water to make 100 mL of solution matching human blood osmolarity.
             </p>
           </div>
-        </ReadingColumn>
+        </div>
       </section>
 
       {/* ============================================================== */}
       {/* SECTION 03: Parts Per Million (ppm) */}
       {/* ============================================================== */}
       <section className="space-y-6 pt-6 border-t border-[#E5E5E5]">
-        <ReadingColumn className="space-y-4">
+        <div className="w-full space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <SectionTitle>3. Parts Per Million (ppm)</SectionTitle>
             <button
@@ -256,28 +255,28 @@ export function ConcentrationOfSolutionsLesson() {
             />
           </div>
 
-          <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-slate-700">
-            <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-black">
+            <span className="font-bold text-black block text-xs uppercase tracking-wide">
               NCERT Textbook Seawater Example:
             </span>
             <p>
               A litre of seawater weighs <strong>1030 g</strong> and contains about <strong>6 × 10⁻³ g</strong> of dissolved oxygen (O₂). The mass-based ppm concentration is:
             </p>
-            <div className="font-mono text-slate-800 text-center py-1">
+            <div className="font-mono text-black text-center py-1">
               <MathFormula expression="\text{ppm} = \frac{6 \times 10^{-3}\text{ g}}{1030\text{ g}} \times 10^6 \approx 5.83\text{ ppm}" display={true} />
             </div>
-            <p className="text-slate-600">
+            <p className="text-black">
               Such a small concentration is expressed as <strong>5.8 g per 10⁶ g (5.8 ppm)</strong> of seawater. Concentrations of atmospheric pollutants or fluoride in drinking water are commonly reported in µg mL⁻¹ or ppm.
             </p>
           </div>
-        </ReadingColumn>
+        </div>
       </section>
 
       {/* ============================================================== */}
       {/* SECTION 04: Mole Fraction (x) */}
       {/* ============================================================== */}
       <section className="space-y-6 pt-6 border-t border-[#E5E5E5]">
-        <ReadingColumn className="space-y-4">
+        <div className="w-full space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <SectionTitle>4. Mole Fraction (x)</SectionTitle>
             <button
@@ -320,14 +319,14 @@ export function ConcentrationOfSolutionsLesson() {
               Mole fraction is a dimensionless quantity that is strictly independent of temperature. It plays a pivotal role in formulating Raoult’s Law (vapour pressure) and Henry’s Law (gas solubility).
             </p>
           </div>
-        </ReadingColumn>
+        </div>
       </section>
 
       {/* ============================================================== */}
       {/* SECTION 05: Molarity (M) */}
       {/* ============================================================== */}
       <section className="space-y-6 pt-6 border-t border-[#E5E5E5]">
-        <ReadingColumn className="space-y-4">
+        <div className="w-full space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <SectionTitle>5. Molarity (M)</SectionTitle>
             <button
@@ -350,25 +349,25 @@ export function ConcentrationOfSolutionsLesson() {
             />
           </div>
 
-          <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-slate-700">
-            <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-black">
+            <span className="font-bold text-black block text-xs uppercase tracking-wide">
               NCERT Textbook Example:
             </span>
             <p>
               A <strong>0.25 mol L⁻¹ (or 0.25 M) solution of NaOH</strong> means that <strong>0.25 mol of NaOH</strong> (0.25 × 40.0 g = 10.0 g) has been dissolved in enough solvent to make exactly one litre of solution.
             </p>
-            <p className="text-slate-500 italic">
+            <p className="text-black font-normal">
               Note: Because volume is temperature-dependent, molarity decreases as temperature rises due to thermal expansion of the solvent.
             </p>
           </div>
-        </ReadingColumn>
+        </div>
       </section>
 
       {/* ============================================================== */}
       {/* SECTION 06: Molality (m) */}
       {/* ============================================================== */}
       <section className="space-y-6 pt-6 border-t border-[#E5E5E5]">
-        <ReadingColumn className="space-y-4">
+        <div className="w-full space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <SectionTitle>6. Molality (m)</SectionTitle>
             <button
@@ -391,25 +390,25 @@ export function ConcentrationOfSolutionsLesson() {
             />
           </div>
 
-          <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-slate-700">
-            <span className="font-bold text-slate-900 block text-xs uppercase tracking-wide">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] p-4 rounded-xl space-y-2 text-xs text-black">
+            <span className="font-bold text-black block text-xs uppercase tracking-wide">
               NCERT Textbook Example:
             </span>
             <p>
               A <strong>1.00 mol kg⁻¹ (or 1.00 m) solution of KCl</strong> means that 1 mol (74.5 g) of KCl is dissolved in <strong>1 kg of pure water solvent</strong>.
             </p>
-            <p className="text-slate-600 font-medium">
+            <p className="text-black font-medium">
               Because both moles and solvent mass are independent of temperature, molality is invariant when temperature changes.
             </p>
           </div>
-        </ReadingColumn>
+        </div>
       </section>
 
       {/* ============================================================== */}
       {/* SECTION 07: Temperature Dependence Comparison */}
       {/* ============================================================== */}
       <section className="space-y-6 pt-6 border-t border-[#E5E5E5]">
-        <ReadingColumn className="space-y-4">
+        <div className="w-full space-y-4">
           <SectionTitle>7. Temperature Dependence: Molarity vs Molality</SectionTitle>
 
           <div className="p-4 bg-red-50/60 border border-red-200 rounded-xl space-y-2 text-xs text-red-950">
@@ -429,16 +428,16 @@ export function ConcentrationOfSolutionsLesson() {
           {/* NCERT Comprehensive Comparison Table */}
           <div className="border border-[#E5E5E5] rounded-2xl overflow-hidden shadow-2xs mt-4">
             <div className="bg-slate-50 px-4 py-3 border-b border-[#E5E5E5] flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
+              <span className="text-xs font-bold uppercase tracking-wider text-black">
                 NCERT Comprehensive Concentration Comparison
               </span>
-              <span className="text-[11px] text-slate-500 font-mono">Table 1.2 Summary</span>
+              <span className="text-[11px] text-black font-mono">Table 1.2 Summary</span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-slate-600 font-semibold">
+                  <tr className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-black font-semibold">
                     <th className="p-3">Concentration Unit</th>
                     <th className="p-3">Symbol</th>
                     <th className="p-3">Mathematical Definition</th>
@@ -447,68 +446,68 @@ export function ConcentrationOfSolutionsLesson() {
                     <th className="p-3">Typical Application</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E5E5] text-slate-700">
+                <tbody className="divide-y divide-[#E5E5E5] text-black">
                   <tr className="hover:bg-slate-50/50">
-                    <td className="p-3 font-semibold text-slate-900">Mass Percentage</td>
+                    <td className="p-3 font-semibold text-black">Mass Percentage</td>
                     <td className="p-3 font-mono">% (w/w)</td>
                     <td className="p-3 font-mono">(m_solute / m_solution) × 100</td>
                     <td className="p-3">% (dimensionless)</td>
                     <td className="p-3 text-emerald-600 font-semibold">No (Independent)</td>
-                    <td className="p-3 text-slate-600">Industrial chemical preparations (bleach)</td>
+                    <td className="p-3 text-black">Industrial chemical preparations (bleach)</td>
                   </tr>
                   <tr className="hover:bg-slate-50/50">
-                    <td className="p-3 font-semibold text-slate-900">Volume Percentage</td>
+                    <td className="p-3 font-semibold text-black">Volume Percentage</td>
                     <td className="p-3 font-mono">% (v/v)</td>
                     <td className="p-3 font-mono">(V_solute / V_solution) × 100</td>
                     <td className="p-3">% (dimensionless)</td>
                     <td className="p-3 text-amber-600 font-semibold">Yes (Dependent)</td>
-                    <td className="p-3 text-slate-600">Liquid-liquid mixtures (antifreeze)</td>
+                    <td className="p-3 text-black">Liquid-liquid mixtures (antifreeze)</td>
                   </tr>
                   <tr className="hover:bg-slate-50/50">
-                    <td className="p-3 font-semibold text-slate-900">Mass by Volume</td>
+                    <td className="p-3 font-semibold text-black">Mass by Volume</td>
                     <td className="p-3 font-mono">% (w/v)</td>
                     <td className="p-3 font-mono">(m_solute(g) / V_solution(mL)) × 100</td>
                     <td className="p-3">g / 100 mL</td>
                     <td className="p-3 text-amber-600 font-semibold">Yes (Dependent)</td>
-                    <td className="p-3 text-slate-600">Pharmacy & intravenous saline (0.9%)</td>
+                    <td className="p-3 text-black">Pharmacy & intravenous saline (0.9%)</td>
                   </tr>
                   <tr className="hover:bg-slate-50/50">
-                    <td className="p-3 font-semibold text-slate-900">Parts Per Million</td>
+                    <td className="p-3 font-semibold text-black">Parts Per Million</td>
                     <td className="p-3 font-mono">ppm</td>
                     <td className="p-3 font-mono">(parts_solute / parts_total) × 10⁶</td>
                     <td className="p-3">ppm (µg mL⁻¹ / µg g⁻¹)</td>
                     <td className="p-3 text-emerald-600 font-semibold">No (Independent)</td>
-                    <td className="p-3 text-slate-600">Trace pollutants, seawater O₂</td>
+                    <td className="p-3 text-black">Trace pollutants, seawater O₂</td>
                   </tr>
                   <tr className="hover:bg-slate-50/50">
-                    <td className="p-3 font-semibold text-slate-900">Mole Fraction</td>
+                    <td className="p-3 font-semibold text-black">Mole Fraction</td>
                     <td className="p-3 font-mono">x (χ)</td>
                     <td className="p-3 font-mono">n_i / ∑ n_j</td>
                     <td className="p-3">Dimensionless (∑ x = 1)</td>
                     <td className="p-3 text-emerald-600 font-semibold">No (Independent)</td>
-                    <td className="p-3 text-slate-600">Raoult’s Law & Henry’s Law gas solutions</td>
+                    <td className="p-3 text-black">Raoult’s Law & Henry’s Law gas solutions</td>
                   </tr>
                   <tr className="hover:bg-slate-50/50">
-                    <td className="p-3 font-semibold text-slate-900">Molarity</td>
+                    <td className="p-3 font-semibold text-black">Molarity</td>
                     <td className="p-3 font-mono">M</td>
                     <td className="p-3 font-mono">n_solute / V_solution (L)</td>
                     <td className="p-3">mol L⁻¹ (or mol dm⁻³)</td>
                     <td className="p-3 text-rose-600 font-bold">Yes (Decreases with Temp)</td>
-                    <td className="p-3 text-slate-600">Standard volumetric laboratory titrations</td>
+                    <td className="p-3 text-black">Standard volumetric laboratory titrations</td>
                   </tr>
                   <tr className="hover:bg-slate-50/50">
-                    <td className="p-3 font-semibold text-slate-900">Molality</td>
+                    <td className="p-3 font-semibold text-black">Molality</td>
                     <td className="p-3 font-mono">m</td>
                     <td className="p-3 font-mono">n_solute / m_solvent (kg)</td>
                     <td className="p-3">mol kg⁻¹</td>
                     <td className="p-3 text-emerald-600 font-semibold">No (Independent)</td>
-                    <td className="p-3 text-slate-600">Colligative properties & thermodynamics</td>
+                    <td className="p-3 text-black">Colligative properties & thermodynamics</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
-        </ReadingColumn>
+        </div>
       </section>
 
       {/* ============================================================== */}
@@ -517,45 +516,45 @@ export function ConcentrationOfSolutionsLesson() {
       <section className="space-y-12 pt-8 border-t border-[#E5E5E5]">
         {/* 8.1 Formula Selection Challenge */}
         <div className="space-y-4">
-          <ReadingColumn className="space-y-2">
+          <div className="w-full space-y-2">
             <SectionTitle>8.1 Formula Selection Challenge</SectionTitle>
             <BodyParagraph>
               In CBSE Board examinations, you are given experimental parameters and must deduce which concentration formula applies. Test your intuition below.
             </BodyParagraph>
-          </ReadingColumn>
+          </div>
           <FormulaSelectionChallenge />
         </div>
 
         {/* 8.2 CBSE Numerical Practice */}
         <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
-          <ReadingColumn className="space-y-2">
+          <div className="w-full space-y-2">
             <SectionTitle>8.2 CBSE Board Numerical Practice</SectionTitle>
             <BodyParagraph>
               Solve step-by-step numerical questions covering all seven concentration units. Enter your answers to verify accuracy and reveal full KaTeX worked solutions.
             </BodyParagraph>
-          </ReadingColumn>
+          </div>
           <NumericalPractice />
         </div>
 
         {/* 8.3 Quick Assessment Quiz */}
         <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
-          <ReadingColumn className="space-y-2">
+          <div className="w-full space-y-2">
             <SectionTitle>8.3 Quick Assessment</SectionTitle>
             <BodyParagraph>
               10 multiple-choice questions testing qualitative definitions, percentage formulas, mole fraction unity, and temperature dependence.
             </BodyParagraph>
-          </ReadingColumn>
+          </div>
           <QuickAssessment />
         </div>
 
         {/* 8.4 Comprehensive Revision Sheet */}
         <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
-          <ReadingColumn className="space-y-2">
+          <div className="w-full space-y-2">
             <SectionTitle>8.4 Comprehensive Formula Revision Sheet</SectionTitle>
             <BodyParagraph>
               A clean summary card of all seven NCERT concentration formulas, units, and temperature rules for quick exam revision.
             </BodyParagraph>
-          </ReadingColumn>
+          </div>
           <FormulaRevisionSheet />
         </div>
       </section>

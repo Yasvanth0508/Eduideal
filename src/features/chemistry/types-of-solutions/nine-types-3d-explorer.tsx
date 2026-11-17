@@ -427,7 +427,7 @@ export function NineTypes3DExplorer() {
         <SubsectionTitle className="text-black">
           Nine Types of Solutions (3D Model)
         </SubsectionTitle>
-        <CaptionText className="text-[#555555] mt-1 max-w-2xl">
+        <CaptionText className="text-black mt-1 max-w-2xl">
           Choose the physical state of the solvent and solute. Observe how their particles are arranged in the resulting solution.
         </CaptionText>
 
@@ -449,7 +449,7 @@ export function NineTypes3DExplorer() {
                     className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       isSelected
                         ? "bg-sky-600 text-white shadow-xs"
-                        : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200"
+                        : "bg-slate-50 text-black hover:bg-slate-100 border border-slate-200"
                     }`}
                   >
                     {state} Solvent
@@ -475,7 +475,7 @@ export function NineTypes3DExplorer() {
                     className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       isSelected
                         ? "bg-purple-600 text-white shadow-xs"
-                        : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200"
+                        : "bg-slate-50 text-black hover:bg-slate-100 border border-slate-200"
                     }`}
                   >
                     {state} Solute
@@ -543,15 +543,15 @@ export function NineTypes3DExplorer() {
             <span className="text-xs font-bold text-[#C0222E] uppercase tracking-wider">
               {soluteState} in {solventState} Solution
             </span>
-            <span className="font-mono text-xs text-[#555555]">
+            <span className="font-mono text-xs text-black">
               {combo.chemicalFormula}
             </span>
           </div>
 
           <h4 className="text-sm sm:text-base font-bold text-black">{combo.example}</h4>
-          <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">{combo.explanation}</p>
+          <p className="text-xs sm:text-sm text-black leading-relaxed">{combo.explanation}</p>
 
-          <div className="text-xs text-[#444444] pt-1">
+          <div className="text-xs text-black pt-1">
             <strong>Solvent Role:</strong> {combo.solventRole}
           </div>
         </div>

@@ -394,10 +394,10 @@ export function PistonCompressionSimulation3D() {
               NCERT Figure 1.1 • Interactive 3D Experiment
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Dynamic Piston Compression & Gas Solubility
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Compress the gas above the solution phase to observe increased molecular collision rates and proportional dissolution into the liquid.
           </p>
         </div>
@@ -406,14 +406,14 @@ export function PistonCompressionSimulation3D() {
         <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
           <button
             onClick={() => setViewMode(viewMode === "interactive" ? "comparison" : "interactive")}
-            className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
+            className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
           >
             <Layers className="w-3.5 h-3.5 text-[#C0222E]" />
             <span>{viewMode === "interactive" ? "NCERT (a) vs (b) View" : "3D Piston View"}</span>
           </button>
           <button
             onClick={handleReset}
-            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-black rounded-lg transition-colors cursor-pointer"
             title="Reset to 1 atm"
           >
             <RotateCcw className="w-4 h-4" />
@@ -431,15 +431,15 @@ export function PistonCompressionSimulation3D() {
             {/* In-Canvas Floating Metric Badges */}
             <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
               <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs text-xs font-mono">
-                <span className="text-slate-500 font-sans block text-[10px] font-bold uppercase">
+                <span className="text-black font-sans block text-[10px] font-bold uppercase">
                   Applied Pressure
                 </span>
-                <span className="text-slate-900 font-bold text-sm">
+                <span className="text-black font-bold text-sm">
                   {pressureAtm.toFixed(1)} atm ({Math.round(pressureAtm * 1.013)} bar)
                 </span>
               </div>
               <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs text-xs">
-                <span className="text-slate-500 text-[10px] font-bold uppercase block">
+                <span className="text-black text-[10px] font-bold uppercase block">
                   Dynamic State
                 </span>
                 <span className="text-emerald-700 font-bold flex items-center gap-1">
@@ -453,13 +453,13 @@ export function PistonCompressionSimulation3D() {
             <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-md p-2.5 rounded-lg border border-slate-200 shadow-2xs text-[11px] space-y-1.5 pointer-events-none">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C0222E]" />
-                <span className="text-slate-700 font-medium">Gas Phase ({gasCount} particles)</span>
+                <span className="text-black font-medium">Gas Phase ({gasCount} particles)</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0284C7]" />
-                <span className="text-slate-700 font-medium">Dissolved in Liquid ({dissolvedCount} particles)</span>
+                <span className="text-black font-medium">Dissolved in Liquid ({dissolvedCount} particles)</span>
               </div>
-              <div className="text-[10px] text-slate-500 pt-0.5 border-t border-slate-200">
+              <div className="text-[10px] text-black pt-0.5 border-t border-slate-200">
                 Rotate: Drag • Zoom: Scroll
               </div>
             </div>
@@ -470,7 +470,7 @@ export function PistonCompressionSimulation3D() {
             {/* Slider & Quick Adjust Buttons */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-800 flex items-center gap-1.5">
+                <span className="font-bold text-black flex items-center gap-1.5">
                   <Gauge className="w-4 h-4 text-[#C0222E]" />
                   External Pressure Applied by Piston:
                 </span>
@@ -484,7 +484,7 @@ export function PistonCompressionSimulation3D() {
                   type="button"
                   onClick={() => handlePressureChange(pressureAtm - 5)}
                   disabled={pressureAtm <= 1}
-                  className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 disabled:opacity-40 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-black disabled:opacity-40 transition-colors cursor-pointer"
                   title="Decrease Pressure"
                 >
                   <Minus className="w-3.5 h-3.5" />
@@ -504,14 +504,14 @@ export function PistonCompressionSimulation3D() {
                   type="button"
                   onClick={() => handlePressureChange(pressureAtm + 5)}
                   disabled={pressureAtm >= 50}
-                  className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 disabled:opacity-40 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-black disabled:opacity-40 transition-colors cursor-pointer"
                   title="Increase Pressure"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="flex justify-between text-[11px] text-slate-500 font-mono">
+              <div className="flex justify-between text-[11px] text-black font-mono">
                 <span>1 atm (Initial State a)</span>
                 <span>25 atm (Moderate)</span>
                 <span>50 atm (Compressed State b)</span>
@@ -523,7 +523,7 @@ export function PistonCompressionSimulation3D() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsPlaying(!isPlaying)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-black transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 text-emerald-600" />}
                   <span>{isPlaying ? "Pause" : "Play"}</span>
@@ -534,7 +534,7 @@ export function PistonCompressionSimulation3D() {
                   className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                     isSlowMo
                       ? "bg-amber-50 border-amber-300 text-amber-900"
-                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                      : "bg-white border-slate-200 text-black hover:bg-slate-100"
                   }`}
                 >
                   Slow-Motion
@@ -543,13 +543,13 @@ export function PistonCompressionSimulation3D() {
 
               {/* Quick Preset Buttons */}
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-slate-500 mr-1">Presets:</span>
+                <span className="text-[11px] font-semibold text-black mr-1">Presets:</span>
                 <button
                   onClick={() => handlePressureChange(1)}
                   className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
                     pressureAtm === 1
                       ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                      : "bg-white border-slate-200 text-black hover:bg-slate-100"
                   }`}
                 >
                   Fig 1.1(a) [1 atm]
@@ -559,7 +559,7 @@ export function PistonCompressionSimulation3D() {
                   className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
                     pressureAtm === 25
                       ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                      : "bg-white border-slate-200 text-black hover:bg-slate-100"
                   }`}
                 >
                   25 atm
@@ -569,7 +569,7 @@ export function PistonCompressionSimulation3D() {
                   className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
                     pressureAtm === 50
                       ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                      : "bg-white border-slate-200 text-black hover:bg-slate-100"
                   }`}
                 >
                   Fig 1.1(b) [50 atm]
@@ -585,10 +585,10 @@ export function PistonCompressionSimulation3D() {
             {/* State (a): Initial Pressure */}
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-                <span className="text-xs font-bold text-slate-900 font-mono">
+                <span className="text-xs font-bold text-black font-mono">
                   Fig 1.1 (a) Initial Condition: P = 1 atm
                 </span>
-                <span className="text-[11px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold">
+                <span className="text-[11px] bg-slate-200 text-black px-2 py-0.5 rounded font-bold">
                   Weight W₁
                 </span>
               </div>
@@ -613,7 +613,7 @@ export function PistonCompressionSimulation3D() {
                   ))}
                 </div>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-black leading-relaxed">
                 Dynamic equilibrium exists where rate of gas molecules entering the solution equals rate of molecules leaving. Dissolved concentration is low.
               </p>
             </div>
@@ -621,7 +621,7 @@ export function PistonCompressionSimulation3D() {
             {/* State (b): Compressed Pressure */}
             <div className="p-4 bg-red-50/40 border border-red-200 rounded-xl space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-red-200">
-                <span className="text-xs font-bold text-slate-900 font-mono">
+                <span className="text-xs font-bold text-black font-mono">
                   Fig 1.1 (b) Compressed: P &gt;&gt; 1 atm
                 </span>
                 <span className="text-[11px] bg-[#C0222E] text-white px-2 py-0.5 rounded font-bold">
@@ -649,7 +649,7 @@ export function PistonCompressionSimulation3D() {
                   ))}
                 </div>
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed">
+              <p className="text-xs text-black leading-relaxed">
                 Compressing gas into smaller volume increases collision frequency against liquid surface. More gas enters solution until higher equilibrium concentration is established.
               </p>
             </div>
@@ -660,13 +660,13 @@ export function PistonCompressionSimulation3D() {
       {/* 4 Quantitative Data Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 px-4 sm:px-6 pb-6">
         <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-black block">
             Applied Pressure
           </span>
-          <span className="text-base font-bold text-slate-900 font-mono">
+          <span className="text-base font-bold text-black font-mono">
             {pressureAtm} atm
           </span>
-          <span className="text-[11px] text-slate-500 block">
+          <span className="text-[11px] text-black block">
             {pressureAtm === 1 ? "Standard atmospheric" : `${pressureAtm}x compressed`}
           </span>
         </div>

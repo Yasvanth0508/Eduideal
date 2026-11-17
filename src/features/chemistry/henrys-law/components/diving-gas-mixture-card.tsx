@@ -20,10 +20,10 @@ export function DivingGasMixtureCard() {
               NCERT Section 1.3.2 Specification
             </span>
           </div>
-          <h4 className="text-base font-bold text-slate-900 mt-0.5">
+          <h4 className="text-base font-bold text-black mt-0.5">
             Helium-Diluted Air Mixture for Deep-Sea Scuba Diving
           </h4>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Tanks used by commercial and scuba divers are filled with air diluted with helium to avoid the bends and nitrogen narcosis.
           </p>
         </div>
@@ -36,9 +36,9 @@ export function DivingGasMixtureCard() {
 
       {/* Proportional Segmented Composition Bar */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+        <div className="flex items-center justify-between text-xs font-semibold text-black">
           <span>Gas Cylinder Composition:</span>
-          <span className="font-mono text-slate-500 text-[11px]">Total: 100%</span>
+          <span className="font-mono text-black text-[11px]">Total: 100%</span>
         </div>
 
         <div className="w-full h-8 rounded-xl overflow-hidden flex border border-slate-200 shadow-2xs">
@@ -60,7 +60,7 @@ export function DivingGasMixtureCard() {
           ))}
         </div>
 
-        <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono pt-0.5">
+        <div className="flex items-center justify-between text-[11px] text-black font-mono pt-0.5">
           <span>He: 11.7% (Helium)</span>
           <span>N2: 56.2% (Nitrogen)</span>
           <span>O2: 32.1% (Oxygen)</span>
@@ -82,7 +82,7 @@ export function DivingGasMixtureCard() {
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
-                <span className="font-bold text-slate-900 text-xs">
+                <span className="font-bold text-black text-xs">
                   {item.gas} ({item.formula})
                 </span>
                 <span
@@ -90,10 +90,10 @@ export function DivingGasMixtureCard() {
                   style={{ backgroundColor: item.color }}
                 />
               </div>
-              <div className="text-xl font-extrabold text-slate-900 font-mono">
+              <div className="text-xl font-extrabold text-black font-mono">
                 {item.percentage}%
               </div>
-              <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+              <p className="text-[11px] text-black mt-1 leading-relaxed">
                 {item.role}
               </p>
             </div>
@@ -103,10 +103,10 @@ export function DivingGasMixtureCard() {
 
       {/* Scientific Principle Card */}
       <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1">
-        <span className="font-bold uppercase tracking-wider text-[10px] text-slate-500 block">
+        <span className="font-bold uppercase tracking-wider text-[10px] text-black block">
           Why Helium Instead of Regular Air?
         </span>
-        <p className="text-slate-700 leading-relaxed">
+        <p className="text-black leading-relaxed">
           Standard atmospheric air contains 78% nitrogen. Under deep underwater hydrostatic pressure, breathing 78% nitrogen saturates the blood with nitrogen molecules, producing intoxicating nitrogen narcosis and severe bends upon ascent.
           Helium has an exceptionally high Henry&apos;s law constant (<span className="font-mono font-semibold">KH = 144.97 kbar</span>), which makes it virtually insoluble in blood and body lipids, while safely diluting the mixture.
         </p>

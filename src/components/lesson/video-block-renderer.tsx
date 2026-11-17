@@ -56,8 +56,8 @@ export function VideoBlockRenderer({ block }: VideoBlockRendererProps) {
 
   if (!videoData || !videoData.url) {
     return (
-      <div className="w-full p-8 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center type-caption text-[#555555] flex flex-col items-center gap-3">
-        <Video className="w-8 h-8 text-slate-400" />
+      <div className="w-full p-8 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center type-caption text-black flex flex-col items-center gap-3">
+        <Video className="w-8 h-8 text-black" />
         <p>No video source specified for this block.</p>
       </div>
     );
@@ -79,7 +79,7 @@ export function VideoBlockRenderer({ block }: VideoBlockRendererProps) {
           </h3>
         </div>
         {formattedDuration && (
-          <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 flex items-center gap-1">
+          <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-black flex items-center gap-1">
             <Clock className="w-3 h-3" />
             <span>{formattedDuration}</span>
           </MetadataText>
@@ -115,7 +115,7 @@ export function VideoBlockRenderer({ block }: VideoBlockRendererProps) {
 
       {caption && (
         <div className="px-6 py-3.5 bg-white border-t border-[#E5E5E5] text-center font-medium">
-          <CaptionText className="text-[#555555]">{caption}</CaptionText>
+          <CaptionText className="text-black">{caption}</CaptionText>
         </div>
       )}
     </div>

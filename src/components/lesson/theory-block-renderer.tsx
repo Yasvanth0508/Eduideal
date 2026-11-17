@@ -33,7 +33,7 @@ export function TheoryBlockRenderer({ block }: TheoryBlockRendererProps) {
   }
 
   return (
-    <ReadingColumn as="article" className="lesson-content space-y-8">
+    <article className="w-full space-y-8">
       {/* Block Title & Meta Header */}
       <div className="border-b border-[#E5E5E5] pb-4">
         <div className="flex items-center gap-2 mb-2">
@@ -48,19 +48,19 @@ export function TheoryBlockRenderer({ block }: TheoryBlockRendererProps) {
             <BookOpen className="w-3.5 h-3.5" />
             <span>THEORY SECTION</span>
           </span>
-          <MetadataText className="font-semibold text-[#555555]">
+          <MetadataText className="font-semibold text-black">
             Block {block.displayOrder}
           </MetadataText>
         </div>
 
         {block.title && (
-          <SectionTitle className="mb-2">
+          <SectionTitle className="mb-2 text-black">
             {block.title}
           </SectionTitle>
         )}
 
         {block.description && (
-          <CaptionText className="text-[#555555] max-w-3xl">
+          <CaptionText className="text-black max-w-3xl">
             {block.description}
           </CaptionText>
         )}
@@ -68,7 +68,7 @@ export function TheoryBlockRenderer({ block }: TheoryBlockRendererProps) {
 
       {/* Block Introduction */}
       {content.introduction && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-medium text-slate-800">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-medium text-black">
           <BodyParagraph>
             <MathText text={content.introduction} />
           </BodyParagraph>
@@ -110,7 +110,7 @@ export function TheoryBlockRenderer({ block }: TheoryBlockRendererProps) {
                 {section.bulletPoints.map((point, idx) => (
                   <li
                     key={idx}
-                    className="type-body text-slate-700 flex items-start gap-3"
+                    className="type-body text-black flex items-start gap-3"
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-[#C0222E] flex-shrink-0 mt-2.5" />
                     <span>
@@ -137,7 +137,7 @@ export function TheoryBlockRenderer({ block }: TheoryBlockRendererProps) {
                       <span className="type-metadata font-bold text-[#C0222E] block mb-1">
                         {kt.term}
                       </span>
-                      <CaptionText className="text-[#555555]">
+                      <CaptionText className="text-black">
                         <MathText text={kt.definition} />
                       </CaptionText>
                     </div>
@@ -179,6 +179,6 @@ export function TheoryBlockRenderer({ block }: TheoryBlockRendererProps) {
           </div>
         ))}
       </div>
-    </ReadingColumn>
+    </article>
   );
 }

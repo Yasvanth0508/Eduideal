@@ -513,7 +513,7 @@ export function ConcentrationBeaker3D({
             className="w-3.5 h-3.5 rounded-sm shadow-2xs shrink-0"
             style={{ backgroundColor: soluteColor }}
           />
-          <span className="text-xs sm:text-sm font-bold font-sans text-slate-800 tracking-wide select-none">
+          <span className="text-xs sm:text-sm font-bold font-sans text-black tracking-wide select-none">
             {soluteName}
           </span>
         </div>
@@ -524,10 +524,10 @@ export function ConcentrationBeaker3D({
             <div className="w-8 h-8 rounded-full bg-red-50 text-[#C0222E] flex items-center justify-center mx-auto border border-red-100">
               <Sparkles className="w-4 h-4" />
             </div>
-            <p className="text-xs font-semibold text-slate-800 leading-snug">
+            <p className="text-xs font-semibold text-black leading-snug">
               {emptyMessage}
             </p>
-            <span className="text-[10px] text-slate-500 block">
+            <span className="text-[10px] text-black block">
               Enter quantities on the left & click <span className="font-mono font-bold text-[#C0222E] bg-slate-100 px-1 py-0.5 rounded">=</span>
             </span>
           </div>
@@ -543,7 +543,7 @@ export function ConcentrationBeaker3D({
 
       {/* Illustrative particle density footnote */}
       {isCalculated && isIllustrative && (
-        <div className="absolute bottom-6 right-3 bg-white/90 backdrop-blur-xs text-slate-600 border border-slate-200/80 px-2 py-0.5 rounded text-[9px] font-sans z-10 pointer-events-none shadow-2xs">
+        <div className="absolute bottom-6 right-3 bg-white/90 backdrop-blur-xs text-black border border-slate-200/80 px-2 py-0.5 rounded text-[9px] font-sans z-10 pointer-events-none shadow-2xs">
           {illustrativeNote || "* Particle display is illustrative"}
         </div>
       )}
@@ -559,7 +559,7 @@ export function ConcentrationBeaker3D({
       <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
         <button
           onClick={() => setShowParticles(!showParticles)}
-          className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-600 hover:text-black border border-slate-200 shadow-2xs transition-colors"
+          className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-black hover:text-black border border-slate-200 shadow-2xs transition-colors"
           title={showParticles ? "Hide Solute Particles" : "Show Solute Particles"}
         >
           {showParticles ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -568,7 +568,7 @@ export function ConcentrationBeaker3D({
         {webGlSupported && (
           <button
             onClick={resetCamera}
-            className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-600 hover:text-black border border-slate-200 shadow-2xs transition-colors"
+            className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-black hover:text-black border border-slate-200 shadow-2xs transition-colors"
             title="Reset 3D Camera View"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -577,7 +577,7 @@ export function ConcentrationBeaker3D({
       </div>
 
       {/* Hint Footer inside viewer */}
-      <div className="absolute bottom-2 left-4 text-[10px] font-mono text-slate-400 select-none pointer-events-none">
+      <div className="absolute bottom-2 left-4 text-[10px] font-mono text-black select-none pointer-events-none">
         {webGlSupported
           ? "Drag to rotate 3D beaker • Scroll to zoom"
           : "Interactive SVG Beaker Simulation"}

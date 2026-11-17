@@ -176,14 +176,14 @@ export function FormulaBlockRenderer({ block, config: propConfig }: FormulaBlock
           <SubsectionTitle className="tracking-tight">
             {config.formulaName}
           </SubsectionTitle>
-          <CaptionText className="text-[#555555] mt-0.5">
+          <CaptionText className="text-black mt-0.5">
             {config.description}
           </CaptionText>
         </div>
 
         <button
           onClick={handleReset}
-          className="type-button flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAFAFA] hover:bg-slate-100 text-slate-700 border border-[#E5E5E5] transition-all self-start sm:self-center cursor-pointer"
+          className="type-button flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAFAFA] hover:bg-slate-100 text-black border border-[#E5E5E5] transition-all self-start sm:self-center cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5 text-[#C0222E]" />
           <span>Reset Values</span>
@@ -192,7 +192,7 @@ export function FormulaBlockRenderer({ block, config: propConfig }: FormulaBlock
 
       {/* Formula Mathematical Display (KaTeX) */}
       <div className="mb-6 p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
-        <MetadataText className="font-mono font-bold text-[#555555] uppercase tracking-wider block mb-1">
+        <MetadataText className="font-mono font-bold text-black uppercase tracking-wider block mb-1">
           Governing Equation
         </MetadataText>
         <MathFormula
@@ -208,7 +208,7 @@ export function FormulaBlockRenderer({ block, config: propConfig }: FormulaBlock
         <div className="space-y-4">
           <Heading4 className="type-metadata font-bold font-mono uppercase tracking-wider text-black flex items-center gap-2">
             <span>Input Variables</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-normal">
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-black font-normal">
               Adjust sliders or type values
             </span>
           </Heading4>
@@ -243,7 +243,7 @@ export function FormulaBlockRenderer({ block, config: propConfig }: FormulaBlock
                       }
                       className="w-20 px-2 py-1 text-right border border-[#E5E5E5] rounded-lg type-code bg-[#FAFAFA] text-black focus:outline-none focus:border-[#C0222E]"
                     />
-                    <MetadataText className="text-slate-500 font-medium w-8">
+                    <MetadataText className="text-black font-medium w-8">
                       {variable.unit}
                     </MetadataText>
                   </div>
@@ -297,10 +297,10 @@ export function FormulaBlockRenderer({ block, config: propConfig }: FormulaBlock
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Step-by-Step Evaluation</span>
               </div>
-              <div className="space-y-1.5 type-code text-slate-700">
+              <div className="space-y-1.5 type-code text-black">
                 {calculationResult.steps.map((step, idx) => (
                   <div key={idx} className="flex items-start gap-2">
-                    <ArrowRight className="w-3 h-3 text-slate-400 mt-1 flex-shrink-0" />
+                    <ArrowRight className="w-3 h-3 text-black mt-1 flex-shrink-0" />
                     <span className="break-all">{step}</span>
                   </div>
                 ))}

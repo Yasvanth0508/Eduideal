@@ -36,16 +36,16 @@ export function VerticalSlider({
     <div className="flex flex-col items-center select-none w-28 sm:w-32 py-2">
       {/* Label and Sublabel */}
       <div className="text-center mb-2">
-        <span className="text-xs font-bold text-slate-900 block leading-tight">
+        <span className="text-xs font-bold text-black block leading-tight">
           {label}
         </span>
-        <span className="text-[11px] font-medium text-slate-500 font-sans block">
+        <span className="text-[11px] font-medium text-black font-sans block">
           {sublabel}
         </span>
       </div>
 
       {/* Top Tag */}
-      <span className="text-[11px] font-sans text-slate-600 mb-1 font-medium">{topLabel}</span>
+      <span className="text-[11px] font-sans text-black mb-1 font-medium">{topLabel}</span>
 
       {/* Vertical Slider Track Container */}
       <div className="relative w-8 h-64 sm:h-72 flex items-center justify-center">
@@ -81,7 +81,7 @@ export function VerticalSlider({
       </div>
 
       {/* Bottom Tag */}
-      <span className="text-[11px] font-sans text-slate-600 mt-1 font-medium">{bottomLabel}</span>
+      <span className="text-[11px] font-sans text-black mt-1 font-medium">{bottomLabel}</span>
 
       {/* Editable Number Input for Precise Values */}
       {showNumericInput && (
@@ -96,9 +96,9 @@ export function VerticalSlider({
                 onChange(parsed);
               }
             }}
-            className="w-full text-xs font-mono font-bold text-center text-slate-800 focus:outline-none"
+            className="w-full text-xs font-mono font-bold text-center text-black focus:outline-none"
           />
-          <span className="text-[10px] font-mono text-slate-400 shrink-0">{unit}</span>
+          <span className="text-[10px] font-mono text-black shrink-0">{unit}</span>
         </div>
       )}
     </div>

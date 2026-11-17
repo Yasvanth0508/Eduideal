@@ -204,14 +204,14 @@ export function SoluteSolventActivity() {
       <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <MetadataText className="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-[#555555] border border-[#E5E5E5] text-[11px]">
+            <MetadataText className="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-black border border-[#E5E5E5] text-[11px]">
               Question {currentIdx + 1} of {MIXTURES.length}
             </MetadataText>
           </div>
           <SubsectionTitle className="text-black">
             4. Solute vs. Solvent Classification Activity
           </SubsectionTitle>
-          <CaptionText className="text-[#555555] mt-1 max-w-2xl">
+          <CaptionText className="text-black mt-1 max-w-2xl">
             Let us identify the solute and solvent in different mixtures. Remember: The solute is the substance that gets dissolved, and the solvent is usually present in the larger amount.
           </CaptionText>
         </div>
@@ -220,7 +220,7 @@ export function SoluteSolventActivity() {
         <div className="flex items-center gap-3 bg-white px-3.5 py-2 rounded-xl border border-[#E5E5E5] shadow-2xs shrink-0">
           <Trophy className="w-4 h-4 text-amber-500" />
           <div className="text-right">
-            <div className="text-[10px] font-semibold text-[#555555] uppercase tracking-wider">
+            <div className="text-[10px] font-semibold text-black uppercase tracking-wider">
               Score
             </div>
             <div className="text-xs font-black text-black tabular-nums">
@@ -238,12 +238,12 @@ export function SoluteSolventActivity() {
             <div className="type-h4 font-bold text-black flex items-center gap-2">
               <span>{currentMixture.title}</span>
             </div>
-            <p className="type-body text-[#555555]">{currentMixture.context}</p>
+            <p className="type-body text-black">{currentMixture.context}</p>
           </div>
 
           {/* Component Selection */}
           <div>
-            <div className="text-xs font-semibold text-[#555555] uppercase tracking-wider mb-2.5">
+            <div className="text-xs font-semibold text-black uppercase tracking-wider mb-2.5">
               Select and assign components:
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -273,7 +273,7 @@ export function SoluteSolventActivity() {
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#555555] mb-2.5">{comp.description}</p>
+                    <p className="text-xs text-black mb-2.5">{comp.description}</p>
 
                     {/* Assignment Buttons */}
                     <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
@@ -335,7 +335,7 @@ export function SoluteSolventActivity() {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#555555]">
+                <p className="text-xs text-black">
                   Component present in lesser quantity (dissolved substance).
                 </p>
               </div>
@@ -354,7 +354,7 @@ export function SoluteSolventActivity() {
                     )}
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-400 italic">No component assigned yet</div>
+                  <div className="text-xs text-black font-normal">No component assigned yet</div>
                 )}
               </div>
             </div>
@@ -386,7 +386,7 @@ export function SoluteSolventActivity() {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#555555]">
+                <p className="text-xs text-black">
                   Component present in largest quantity (determines physical phase).
                 </p>
               </div>
@@ -405,7 +405,7 @@ export function SoluteSolventActivity() {
                     )}
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-400 italic">No component assigned yet</div>
+                  <div className="text-xs text-black font-normal">No component assigned yet</div>
                 )}
               </div>
             </div>
@@ -421,7 +421,7 @@ export function SoluteSolventActivity() {
                   className={`px-6 py-3 rounded-xl font-bold text-sm transition-all shadow-xs cursor-pointer ${
                     placedSolute && placedSolvent
                       ? "bg-[#C0222E] text-white hover:bg-[#a61a24] active:scale-95"
-                      : "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
+                      : "bg-slate-100 text-black border border-slate-200 cursor-not-allowed"
                   }`}
                 >
                   Verify Classification
@@ -441,7 +441,7 @@ export function SoluteSolventActivity() {
 
             <button
               onClick={handleResetActivity}
-              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#555555] hover:text-black bg-[#FAFAFA] hover:bg-slate-100 border border-[#E5E5E5] flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
+              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-black hover:text-black bg-[#FAFAFA] hover:bg-slate-100 border border-[#E5E5E5] flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Entire Activity</span>
@@ -488,7 +488,7 @@ export function SoluteSolventActivity() {
           </div>
           <div>
             <h3 className="type-h2 font-bold text-black mb-2">Activity Completed!</h3>
-            <p className="type-body text-[#555555] max-w-md mx-auto">
+            <p className="type-body text-black max-w-md mx-auto">
               You scored <strong className="text-black">{score} out of {MIXTURES.length}</strong> on the CBSE Solute vs Solvent classification challenges.
             </p>
           </div>

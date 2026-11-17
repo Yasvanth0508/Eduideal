@@ -30,25 +30,25 @@ export function SolidInLiquidVisualizer() {
       <div className="border border-slate-200 rounded-2xl p-5 sm:p-6 bg-white space-y-5 shadow-xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div>
-            <span className="font-bold text-xs uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+            <span className="font-bold text-xs uppercase tracking-wider text-black flex items-center gap-1.5">
               <FlaskConical className="w-4 h-4 text-[#C0222E]" />
               Interactive NCERT Fig 1.4: Molecular Surface Displacement Simulation
             </span>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-black">
               Drag the solute slider to observe non-volatile particles occupying surface sites and reducing the solvent escaping rate.
             </p>
           </div>
 
           {/* Presets */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[10px] uppercase font-bold text-slate-500">Presets:</span>
+            <span className="text-[10px] uppercase font-bold text-black">Presets:</span>
             <button
               type="button"
               onClick={() => applyPreset(0)}
               className={`px-2.5 py-1 text-xs rounded-lg font-semibold transition-all border ${
                 soluteFraction === 0
                   ? "bg-[#C0222E] text-white border-[#C0222E]"
-                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                  : "bg-white text-black border-slate-200 hover:bg-slate-100"
               }`}
             >
               Pure Solvent (<MathFormula expression="x_2=0" display={false} />)
@@ -59,7 +59,7 @@ export function SolidInLiquidVisualizer() {
               className={`px-2.5 py-1 text-xs rounded-lg font-semibold transition-all border ${
                 soluteFraction === 0.2
                   ? "bg-[#C0222E] text-white border-[#C0222E]"
-                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                  : "bg-white text-black border-slate-200 hover:bg-slate-100"
               }`}
             >
               Dilute (<MathFormula expression="x_2=0.2" display={false} />)
@@ -70,7 +70,7 @@ export function SolidInLiquidVisualizer() {
               className={`px-2.5 py-1 text-xs rounded-lg font-semibold transition-all border ${
                 soluteFraction === 0.4
                   ? "bg-[#C0222E] text-white border-[#C0222E]"
-                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                  : "bg-white text-black border-slate-200 hover:bg-slate-100"
               }`}
             >
               Concentrated (<MathFormula expression="x_2=0.4" display={false} />)
@@ -81,10 +81,10 @@ export function SolidInLiquidVisualizer() {
         {/* Slider Control */}
         <div className="space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-700">
+            <span className="font-semibold text-black">
               Solute Mole Fraction (<MathFormula expression="x_2" display={false} />): <strong className="text-emerald-700">{soluteFraction.toFixed(2)}</strong>
             </span>
-            <span className="font-semibold text-slate-700">
+            <span className="font-semibold text-black">
               Solvent Mole Fraction (<MathFormula expression="x_1 = 1 - x_2" display={false} />): <strong className="text-teal-700">{solventFraction.toFixed(2)}</strong>
             </span>
           </div>
@@ -97,7 +97,7 @@ export function SolidInLiquidVisualizer() {
             onChange={(e) => setSoluteFraction(parseFloat(e.target.value))}
             className="w-full accent-[#C0222E] cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+          <div className="flex justify-between text-[10px] text-black font-mono">
             <span>0.00 (Pure Solvent)</span>
             <span>0.25 (Dilute Solution)</span>
             <span>0.50 (Concentrated Solution)</span>
@@ -109,7 +109,7 @@ export function SolidInLiquidVisualizer() {
           {/* Beaker A: Pure Solvent */}
           <div className="bg-slate-50/60 border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-3 shadow-2xs">
             <div className="flex items-center justify-between w-full border-b border-slate-200 pb-2">
-              <span className="font-bold text-xs text-slate-800">
+              <span className="font-bold text-xs text-black">
                 (a) Pure Solvent (<MathFormula expression="p_1^0 = 100\text{ kPa}" display={false} />)
               </span>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
@@ -153,7 +153,7 @@ export function SolidInLiquidVisualizer() {
 
             {/* Gauge metric */}
             <div className="w-full bg-white p-2 rounded-lg border border-slate-200 text-center text-xs shadow-2xs">
-              <span className="text-slate-500 block text-[10px] uppercase font-bold">Vapour Pressure</span>
+              <span className="text-black block text-[10px] uppercase font-bold">Vapour Pressure</span>
               <strong className="text-teal-700 font-mono text-sm">100.0 kPa</strong> (Maximum)
             </div>
           </div>
@@ -161,7 +161,7 @@ export function SolidInLiquidVisualizer() {
           {/* Beaker B: Solution with Non-Volatile Solute */}
           <div className="bg-slate-50/60 border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-3 shadow-2xs">
             <div className="flex items-center justify-between w-full border-b border-slate-200 pb-2">
-              <span className="font-bold text-xs text-slate-800">
+              <span className="font-bold text-xs text-black">
                 (b) Solution (<MathFormula expression={`x_2 = ${soluteFraction.toFixed(2)}`} display={false} />)
               </span>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -204,14 +204,14 @@ export function SolidInLiquidVisualizer() {
 
               {/* Bulk Liquid */}
               <div className="h-16 w-full bg-slate-300/30 flex items-center justify-center flex-col">
-                <span className="text-[11px] font-bold text-slate-800">Liquid Solution</span>
-                <span className="text-[9px] text-slate-500">Solvent + Non-Volatile Solute</span>
+                <span className="text-[11px] font-bold text-black">Liquid Solution</span>
+                <span className="text-[9px] text-black">Solvent + Non-Volatile Solute</span>
               </div>
             </div>
 
             {/* Gauge metric */}
             <div className="w-full bg-white p-2 rounded-lg border border-slate-200 text-center text-xs shadow-2xs">
-              <span className="text-slate-500 block text-[10px] uppercase font-bold">Vapour Pressure of Solution (<MathFormula expression="p_1 = x_1 p_1^0" display={false} />)</span>
+              <span className="text-black block text-[10px] uppercase font-bold">Vapour Pressure of Solution (<MathFormula expression="p_1 = x_1 p_1^0" display={false} />)</span>
               <div className="flex items-center justify-center gap-2">
                 <strong className="text-emerald-800 font-mono text-sm">{solutionVp} kPa</strong>
                 <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded">
@@ -223,7 +223,7 @@ export function SolidInLiquidVisualizer() {
         </div>
 
         {/* Particle Legend */}
-        <div className="flex items-center justify-center gap-6 text-xs text-slate-600 pt-1">
+        <div className="flex items-center justify-center gap-6 text-xs text-black pt-1">
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-full bg-teal-600 inline-block border border-slate-300" />
             <span>Volatile Solvent Molecules (Can evaporate)</span>
@@ -241,10 +241,10 @@ export function SolidInLiquidVisualizer() {
       <div className="border border-slate-200 rounded-2xl p-5 sm:p-6 bg-white space-y-4 shadow-xs">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3">
           <div>
-            <span className="font-bold text-xs uppercase tracking-wider text-slate-900">
+            <span className="font-bold text-xs uppercase tracking-wider text-black">
               NCERT Figure 1.5: Vapour Pressure vs Mole Fraction of Solvent
             </span>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-black">
               Linear variation of vapour pressure from zero to the vapour pressure of pure solvent (<MathFormula expression="p_1^0" display={false} />)
             </p>
           </div>
@@ -355,7 +355,7 @@ export function SolidInLiquidVisualizer() {
           </svg>
         </div>
 
-        <p className="text-xs text-slate-600 text-center italic">
+        <p className="text-xs text-black text-center font-normal">
           Fig. 1.5: If a solution obeys Raoult&apos;s law for all concentrations, its vapour pressure would vary linearly from zero to the vapour pressure of the pure solvent.
         </p>
       </div>

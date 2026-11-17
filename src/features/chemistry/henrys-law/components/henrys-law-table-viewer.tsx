@@ -46,10 +46,10 @@ export function HenrysLawTableViewer() {
               NCERT Table 1.2
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h3 className="text-base sm:text-lg font-bold text-black mt-1">
             Values of Henry&apos;s Law Constant (KH) for Selected Gases in Water
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-black">
             Higher KH indicates lower solubility at a given partial pressure. Notice how KH increases with temperature for N2 and O2.
           </p>
         </div>
@@ -59,7 +59,7 @@ export function HenrysLawTableViewer() {
           <span className="text-[#C0222E] font-bold block text-[10px] uppercase">
             Fundamental Relationship:
           </span>
-          <span className="text-slate-800 font-semibold text-xs">
+          <span className="text-black font-semibold text-xs">
             Higher KH → Lower Solubility
           </span>
         </div>
@@ -69,25 +69,25 @@ export function HenrysLawTableViewer() {
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-black absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search gas by name or formula (e.g. O2, Helium, CO2)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#C0222E]"
+            className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-black focus:outline-none focus:border-[#C0222E]"
           />
         </div>
 
         {/* Temperature Filter Buttons */}
         <div className="flex items-center gap-1.5 self-end sm:self-auto flex-wrap">
-          <span className="text-[11px] font-semibold text-slate-500 mr-1">Temp:</span>
+          <span className="text-[11px] font-semibold text-black mr-1">Temp:</span>
           <button
             onClick={() => setTempFilter("all")}
             className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
               tempFilter === "all"
                 ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                : "bg-slate-50 border-slate-200 text-black hover:bg-slate-100"
             }`}
           >
             All
@@ -97,7 +97,7 @@ export function HenrysLawTableViewer() {
             className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
               tempFilter === 293
                 ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                : "bg-slate-50 border-slate-200 text-black hover:bg-slate-100"
             }`}
           >
             293 K (20°C)
@@ -107,7 +107,7 @@ export function HenrysLawTableViewer() {
             className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
               tempFilter === 298
                 ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                : "bg-slate-50 border-slate-200 text-black hover:bg-slate-100"
             }`}
           >
             298 K (25°C)
@@ -117,7 +117,7 @@ export function HenrysLawTableViewer() {
             className={`px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer ${
               tempFilter === 303
                 ? "bg-[#C0222E] text-white border-[#C0222E] font-bold"
-                : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                : "bg-slate-50 border-slate-200 text-black hover:bg-slate-100"
             }`}
           >
             303 K (30°C)
@@ -129,7 +129,7 @@ export function HenrysLawTableViewer() {
       <div className="overflow-x-auto border border-slate-200 rounded-xl">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px] tracking-wider">
+            <tr className="bg-slate-50/80 border-b border-slate-200 text-black font-bold uppercase text-[10px] tracking-wider">
               <th
                 onClick={() => {
                   if (sortField === "name") setSortAsc(!sortAsc);
@@ -138,7 +138,7 @@ export function HenrysLawTableViewer() {
                     setSortAsc(true);
                   }
                 }}
-                className="py-3 px-4 cursor-pointer hover:text-slate-900 transition-colors"
+                className="py-3 px-4 cursor-pointer hover:text-black transition-colors"
               >
                 <div className="flex items-center gap-1.5">
                   <span>Gas & Formula</span>
@@ -153,7 +153,7 @@ export function HenrysLawTableViewer() {
                     setSortAsc(true);
                   }
                 }}
-                className="py-3 px-3 cursor-pointer hover:text-slate-900 transition-colors"
+                className="py-3 px-3 cursor-pointer hover:text-black transition-colors"
               >
                 <div className="flex items-center gap-1.5">
                   <span>Temperature (K)</span>
@@ -168,7 +168,7 @@ export function HenrysLawTableViewer() {
                     setSortAsc(true);
                   }
                 }}
-                className="py-3 px-3 cursor-pointer hover:text-slate-900 transition-colors"
+                className="py-3 px-3 cursor-pointer hover:text-black transition-colors"
               >
                 <div className="flex items-center gap-1.5">
                   <span>KH (kbar)</span>
@@ -198,8 +198,8 @@ export function HenrysLawTableViewer() {
                 >
                   <td className="py-2.5 px-4">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-900">{row.gasName}</span>
-                      <span className="font-mono text-xs text-slate-500 font-semibold">
+                      <span className="font-bold text-black">{row.gasName}</span>
+                      <span className="font-mono text-xs text-black font-semibold">
                         ({row.formula})
                       </span>
                       {isHeatedPair && (
@@ -209,15 +209,15 @@ export function HenrysLawTableViewer() {
                       )}
                     </div>
                   </td>
-                  <td className="py-2.5 px-3 font-mono text-slate-700">
+                  <td className="py-2.5 px-3 font-mono text-black">
                     {row.temperatureK} K ({row.temperatureC}°C)
                   </td>
-                  <td className="py-2.5 px-3 font-mono font-bold text-slate-900" suppressHydrationWarning>
+                  <td className="py-2.5 px-3 font-mono font-bold text-black" suppressHydrationWarning>
                     {row.kH_kbar < 0.001
                       ? row.kH_kbar.toExponential(2)
                       : row.kH_kbar.toLocaleString()}
                   </td>
-                  <td className="py-2.5 px-3 font-mono text-slate-600" suppressHydrationWarning>
+                  <td className="py-2.5 px-3 font-mono text-black" suppressHydrationWarning>
                     {row.kH_bar.toLocaleString()} bar
                   </td>
                   <td className="py-2.5 px-4">
@@ -246,14 +246,14 @@ export function HenrysLawTableViewer() {
       {selectedGas && (
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-slate-900 text-sm">
+            <span className="font-bold text-black text-sm">
               {selectedGas.gasName} ({selectedGas.formula}) at {selectedGas.temperatureK} K
             </span>
             <span className="font-mono font-bold text-[#C0222E]">
               KH = {selectedGas.kH_kbar} kbar
             </span>
           </div>
-          <p className="text-slate-600 leading-relaxed">{selectedGas.notes}</p>
+          <p className="text-black leading-relaxed">{selectedGas.notes}</p>
         </div>
       )}
 
@@ -270,8 +270,8 @@ export function HenrysLawTableViewer() {
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div className="p-2.5 bg-white rounded-lg border border-amber-200">
-            <span className="font-bold text-slate-900 block">Nitrogen (N2):</span>
-            <span className="font-mono text-[11px] text-slate-700 block">
+            <span className="font-bold text-black block">Nitrogen (N2):</span>
+            <span className="font-mono text-[11px] text-black block">
               293 K: KH = 76.48 kbar → 303 K: KH = 88.84 kbar
             </span>
             <span className="text-[10px] text-red-700 font-semibold block mt-0.5">
@@ -279,8 +279,8 @@ export function HenrysLawTableViewer() {
             </span>
           </div>
           <div className="p-2.5 bg-white rounded-lg border border-amber-200">
-            <span className="font-bold text-slate-900 block">Oxygen (O2):</span>
-            <span className="font-mono text-[11px] text-slate-700 block">
+            <span className="font-bold text-black block">Oxygen (O2):</span>
+            <span className="font-mono text-[11px] text-black block">
               293 K: KH = 34.86 kbar → 303 K: KH = 46.82 kbar
             </span>
             <span className="text-[10px] text-red-700 font-semibold block mt-0.5">
