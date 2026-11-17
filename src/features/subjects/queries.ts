@@ -2,7 +2,14 @@ import { db } from "@/lib/db";
 import { subjects } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { contentRegistry } from "@/content/registry";
-import { ChapterDetail, ChapterWithTopics, TopicDetail, TopicListItem } from "./types";
+import {
+  ChapterDetail,
+  ChapterWithTopics,
+  ChapterWithCurriculumTopics,
+  SubjectCurriculum,
+  TopicDetail,
+  TopicListItem,
+} from "./types";
 
 /**
  * Fetches all published chapters for a given subject.
@@ -147,6 +154,72 @@ export async function getTopicBySlug(
     };
   } catch (err) {
     console.error("Error fetching topic by slug:", err);
+    return null;
+  }
+}
+
+/**
+ * Fetches the full curriculum (chapters and their published topics) for a given subject.
+ * Used for dynamic sidebar navigation across the curriculum.
+ */
+export async function getSubjectCurriculum(
+  subjectSlug: string
+): Promise<SubjectCurriculum | null> {
+  try {
+    const regSubject = contentRegistry.getSubject(subjectSlug);
+    if (!regSubject) {
+      return null;
+    }
+
+    try {
+      const [dbSubject] = await db
+        .select({ isPublished: subjects.isPublished })
+        .from(subjects)
+        .where(eq(subjects.slug, subjectSlug))
+        .limit(1);
+
+      if (dbSubject && !dbSubject.isPublished) {
+        return null;
+      }
+    } catch {
+      // DB check optional in offline environments
+    }
+
+    const regChapters = contentRegistry.getChaptersBySubject(regSubject.id);
+    const chapters: ChapterWithCurriculumTopics[] = regChapters.map((c) => {
+      const regTopics = contentRegistry.getTopicsByChapter(c.id);
+      const topics: TopicListItem[] = regTopics.map((t) => ({
+        id: t.id,
+        chapterId: t.chapterId,
+        name: t.title,
+        slug: t.slug,
+        description: t.description ?? null,
+        displayOrder: t.order,
+        isPublished: true,
+        createdAt: null,
+        updatedAt: null,
+      }));
+
+      return {
+        id: c.id,
+        subjectId: c.subjectId,
+        name: c.title,
+        slug: c.slug,
+        description: c.description ?? null,
+        displayOrder: c.order,
+        isPublished: true,
+        topics,
+      };
+    });
+
+    return {
+      subjectId: regSubject.id,
+      subjectName: regSubject.title,
+      subjectSlug: regSubject.slug,
+      chapters,
+    };
+  } catch (err) {
+    console.error("Error fetching subject curriculum:", err);
     return null;
   }
 }

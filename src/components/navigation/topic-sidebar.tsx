@@ -1,78 +1,144 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import {
-  BookOpen,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Search,
   Menu,
   X,
-  CheckCircle2,
-  Layers,
+  BookOpen,
 } from "lucide-react";
-import { TopicListItem } from "@/features/subjects/types";
-import { MetadataText } from "@/components/ui/typography";
+import { ChapterWithCurriculumTopics, TopicListItem } from "@/features/subjects/types";
 
-interface TopicSidebarProps {
+export interface TopicSidebarProps {
   subjectSlug: string;
-  chapterSlug: string;
-  currentTopicSlug: string;
-  chapterName: string;
-  subjectName: string;
-  topics: TopicListItem[];
+  chapterSlug?: string;
+  currentTopicSlug?: string;
+  subjectName?: string;
+  chapterName?: string;
+  chapters?: ChapterWithCurriculumTopics[];
+  topics?: TopicListItem[];
 }
 
 export function TopicSidebar({
   subjectSlug,
-  chapterSlug,
-  currentTopicSlug,
-  chapterName,
-  subjectName,
-  topics,
+  chapterSlug = "",
+  currentTopicSlug = "",
+  subjectName = "Subject",
+  chapterName = "",
+  chapters = [],
+  topics = [],
 }: TopicSidebarProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  const filteredTopics = topics.filter((t) =>
-    t.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Normalize chapters: If chapters prop is provided and non-empty, use it.
+  // Otherwise, construct a single chapter from the fallback topics and chapterName.
+  const normalizedChapters = useMemo(() => {
+    if (chapters && chapters.length > 0) {
+      return chapters;
+    }
+    if (topics && topics.length > 0) {
+      return [
+        {
+          id: chapterSlug || "default-chapter",
+          subjectId: subjectSlug,
+          name: chapterName || "Chapter",
+          slug: chapterSlug,
+          description: null,
+          displayOrder: 1,
+          isPublished: true,
+          topics: topics,
+        },
+      ];
+    }
+    return [];
+  }, [chapters, topics, chapterSlug, chapterName, subjectSlug]);
 
-  const currentIndex = topics.findIndex((t) => t.slug === currentTopicSlug);
-  const progressPercent =
-    topics.length > 0
-      ? Math.round(((currentIndex + 1) / topics.length) * 100)
-      : 0;
+  // Manage accordion open/closed states for chapters.
+  // By default, the active chapter is open.
+  const [openChapters, setOpenChapters] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {};
+    for (const ch of normalizedChapters) {
+      initial[ch.slug] = ch.slug === chapterSlug || normalizedChapters.length === 1;
+    }
+    return initial;
+  });
+
+  const toggleChapter = (slug: string) => {
+    setOpenChapters((prev) => ({
+      ...prev,
+      [slug]: !prev[slug],
+    }));
+  };
+
+  // Filter topics dynamically by search query across chapters
+  const filteredChapters = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return normalizedChapters;
+
+    return normalizedChapters
+      .map((ch) => {
+        const matchingTopics = ch.topics.filter(
+          (t) =>
+            t.name.toLowerCase().includes(q) ||
+            (t.description && t.description.toLowerCase().includes(q))
+        );
+        return {
+          ...ch,
+          topics: matchingTopics,
+        };
+      })
+      .filter((ch) => ch.topics.length > 0);
+  }, [normalizedChapters, searchQuery]);
+
+  // When searching, automatically expand matching chapters
+  const isSearching = searchQuery.trim().length > 0;
+
+  // Find active topic details for mobile toggle label
+  const activeTopic = useMemo(() => {
+    for (const ch of normalizedChapters) {
+      const match = ch.topics.find((t) => t.slug === currentTopicSlug);
+      if (match) return match;
+    }
+    return null;
+  }, [normalizedChapters, currentTopicSlug]);
 
   return (
     <>
-      {/* Mobile Sidebar Toggle Button */}
-      <div className="lg:hidden sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#E5E5E5] px-4 py-2.5 flex items-center justify-between">
-        <button
-          onClick={() => setIsMobileOpen(!isMobileOpen)}
-          className="flex items-center gap-2 type-button text-black bg-[#FAFAFA] hover:bg-slate-100 px-3 py-2 rounded-xl border border-[#E5E5E5] transition-all cursor-pointer"
-        >
-          {isMobileOpen ? (
-            <X className="w-4 h-4 text-[#C0222E]" />
-          ) : (
-            <Menu className="w-4 h-4 text-[#C0222E]" />
-          )}
-          <span>
-            Topics List ({currentIndex + 1}/{topics.length})
-          </span>
-        </button>
+      {/* Mobile Top Bar (Clean with Logo and Curriculum Topics toggle) */}
+      <div className="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-2.5 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2 group flex-shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/eduideal-logo-BUtjWTvV.png"
+            alt="EDUiDEAL Academy Logo"
+            className="h-7 w-auto object-contain block"
+          />
+        </Link>
 
-        <span className="type-metadata font-bold text-[#555555] tabular-nums">
-          {progressPercent}% Complete
-        </span>
+        <button
+          onClick={() => setIsMobileOpen(true)}
+          className="flex items-center gap-1.5 text-xs font-semibold text-black bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+        >
+          <Menu className="w-4 h-4 text-[#C0222E]" />
+          <span>Curriculum Topics</span>
+          {activeTopic && (
+            <span className="tabular-nums text-black font-normal">
+              · {String(activeTopic.displayOrder).padStart(2, "0")}
+            </span>
+          )}
+        </button>
       </div>
 
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden transition-opacity"
           onClick={() => setIsMobileOpen(false)}
         />
       )}
@@ -80,170 +146,242 @@ export function TopicSidebar({
       {/* Sidebar Container */}
       <aside
         className={`
-          fixed lg:sticky top-16 z-40 h-[calc(100vh-4rem)] bg-white border-r border-[#E5E5E5] flex flex-col transition-all duration-300 ease-in-out shrink-0
+          fixed lg:sticky top-0 z-40 h-screen bg-white border-r border-slate-200 flex flex-col transition-all duration-200 ease-in-out shrink-0
           ${isMobileOpen ? "translate-x-0 w-80 shadow-2xl" : "-translate-x-full lg:translate-x-0"}
-          ${isCollapsed ? "lg:w-16" : "lg:w-80"}
+          ${isCollapsed ? "lg:w-16" : "lg:w-72 xl:w-80"}
           left-0
         `}
       >
-        {/* Sidebar Header */}
-        <div className="p-4 border-b border-[#E5E5E5] flex items-center justify-between gap-2">
-          {!isCollapsed && (
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 type-metadata font-semibold text-[#555555] uppercase tracking-wider truncate">
-                <BookOpen className="w-3.5 h-3.5 text-[#C0222E] flex-shrink-0" />
-                <span className="truncate">{subjectName}</span>
-              </div>
-              <h2 className="type-caption font-bold text-black truncate mt-0.5">
-                {chapterName}
-              </h2>
+        {/* Sidebar Header with Logo */}
+        <div className="p-3.5 border-b border-slate-200 flex items-center justify-between gap-2">
+          {!isCollapsed ? (
+            <div className="min-w-0 flex-1 flex items-center">
+              <Link href="/" className="flex items-center gap-2 group flex-shrink-0" title="EDUiDEAL Academy Home">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/eduideal-logo-BUtjWTvV.png"
+                  alt="EDUiDEAL Academy Logo"
+                  className="h-8 w-auto object-contain block group-hover:scale-105 transition-transform"
+                />
+              </Link>
             </div>
+          ) : (
+            <Link href="/" className="mx-auto block group" title="EDUiDEAL Academy Home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.png"
+                alt="Logo"
+                className="h-7 w-7 object-contain block group-hover:scale-105 transition-transform"
+              />
+            </Link>
           )}
 
           {/* Desktop Collapse Toggle */}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden lg:flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-black hover:bg-[#FAFAFA] border border-transparent hover:border-[#E5E5E5] transition-all cursor-pointer"
-            title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+            className={`
+              hidden lg:flex items-center justify-center w-7 h-7 rounded-lg text-black hover:bg-slate-100 transition-colors cursor-pointer flex-shrink-0
+              ${isCollapsed ? "mx-auto mt-2" : ""}
+            `}
+            title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isCollapsed ? (
               <ChevronRight className="w-4 h-4 text-[#C0222E]" />
             ) : (
-              <ChevronLeft className="w-4 h-4 text-[#555555]" />
+              <ChevronLeft className="w-4 h-4" />
             )}
           </button>
 
           {/* Mobile Close Button */}
           <button
             onClick={() => setIsMobileOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-slate-500 hover:text-black hover:bg-slate-100"
+            className="lg:hidden p-1.5 rounded-lg text-black hover:bg-slate-100 transition-colors cursor-pointer"
+            aria-label="Close sidebar"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Progress Bar (Expanded Only) */}
+        {/* Subject Kicker */}
         {!isCollapsed && (
-          <div className="px-4 py-3 bg-[#FAFAFA] border-b border-[#E5E5E5]">
-            <div className="flex items-center justify-between type-metadata font-semibold text-[#555555] mb-1.5">
-              <span>Chapter Progress</span>
-              <span className="text-[#C0222E] tabular-nums">
-                {currentIndex + 1} of {topics.length} topics
-              </span>
-            </div>
-            <div className="w-full h-1.5 bg-[#E5E5E5] rounded-full overflow-hidden">
-              <div
-                className="h-full transition-all duration-300 rounded-full"
-                style={{
-                  width: `${progressPercent}%`,
-                  background: "var(--brand)",
-                }}
-              />
+          <div className="px-3.5 pt-3 pb-0.5">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-black block truncate">
+              CBSE CLASS 12 CURRICULUM
+            </span>
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <BookOpen className="w-3.5 h-3.5 text-[#C0222E] flex-shrink-0" />
+              <h2 className="font-heading font-bold text-sm text-black tracking-tight truncate capitalize">
+                {subjectName}
+              </h2>
             </div>
           </div>
         )}
 
-        {/* Search Input (Expanded Only) */}
+        {/* Search Input (No progress bar above search) */}
         {!isCollapsed && (
-          <div className="p-3 border-b border-[#E5E5E5]">
+          <div className="p-3 border-b border-slate-200">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-black absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search topics..."
-                className="w-full pl-8 pr-3 py-1.5 type-caption bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl text-black placeholder:text-slate-400 focus:outline-none focus:border-[#C0222E] transition-colors"
+                className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-lg text-black placeholder:text-black/50 focus:outline-none focus:border-black focus:ring-1 focus:ring-slate-300 transition-all"
               />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-black hover:text-[#C0222E] p-0.5 rounded cursor-pointer"
+                  title="Clear search"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
             </div>
           </div>
         )}
 
-        {/* Topic List */}
-        <div className="flex-1 overflow-y-auto p-2 space-y-1 scrollbar-thin">
-          {filteredTopics.map((t, idx) => {
-            const formattedNum = String(t.displayOrder).padStart(2, "0");
-            const isActive = t.slug === currentTopicSlug;
-            const isCompleted = idx < currentIndex;
+        {/* Dynamic Curriculum / Topics List */}
+        <div className="flex-1 overflow-y-auto p-3 space-y-4 scrollbar-thin">
+          {/* Expanded View */}
+          {!isCollapsed && (
+            <>
+              {filteredChapters.map((ch) => {
+                const isOpen = isSearching || Boolean(openChapters[ch.slug]);
+                const isCurrentChapter = ch.slug === chapterSlug;
+                const chapterNum = String(ch.displayOrder).padStart(2, "0");
 
-            return (
-              <Link
-                key={t.id}
-                href={`/${subjectSlug}/${chapterSlug}/${t.slug}`}
-                onClick={() => setIsMobileOpen(false)}
-                title={isCollapsed ? `${formattedNum}. ${t.name}` : undefined}
-                className={`
-                  group relative flex items-center gap-3 p-2.5 rounded-xl type-caption transition-all duration-150 cursor-pointer
-                  ${
-                    isActive
-                      ? "bg-[#C0222E]/10 text-[#C0222E] border border-[#C0222E]/30 font-bold shadow-2xs"
-                      : "text-slate-700 hover:bg-[#FAFAFA] hover:text-black border border-transparent font-medium"
-                  }
-                  ${isCollapsed ? "justify-center px-0" : ""}
-                `}
-              >
-                {/* Number Badge */}
-                <div
-                  className={`
-                    w-6 h-6 rounded-lg flex items-center justify-center font-mono type-metadata font-bold flex-shrink-0 transition-colors
-                    ${
-                      isActive
-                        ? "bg-[#C0222E] text-white"
-                        : isCompleted
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                        : "bg-slate-100 text-slate-600 border border-[#E5E5E5] group-hover:bg-slate-200"
-                    }
-                  `}
-                >
-                  {isCompleted && !isActive ? (
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                  ) : (
-                    formattedNum
-                  )}
-                </div>
-
-                {/* Topic Title & Subtitle */}
-                {!isCollapsed && (
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate leading-snug">
-                      {t.name}
-                    </p>
-                    <MetadataText className="text-slate-600 flex items-center gap-2 mt-0.5">
-                      <span>12 mins</span>
-                      {isActive && (
-                        <span className="text-[#C0222E] font-semibold">
-                          &bull; Current Topic
+                return (
+                  <div key={ch.id} className="space-y-1">
+                    {/* Chapter Header / Toggle */}
+                    {normalizedChapters.length > 1 ? (
+                      <button
+                        onClick={() => toggleChapter(ch.slug)}
+                        className={`
+                          w-full flex items-center justify-between text-left p-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer group
+                          ${isCurrentChapter ? "text-black bg-slate-100/80 font-bold" : "text-black hover:bg-slate-50"}
+                        `}
+                      >
+                        <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-2">
+                          <span className="text-[10px] font-semibold text-black shrink-0 tabular-nums">
+                            CH {chapterNum}
+                          </span>
+                          <span className="truncate">{ch.name}</span>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0 text-black">
+                          <span className="text-[10px] font-medium text-black tabular-nums">
+                            {ch.topics.length}
+                          </span>
+                          {isOpen ? (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          )}
+                        </div>
+                      </button>
+                    ) : (
+                      <div className="px-1.5 py-1">
+                        <span className="text-[10px] uppercase font-semibold text-black tracking-wider block">
+                          CHAPTER {chapterNum}
                         </span>
-                      )}
-                    </MetadataText>
-                  </div>
-                )}
-              </Link>
-            );
-          })}
+                        <h3 className="text-xs font-bold text-black mt-0.5 truncate">
+                          {ch.name}
+                        </h3>
+                      </div>
+                    )}
 
-          {filteredTopics.length === 0 && !isCollapsed && (
-            <div className="p-6 text-center type-caption text-[#555555]">
-              No topics found matching &quot;{searchQuery}&quot;
+                    {/* Chapter Topics */}
+                    {isOpen && (
+                      <div className="border-l border-slate-200 ml-2.5 pl-2.5 my-1 space-y-0.5">
+                        {ch.topics.map((t) => {
+                          const formattedNum = String(t.displayOrder).padStart(2, "0");
+                          const isActive = t.slug === currentTopicSlug;
+                          const topicHref = `/${subjectSlug}/${ch.slug}/${t.slug}`;
+
+                          return (
+                            <Link
+                              key={t.id}
+                              href={topicHref}
+                              onClick={() => setIsMobileOpen(false)}
+                              className={`
+                                group flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs transition-colors cursor-pointer
+                                ${
+                                  isActive
+                                    ? "bg-rose-50 text-[#C0222E] font-semibold border-l-2 border-[#C0222E] -ml-[11px] pl-[9px] rounded-r-lg"
+                                    : "text-black hover:bg-slate-50 font-normal"
+                                }
+                              `}
+                            >
+                              {/* Clean Numeric Topic Index (Normal Font, no dotted zero) */}
+                              <span
+                                className={`
+                                  text-[12px] shrink-0 tabular-nums font-semibold
+                                  ${isActive ? "text-[#C0222E] font-bold" : "text-black"}
+                                `}
+                              >
+                                {formattedNum}
+                              </span>
+
+                              {/* Topic Name */}
+                              <span className="truncate leading-snug">
+                                {t.name}
+                              </span>
+                            </Link>
+                          );
+                        })}
+
+                        {ch.topics.length === 0 && (
+                          <div className="px-2 py-1.5 text-xs text-black font-normal">
+                            No topics authored yet.
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              {filteredChapters.length === 0 && (
+                <div className="p-4 text-center text-xs text-black">
+                  No topics found matching &quot;{searchQuery}&quot;
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Collapsed Rail View */}
+          {isCollapsed && (
+            <div className="space-y-1.5 flex flex-col items-center">
+              {normalizedChapters.flatMap((ch) =>
+                ch.topics.map((t) => {
+                  const formattedNum = String(t.displayOrder).padStart(2, "0");
+                  const isActive = t.slug === currentTopicSlug;
+                  const topicHref = `/${subjectSlug}/${ch.slug}/${t.slug}`;
+
+                  return (
+                    <Link
+                      key={t.id}
+                      href={topicHref}
+                      title={`${formattedNum}. ${t.name}`}
+                      className={`
+                        w-9 h-9 rounded-lg flex items-center justify-center tabular-nums text-xs font-semibold transition-colors cursor-pointer
+                        ${
+                          isActive
+                            ? "bg-rose-50 text-[#C0222E] font-bold border border-rose-200"
+                            : "text-black hover:bg-slate-100"
+                        }
+                      `}
+                    >
+                      {formattedNum}
+                    </Link>
+                  );
+                })
+              )}
             </div>
           )}
         </div>
-
-        {/* Sidebar Footer */}
-        {!isCollapsed && (
-          <div className="p-3 border-t border-[#E5E5E5] bg-[#FAFAFA]">
-            <Link
-              href={`/${subjectSlug}/${chapterSlug}`}
-              className="flex items-center justify-between type-caption font-semibold text-slate-700 hover:text-black p-2 rounded-lg hover:bg-white border border-transparent hover:border-[#E5E5E5] transition-all"
-            >
-              <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#C0222E]" />
-                <span>Chapter Overview</span>
-              </div>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            </Link>
-          </div>
-        )}
       </aside>
     </>
   );

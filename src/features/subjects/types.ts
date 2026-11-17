@@ -42,3 +42,14 @@ export interface TopicDetail extends TopicListItem {
   subjectName: string;
   subjectSlug: string;
 }
+
+export interface ChapterWithCurriculumTopics extends ChapterDetail {
+  topics: TopicListItem[];
+}
+
+export interface SubjectCurriculum {
+  subjectId: string;
+  subjectName: string;
+  subjectSlug: string;
+  chapters: ChapterWithCurriculumTopics[];
+}
