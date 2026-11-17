@@ -145,14 +145,14 @@ export function QuickAssessment() {
       <div className="p-5 sm:p-6 border-b border-[#E5E5E5] bg-[#FAFAFA] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <MetadataText className="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-[#555555] border border-[#E5E5E5] text-[11px]">
+            <MetadataText className="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-black border border-[#E5E5E5] text-[11px]">
               Question {currentIdx + 1} of {ASSESSMENT_QUESTIONS.length}
             </MetadataText>
           </div>
           <SubsectionTitle className="text-black">
             Topic Mastery Assessment
           </SubsectionTitle>
-          <CaptionText className="text-[#555555] mt-1 max-w-2xl">
+          <CaptionText className="text-black mt-1 max-w-2xl">
             Test how well you understand the basic concepts of solutions. These questions are based on NCERT definitions and important concepts. Read each question carefully and select the correct answer.
           </CaptionText>
         </div>
@@ -160,7 +160,7 @@ export function QuickAssessment() {
         {/* Progress Tracker */}
         <div className="flex items-center gap-3 bg-white px-3.5 py-2 rounded-xl border border-[#E5E5E5] shadow-2xs shrink-0">
           <div className="text-right">
-            <div className="text-[10px] font-semibold text-[#555555] uppercase tracking-wider">
+            <div className="text-[10px] font-semibold text-black uppercase tracking-wider">
               Score
             </div>
             <div className="text-xs font-black text-black tabular-nums">
@@ -194,7 +194,7 @@ export function QuickAssessment() {
                 } else if (isSelected) {
                   btnStyle = "border-rose-500 bg-rose-50 text-rose-950 font-semibold";
                 } else {
-                  btnStyle = "border-[#E5E5E5] bg-white text-slate-400 opacity-60";
+                  btnStyle = "border-[#E5E5E5] bg-white text-black opacity-60";
                 }
               } else if (isSelected) {
                 btnStyle = "border-[#C0222E] bg-red-50/50 text-black ring-1 ring-[#C0222E] shadow-2xs";
@@ -216,10 +216,10 @@ export function QuickAssessment() {
                           ? "bg-emerald-600 border-emerald-600 text-white"
                           : isSelected
                           ? "bg-rose-600 border-rose-600 text-white"
-                          : "border-slate-300 text-slate-400"
+                          : "border-slate-300 text-black"
                         : isSelected
                         ? "bg-[#C0222E] border-[#C0222E] text-white"
-                        : "border-slate-300 text-[#555555]"
+                        : "border-slate-300 text-black"
                     }`}
                   >
                     {String.fromCharCode(65 + idx)}
@@ -239,7 +239,7 @@ export function QuickAssessment() {
                 className={`px-6 py-3 rounded-xl font-bold text-sm transition-all shadow-xs cursor-pointer ${
                   selectedOption !== null
                     ? "bg-[#C0222E] text-white hover:bg-[#a61a24] active:scale-95"
-                    : "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
+                    : "bg-slate-100 text-black border border-slate-200 cursor-not-allowed"
                 }`}
               >
                 Submit Answer
@@ -293,22 +293,22 @@ export function QuickAssessment() {
           </div>
           <div>
             <h3 className="type-h2 font-bold text-black mb-2">Quiz Completed!</h3>
-            <p className="type-body text-[#555555] max-w-md mx-auto">
+            <p className="type-body text-black max-w-md mx-auto">
               You scored <strong className="text-black">{score} / {ASSESSMENT_QUESTIONS.length}</strong> ({Math.round((score / ASSESSMENT_QUESTIONS.length) * 100)}%).
             </p>
           </div>
 
           <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] max-w-md mx-auto text-xs text-left space-y-2">
             <div className="font-bold text-black text-sm">Learning Summary:</div>
-            <div className="flex items-center gap-2 text-[#555555]">
+            <div className="flex items-center gap-2 text-black">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>Homogeneous definition: Uniform composition & properties throughout</span>
             </div>
-            <div className="flex items-center gap-2 text-[#555555]">
+            <div className="flex items-center gap-2 text-black">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>Solvent role: Determines macroscopic physical phase</span>
             </div>
-            <div className="flex items-center gap-2 text-[#555555]">
+            <div className="flex items-center gap-2 text-black">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>9 Binary Types: Solid in Solid, Gas in Solid, etc. mastered</span>
             </div>

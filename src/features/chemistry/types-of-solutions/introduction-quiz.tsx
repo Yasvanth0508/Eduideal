@@ -184,14 +184,14 @@ export function IntroductionQuiz() {
               <Sparkles className="w-3.5 h-3.5" />
               <span>Practice Questions</span>
             </span>
-            <span className="text-xs text-[#666666]">
+            <span className="text-xs text-black">
               {answeredCount} of {totalQuestions} Answered
             </span>
           </div>
           <h3 className="text-lg sm:text-xl font-bold text-black">
             Practice Questions – 10 One-Mark MCQs
           </h3>
-          <p className="text-xs sm:text-sm text-[#555555] mt-1 max-w-2xl">
+          <p className="text-xs sm:text-sm text-black mt-1 max-w-2xl">
             Test your understanding of the foundational concepts of solutions. Select an option to check your answer and view the detailed explanation.
           </p>
         </div>
@@ -200,7 +200,7 @@ export function IntroductionQuiz() {
         <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E5E5] shadow-2xs shrink-0">
           <Trophy className="w-5 h-5 text-amber-500" />
           <div className="text-right">
-            <div className="text-[10px] font-semibold text-[#555555] uppercase tracking-wider">
+            <div className="text-[10px] font-semibold text-black uppercase tracking-wider">
               Current Score
             </div>
             <div className="text-sm sm:text-base font-black text-black tabular-nums">
@@ -256,7 +256,7 @@ export function IntroductionQuiz() {
                         " bg-emerald-50/70 border-emerald-400 text-emerald-900 border-dashed";
                     } else {
                       optionClasses +=
-                        " bg-slate-50/50 border-[#E5E5E5] text-[#777777] opacity-60 cursor-not-allowed";
+                        " bg-slate-50/50 border-[#E5E5E5] text-black opacity-60 cursor-not-allowed";
                     }
                   }
 
@@ -271,14 +271,14 @@ export function IntroductionQuiz() {
                       <span
                         className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 border ${
                           !hasAnswered
-                            ? "bg-slate-100 text-[#555555] border-slate-200"
+                            ? "bg-slate-100 text-black border-slate-200"
                             : isOptionSelected && isCorrect
                             ? "bg-emerald-600 text-white border-emerald-600"
                             : isOptionSelected && !isCorrect
                             ? "bg-rose-600 text-white border-rose-600"
                             : isThisCorrectOption
                             ? "bg-emerald-100 text-emerald-800 border-emerald-300 font-bold"
-                            : "bg-slate-100 text-slate-400 border-slate-200"
+                            : "bg-slate-100 text-black border-slate-200"
                         }`}
                       >
                         {opt.label}
@@ -329,7 +329,7 @@ export function IntroductionQuiz() {
                   </div>
 
                   {!isCorrect && (
-                    <div className="text-xs text-[#333333] font-semibold">
+                    <div className="text-xs text-black font-semibold">
                       Correct Answer:{" "}
                       <span className="text-emerald-700">
                         Option {q.correctLabel}.{" "}
@@ -338,7 +338,7 @@ export function IntroductionQuiz() {
                     </div>
                   )}
 
-                  <div className="pt-1.5 border-t border-black/5 text-xs text-[#444444] leading-relaxed flex items-start gap-1.5">
+                  <div className="pt-1.5 border-t border-black/5 text-xs text-black leading-relaxed flex items-start gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5 text-[#C0222E] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-black">Explanation: </strong>
@@ -362,7 +362,7 @@ export function IntroductionQuiz() {
             <h4 className="text-lg sm:text-xl font-bold text-black">
               Quiz Completed!
             </h4>
-            <p className="text-xs sm:text-sm text-[#555555] mt-1">
+            <p className="text-xs sm:text-sm text-black mt-1">
               You scored <strong className="text-black">{score} out of {totalQuestions}</strong> ({Math.round((score / totalQuestions) * 100)}%).
             </p>
           </div>

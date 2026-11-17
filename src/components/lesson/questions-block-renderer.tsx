@@ -17,6 +17,7 @@ import {
   MetadataText,
 } from "@/components/ui/typography";
 import { MathText } from "@/components/ui/math-formula";
+import { TopicQuizLayout, TopicQuizQuestion } from "@/components/quiz";
 
 interface QuestionsBlockRendererProps {
   block: QuestionsBlock | ContentBlockWithDetails;
@@ -27,6 +28,39 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
     ("data" in block && (block.data as QuestionsBlockData)?.questions ? (block.data as QuestionsBlockData).questions : undefined) ||
     ("questions" in block && block.questions ? block.questions : undefined) ||
     [];
+
+  // If questions are all MCQs, render the unified TopicQuizLayout
+  const isAllMCQ =
+    questionsList.length > 0 &&
+    questionsList.every(
+      (q) => q.questionType === "MCQ" && q.options && q.options.length > 0
+    );
+
+  if (isAllMCQ) {
+    const adapted: TopicQuizQuestion[] = questionsList.map((q) => {
+      const correctIdx = q.options?.findIndex((o) => o.isCorrect) ?? 0;
+      return {
+        id: q.id,
+        question: q.questionText,
+        options: q.options?.map((o) => o.optionText) ?? [],
+        correctIndex: correctIdx >= 0 ? correctIdx : 0,
+        explanation: q.explanation || "",
+        badge: q.difficulty ? `${q.difficulty} • ${q.marks} Mark` : undefined,
+      };
+    });
+
+    return (
+      <section className="my-8 pt-6 border-t border-[#E5E5E5] w-full">
+        <TopicQuizLayout
+          title={block.title || "Self-Assessment Practice"}
+          subtitle={
+            block.description || "Test your understanding with CBSE-aligned questions."
+          }
+          questions={adapted}
+        />
+      </section>
+    );
+  }
 
   // State: selected options for MCQs { [questionId]: optionId }
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
@@ -88,7 +122,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
               <HelpCircle className="w-3.5 h-3.5" />
               <span>SELF-ASSESSMENT PRACTICE</span>
             </span>
-            <MetadataText className="font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+            <MetadataText className="font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-black">
               {questionsList.length} Questions
             </MetadataText>
           </div>
@@ -96,7 +130,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
           <SubsectionTitle className="tracking-tight">
             {block.title || "Quick Practice"}
           </SubsectionTitle>
-          <CaptionText className="text-[#555555]">
+          <CaptionText className="text-black">
             {block.description || "Test your understanding with CBSE-aligned questions."}
           </CaptionText>
         </div>
@@ -104,7 +138,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
         {/* Score Pill & Reset */}
         <div className="flex items-center gap-3 self-start sm:self-center">
           {mcqs.length > 0 && (
-            <div className="px-3.5 py-1.5 rounded-xl bg-slate-50 border border-[#E5E5E5] type-metadata font-mono font-bold text-slate-700 flex items-center gap-1.5 shadow-2xs">
+            <div className="px-3.5 py-1.5 rounded-xl bg-slate-50 border border-[#E5E5E5] type-metadata font-mono font-bold text-black flex items-center gap-1.5 shadow-2xs">
               <Award className="w-3.5 h-3.5 text-[#C0222E]" />
               <span>
                 MCQ Score: {correctCount}/{mcqs.length}
@@ -114,7 +148,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
 
           <button
             onClick={handleReset}
-            className="type-button inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-black bg-white hover:bg-slate-50 border border-[#E5E5E5] transition-all cursor-pointer active:scale-95 shadow-2xs"
+            className="type-button inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-black hover:text-black bg-white hover:bg-slate-50 border border-[#E5E5E5] transition-all cursor-pointer active:scale-95 shadow-2xs"
             title="Reset answers"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -139,7 +173,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
               {/* Question Header */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-center font-mono type-metadata font-bold text-slate-700 flex-shrink-0">
+                  <span className="w-6 h-6 rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-center font-mono type-metadata font-bold text-black flex-shrink-0">
                     {index + 1}
                   </span>
                   <span
@@ -186,7 +220,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
                     const isCorrect = opt.isCorrect;
                     const optionLetter = String.fromCharCode(65 + optIndex);
 
-                    let btnStyle = "bg-white border-[#E5E5E5] hover:border-slate-300 text-slate-800";
+                    let btnStyle = "bg-white border-[#E5E5E5] hover:border-slate-300 text-black";
 
                     if (isAnswered) {
                       if (isCorrect) {
@@ -194,7 +228,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
                       } else if (isChosen) {
                         btnStyle = "bg-rose-50 border-rose-400 text-rose-950 ring-1 ring-rose-400/40";
                       } else {
-                        btnStyle = "bg-white border-[#E5E5E5] opacity-60 text-slate-500";
+                        btnStyle = "bg-white border-[#E5E5E5] opacity-60 text-black";
                       }
                     }
 
@@ -232,7 +266,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
                     <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Explanation & Key Concepts</span>
                   </div>
-                  <div className="type-body text-slate-700">
+                  <div className="type-body text-black">
                     <MathText text={question.explanation} />
                   </div>
                 </div>
