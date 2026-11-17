@@ -82,7 +82,7 @@ export default async function DashboardPage() {
               {user.branchName}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-black">
+          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-black">
             Welcome, {user.name}
           </h1>
           <p className="text-sm text-[#555555] mt-1">
