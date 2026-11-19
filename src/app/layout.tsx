@@ -24,8 +24,12 @@ export const metadata: Metadata = {
   description:
     "Explore interactive concepts, visual learning, formulas, notes, and practice questions designed for CBSE Class 12 students. Powered by EDUiDEAL Academy.",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: [
+      { url: "/assets/titlebar-logo.png", type: "image/png" },
+      { url: "/favicon.ico" },
+    ],
+    apple: "/assets/titlebar-logo.png",
+    shortcut: "/assets/titlebar-logo.png",
   },
 };
 
