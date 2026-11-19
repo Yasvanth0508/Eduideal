@@ -156,7 +156,7 @@ export function ThreeDCanvas({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5E5E5] mb-6">
         <div>
           <span
-            className="type-metadata font-mono font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 mb-1.5"
+            className="type-metadata font-mono font-bold px-2.5 py-0.5 rounded-md inline-flex items-center gap-1.5 mb-1.5"
             style={{
               background: "var(--brand-tint)",
               color: "var(--brand)",

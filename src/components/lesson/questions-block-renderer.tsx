@@ -112,7 +112,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span
-              className="type-metadata font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1.5"
+              className="type-metadata font-mono font-bold px-2.5 py-0.5 rounded-md flex items-center gap-1.5"
               style={{
                 background: "var(--brand-tint)",
                 color: "var(--brand)",
@@ -122,7 +122,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
               <HelpCircle className="w-3.5 h-3.5" />
               <span>SELF-ASSESSMENT PRACTICE</span>
             </span>
-            <MetadataText className="font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-black">
+            <MetadataText className="font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-black">
               {questionsList.length} Questions
             </MetadataText>
           </div>
@@ -177,7 +177,7 @@ export function QuestionsBlockRenderer({ block }: QuestionsBlockRendererProps) {
                     {index + 1}
                   </span>
                   <span
-                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md uppercase tracking-wider ${
                       question.difficulty === "EASY"
                         ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                         : question.difficulty === "HARD"

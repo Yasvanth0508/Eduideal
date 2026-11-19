@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getCurrentUser } from "@/server/authorization/session";
+import { Footer } from "@/components/layout/footer";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
@@ -66,9 +67,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       </main>
 
       {/* Footer */}
-      <footer className="py-6 text-center text-xs text-neutral-500">
-        EDUiDEAL Academy — Learnova Digitalized Learning World &copy; 2026
-      </footer>
+      <Footer />
     </div>
   );
 }

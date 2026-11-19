@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import {
   GraduationCap,
   ArrowRight,
-  Play,
   LogIn,
   Lock,
   Beaker,
@@ -16,11 +15,10 @@ import {
   StickyNote,
   BarChart3,
   Calculator,
-  Phone,
-  MapPin,
   FlaskConical,
   Zap,
 } from "lucide-react";
+import { Footer } from "@/components/layout/footer";
 
 export default function Home() {
   const router = useRouter();
@@ -28,7 +26,7 @@ export default function Home() {
 
   const handleLocked = (subjectName: string) => {
     setToastMessage(
-      `${subjectName} requires student enrollment. Chemistry is currently available as the public demo!`
+      `${subjectName} requires student enrollment. Please log in with your student credentials.`
     );
     setTimeout(() => setToastMessage(null), 4000);
   };
@@ -53,9 +51,9 @@ export default function Home() {
       icon: FlaskConical,
       accentBar: "bg-[#C0222E]",
       iconBg: "bg-rose-50 text-[#C0222E] border-rose-100",
-      status: "ACTIVE",
-      statusLabel: "Free Public Demo",
-      route: "/chemistry",
+      status: "COMING_SOON",
+      statusLabel: "Enrolled Only",
+      route: null,
       features: [
         "Interactive Formula Solvers & Calculators",
         "Dynamic Scientific Reaction Graphs",
@@ -166,12 +164,6 @@ export default function Home() {
     },
   ];
 
-  const branches = [
-    { city: "PERAMBUR", address: "MPM Street", phone: "9884234949" },
-    { city: "KODUNGAIYUR", address: "near Pandiyan Theatre", phone: "9790924949" },
-    { city: "AGARAM, JN.", address: "Agaram Junction", phone: "7845977500" },
-  ];
-
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans antialiased flex flex-col">
       {/* Toast Notification */}
@@ -224,7 +216,7 @@ export default function Home() {
             {/* Left Content */}
             <div className="lg:col-span-7">
               <div
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold mb-6 border"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-bold mb-6 border"
                 style={{
                   background: "var(--brand-tint)",
                   color: "var(--brand)",
@@ -257,14 +249,6 @@ export default function Home() {
                 >
                   <span>Choose Your Subject</span>
                   <ArrowRight className="w-5 h-5" />
-                </button>
-
-                <button
-                  onClick={scrollToSubjects}
-                  className="flex items-center gap-2 px-6 py-3.5 rounded-xl text-base font-bold text-black bg-[#FAFAFA] hover:bg-slate-100 border border-[#E5E5E5] transition-all cursor-pointer"
-                >
-                  <Play className="w-4 h-4 text-[#C0222E] fill-[#C0222E]" />
-                  <span>Try Demo</span>
                 </button>
               </div>
 
@@ -355,7 +339,7 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-neutral-100 text-neutral-700 border border-neutral-200/80 mb-3.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold tracking-wider uppercase bg-neutral-100 text-neutral-700 border border-neutral-200/80 mb-3.5">
               <Sparkles className="w-3.5 h-3.5 text-[#C0222E]" />
               <span>CBSE Class 12 Curriculum</span>
             </div>
@@ -363,33 +347,23 @@ export default function Home() {
               Choose Your Subject
             </h2>
             <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
-              Structured learning tracks with interactive STEM simulations, formula solvers, and NCERT practice.{" "}
-              <strong className="text-neutral-900 font-semibold">Chemistry</strong> is fully unlocked for free demo access.
+              Structured learning tracks with interactive STEM simulations, formula solvers, and NCERT practice.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {subjects.map((subj) => {
               const Icon = subj.icon;
-              const isChemistry = subj.id === "chemistry";
 
               const handleClick = () => {
-                if (isChemistry) {
-                  router.push("/chemistry");
-                } else {
-                  handleLocked(subj.name);
-                }
+                handleLocked(subj.name);
               };
 
               return (
                 <div
                   key={subj.id}
                   onClick={handleClick}
-                  className={`group relative flex flex-col justify-between rounded-2xl p-7 transition-all duration-300 border bg-white cursor-pointer overflow-hidden ${
-                    isChemistry
-                      ? "border-neutral-200 hover:border-neutral-300 shadow-xs hover:shadow-xl hover:-translate-y-1 ring-1 ring-black/[0.04]"
-                      : "border-neutral-200 hover:border-neutral-300 shadow-xs hover:shadow-md hover:-translate-y-0.5"
-                  }`}
+                  className="group relative flex flex-col justify-between rounded-2xl p-7 transition-all duration-300 border border-neutral-200 hover:border-neutral-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 bg-white cursor-pointer overflow-hidden"
                 >
                   {/* Subject Color Accent Top Border */}
                   <div className={`absolute top-0 left-0 right-0 h-1 ${subj.accentBar}`} />
@@ -403,17 +377,10 @@ export default function Home() {
                         <Icon className="w-6 h-6" />
                       </div>
 
-                      {isChemistry ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shadow-2xs">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          <span>{subj.statusLabel}</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600 border border-neutral-200">
-                          <Lock className="w-3 h-3 text-neutral-400" />
-                          <span>{subj.statusLabel}</span>
-                        </span>
-                      )}
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 text-neutral-600 border border-neutral-200">
+                        <Lock className="w-3 h-3 text-neutral-400" />
+                        <span>{subj.statusLabel}</span>
+                      </span>
                     </div>
 
                     {/* Subject Title & Class Name */}
@@ -434,22 +401,10 @@ export default function Home() {
 
                   {/* Card Bottom CTA */}
                   <div className="pt-2">
-                    {isChemistry ? (
-                      <div
-                        className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-white transition-all duration-200 shadow-xs group-hover:shadow-md active:scale-[0.99]"
-                        style={{
-                          background: "var(--brand)",
-                        }}
-                      >
-                        <span>Start Learning Chemistry</span>
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      </div>
-                    ) : (
-                      <div className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm text-neutral-700 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200/80 transition-colors">
-                        <Lock className="w-3.5 h-3.5 text-neutral-400" />
-                        <span>Requires Student Enrollment</span>
-                      </div>
-                    )}
+                    <div className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm text-neutral-700 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200/80 transition-colors">
+                      <Lock className="w-3.5 h-3.5 text-neutral-400" />
+                      <span>Requires Student Enrollment</span>
+                    </div>
                   </div>
                 </div>
               );
@@ -505,63 +460,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer id="branches" className="border-t border-[#E5E5E5] bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-3 mb-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/assets/eduideal-logo-BUtjWTvV.png"
-                  alt="EDUiDEAL Academy"
-                  className="h-8 w-auto object-contain"
-                />
-              </div>
-              <p className="text-xs text-[#555555] leading-relaxed max-w-sm">
-                Explore interactive concepts, visual learning, formulas, notes,
-                and practice questions designed for CBSE Class 12 students.
-                Powered by EDUiDEAL Academy.
-              </p>
-            </div>
-
-            <div className="md:col-span-2">
-              <h4 className="font-bold text-xs font-heading text-black uppercase tracking-wider mb-4">
-                Branch Campuses
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {branches.map((b) => (
-                  <div
-                    key={b.city}
-                    className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]"
-                  >
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-black">
-                      <MapPin className="w-3.5 h-3.5 text-[#C0222E]" />
-                      <span>{b.city}</span>
-                    </div>
-                    <div className="text-[11px] text-[#555555] mt-1">
-                      {b.address}
-                    </div>
-                    <div className="text-[11px] font-semibold text-[#C0222E] mt-1">
-                      {b.phone}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 pt-8 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#555555]">
-            <span>
-              &copy; Eduideal Academy. All rights reserved.
-            </span>
-            <div className="flex items-center gap-4">
-              <Link href="/login" className="hover:text-[#C0222E] transition-colors">
-                Portal Login
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer className="border-t border-[#E5E5E5] bg-white" />
     </div>
   );
 }

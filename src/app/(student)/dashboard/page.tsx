@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, ArrowRight, Sparkles, MapPin, User } from "lucide-react";
+import { BookOpen, ArrowRight } from "lucide-react";
 import { eq, and, asc } from "drizzle-orm";
 import { requireRole } from "@/server/authorization/session";
 import { db } from "@/lib/db";
 import { studentSubjects, subjects } from "@/lib/db/schema";
-import { LogoutButton } from "@/features/auth/components/logout-button";
+import { StudentHeader } from "@/components/layout/student-header";
+import { Footer } from "@/components/layout/footer";
 
 export const metadata: Metadata = {
   title: "Student Dashboard | Learnova — EDUiDEAL Academy",
@@ -36,57 +37,17 @@ export default async function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-white text-black flex flex-col justify-between selection:bg-[#C0222E] selection:text-white font-sans antialiased">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E5E5] shadow-xs">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/dashboard" className="flex items-center gap-3 group">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/eduideal-logo-BUtjWTvV.png"
-              alt="EDUiDEAL Academy Logo"
-              className="h-8 sm:h-9 w-auto object-contain block group-hover:scale-105 transition-transform"
-            />
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 pl-3 pr-3.5 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
-              <User className="w-3.5 h-3.5 text-[#C0222E]" />
-              <span className="font-semibold text-black">{user.name}</span>
-              <span className="text-[#E5E5E5]">|</span>
-              <span className="flex items-center gap-1 text-[#555555]">
-                <MapPin className="w-3 h-3 text-slate-400" />
-                {user.branchName}
-              </span>
-            </div>
-            <LogoutButton />
-          </div>
-        </div>
-      </header>
+      {/* Student Header */}
+      <StudentHeader user={user} />
 
       {/* Main Content */}
-      <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 flex-1">
+      <main className="w-full px-4 sm:px-6 lg:px-8 py-10 flex-1">
         <div className="mb-8">
-          <div className="flex items-center gap-2 mb-2">
-            <span
-              className="text-xs font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1.5"
-              style={{
-                background: "var(--brand-tint)",
-                color: "var(--brand)",
-                border: "1px solid var(--brand-border)",
-              }}
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>STUDENT DASHBOARD</span>
-            </span>
-            <span className="text-xs font-semibold text-[#555555] sm:hidden">
-              {user.branchName}
-            </span>
-          </div>
           <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-black">
             Welcome, {user.name}
           </h1>
           <p className="text-sm text-[#555555] mt-1">
-            Access your assigned Class 12 CBSE curriculum subjects and interactive learning modules.
+            {user.branchName} branch • Access your assigned Class 12 CBSE curriculum subjects and interactive learning modules.
           </p>
         </div>
 
@@ -133,9 +94,7 @@ export default async function DashboardPage() {
       </main>
 
       {/* Footer */}
-      <footer className="py-6 text-center text-xs text-[#555555] border-t border-[#E5E5E5] bg-white">
-        EDUiDEAL Academy — Learnova Digitalized Learning World &copy; 2026
-      </footer>
+      <Footer className="border-t border-[#E5E5E5] bg-white" />
     </div>
   );
 }

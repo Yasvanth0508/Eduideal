@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AdminSidebar } from "./admin-sidebar";
+import { Footer } from "@/components/layout/footer";
 
 export interface AdminShellProps {
   adminName: string;
@@ -158,9 +159,7 @@ export function AdminShell({
           </div>
         </main>
 
-        <footer className="py-4 text-center text-xs text-slate-500 border-t border-[#E5E5E5] bg-white shrink-0">
-          EDUiDEAL Academy - Learnova 2026
-        </footer>
+        <Footer className="border-t border-[#E5E5E5] bg-white shrink-0" />
       </div>
     </div>
   );

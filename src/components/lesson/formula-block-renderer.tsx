@@ -161,7 +161,7 @@ export function FormulaBlockRenderer({ block, config: propConfig }: FormulaBlock
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span
-              className="type-metadata font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1.5"
+              className="type-metadata font-mono font-bold px-2.5 py-0.5 rounded-md flex items-center gap-1.5"
               style={{
                 background: "var(--brand-tint)",
                 color: "var(--brand)",

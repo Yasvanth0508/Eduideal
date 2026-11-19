@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/lib/db";
-import { users, branches } from "@/lib/db/schema";
+import { users, branches, classes, boards } from "@/lib/db/schema";
 
 export interface CurrentUser {
   id: string;
@@ -18,6 +18,9 @@ export interface CurrentUser {
   branchName: string;
   branchSlug: string;
   branchIsActive: boolean;
+  className?: string | null;
+  boardName?: string | null;
+  adminName?: string | null;
 }
 
 /**
@@ -53,9 +56,13 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
         branchName: branches.name,
         branchSlug: branches.slug,
         branchIsActive: branches.isActive,
+        className: classes.name,
+        boardName: boards.name,
       })
       .from(users)
       .innerJoin(branches, eq(users.branchId, branches.id))
+      .leftJoin(classes, eq(users.classId, classes.id))
+      .leftJoin(boards, eq(classes.boardId, boards.id))
       .where(eq(users.id, authUser.id))
       .limit(1);
 
@@ -63,7 +70,24 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
       return null;
     }
 
-    return rows[0];
+    const userRow = rows[0];
+
+    let adminName: string | null = null;
+    if (userRow.role === "ADMIN") {
+      adminName = userRow.name;
+    } else if (userRow.branchId) {
+      const [admin] = await db
+        .select({ name: users.name })
+        .from(users)
+        .where(and(eq(users.branchId, userRow.branchId), eq(users.role, "ADMIN")))
+        .limit(1);
+      adminName = admin?.name || null;
+    }
+
+    return {
+      ...userRow,
+      adminName,
+    };
   } catch (error) {
     if (
       error &&

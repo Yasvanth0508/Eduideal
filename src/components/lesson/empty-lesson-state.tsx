@@ -65,7 +65,7 @@ export function EmptyLessonState({
           </div>
 
           <div className="space-y-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
               <Clock className="w-3.5 h-3.5 text-amber-600" />
               <span>CONTENT PREPARATION PHASE</span>
             </span>

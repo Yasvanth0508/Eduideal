@@ -79,7 +79,7 @@ export function VideoBlockRenderer({ block }: VideoBlockRendererProps) {
           </h3>
         </div>
         {formattedDuration && (
-          <MetadataText className="font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-black flex items-center gap-1">
+          <MetadataText className="font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-black flex items-center gap-1">
             <Clock className="w-3 h-3" />
             <span>{formattedDuration}</span>
           </MetadataText>

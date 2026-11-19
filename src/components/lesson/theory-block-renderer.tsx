@@ -38,7 +38,7 @@ export function TheoryBlockRenderer({ block }: TheoryBlockRendererProps) {
       <div className="border-b border-[#E5E5E5] pb-4">
         <div className="flex items-center gap-2 mb-2">
           <span
-            className="type-metadata font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1.5"
+            className="type-metadata font-mono font-bold px-2.5 py-0.5 rounded-md flex items-center gap-1.5"
             style={{
               background: "var(--brand-tint)",
               color: "var(--brand)",

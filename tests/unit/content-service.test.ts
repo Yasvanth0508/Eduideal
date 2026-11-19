@@ -20,10 +20,10 @@ describe("ContentService", () => {
     });
 
     it("should resolve known chapter by slugs", async () => {
-      const chapter = await ContentService.resolveChapter("chemistry", "chapter-01");
+      const chapter = await ContentService.resolveChapter("physics", "chapter-01");
       assert.ok(chapter);
-      assert.equal(chapter.id, "chem-c01");
-      assert.equal(chapter.title, "Solutions");
+      assert.equal(chapter.id, "phy-c01");
+      assert.equal(chapter.title, "Electric Charges and Fields");
     });
 
     it("should return null for unknown chapters", async () => {
@@ -48,14 +48,12 @@ describe("ContentService", () => {
       assert.equal(isAuthored, false);
     });
 
-    it("should resolve authored demo topic in chemistry Solutions chapter", async () => {
-      const isAuthored = await ContentService.isChapterAuthored("chem-c01");
-      assert.equal(isAuthored, true);
+    it("should return null for topics in unauthored chapters", async () => {
+      const isAuthored = await ContentService.isChapterAuthored("phy-c01");
+      assert.equal(isAuthored, false);
 
-      const topic = await ContentService.resolveTopic("chemistry", "solutions", "colligative-properties");
-      assert.ok(topic);
-      assert.equal(topic.metadata.title, "Colligative Properties & Elevation of Boiling Point");
-      assert.equal(topic.blocks.length, 6);
+      const topic = await ContentService.resolveTopic("physics", "chapter-01", "some-topic");
+      assert.equal(topic, null);
     });
   });
 

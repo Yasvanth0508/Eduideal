@@ -6,6 +6,8 @@ if (!process.env.DATABASE_URL) {
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     require("dotenv").config({ path: ".env.local" });
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    require("dotenv").config({ path: ".env" });
   } catch {
     // Ignored in environments where dotenv is not needed
   }
