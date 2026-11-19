@@ -8,24 +8,16 @@ describe("Subject Curriculum Dynamic Query", () => {
     assert.equal(result, null);
   });
 
-  it("should return dynamic curriculum with chapters and topics for chemistry", async () => {
+  it("should return 10 theory units for CBSE Class 12 chemistry syllabus", async () => {
     const curriculum = await getSubjectCurriculum("chemistry");
     assert.ok(curriculum);
     assert.equal(curriculum.subjectSlug, "chemistry");
-    assert.ok(curriculum.chapters.length >= 1);
+    assert.equal(curriculum.chapters.length, 10);
 
-    const solutionsChapter = curriculum.chapters.find(
-      (c) => c.slug === "solutions" || c.id === "chem-c01"
-    );
+    const solutionsChapter = curriculum.chapters.find((c) => c.slug === "solutions");
     assert.ok(solutionsChapter);
     assert.equal(solutionsChapter.name, "Solutions");
-    assert.ok(solutionsChapter.topics.length >= 6);
-
-    // Verify sequential topic order
-    const firstTopic = solutionsChapter.topics[0];
-    assert.equal(firstTopic.displayOrder, 1);
-    assert.ok(firstTopic.name.length > 0);
-    assert.ok(firstTopic.slug.length > 0);
+    assert.equal(solutionsChapter.displayOrder, 1);
   });
 
   it("should return chapters even if unauthored for physics", async () => {
@@ -37,5 +29,37 @@ describe("Subject Curriculum Dynamic Query", () => {
     const firstChapter = curriculum.chapters[0];
     assert.equal(firstChapter.name, "Electric Charges and Fields");
     assert.equal(firstChapter.topics.length, 0);
+  });
+
+  it("should categorize chemistry units into Physical, Inorganic, and Organic branches", async () => {
+    const curriculum = await getSubjectCurriculum("chemistry");
+    assert.ok(curriculum);
+
+    const physicalUnits = curriculum.chapters.filter((c) => [1, 2, 3].includes(c.displayOrder));
+    const inorganicUnits = curriculum.chapters.filter((c) => [4, 5].includes(c.displayOrder));
+    const organicUnits = curriculum.chapters.filter((c) => [6, 7, 8, 9, 10].includes(c.displayOrder));
+
+    assert.equal(physicalUnits.length, 3);
+    assert.equal(inorganicUnits.length, 2);
+    assert.equal(organicUnits.length, 5);
+
+    assert.deepEqual(
+      physicalUnits.map((u) => u.name),
+      ["Solutions", "Electrochemistry", "Chemical Kinetics"]
+    );
+    assert.deepEqual(
+      inorganicUnits.map((u) => u.name),
+      ["d- and f-Block Elements", "Coordination Compounds"]
+    );
+    assert.deepEqual(
+      organicUnits.map((u) => u.name),
+      [
+        "Haloalkanes and Haloarenes",
+        "Alcohols, Phenols and Ethers",
+        "Aldehydes, Ketones and Carboxylic Acids",
+        "Amines",
+        "Biomolecules",
+      ]
+    );
   });
 });

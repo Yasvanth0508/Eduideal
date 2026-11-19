@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SubjectView } from "@/features/subjects/components/subject-view";
 import { getSubjectChapters } from "@/features/subjects/queries";
+import { getCurrentUser } from "@/server/authorization/session";
 
 interface DynamicSubjectPageProps {
   params: Promise<{
@@ -26,12 +27,14 @@ export default async function DynamicSubjectPage({ params }: DynamicSubjectPageP
   const capitalized =
     subjectSlug.charAt(0).toUpperCase() + subjectSlug.slice(1);
   const chapters = await getSubjectChapters(subjectSlug);
+  const user = await getCurrentUser();
 
   return (
     <SubjectView
       subjectSlug={subjectSlug}
       subjectName={capitalized}
       chapters={chapters}
+      user={user}
     />
   );
 }

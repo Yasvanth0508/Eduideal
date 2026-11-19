@@ -10,12 +10,7 @@ import { getTopicContentBlocks } from "@/server/services/content-service";
 import { ContentBlockRenderer } from "@/components/lesson/content-block-renderer";
 import { TopicSidebar } from "@/components/navigation/topic-sidebar";
 import { EmptyLessonState } from "@/components/lesson/empty-lesson-state";
-import { IntroductionToSolutionsLesson } from "@/features/chemistry/introduction-to-solutions/introduction-to-solutions-lesson";
-import { TypesOfSolutionsLesson } from "@/features/chemistry/types-of-solutions/types-of-solutions-lesson";
-import { ConcentrationOfSolutionsLesson } from "@/features/chemistry/concentration-of-solutions/concentration-of-solutions-lesson";
-import { SolubilityLesson } from "@/features/chemistry/solubility/solubility-lesson";
-import { HenrysLawLesson } from "@/features/chemistry/henrys-law/henrys-law-lesson";
-import { VapourPressureLesson } from "@/features/chemistry/vapour-pressure/vapour-pressure-lesson";
+import { Footer } from "@/components/layout/footer";
 
 interface TopicDetailViewProps {
   subjectSlug: string;
@@ -73,7 +68,7 @@ export async function TopicDetailView({
           {/* Breadcrumb Navigation */}
           <div className="bg-white border-b border-[#E5E5E5] px-4 sm:px-6 lg:px-8 xl:px-10 py-3.5 w-full">
             <nav className="w-full flex items-center gap-1.5 text-xs text-black flex-wrap">
-              <Link href="/" className="hover:text-black font-medium transition-colors">
+              <Link href="/dashboard" className="hover:text-black font-medium transition-colors">
                 Dashboard
               </Link>
               <ChevronRight className="w-3.5 h-3.5 text-black" />
@@ -99,32 +94,7 @@ export async function TopicDetailView({
 
           {/* Lesson Content Area */}
           <div className="flex-1 w-full bg-white">
-            {/* Custom Interactive Lessons */}
-            {topicSlug === "introduction-to-solutions" ? (
-              <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
-                <IntroductionToSolutionsLesson />
-              </section>
-            ) : topicSlug === "types-of-solutions" ? (
-              <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
-                <TypesOfSolutionsLesson />
-              </section>
-            ) : topicSlug === "concentration-of-solutions" || topicSlug === "expressing-concentration-of-solutions" ? (
-              <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
-                <ConcentrationOfSolutionsLesson />
-              </section>
-            ) : topicSlug === "solubility" ? (
-              <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
-                <SolubilityLesson />
-              </section>
-            ) : topicSlug === "solubility-of-gases-in-liquids" || topicSlug === "henrys-law" || topicSlug === "solubility-of-gases" ? (
-              <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
-                <HenrysLawLesson />
-              </section>
-            ) : topicSlug === "vapour-pressure-of-liquid-solutions" || topicSlug === "vapour-pressure" || topicSlug === "raoults-law" ? (
-              <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
-                <VapourPressureLesson />
-              </section>
-            ) : isLessonActive ? (
+            {isLessonActive ? (
               <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
                 <div className="w-full space-y-12">
                   {/* Sequential Content Blocks */}
@@ -185,6 +155,9 @@ export async function TopicDetailView({
               />
             )}
           </div>
+
+          {/* Footer */}
+          <Footer className="border-t border-[#E5E5E5] bg-white mt-auto" />
         </main>
       </div>
     </div>

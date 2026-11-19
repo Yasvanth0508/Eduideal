@@ -10,14 +10,6 @@ import {
   topicMetadataSchema,
   topicContentSchema,
 } from "@/lib/validation/content-schema";
-import { chemistryChapter01 } from "./class-12/chemistry/chapter-01/chapter";
-import { topic01Content } from "./class-12/chemistry/chapter-01/topics/topic-01";
-import { introductionToSolutionsContent } from "./class-12/chemistry/chapter-01/topics/introduction-to-solutions";
-import { typesOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/types-of-solutions";
-import { concentrationOfSolutionsContent } from "./class-12/chemistry/chapter-01/topics/concentration-of-solutions";
-import { solubilityContent } from "./class-12/chemistry/chapter-01/topics/solubility";
-import { henrysLawContent } from "./class-12/chemistry/chapter-01/topics/henrys-law";
-import { vapourPressureContent } from "./class-12/chemistry/chapter-01/topics/vapour-pressure-of-liquid-solutions";
 
 export type TopicLoader = () => Promise<TopicContent> | TopicContent;
 
@@ -53,19 +45,24 @@ export class ContentRegistry {
     const subjectSlug = subject ? subject.slug.toLowerCase() : validated.subjectId.toLowerCase();
     const key = `${subjectSlug}/${validated.slug.toLowerCase()}`;
     this.chaptersBySlug.set(key, validated.id);
-
-    // Support chapter slug aliases (e.g. "solutions" <-> "chapter-01")
-    if (validated.slug === "solutions") {
-      this.chaptersBySlug.set(`${subjectSlug}/chapter-01`, validated.id);
-    } else if (validated.slug === "chapter-01" && validated.id === "chem-c01") {
-      this.chaptersBySlug.set(`${subjectSlug}/solutions`, validated.id);
-    }
   }
 
   /**
    * Registers a topic and its content loader module into the registry.
    */
   
+  /**
+   * Registers an alias slug pointing to an existing chapter ID without duplicating chapter in the list.
+   */
+  public registerChapterAlias(
+    subjectSlug: string,
+    aliasChapterSlug: string,
+    targetChapterId: string
+  ): void {
+    const key = `${subjectSlug.toLowerCase()}/${aliasChapterSlug.toLowerCase()}`;
+    this.chaptersBySlug.set(key, targetChapterId);
+  }
+
   /**
    * Registers an alias slug pointing to an existing topic ID without duplicating topic in the list.
    */
@@ -77,13 +74,6 @@ export class ContentRegistry {
   ): void {
     const key = `${subjectSlug.toLowerCase()}/${chapterSlug.toLowerCase()}/${aliasTopicSlug.toLowerCase()}`;
     this.topicsBySlug.set(key, targetTopicId);
-
-    if (chapterSlug.toLowerCase() === "solutions") {
-      this.topicsBySlug.set(
-        `${subjectSlug.toLowerCase()}/chapter-01/${aliasTopicSlug.toLowerCase()}`,
-        targetTopicId
-      );
-    }
   }
   public registerTopic(
     metadata: TopicMetadata,
@@ -99,18 +89,6 @@ export class ContentRegistry {
     const chapterSlug = chapter ? chapter.slug.toLowerCase() : validatedMeta.chapterId.toLowerCase();
     const key = `${subjectSlug}/${chapterSlug}/${validatedMeta.slug.toLowerCase()}`;
     this.topicsBySlug.set(key, validatedMeta.id);
-
-    if (chapterSlug === "solutions") {
-      this.topicsBySlug.set(
-        `${subjectSlug}/chapter-01/${validatedMeta.slug.toLowerCase()}`,
-        validatedMeta.id
-      );
-    } else if (chapterSlug === "chapter-01" && validatedMeta.chapterId === "chem-c01") {
-      this.topicsBySlug.set(
-        `${subjectSlug}/solutions/${validatedMeta.slug.toLowerCase()}`,
-        validatedMeta.id
-      );
-    }
 
     if (loader) {
       this.topicLoaders.set(validatedMeta.id, loader);
@@ -296,132 +274,129 @@ contentRegistry.registerSubject({
   title: "Class 12 Chemistry",
   description: "Senior secondary Chemistry covering physical, organic, and inorganic chemistry.",
   grade: 12,
-  chapterIds: ["chem-c01"],
+  chapterIds: [
+    "chem-c01",
+    "chem-c02",
+    "chem-c03",
+    "chem-c04",
+    "chem-c05",
+    "chem-c06",
+    "chem-c07",
+    "chem-c08",
+    "chem-c09",
+    "chem-c10",
+  ],
 });
 
-contentRegistry.registerChapter(chemistryChapter01);
+contentRegistry.registerChapter({
+  id: "chem-c01",
+  subjectId: "chemistry",
+  slug: "solutions",
+  title: "Solutions",
+  order: 1,
+  description: "Colligative properties, Raoult's law, ideal and non-ideal solutions. (Weightage: 7 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-01", "chem-c01");
 
-// Register Topic 1: Introduction to Solutions
-contentRegistry.registerTopic(
-  introductionToSolutionsContent.metadata,
-  () => introductionToSolutionsContent
-);
+contentRegistry.registerChapter({
+  id: "chem-c02",
+  subjectId: "chemistry",
+  slug: "electrochemistry",
+  title: "Electrochemistry",
+  order: 2,
+  description: "Nernst equation, conductance, electrolytic and galvanic cells, corrosion. (Weightage: 9 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-02", "chem-c02");
 
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "introduction-to-solutions",
-  introductionToSolutionsContent.metadata.id
-);
+contentRegistry.registerChapter({
+  id: "chem-c03",
+  subjectId: "chemistry",
+  slug: "chemical-kinetics",
+  title: "Chemical Kinetics",
+  order: 3,
+  description: "Rate of reaction, order and molecularity, Arrhenius equation. (Weightage: 7 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-03", "chem-c03");
 
-// Register Topic 2: Types of Solutions
-contentRegistry.registerTopic(
-  typesOfSolutionsContent.metadata,
-  () => typesOfSolutionsContent
-);
+contentRegistry.registerChapter({
+  id: "chem-c04",
+  subjectId: "chemistry",
+  slug: "d-and-f-block-elements",
+  title: "d- and f-Block Elements",
+  order: 4,
+  description: "Transition elements, lanthanoid contraction, properties of KMnO4 and K2Cr2O7. (Weightage: 7 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-04", "chem-c04");
 
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "types-of-solutions",
-  typesOfSolutionsContent.metadata.id
-);
+contentRegistry.registerChapter({
+  id: "chem-c05",
+  subjectId: "chemistry",
+  slug: "coordination-compounds",
+  title: "Coordination Compounds",
+  order: 5,
+  description: "Ligands, coordination number, VBT, CFT, isomerism. (Weightage: 7 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-05", "chem-c05");
 
-// Register Topic 3: Expressing Concentration of Solutions
-contentRegistry.registerTopic(
-  concentrationOfSolutionsContent.metadata,
-  () => concentrationOfSolutionsContent
-);
+contentRegistry.registerChapter({
+  id: "chem-c06",
+  subjectId: "chemistry",
+  slug: "haloalkanes-and-haloarenes",
+  title: "Haloalkanes and Haloarenes",
+  order: 6,
+  description: "SN1 and SN2 mechanisms, elimination reactions, polyhalogen compounds. (Weightage: 6 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-06", "chem-c06");
 
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "expressing-concentration-of-solutions",
-  concentrationOfSolutionsContent.metadata.id
-);
+contentRegistry.registerChapter({
+  id: "chem-c07",
+  subjectId: "chemistry",
+  slug: "alcohols-phenols-and-ethers",
+  title: "Alcohols, Phenols and Ethers",
+  order: 7,
+  description: "Lucas test, Williamson synthesis, Reimer-Tiemann reaction. (Weightage: 6 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-07", "chem-c07");
 
-// Register Topic 3: Solubility
-contentRegistry.registerTopic(
-  solubilityContent.metadata,
-  () => solubilityContent
-);
+contentRegistry.registerChapter({
+  id: "chem-c08",
+  subjectId: "chemistry",
+  slug: "aldehydes-ketones-and-carboxylic-acids",
+  title: "Aldehydes, Ketones and Carboxylic Acids",
+  order: 8,
+  description: "Aldol and Cannizzaro reactions, nucleophilic addition mechanisms. (Weightage: 8 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-08", "chem-c08");
 
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "solubility",
-  solubilityContent.metadata.id
-);
+contentRegistry.registerChapter({
+  id: "chem-c09",
+  subjectId: "chemistry",
+  slug: "amines",
+  title: "Amines",
+  order: 9,
+  description: "Basicity, Hinsberg test, diazotisation, Hofmann bromamide reaction. (Weightage: 6 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-09", "chem-c09");
 
-// Register Topic 4: Solubility of Gases in Liquids (Henry's Law)
-contentRegistry.registerTopic(
-  henrysLawContent.metadata,
-  () => henrysLawContent
-);
-
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "henrys-law",
-  henrysLawContent.metadata.id
-);
-
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "solubility-of-gases-in-liquids",
-  henrysLawContent.metadata.id
-);
-
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "solubility-of-gases",
-  henrysLawContent.metadata.id
-);
-
-// Register Topic 5: Vapour Pressure of Liquid Solutions
-contentRegistry.registerTopic(
-  vapourPressureContent.metadata,
-  () => vapourPressureContent
-);
-
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "vapour-pressure-of-liquid-solutions",
-  vapourPressureContent.metadata.id
-);
-
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "vapour-pressure",
-  vapourPressureContent.metadata.id
-);
-
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "raoults-law",
-  vapourPressureContent.metadata.id
-);
-
-// Register Demo Topic: Colligative Properties (Accessible by slug/test, not in primary chapter.topicIds)
-contentRegistry.registerTopic(
-  {
-    ...topic01Content.metadata,
-    id: "chem-c01-demo",
-  },
-  () => topic01Content
-);
-
-contentRegistry.registerTopicAlias(
-  "chemistry",
-  "solutions",
-  "colligative-properties",
-  "chem-c01-demo"
-);
+contentRegistry.registerChapter({
+  id: "chem-c10",
+  subjectId: "chemistry",
+  slug: "biomolecules",
+  title: "Biomolecules",
+  order: 10,
+  description: "Carbohydrates, proteins, enzymes, vitamins, DNA and RNA. (Weightage: 7 Marks)",
+  topicIds: [],
+});
+contentRegistry.registerChapterAlias("chemistry", "chapter-10", "chem-c10");
 
 contentRegistry.registerSubject({
   id: "mathematics",

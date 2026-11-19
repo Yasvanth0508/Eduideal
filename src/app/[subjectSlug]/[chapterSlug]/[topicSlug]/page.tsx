@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { getTopicBySlug } from "@/features/subjects/queries";
+import { notFound } from "next/navigation";
+import { getChapterWithTopics, getTopicBySlug } from "@/features/subjects/queries";
 import { TopicDetailView } from "@/features/subjects/components/topic-detail-view";
+import { ChapterWorkspaceView } from "@/features/subjects/components/chapter-workspace-view";
+import { CHAPTER_MODULES } from "@/features/subjects/components/chapter-workspace-grid";
+import { getCurrentUser } from "@/server/authorization/session";
 
 interface DynamicTopicPageProps {
   params: Promise<{
@@ -14,11 +18,23 @@ export async function generateMetadata({
   params,
 }: DynamicTopicPageProps): Promise<Metadata> {
   const { subjectSlug, chapterSlug, topicSlug } = await params;
-  const topic = await getTopicBySlug(subjectSlug, chapterSlug, topicSlug);
+  const workspaceModule = CHAPTER_MODULES.find((m) => m.slug === topicSlug);
 
+  if (workspaceModule) {
+    const chapterData = await getChapterWithTopics(subjectSlug, chapterSlug);
+    const chapterName = chapterData?.name || chapterSlug;
+    const subjectName = chapterData?.subjectName || subjectSlug;
+
+    return {
+      title: `${workspaceModule.title} — ${chapterName} | ${subjectName} | Learnova`,
+      description: workspaceModule.description,
+    };
+  }
+
+  const topic = await getTopicBySlug(subjectSlug, chapterSlug, topicSlug);
   if (!topic) {
     return {
-      title: "Topic Not Found | Learnova",
+      title: "Workspace Not Found | Learnova",
     };
   }
 
@@ -30,6 +46,27 @@ export async function generateMetadata({
 
 export default async function DynamicTopicPage({ params }: DynamicTopicPageProps) {
   const { subjectSlug, chapterSlug, topicSlug } = await params;
+  const workspaceModule = CHAPTER_MODULES.find((m) => m.slug === topicSlug);
+
+  if (workspaceModule) {
+    const chapterData = await getChapterWithTopics(subjectSlug, chapterSlug);
+    if (!chapterData) {
+      notFound();
+    }
+    const user = await getCurrentUser();
+
+    return (
+      <ChapterWorkspaceView
+        subjectSlug={subjectSlug}
+        chapterSlug={chapterSlug}
+        moduleSlug={topicSlug}
+        chapterName={chapterData.name}
+        subjectName={chapterData.subjectName}
+        chapterDescription={chapterData.description}
+        user={user}
+      />
+    );
+  }
 
   return (
     <TopicDetailView
