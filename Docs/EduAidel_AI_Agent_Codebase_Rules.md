@@ -1,68 +1,58 @@
-# EduAidel — AI Agent Codebase Rules
+# EduAidel — AI Agent Codebase Rules & Standards
 
-## 1. Core Rules
-- Follow `docs/REQUIREMENTS.md`, `docs/SYSTEM_ARCHITECTURE.md`, and `docs/TECH_STACK.md` before coding.
+## 1. Core Architectural Rules
+- Follow `Docs/EduAidel_Requirements.md`, `Docs/EduAidel_System_Architecture.md`, `Docs/EduAidel_Database_Schema.md`, and `Docs/EduAidel_Tech_Stack_Updated.md` before coding.
 - Keep changes small, modular, typed, and consistent with existing patterns. Do not introduce dependencies or architecture layers without a clear need.
 - Separate UI, business logic, database access, and lesson content. Keep database queries out of UI components.
-- Validate external input with Zod; handle loading, empty, and error states explicitly.
+- Validate all external input with Zod; handle loading, empty, and error states explicitly.
 - Never weaken authentication, authorization, RLS, or type checks to make a feature work.
-- Do not add learning progress, teacher editing, topic search, autosave, Web Workers, or WebGPU unless requirements change.
-- After changes, run lint, type-check, relevant tests, and a production build.
+- After changes, always run type-check (`npx tsc --noEmit`), unit tests (`npm test`), and lint.
 
-## 2. Turning Raw Documents into Lessons
-When given a Word/PDF/text document:
+---
 
-1. Extract and preserve the source's meaning, definitions, examples, equations, units, diagrams, and topic order. Do not invent missing educational facts.
-2. Split content into small, meaningful topics and reusable blocks. Avoid one enormous page/component or one giant JSON object.
-3. Store content as typed TypeScript/JSON data under `src/content/class-12/<subject>/<chapter>/topics/<topic>/`.
-4. Give each topic a permanent ID, e.g. `phy-c01-t01`. Keep IDs stable when titles or file paths change.
-5. Keep chapter topic order in `chapter.ts`; reference topics by ID through `ContentRegistry`.
-6. Use shared block types/renderers such as `theory`, `image`, `video`, `formula`, `graph`, and `model3d`. Do not create custom rendering code for every topic.
-7. Preserve equations in a renderer-supported format (KaTeX-compatible LaTeX); check symbols, subscripts, superscripts, units, and equation meaning.
-8. Keep source attribution or page references where useful for review. Flag illegible, ambiguous, or contradictory source content instead of guessing.
-9. After conversion, compare the lesson against the original document and check every heading, formula, example, figure, and topic for omissions or accidental changes.
+## 2. Database & Data Authenticity Rules
+- **10 Tables Only:** `branches`, `boards`, `classes`, `users`, `subjects`, `student_subjects`, `topic_notes`, `topic_bookmarks`, `questions`, `question_results`.
+- **No Database Chapters/Topics/Blocks:** Educational curriculum structure and lesson content are code-defined in `src/content/` and resolved via `ContentRegistry`.
+- **No Migrations in Repo:** The single source of truth for PostgreSQL DDL is `supabase/schema.sql`. Do not create or leave legacy migration files.
+- **ZERO MOCK DATA POLICY:** Never introduce hardcoded mock metrics, fake test results, or dummy study notes in user workspaces. Empty or in-preparation states must accurately reflect genuine readiness.
 
-## 3. Memory-Efficient Content Code
-- Keep lesson content declarative: data describes content; shared components render it.
-- Split long lessons into topic-level modules and load only the selected topic.
-- Avoid duplicating repeated explanations, UI markup, large inline data arrays, or embedded base64 media.
-- Use stable asset paths/imports and validated content types; never build arbitrary file paths from user-provided IDs.
-- Lazy-load expensive renderers and libraries: Plotly.js only for graph blocks; Three.js only for 3D blocks.
-- Avoid importing all topics and all heavy assets into the initial page bundle. Inspect the build output for accidental eager imports.
-- Use responsive images (appropriate dimensions, modern formats such as WebP/AVIF) and provide width/height or aspect ratio to reduce layout shifts.
-- Use compressed video and model assets; do not load video/model data until needed.
-- Prefer simple data structures and derived values over duplicated stored state. Avoid unnecessary client components and repeated re-renders.
-- Do not cache full syllabus or user-specific data globally. Cache only where authorization and invalidation are understood.
+---
 
-## 4. 3D Model Rules
-- Prefer optimized glTF/GLB assets; remove invisible/internal geometry, unused materials, and unnecessary animation tracks.
-- Reduce polygon count and draw calls; merge meshes only when appropriate, instance repeated objects, and use level of detail when justified.
-- Compress geometry and textures where supported by the model pipeline; resize textures to the actual visual requirement.
-- Reuse materials and textures where possible. Avoid large uncompressed textures and excessive transparency.
-- Load a model only when its topic/block is opened or becomes visible; show a lightweight placeholder while loading.
-- Dispose of geometries, materials, textures, renderers, and event listeners when the viewer unmounts. Prevent duplicate WebGL contexts.
-- Provide loading, failure, and fallback states. If 3D fails, keep the text explanation and other lesson content usable.
-- Do not adopt WebGPU or Web Workers in the initial version.
+## 3. CBSE Class 12 Syllabus & Chapter Workspaces
+- Scope: Class 12 Senior Secondary Chemistry (10 official units), Physics, and Mathematics.
+- Every chapter provides exactly 8 standard study workspaces:
+  1. `learning-hub` — Theory, concepts, NCERT statements, and applications.
+  2. `3d-models` — Spatial 3D geometry and molecular visualizers.
+  3. `formula-studio` — Equations, variable breakdowns, and interactive calculators.
+  4. `notes` — Personal student study notebook.
+  5. `practice-arena` — Chapter questions (MCQs & numericals) and PYQ drills.
+  6. `progress` — Genuine student completion and test metrics.
+  7. `flash-cards` — Spaced-repetition active recall cards.
+  8. `study-planner` — Structured 4-phase examination roadmap.
+- **Card UI Integrity:** Do NOT add artificial badge clutter (e.g. "8 modules", "Interactive", "Core") to workspace cards. Keep cards focused and clean.
 
-## 5. Video and Image Rules
-- Use appropriately sized WebP/AVIF images and avoid serving original high-resolution images when not needed.
-- Use video compression and sensible resolutions/bitrates; add poster images and metadata preload rather than downloading full videos on page load.
-- Load media on demand. Avoid autoplay unless a clear learning requirement calls for it.
-- All assets stay in their topic folder, not global image/video/model folders.
-- A nested file is not private just because of its folder. Never expose restricted assets through a public URL. Use an authorization-checked delivery path for protected content and verify deployment size limits.
+---
 
-## 6. Security and Student Data
-- Use Supabase Auth as the sole identity/password system. Do not store password hashes in application tables.
-- Keep Supabase service-role/secret keys server-only.
-- Enforce role, active-account, subject-assignment, and preview-allowlist checks on every protected server request.
-- Scope notes and bookmarks to the authenticated user's ID; never trust a client-supplied student ID.
-- Do not expose restricted lesson definitions or assets before authorization succeeds.
-- Admins reset passwords; they never view existing passwords.
+## 4. Design & UI Specifications
+- **Desktop Login (`lg:` and up):**
+  - 62% Left White Section: Titlebar logo, "Welcome back" heading, 48px (`h-12`) inputs, show/hide password toggle, `#B83437` sign-in button, grounded study desk illustration (`login-study-illustration.png`) in bottom-left corner.
+  - 38% Right Crimson Section: Dark crimson `#B83437` background, high-res doodle pattern overlay (`login-doodle-pattern-alpha.png`), atmospheric radial lighting glow, and 3 glassmorphism feature cards with backdrop blur.
+  - Mobile login is preserved below `lg:`.
+- **Student Navigation & Modals:**
+  - Header: Clean breadcrumbs and student profile pill.
+  - Profile Popover: Compact `w-72` card with student name, email, register number, class, branch, and branch administrator.
+  - Logout Modal: Compact confirmation modal (`max-w-[350px]`, `p-5 sm:p-6`) with concise confirmation text.
+- **Typography:**
+  - Display: `Outfit` (`font-heading`, 600, 700, 800, 900).
+  - UI/Body: `Inter` (`font-sans`, 400, 500, 600, 700).
+  - Formulas: KaTeX renderer with bundled math fonts.
+  - Colors: Brand Crimson `#C0222E` / `#B83437`, White `#FFFFFF`, Surface `#FAFAFA`, Borders `#E5E5E5`.
 
-## 7. Maintaining the Repository
-- Prefer extending an existing component or block type over creating a duplicate.
-- Update types, validation, renderers, tests, and documentation when adding a block type or changing a data contract.
-- Keep dependencies minimal and remove unused code/assets.
-- Never overwrite unrelated user work. Inspect the current implementation before editing.
-- Do not claim a feature is complete unless tests/build checks pass; report known gaps clearly.
-- For each content conversion, record the source filename and review status if the project workflow supports it.
+---
+
+## 5. Security & Credentials
+- Use Supabase Auth as the identity provider. Never store plaintext passwords.
+- Keep Supabase service-role keys server-only.
+- Enforce role, active-account, and subject-enrollment checks on every protected server route.
+- Scope student notes, bookmarks, and question results strictly to the authenticated `auth.uid()`.
+- Admins reset credentials via administrative API; they never view existing passwords.

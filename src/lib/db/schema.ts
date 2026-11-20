@@ -9,14 +9,16 @@ import {
   primaryKey,
   unique,
   index,
+  check,
 } from "drizzle-orm/pg-core";
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 
 // ==========================================
 // 1. Enums
 // ==========================================
 
 export const userRoleEnum = pgEnum("user_role", ["ADMIN", "STUDENT"]);
+export const questionTypeEnum = pgEnum("question_type", ["MCQ", "NUMERICAL"]);
 
 // ==========================================
 // 2. Organisation Tables
@@ -173,7 +175,78 @@ export const topicBookmarks = pgTable(
 export const studentNotes = topicNotes;
 
 // ==========================================
-// 5. Drizzle Relations
+// 5. Questions & Results
+// NOTE: chapterId references code-defined chapter IDs
+// without a database foreign key constraint to a chapters table.
+// ==========================================
+
+export const questions = pgTable(
+  "questions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    subjectId: uuid("subject_id")
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    chapterId: text("chapter_id").notNull(),
+    questionType: questionTypeEnum("question_type").notNull(),
+    questionText: text("question_text").notNull(),
+    optionA: text("option_a"), // NULL for NUMERICAL
+    optionB: text("option_b"),
+    optionC: text("option_c"),
+    optionD: text("option_d"),
+    answer: text("answer").notNull(), // MCQ: 'A' | 'B' | 'C' | 'D'; NUMERICAL: the value
+    displayOrder: integer("display_order").default(0).notNull(),
+    isActive: boolean("is_active").default(true).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("questions_subject_id_idx").on(table.subjectId),
+    index("questions_chapter_id_idx").on(table.chapterId),
+    index("questions_subject_chapter_idx").on(table.subjectId, table.chapterId),
+    check(
+      "questions_type_fields_check",
+      sql`(
+        ${table.questionType} = 'MCQ'
+        AND ${table.optionA} IS NOT NULL
+        AND ${table.optionB} IS NOT NULL
+        AND ${table.optionC} IS NOT NULL
+        AND ${table.optionD} IS NOT NULL
+        AND ${table.answer} IN ('A', 'B', 'C', 'D')
+      ) OR (
+        ${table.questionType} = 'NUMERICAL'
+        AND ${table.optionA} IS NULL
+        AND ${table.optionB} IS NULL
+        AND ${table.optionC} IS NULL
+        AND ${table.optionD} IS NULL
+      )`
+    ),
+  ]
+);
+
+export const questionResults = pgTable(
+  "question_results",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    studentId: uuid("student_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "cascade" }),
+    selectedAnswer: text("selected_answer").notNull(), // MCQ: 'A'-'D'; NUMERICAL: value entered
+    isCorrect: boolean("is_correct").notNull(),
+    attemptedAt: timestamp("attempted_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("question_results_student_idx").on(table.studentId),
+    index("question_results_question_idx").on(table.questionId),
+    index("question_results_student_question_idx").on(table.studentId, table.questionId),
+  ]
+);
+
+// ==========================================
+// 6. Drizzle Relations
 // ==========================================
 
 export const branchesRelations = relations(branches, ({ many }) => ({
@@ -207,6 +280,7 @@ export const usersRelations = relations(users, ({ one, many }) => ({
   revokedAccess: many(studentSubjects, { relationName: "student_subjects_revoked_by" }),
   notes: many(topicNotes),
   bookmarks: many(topicBookmarks),
+  questionResults: many(questionResults),
 }));
 
 export const subjectsRelations = relations(subjects, ({ one, many }) => ({
@@ -215,6 +289,7 @@ export const subjectsRelations = relations(subjects, ({ one, many }) => ({
     references: [classes.id],
   }),
   studentAssignments: many(studentSubjects),
+  questions: many(questions),
 }));
 
 export const studentSubjectsRelations = relations(studentSubjects, ({ one }) => ({
@@ -250,5 +325,24 @@ export const topicBookmarksRelations = relations(topicBookmarks, ({ one }) => ({
   student: one(users, {
     fields: [topicBookmarks.studentId],
     references: [users.id],
+  }),
+}));
+
+export const questionsRelations = relations(questions, ({ one, many }) => ({
+  subject: one(subjects, {
+    fields: [questions.subjectId],
+    references: [subjects.id],
+  }),
+  results: many(questionResults),
+}));
+
+export const questionResultsRelations = relations(questionResults, ({ one }) => ({
+  student: one(users, {
+    fields: [questionResults.studentId],
+    references: [users.id],
+  }),
+  question: one(questions, {
+    fields: [questionResults.questionId],
+    references: [questions.id],
   }),
 }));
