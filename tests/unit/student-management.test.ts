@@ -148,4 +148,13 @@ describe("Student Management Validation Schemas", () => {
       assert.equal(result.success, false);
     });
   });
+
+  describe("Subject Access Control Verification", () => {
+    it("should export requireSubjectAccess from authorization session module", async () => {
+      const { requireSubjectAccess } = await import(
+        "../../src/server/authorization/session.js"
+      );
+      assert.equal(typeof requireSubjectAccess, "function");
+    });
+  });
 });

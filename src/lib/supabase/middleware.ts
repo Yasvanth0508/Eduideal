@@ -39,11 +39,15 @@ export async function updateSession(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  // Protect /dashboard and /admin routes
-  if (
-    !user &&
-    (pathname.startsWith("/dashboard") || pathname.startsWith("/admin"))
-  ) {
+  // Determine if this is a publicly accessible path
+  const isPublicRoute =
+    pathname === "/" ||
+    pathname === "/login" ||
+    pathname.startsWith("/auth") ||
+    pathname.startsWith("/api/auth");
+
+  // Protect all non-public routes (dashboard, admin, subjects, chapters, learning hub, etc.)
+  if (!user && !isPublicRoute) {
     const redirectUrl = new URL("/login", request.url);
     const originalPathAndQuery = `${pathname}${request.nextUrl.search}`;
     redirectUrl.searchParams.set("next", originalPathAndQuery);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getChapterWithTopics } from "@/features/subjects/queries";
 import { ChapterDetailView } from "@/features/subjects/components/chapter-detail-view";
-import { getCurrentUser } from "@/server/authorization/session";
+import { requireSubjectAccess } from "@/server/authorization/session";
 
 interface DynamicChapterPageProps {
   params: Promise<{
@@ -30,7 +30,7 @@ export async function generateMetadata({
 
 export default async function DynamicChapterPage({ params }: DynamicChapterPageProps) {
   const { subjectSlug, chapterSlug } = await params;
-  const user = await getCurrentUser();
+  const user = await requireSubjectAccess(subjectSlug);
 
   return (
     <ChapterDetailView

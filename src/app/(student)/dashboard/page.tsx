@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, ArrowRight } from "lucide-react";
+import { BookOpen, ArrowRight, ShieldAlert } from "lucide-react";
 import { eq, and, asc } from "drizzle-orm";
 import { requireRole } from "@/server/authorization/session";
 import { db } from "@/lib/db";
@@ -13,8 +13,16 @@ export const metadata: Metadata = {
   description: "View your assigned subjects, chapters, and curriculum modules.",
 };
 
-export default async function DashboardPage() {
+interface DashboardPageProps {
+  searchParams?: Promise<{
+    unauthorized?: string;
+  }>;
+}
+
+export default async function DashboardPage({ searchParams }: DashboardPageProps) {
   const user = await requireRole("STUDENT");
+  const params = searchParams ? await searchParams : {};
+  const isUnauthorized = params.unauthorized === "true";
 
   const assignedSubjects = await db
     .select({
@@ -50,6 +58,22 @@ export default async function DashboardPage() {
             {user.branchName} branch • Access your assigned Class 12 CBSE curriculum subjects and interactive learning modules.
           </p>
         </div>
+
+        {isUnauthorized && (
+          <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-start gap-3.5 shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-amber-100/90 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+              <ShieldAlert className="w-4 h-4 stroke-[2.2]" />
+            </div>
+            <div>
+              <h2 className="text-xs sm:text-sm font-bold text-amber-900 tracking-tight">
+                Subject Access Restricted
+              </h2>
+              <p className="text-xs sm:text-sm text-amber-800/90 mt-0.5 leading-relaxed font-normal">
+                You do not currently have access to that subject. Only subjects assigned and approved by your branch administrator are available.
+              </p>
+            </div>
+          </div>
+        )}
 
         {assignedSubjects.length === 0 ? (
           <div className="p-10 rounded-3xl bg-[#FAFAFA] border border-[#E5E5E5] text-center max-w-lg mx-auto my-12 shadow-xs">

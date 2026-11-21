@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SubjectView } from "@/features/subjects/components/subject-view";
 import { getSubjectChapters } from "@/features/subjects/queries";
-import { getCurrentUser } from "@/server/authorization/session";
+import { requireSubjectAccess } from "@/server/authorization/session";
 
 interface DynamicSubjectPageProps {
   params: Promise<{
@@ -24,10 +24,10 @@ export async function generateMetadata({
 
 export default async function DynamicSubjectPage({ params }: DynamicSubjectPageProps) {
   const { subjectSlug } = await params;
+  const user = await requireSubjectAccess(subjectSlug);
   const capitalized =
     subjectSlug.charAt(0).toUpperCase() + subjectSlug.slice(1);
   const chapters = await getSubjectChapters(subjectSlug);
-  const user = await getCurrentUser();
 
   return (
     <SubjectView

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { eq, and } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/lib/db";
-import { users, branches, classes, boards } from "@/lib/db/schema";
+import { users, branches, classes, boards, studentSubjects, subjects } from "@/lib/db/schema";
 
 export interface CurrentUser {
   id: string;
@@ -142,6 +142,56 @@ export async function requireRole(role: "ADMIN" | "STUDENT"): Promise<CurrentUse
     } else {
       redirect("/dashboard");
     }
+  }
+
+  return user;
+}
+
+/**
+ * Ensures the user is authenticated and authorized to access the requested subject.
+ * - Redirects unauthenticated / inactive users to /login.
+ * - ADMIN role has universal access to review and manage all subjects.
+ * - STUDENT role is only allowed access if the subject is actively assigned by admin in student_subjects.
+ *   If not assigned or if access was revoked, redirects to /dashboard?unauthorized=true.
+ */
+export async function requireSubjectAccess(
+  subjectSlug: string
+): Promise<CurrentUser> {
+  const user = await requireUser();
+
+  // Administrators have access to all subjects
+  if (user.role === "ADMIN") {
+    return user;
+  }
+
+  // Normalize subject slug
+  const normalizedSlug = subjectSlug.toLowerCase().trim();
+
+  let hasAccess = false;
+  try {
+    const [assignment] = await db
+      .select({
+        subjectId: studentSubjects.subjectId,
+      })
+      .from(studentSubjects)
+      .innerJoin(subjects, eq(studentSubjects.subjectId, subjects.id))
+      .where(
+        and(
+          eq(studentSubjects.studentId, user.id),
+          eq(studentSubjects.isActive, true),
+          eq(subjects.slug, normalizedSlug)
+        )
+      )
+      .limit(1);
+
+    hasAccess = !!assignment;
+  } catch (error) {
+    console.error("[requireSubjectAccess] Error checking subject access:", error);
+    hasAccess = false;
+  }
+
+  if (!hasAccess) {
+    redirect("/dashboard?unauthorized=true");
   }
 
   return user;

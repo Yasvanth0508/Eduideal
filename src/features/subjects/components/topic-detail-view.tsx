@@ -11,18 +11,21 @@ import { ContentBlockRenderer } from "@/components/lesson/content-block-renderer
 import { TopicSidebar } from "@/components/navigation/topic-sidebar";
 import { EmptyLessonState } from "@/components/lesson/empty-lesson-state";
 import { Footer } from "@/components/layout/footer";
+import { StudentHeader, StudentHeaderUser } from "@/components/layout/student-header";
 import { getTopicPageComponent } from "@/class 12/topic-resolver";
 
 interface TopicDetailViewProps {
   subjectSlug: string;
   chapterSlug: string;
   topicSlug: string;
+  user?: StudentHeaderUser | null;
 }
 
 export async function TopicDetailView({
   subjectSlug,
   chapterSlug,
   topicSlug,
+  user = null,
 }: TopicDetailViewProps) {
   const topic = await getTopicBySlug(subjectSlug, chapterSlug, topicSlug);
 
@@ -52,6 +55,9 @@ export async function TopicDetailView({
 
   return (
     <div className="min-h-screen bg-white text-black antialiased font-sans flex flex-col justify-between selection:bg-[#C0222E] selection:text-white">
+      {/* Student Header */}
+      <StudentHeader user={user} />
+
       {/* Main Container with Sidebar + Content */}
       <div className="flex-1 w-full flex flex-col lg:flex-row">
         {/* Sidebar */}

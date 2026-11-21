@@ -4,7 +4,7 @@ import { getChapterWithTopics, getTopicBySlug } from "@/features/subjects/querie
 import { TopicDetailView } from "@/features/subjects/components/topic-detail-view";
 import { ChapterWorkspaceView } from "@/features/subjects/components/chapter-workspace-view";
 import { CHAPTER_MODULES } from "@/features/subjects/components/chapter-workspace-grid";
-import { getCurrentUser } from "@/server/authorization/session";
+import { requireSubjectAccess } from "@/server/authorization/session";
 
 interface DynamicTopicPageProps {
   params: Promise<{
@@ -46,6 +46,7 @@ export async function generateMetadata({
 
 export default async function DynamicTopicPage({ params }: DynamicTopicPageProps) {
   const { subjectSlug, chapterSlug, topicSlug } = await params;
+  const user = await requireSubjectAccess(subjectSlug);
   const workspaceModule = CHAPTER_MODULES.find((m) => m.slug === topicSlug);
 
   if (workspaceModule) {
@@ -53,7 +54,6 @@ export default async function DynamicTopicPage({ params }: DynamicTopicPageProps
     if (!chapterData) {
       notFound();
     }
-    const user = await getCurrentUser();
 
     return (
       <ChapterWorkspaceView
@@ -75,6 +75,7 @@ export default async function DynamicTopicPage({ params }: DynamicTopicPageProps
       subjectSlug={subjectSlug}
       chapterSlug={chapterSlug}
       topicSlug={topicSlug}
+      user={user}
     />
   );
 }
