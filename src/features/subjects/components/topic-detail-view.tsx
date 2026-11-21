@@ -11,6 +11,7 @@ import { ContentBlockRenderer } from "@/components/lesson/content-block-renderer
 import { TopicSidebar } from "@/components/navigation/topic-sidebar";
 import { EmptyLessonState } from "@/components/lesson/empty-lesson-state";
 import { Footer } from "@/components/layout/footer";
+import { getTopicPageComponent } from "@/class 12/topic-resolver";
 
 interface TopicDetailViewProps {
   subjectSlug: string;
@@ -47,6 +48,7 @@ export async function TopicDetailView({
   // Fetch content blocks for this topic
   const contentBlocks = await getTopicContentBlocks(topic.id);
   const isLessonActive = contentBlocks.length > 0;
+  const CustomTopicPage = getTopicPageComponent(subjectSlug, chapterSlug, topicSlug);
 
   return (
     <div className="min-h-screen bg-white text-black antialiased font-sans flex flex-col justify-between selection:bg-[#C0222E] selection:text-white">
@@ -94,7 +96,54 @@ export async function TopicDetailView({
 
           {/* Lesson Content Area */}
           <div className="flex-1 w-full bg-white">
-            {isLessonActive ? (
+            {CustomTopicPage ? (
+              <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
+                <div className="w-full space-y-12">
+                  <CustomTopicPage />
+
+                  {/* Bottom Navigation Pagination */}
+                  <div className="pt-10 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
+                    {prevTopic ? (
+                      <Link
+                        href={`/${subjectSlug}/${chapterSlug}/${prevTopic.slug}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl type-button text-black bg-[#FAFAFA] hover:bg-slate-100 border border-[#E5E5E5] transition-all active:scale-95 shadow-2xs"
+                      >
+                        <ArrowLeft className="w-4 h-4 text-[#C0222E]" />
+                        <span>Previous: {prevTopic.name}</span>
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/${subjectSlug}/${chapterSlug}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl type-button text-black bg-[#FAFAFA] hover:bg-slate-100 border border-[#E5E5E5] transition-all active:scale-95 shadow-2xs"
+                      >
+                        <ArrowLeft className="w-4 h-4 text-[#C0222E]" />
+                        <span>Back to {topic.chapterName} Overview</span>
+                      </Link>
+                    )}
+
+                    {nextTopic ? (
+                      <Link
+                        href={`/${subjectSlug}/${chapterSlug}/${nextTopic.slug}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl type-button text-white transition-all active:scale-95 shadow-sm hover:opacity-95"
+                        style={{ background: "var(--brand)" }}
+                      >
+                        <span>Next: {nextTopic.name}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/${subjectSlug}/${chapterSlug}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl type-button text-white transition-all active:scale-95 shadow-sm hover:opacity-95"
+                        style={{ background: "var(--brand)" }}
+                      >
+                        <span>Complete Chapter Review</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </section>
+            ) : isLessonActive ? (
               <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 xl:px-10 w-full">
                 <div className="w-full space-y-12">
                   {/* Sequential Content Blocks */}

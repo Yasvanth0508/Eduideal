@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ChevronRight,
-  ArrowLeft,
   BookOpen,
   Boxes,
   Calculator,
@@ -22,12 +21,12 @@ import {
 import { StudentHeader, StudentHeaderUser } from "@/components/layout/student-header";
 import { Footer } from "@/components/layout/footer";
 import {
-  PageTitle,
   SectionTitle,
-  BodyParagraph,
   CaptionText,
 } from "@/components/ui/typography";
 import { CHAPTER_MODULES } from "./chapter-workspace-grid";
+import { LearningHubView } from "./learning-hub-view";
+import { TopicListItem } from "@/features/subjects/types";
 
 export interface ChapterWorkspaceViewProps {
   subjectSlug: string;
@@ -35,7 +34,9 @@ export interface ChapterWorkspaceViewProps {
   moduleSlug: string;
   chapterName: string;
   subjectName: string;
+  chapterOrder?: number;
   chapterDescription?: string | null;
+  topics?: TopicListItem[];
   user?: StudentHeaderUser | null;
 }
 
@@ -45,7 +46,9 @@ export function ChapterWorkspaceView({
   moduleSlug,
   chapterName,
   subjectName,
+  chapterOrder,
   chapterDescription,
+  topics = [],
   user = null,
 }: ChapterWorkspaceViewProps) {
   const currentModule =
@@ -65,18 +68,24 @@ export function ChapterWorkspaceView({
     setSavedNotes((prev) => prev.filter((_, idx) => idx !== index));
   };
 
-  const IconComponent = currentModule.icon;
-
   return (
-    <div className="min-h-screen bg-white text-black antialiased font-sans flex flex-col justify-between selection:bg-[#C0222E] selection:text-white">
+    <div
+      className={`bg-white text-black antialiased font-sans flex flex-col selection:bg-[#C0222E] selection:text-white ${
+        moduleSlug === "learning-hub"
+          ? "h-screen overflow-hidden"
+          : "min-h-screen justify-between"
+      }`}
+    >
       {/* Student Header */}
-      <StudentHeader user={user} />
+      <div className="shrink-0">
+        <StudentHeader user={user} />
+      </div>
 
       {/* Chapter Workspace Header */}
-      <section className="bg-white border-b border-[#E5E5E5]">
-        <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <section className="bg-white border-b border-[#E5E5E5] shrink-0">
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-3.5">
           {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 type-metadata font-medium text-[#555555] mb-4 flex-wrap">
+          <nav className="flex items-center gap-2 type-metadata font-medium text-[#555555] mb-3 flex-wrap">
             <Link href="/dashboard" className="hover:text-black transition-colors">
               Dashboard
             </Link>
@@ -98,41 +107,8 @@ export function ChapterWorkspaceView({
             <span className="text-black font-semibold">{currentModule.title}</span>
           </nav>
 
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3">
-                <div
-                  style={{ backgroundColor: currentModule.color.inlineIconBg }}
-                  className="w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0 shadow-sm"
-                >
-                  <IconComponent className="w-5 h-5 stroke-[2.2] text-white" />
-                </div>
-                <div>
-                  <PageTitle className="text-2xl sm:text-3xl font-extrabold text-black tracking-tight leading-tight">
-                    {currentModule.title}
-                  </PageTitle>
-                  <p className="text-xs text-[#555555] font-medium mt-0.5">
-                    {chapterName} • Class 12 {subjectName}
-                  </p>
-                </div>
-              </div>
-
-              <BodyParagraph className="text-[#555555] text-xs sm:text-sm leading-relaxed">
-                {currentModule.description}
-              </BodyParagraph>
-            </div>
-
-            <Link
-              href={`/${subjectSlug}/${chapterSlug}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-black bg-[#FAFAFA] hover:bg-neutral-100 border border-[#E5E5E5] transition-colors self-start md:self-auto shadow-2xs"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#C0222E]" />
-              <span>Back to Chapter Hub</span>
-            </Link>
-          </div>
-
-          {/* Module Switcher Tabs */}
-          <div className="mt-8 pt-4 border-t border-[#E5E5E5] flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
+          {/* Module Switcher Tabs (Filter) */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
             {CHAPTER_MODULES.map((mod) => {
               const isActive = mod.slug === moduleSlug;
               const ModIcon = mod.icon;
@@ -161,97 +137,22 @@ export function ChapterWorkspaceView({
       </section>
 
       {/* Main Workspace Body */}
-      <main className="flex-1 w-full bg-[#FAFAFA] py-8 sm:py-10">
-        <div className="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          {/* Module 1: Learning Hub */}
-          {moduleSlug === "learning-hub" && (
-            <div className="space-y-6">
-              {/* Authentic In-Preparation State */}
-              <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs text-center flex flex-col items-center">
-                <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 mb-5 shadow-xs">
-                  <BookOpen className="w-8 h-8 stroke-[2.2]" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-black mb-2 tracking-tight">
-                  Learning Content In Preparation
-                </h3>
-                <p className="text-xs sm:text-sm text-[#555555] max-w-xl mx-auto leading-relaxed mb-6">
-                  Curriculum theory, interactive concept breakdowns, and lesson modules for{" "}
-                  <span className="font-semibold text-black">{chapterName}</span> are currently being authored according to the CBSE 2026-27 syllabus.
-                </p>
-
-                {chapterDescription && (
-                  <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 max-w-lg w-full text-left mb-6">
-                    <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block mb-1">
-                      Syllabus Scope
-                    </span>
-                    <p className="text-xs text-neutral-800 leading-relaxed">
-                      {chapterDescription}
-                    </p>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <Link
-                    href={`/${subjectSlug}/${chapterSlug}/notes`}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-black bg-neutral-100 hover:bg-neutral-200 transition-colors"
-                  >
-                    Open Personal Notebook
-                  </Link>
-                  <Link
-                    href={`/${subjectSlug}/${chapterSlug}/study-planner`}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-black hover:bg-neutral-800 transition-colors"
-                  >
-                    View Study Roadmap
-                  </Link>
-                </div>
-              </div>
-
-              {/* Quick Launchers to Other Modules */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Link
-                  href={`/${subjectSlug}/${chapterSlug}/3d-models`}
-                  className="p-5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#9333ea] hover:shadow-md transition-all flex items-center justify-between group"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 border border-purple-200 flex items-center justify-center shrink-0">
-                      <Boxes className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-black group-hover:text-purple-700 transition-colors">
-                        3D Molecular Visualizer
-                      </h4>
-                      <p className="text-xs text-[#555555]">
-                        Spatial models and crystal lattice representations.
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
-                </Link>
-
-                <Link
-                  href={`/${subjectSlug}/${chapterSlug}/formula-studio`}
-                  className="p-5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#059669] hover:shadow-md transition-all flex items-center justify-between group"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
-                      <Calculator className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-black group-hover:text-emerald-700 transition-colors">
-                        Formula Studio
-                      </h4>
-                      <p className="text-xs text-[#555555]">
-                        Mathematical laws, parameter calculators, and graphs.
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
-                </Link>
-              </div>
-            </div>
-          )}
-
-          {/* Module 2: 3D Models */}
+      {moduleSlug === "learning-hub" ? (
+        <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
+          <LearningHubView
+            subjectSlug={subjectSlug}
+            chapterSlug={chapterSlug}
+            chapterName={chapterName}
+            subjectName={subjectName}
+            chapterOrder={chapterOrder}
+            chapterDescription={chapterDescription}
+            topics={topics}
+          />
+        </div>
+      ) : (
+        <main className="flex-1 w-full bg-[#FAFAFA] py-8 sm:py-10">
+          <div className="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            {/* Module 2: 3D Models */}
           {moduleSlug === "3d-models" && (
             <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs text-center flex flex-col items-center">
               <div className="w-16 h-16 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 mb-5 shadow-xs">
@@ -546,9 +447,12 @@ export function ChapterWorkspaceView({
           )}
         </div>
       </main>
+    )}
 
-      {/* Academy Footer */}
-      <Footer className="border-t border-[#E5E5E5] bg-white" />
+      {/* Academy Footer - rendered only for scrollable multi-card workspaces */}
+      {moduleSlug !== "learning-hub" && (
+        <Footer className="border-t border-[#E5E5E5] bg-white mt-auto shrink-0" />
+      )}
     </div>
   );
 }

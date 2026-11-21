@@ -10,6 +10,9 @@ import {
   topicMetadataSchema,
   topicContentSchema,
 } from "@/lib/validation/content-schema";
+import { chemistryChapters } from "@/class 12/chemistry/chapters";
+import { physicsChapters } from "@/class 12/physics/chapters";
+import { mathematicsChapters } from "@/class 12/mathematics/chapters";
 
 export type TopicLoader = () => Promise<TopicContent> | TopicContent;
 
@@ -245,174 +248,58 @@ export class ContentRegistry {
   }
 }
 
-// Global singleton instance with default curriculum registered
+// Global singleton instance with curriculum registered from src/class 12/
 export const contentRegistry = new ContentRegistry();
 
-// Initialize default subjects and chapters (with empty topicIds)
-contentRegistry.registerSubject({
-  id: "physics",
-  slug: "physics",
-  title: "Class 12 Physics",
-  description: "Senior secondary Physics covering electrostatics, magnetism, optics, and modern physics.",
-  grade: 12,
-  chapterIds: ["phy-c01"],
-});
+const SUBJECTS = [
+  { id: "chemistry", slug: "chemistry", title: "Class 12 Chemistry", chapters: chemistryChapters },
+  { id: "physics", slug: "physics", title: "Class 12 Physics", chapters: physicsChapters },
+  { id: "mathematics", slug: "mathematics", title: "Class 12 Mathematics", chapters: mathematicsChapters },
+] as const;
 
-contentRegistry.registerChapter({
-  id: "phy-c01",
-  subjectId: "physics",
-  slug: "chapter-01",
-  title: "Electric Charges and Fields",
-  order: 1,
-  description: "Study of electric charges, Coulomb's law, electric field lines, and Gauss's law.",
-  topicIds: [], // Empty: unauthored
-});
+for (const sub of SUBJECTS) {
+  contentRegistry.registerSubject({
+    id: sub.id,
+    slug: sub.slug,
+    title: sub.title,
+    grade: 12,
+    chapterIds: sub.chapters.map((c) => c.id),
+  });
 
-contentRegistry.registerSubject({
-  id: "chemistry",
-  slug: "chemistry",
-  title: "Class 12 Chemistry",
-  description: "Senior secondary Chemistry covering physical, organic, and inorganic chemistry.",
-  grade: 12,
-  chapterIds: [
-    "chem-c01",
-    "chem-c02",
-    "chem-c03",
-    "chem-c04",
-    "chem-c05",
-    "chem-c06",
-    "chem-c07",
-    "chem-c08",
-    "chem-c09",
-    "chem-c10",
-  ],
-});
+  for (const ch of sub.chapters) {
+    contentRegistry.registerChapter({
+      id: ch.id,
+      subjectId: sub.id,
+      slug: ch.slug,
+      title: ch.title,
+      order: ch.order,
+      description: ch.description,
+      topicIds: (ch.topics || []).map((t) => t.id),
+    });
 
-contentRegistry.registerChapter({
-  id: "chem-c01",
-  subjectId: "chemistry",
-  slug: "solutions",
-  title: "Solutions",
-  order: 1,
-  description: "Colligative properties, Raoult's law, ideal and non-ideal solutions. (Weightage: 7 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-01", "chem-c01");
+    for (const t of ch.topics || []) {
+      contentRegistry.registerTopic({
+        id: t.id,
+        chapterId: ch.id,
+        subjectId: sub.id,
+        slug: t.slug,
+        title: t.title,
+        order: t.order,
+        description: t.description,
+      });
+    }
+  }
+}
 
-contentRegistry.registerChapter({
-  id: "chem-c02",
-  subjectId: "chemistry",
-  slug: "electrochemistry",
-  title: "Electrochemistry",
-  order: 2,
-  description: "Nernst equation, conductance, electrolytic and galvanic cells, corrosion. (Weightage: 9 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-02", "chem-c02");
-
-contentRegistry.registerChapter({
-  id: "chem-c03",
-  subjectId: "chemistry",
-  slug: "chemical-kinetics",
-  title: "Chemical Kinetics",
-  order: 3,
-  description: "Rate of reaction, order and molecularity, Arrhenius equation. (Weightage: 7 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-03", "chem-c03");
-
-contentRegistry.registerChapter({
-  id: "chem-c04",
-  subjectId: "chemistry",
-  slug: "d-and-f-block-elements",
-  title: "d- and f-Block Elements",
-  order: 4,
-  description: "Transition elements, lanthanoid contraction, properties of KMnO4 and K2Cr2O7. (Weightage: 7 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-04", "chem-c04");
-
-contentRegistry.registerChapter({
-  id: "chem-c05",
-  subjectId: "chemistry",
-  slug: "coordination-compounds",
-  title: "Coordination Compounds",
-  order: 5,
-  description: "Ligands, coordination number, VBT, CFT, isomerism. (Weightage: 7 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-05", "chem-c05");
-
-contentRegistry.registerChapter({
-  id: "chem-c06",
-  subjectId: "chemistry",
-  slug: "haloalkanes-and-haloarenes",
-  title: "Haloalkanes and Haloarenes",
-  order: 6,
-  description: "SN1 and SN2 mechanisms, elimination reactions, polyhalogen compounds. (Weightage: 6 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-06", "chem-c06");
-
-contentRegistry.registerChapter({
-  id: "chem-c07",
-  subjectId: "chemistry",
-  slug: "alcohols-phenols-and-ethers",
-  title: "Alcohols, Phenols and Ethers",
-  order: 7,
-  description: "Lucas test, Williamson synthesis, Reimer-Tiemann reaction. (Weightage: 6 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-07", "chem-c07");
-
-contentRegistry.registerChapter({
-  id: "chem-c08",
-  subjectId: "chemistry",
-  slug: "aldehydes-ketones-and-carboxylic-acids",
-  title: "Aldehydes, Ketones and Carboxylic Acids",
-  order: 8,
-  description: "Aldol and Cannizzaro reactions, nucleophilic addition mechanisms. (Weightage: 8 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-08", "chem-c08");
-
-contentRegistry.registerChapter({
-  id: "chem-c09",
-  subjectId: "chemistry",
-  slug: "amines",
-  title: "Amines",
-  order: 9,
-  description: "Basicity, Hinsberg test, diazotisation, Hofmann bromamide reaction. (Weightage: 6 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-09", "chem-c09");
-
-contentRegistry.registerChapter({
-  id: "chem-c10",
-  subjectId: "chemistry",
-  slug: "biomolecules",
-  title: "Biomolecules",
-  order: 10,
-  description: "Carbohydrates, proteins, enzymes, vitamins, DNA and RNA. (Weightage: 7 Marks)",
-  topicIds: [],
-});
-contentRegistry.registerChapterAlias("chemistry", "chapter-10", "chem-c10");
-
-contentRegistry.registerSubject({
-  id: "mathematics",
-  slug: "mathematics",
-  title: "Class 12 Mathematics",
-  description: "Senior secondary Mathematics covering calculus, algebra, vectors, and probability.",
-  grade: 12,
-  chapterIds: ["math-c01"],
-});
-
-contentRegistry.registerChapter({
-  id: "math-c01",
-  subjectId: "mathematics",
-  slug: "chapter-01",
-  title: "Relations and Functions",
-  order: 1,
-  description: "Types of relations, one-one and onto functions, and inverse trigonometric functions.",
-  topicIds: [], // Empty: unauthored
-});
+// Aliases for compatibility
+contentRegistry.registerChapterAlias(
+  "chemistry",
+  "unit-3-chemical-kinetics",
+  "chem-c03"
+);
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "chemical-kinetics",
+  "pseudo-first-order-reactionstemperature-dependence-arrhenius-equation-and-activation-energy",
+  "chem-c03-t06"
+);

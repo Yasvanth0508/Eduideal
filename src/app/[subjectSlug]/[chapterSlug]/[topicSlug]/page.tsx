@@ -62,7 +62,9 @@ export default async function DynamicTopicPage({ params }: DynamicTopicPageProps
         moduleSlug={topicSlug}
         chapterName={chapterData.name}
         subjectName={chapterData.subjectName}
+        chapterOrder={chapterData.displayOrder}
         chapterDescription={chapterData.description}
+        topics={chapterData.topics}
         user={user}
       />
     );

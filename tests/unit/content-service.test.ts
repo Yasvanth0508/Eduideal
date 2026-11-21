@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { ContentService } from "../../src/server/services/content-service.js";
+import { contentRegistry } from "../../src/content/registry.js";
 
 describe("ContentService", () => {
   describe("Curriculum Metadata Resolution", () => {
@@ -20,6 +21,14 @@ describe("ContentService", () => {
     });
 
     it("should resolve known chapter by slugs", async () => {
+      contentRegistry.registerChapter({
+        id: "phy-c01",
+        subjectId: "physics",
+        slug: "chapter-01",
+        title: "Electric Charges and Fields",
+        order: 1,
+        topicIds: [],
+      });
       const chapter = await ContentService.resolveChapter("physics", "chapter-01");
       assert.ok(chapter);
       assert.equal(chapter.id, "phy-c01");
