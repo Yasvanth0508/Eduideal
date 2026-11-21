@@ -13,9 +13,9 @@ describe("Typography Design System Tokens", () => {
       assert.ok(typographyTokens.fonts.ui.includes("var(--font-inter)"));
     });
 
-    it("should configure Outfit as the display/heading font", () => {
-      assert.ok(typographyTokens.fonts.heading.includes("var(--font-outfit)"));
-      assert.ok(typographyTokens.fonts.display.includes("var(--font-outfit)"));
+    it("should configure Inter as the display/heading font with unified weights", () => {
+      assert.ok(typographyTokens.fonts.heading.includes("var(--font-inter)"));
+      assert.ok(typographyTokens.fonts.display.includes("var(--font-inter)"));
     });
 
     it("should configure standard normal font for code without dotted zeros", () => {

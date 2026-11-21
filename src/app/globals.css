@@ -30,8 +30,9 @@
 
   /* Centralized Typography Tokens (Source: src/styles/typography.ts / EduAidel_Typography_README.md) */
   --font-ui: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-outfit), "Outfit", "Gilroy", var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-heading);
+  --font-outfit: var(--font-inter);
   --font-code: var(--font-ui);
   --font-math: "KaTeX_Main", "KaTeX_Math", "Times New Roman", serif;
 

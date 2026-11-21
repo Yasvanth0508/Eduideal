@@ -43,8 +43,8 @@
   - Profile Popover: Compact `w-72` card with student name, email, register number, class, branch, and branch administrator.
   - Logout Modal: Compact confirmation modal (`max-w-[350px]`, `p-5 sm:p-6`) with concise confirmation text.
 - **Typography:**
-  - Display: `Outfit` (`font-heading`, 600, 700, 800, 900).
-  - UI/Body: `Inter` (`font-sans`, 400, 500, 600, 700).
+  - Display & Headings: `Inter` (`font-heading`, weights 500, 600, 700, 800, 900).
+  - UI/Body: `Inter` (`font-sans`, weights 400, 500, 600, 700).
   - Formulas: KaTeX renderer with bundled math fonts.
   - Colors: Brand Crimson `#C0222E` / `#B83437`, White `#FFFFFF`, Surface `#FAFAFA`, Borders `#E5E5E5`.
 

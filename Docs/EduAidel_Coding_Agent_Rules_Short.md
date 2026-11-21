@@ -71,7 +71,7 @@ Every chapter in the curriculum provides 8 dedicated study workspaces:
 - **Breakpoint:** `lg:` and above switches to desktop split layout; mobile stacked view is preserved for screens `< lg`.
 - **62% Left White Panel:**
   - High-resolution brand logo (`public/assets/titlebar-logo.png` / `public/assets/eduideal-logo-BUtjWTvV.png`).
-  - "Welcome back" display title (Outfit bold) with "Please enter your details" subtitle (Inter).
+  - "Welcome back" display title (Inter bold) with "Please enter your details" subtitle (Inter).
   - Spacious 48px height (`h-12`) inputs with rounded corners and clean borders.
   - Show / hide password visibility toggle using Lucide icons (`Eye` / `EyeOff`).
   - Crimson sign-in button (`#B83437`).
@@ -93,7 +93,7 @@ Every chapter in the curriculum provides 8 dedicated study workspaces:
 ---
 
 ## 8. Typography & Theme Tokens
-- **Display Font:** `Outfit` (`font-heading`, geometric display, weights 600, 700, 800, 900) for hero titles, section headings, and cards.
+- **Display Font:** `Inter` (`font-heading`, weights 500, 600, 700, 800, 900) for hero titles, section headings, and cards.
 - **UI & Body Font:** `Inter` (`font-sans`, weights 400, 500, 600, 700) for body copy, form inputs, buttons, and navigation.
 - **Math / Science:** `KaTeX` renderer with bundled math fonts for LaTeX equations and formulas.
 - **Color Palette:**
