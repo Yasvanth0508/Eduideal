@@ -65,4 +65,9 @@ describe("Topic Notes & Bookmarks Validation", () => {
     assert.equal(contentRegistry.hasTopic("test-top-01"), true);
     assert.equal(contentRegistry.hasTopic("non-existent-id"), false);
   });
+
+  it("should verify topicNotes schema includes topic column", async () => {
+    const { topicNotes } = await import("../../src/lib/db/schema.js");
+    assert.ok(topicNotes.topic, "topic column should exist on topicNotes table");
+  });
 });

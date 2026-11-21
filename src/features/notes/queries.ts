@@ -33,25 +33,30 @@ export async function getTopicNote(studentId: string, topicId: string) {
 export async function saveTopicNote(
   studentId: string,
   topicId: string,
-  content: string
+  content: string,
+  topic?: string
 ) {
   if (!contentRegistry.hasTopic(topicId)) {
     throw new Error(`Topic "${topicId}" does not exist in ContentRegistry.`);
   }
 
   const trimmed = content.trim();
+  const topicName =
+    topic || contentRegistry.getTopicMetadata(topicId)?.title || topicId;
 
   const [saved] = await db
     .insert(topicNotes)
     .values({
       studentId,
       topicId,
+      topic: topicName,
       content: trimmed,
       updatedAt: new Date(),
     })
     .onConflictDoUpdate({
       target: [topicNotes.studentId, topicNotes.topicId],
       set: {
+        topic: topicName,
         content: trimmed,
         updatedAt: new Date(),
       },

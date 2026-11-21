@@ -144,6 +144,7 @@ export const topicNotes = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
     topicId: text("topic_id").notNull(),
+    topic: text("topic"),
     content: text("content").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
