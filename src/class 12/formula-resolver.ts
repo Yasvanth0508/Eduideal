@@ -1,0 +1,33 @@
+import React from "react";
+import {
+  chemicalKineticsFormulas,
+  FormulaItem,
+} from "./chemistry/chemical-kinetics/formulas";
+
+export type { FormulaItem };
+
+/**
+ * Registry of chapter-level formulas across all subjects and chapters.
+ */
+const CHAPTER_FORMULA_REGISTRY: Record<
+  string,
+  Record<string, FormulaItem[]>
+> = {
+  chemistry: {
+    "chemical-kinetics": chemicalKineticsFormulas,
+  },
+};
+
+/**
+ * Resolves the list of authored formula items for a given subject and chapter.
+ * Returns an empty array if no formulas are authored yet for that chapter.
+ */
+export function getChapterFormulas(
+  subjectSlug: string,
+  chapterSlug: string
+): FormulaItem[] {
+  const sub = subjectSlug.toLowerCase().trim();
+  const ch = chapterSlug.toLowerCase().trim();
+
+  return CHAPTER_FORMULA_REGISTRY[sub]?.[ch] || [];
+}

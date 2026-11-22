@@ -27,6 +27,13 @@ import {
 import { CHAPTER_MODULES } from "./chapter-workspace-grid";
 import { LearningHubView } from "./learning-hub-view";
 import { TopicListItem } from "@/features/subjects/types";
+import { NotesNotebookView } from "@/features/notes/components/notes-notebook-view";
+import { PracticeArenaView } from "@/features/practice-arena/components/practice-arena-view";
+import { FlashCardsView } from "@/features/flash-cards/components/flash-cards-view";
+import { FormulaStudioView } from "@/features/formula-studio";
+import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
+
+export type ChapterProgress = ChapterProgressStats;
 
 export interface ChapterWorkspaceViewProps {
   subjectSlug: string;
@@ -38,6 +45,130 @@ export interface ChapterWorkspaceViewProps {
   chapterDescription?: string | null;
   topics?: TopicListItem[];
   user?: StudentHeaderUser | null;
+  progress?: ChapterProgressStats;
+}
+
+const EMPTY_PROGRESS: ChapterProgressStats = {
+  totalQuestions: 0,
+  answeredQuestions: 0,
+  correctQuestions: 0,
+  progressPercent: 0,
+  topics: [],
+};
+
+/* ---------- Speedometer gauge ---------- */
+
+const GAUGE_CX = 120;
+const GAUGE_CY = 120;
+const GAUGE_R = 100;
+const GAUGE_TICKS = [0, 25, 50, 75, 100];
+
+// Converts a 0-100 value to a point on a circle around the gauge centre
+function gaugePoint(value: number, radius: number) {
+  const angle = ((180 - value * 1.8) * Math.PI) / 180;
+  return {
+    x: GAUGE_CX + radius * Math.cos(angle),
+    y: GAUGE_CY - radius * Math.sin(angle),
+  };
+}
+
+function ProgressGauge({ percent }: { percent: number }) {
+  const needleRotation = -90 + percent * 1.8;
+
+  return (
+    <div className="w-full max-w-[320px] mx-auto">
+      <svg
+        viewBox="0 0 240 150"
+        className="w-full h-auto"
+        role="img"
+        aria-label={`Overall progress ${percent} percent`}
+      >
+        {/* Track */}
+        <path
+          d={`M ${GAUGE_CX - GAUGE_R} ${GAUGE_CY} A ${GAUGE_R} ${GAUGE_R} 0 0 1 ${GAUGE_CX + GAUGE_R} ${GAUGE_CY}`}
+          fill="none"
+          stroke="#EEEEEE"
+          strokeWidth={14}
+          strokeLinecap="round"
+        />
+
+        {/* Progress arc */}
+        {percent > 0 && (
+          <path
+            d={`M ${GAUGE_CX - GAUGE_R} ${GAUGE_CY} A ${GAUGE_R} ${GAUGE_R} 0 0 1 ${GAUGE_CX + GAUGE_R} ${GAUGE_CY}`}
+            fill="none"
+            stroke="#C0222E"
+            strokeWidth={14}
+            strokeLinecap="round"
+            pathLength={100}
+            strokeDasharray={`${percent} 100`}
+            style={{ transition: "stroke-dasharray 700ms ease-out" }}
+          />
+        )}
+
+        {/* Tick marks */}
+        {GAUGE_TICKS.map((tick) => {
+          const outer = gaugePoint(tick, GAUGE_R - 14);
+          const inner = gaugePoint(tick, GAUGE_R - 22);
+          return (
+            <line
+              key={tick}
+              x1={outer.x}
+              y1={outer.y}
+              x2={inner.x}
+              y2={inner.y}
+              stroke="#BDBDBD"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+            />
+          );
+        })}
+
+        {/* Needle */}
+        <g
+          style={{
+            transform: `rotate(${needleRotation}deg)`,
+            transformOrigin: `${GAUGE_CX}px ${GAUGE_CY}px`,
+            transition: "transform 700ms ease-out",
+          }}
+        >
+          <line
+            x1={GAUGE_CX}
+            y1={GAUGE_CY}
+            x2={GAUGE_CX}
+            y2={GAUGE_CY - 72}
+            stroke="#111111"
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
+        </g>
+
+        {/* Hub */}
+        <circle cx={GAUGE_CX} cy={GAUGE_CY} r={8} fill="#111111" />
+        <circle cx={GAUGE_CX} cy={GAUGE_CY} r={3} fill="#FFFFFF" />
+
+        {/* Scale labels */}
+        <text
+          x={GAUGE_CX - GAUGE_R}
+          y={142}
+          textAnchor="middle"
+          fontSize={10}
+          fill="#888888"
+        >
+          0
+        </text>
+        <text
+          x={GAUGE_CX + GAUGE_R}
+          y={142}
+          textAnchor="middle"
+          fontSize={10}
+          fill="#888888"
+        >
+          100
+        </text>
+      </svg>
+    </div>
+  );
 }
 
 export function ChapterWorkspaceView({
@@ -50,28 +181,41 @@ export function ChapterWorkspaceView({
   chapterDescription,
   topics = [],
   user = null,
+  progress = EMPTY_PROGRESS,
 }: ChapterWorkspaceViewProps) {
   const currentModule =
     CHAPTER_MODULES.find((m) => m.slug === moduleSlug) || CHAPTER_MODULES[0];
 
-  // Real student notes state (starts empty - no dummy / mock data)
-  const [noteContent, setNoteContent] = useState("");
-  const [savedNotes, setSavedNotes] = useState<string[]>([]);
+  // Progress calculations based on questions answered correctly
+  const totalQuestions = Math.max(0, progress.totalQuestions);
+  const correctQuestions = Math.min(
+    Math.max(0, progress.correctQuestions),
+    totalQuestions || Number.MAX_SAFE_INTEGER
+  );
+  const progressPercent =
+    totalQuestions > 0
+      ? Math.min(100, Math.round((correctQuestions / totalQuestions) * 100))
+      : 0;
 
-  const handleAddNote = () => {
-    if (!noteContent.trim()) return;
-    setSavedNotes((prev) => [noteContent.trim(), ...prev]);
-    setNoteContent("");
-  };
+  // Normalized topic mastery list
+  const topicMasteryList: TopicMasteryStat[] =
+    progress.topics && progress.topics.length > 0
+      ? progress.topics
+      : (topics || []).map((t) => ({
+          topicSlug: t.slug,
+          topicName: t.name,
+          totalQuestions: 0,
+          correctQuestions: 0,
+          masteryPercent: 0,
+        }));
 
-  const handleDeleteNote = (index: number) => {
-    setSavedNotes((prev) => prev.filter((_, idx) => idx !== index));
-  };
+  const isSplitPaneModule =
+    moduleSlug === "learning-hub" || moduleSlug === "practice-arena";
 
   return (
     <div
       className={`bg-white text-black antialiased font-sans flex flex-col selection:bg-[#C0222E] selection:text-white ${
-        moduleSlug === "learning-hub"
+        isSplitPaneModule
           ? "h-screen overflow-hidden"
           : "min-h-screen justify-between"
       }`}
@@ -149,6 +293,40 @@ export function ChapterWorkspaceView({
             topics={topics}
           />
         </div>
+      ) : moduleSlug === "practice-arena" ? (
+        <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
+          <PracticeArenaView
+            subjectSlug={subjectSlug}
+            chapterSlug={chapterSlug}
+            chapterName={chapterName}
+            subjectName={subjectName}
+            chapterOrder={chapterOrder}
+            chapterDescription={chapterDescription}
+            topics={topics}
+          />
+        </div>
+      ) : moduleSlug === "flash-cards" ? (
+        <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
+          <FlashCardsView
+            subjectSlug={subjectSlug}
+            chapterSlug={chapterSlug}
+            chapterName={chapterName}
+            subjectName={subjectName}
+            chapterOrder={chapterOrder}
+            chapterDescription={chapterDescription}
+            topics={topics}
+          />
+        </div>
+      ) : moduleSlug === "formula-studio" ? (
+        <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
+          <FormulaStudioView
+            subjectSlug={subjectSlug}
+            chapterSlug={chapterSlug}
+            chapterName={chapterName}
+            subjectName={subjectName}
+            chapterOrder={chapterOrder}
+          />
+        </div>
       ) : (
         <main className="flex-1 w-full bg-[#FAFAFA] py-8 sm:py-10">
           <div className="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -172,208 +350,115 @@ export function ChapterWorkspaceView({
             </div>
           )}
 
-          {/* Module 3: Formula Studio */}
-          {moduleSlug === "formula-studio" && (
-            <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs text-center flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-5 shadow-xs">
-                <Calculator className="w-8 h-8 stroke-[2.2]" />
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-black mb-2 tracking-tight">
-                No Formulas Published Yet
-              </h3>
-              <p className="text-xs sm:text-sm text-[#555555] max-w-xl mx-auto leading-relaxed mb-6">
-                Key formulas, variable breakdowns, SI units, and dynamic mathematical solvers for{" "}
-                <span className="font-semibold text-black">{chapterName}</span> will appear here once authored.
-              </p>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 text-[11px] font-semibold text-neutral-600 border border-neutral-200">
-                <Info className="w-3.5 h-3.5" />
-                <span>Interactive variable sliders and calculators in preparation</span>
-              </div>
-            </div>
-          )}
-
-          {/* Module 4: Notes (Fully functional personal notebook) */}
+          {/* Module 4: Notes (Fully functional personal notebook with persistent database storage) */}
           {moduleSlug === "notes" && (
-            <div className="space-y-6">
-              <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs">
-                <div className="mb-6">
-                  <SectionTitle className="text-xl font-bold mb-1">
-                    Student Study Notebook — {chapterName}
-                  </SectionTitle>
-                  <CaptionText className="text-[#555555]">
-                    Write, save, and review your personal notes, key formulas, and exam reminders.
-                  </CaptionText>
-                </div>
-
-                {/* Add Note Input */}
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
-                  <label className="block text-xs font-bold text-black uppercase tracking-wider mb-2">
-                    Add New Study Note
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={noteContent}
-                    onChange={(e) => setNoteContent(e.target.value)}
-                    placeholder={`Write your personal note for ${chapterName}...`}
-                    className="w-full p-3.5 text-xs bg-white border border-[#E5E5E5] rounded-xl text-black placeholder:text-neutral-400 focus:outline-none focus:border-[#d97706] transition-colors resize-none"
-                  />
-                  <div className="flex justify-end mt-3">
-                    <button
-                      type="button"
-                      onClick={handleAddNote}
-                      disabled={!noteContent.trim()}
-                      className="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-[#b45309] disabled:opacity-40 text-white text-xs font-bold transition-colors cursor-pointer shadow-2xs"
-                    >
-                      Save to Notebook
-                    </button>
-                  </div>
-                </div>
-
-                {/* Notes Feed */}
-                <div>
-                  <h4 className="text-xs font-bold text-black uppercase tracking-wider mb-3">
-                    Saved Chapter Notes ({savedNotes.length})
-                  </h4>
-
-                  {savedNotes.length === 0 ? (
-                    <div className="p-8 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50/60 text-center">
-                      <FileText className="w-8 h-8 text-neutral-400 mx-auto mb-2 stroke-[1.8]" />
-                      <p className="text-xs font-bold text-neutral-700 mb-1">
-                        Your notebook is empty
-                      </p>
-                      <p className="text-[11px] text-neutral-500 max-w-sm mx-auto">
-                        Type notes in the box above to keep track of key observations, exceptions, and reminders for {chapterName}.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {savedNotes.map((note, idx) => (
-                        <div
-                          key={idx}
-                          className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex items-start justify-between gap-3 shadow-2xs group"
-                        >
-                          <div className="flex items-start gap-3 flex-1">
-                            <div className="w-2 h-2 rounded-full bg-[#d97706] mt-1.5 shrink-0" />
-                            <p className="text-xs text-neutral-800 leading-relaxed whitespace-pre-wrap">
-                              {note}
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteNote(idx)}
-                            className="text-neutral-400 hover:text-rose-600 transition-colors p-1"
-                            title="Delete note"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+            <NotesNotebookView
+              chapterName={chapterName}
+              availableTopics={topics}
+            />
           )}
 
-          {/* Module 5: Practice Arena */}
-          {moduleSlug === "practice-arena" && (
-            <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs text-center flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-[#C0222E] mb-5 shadow-xs">
-                <Target className="w-8 h-8 stroke-[2.2]" />
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-black mb-2 tracking-tight">
-                No Practice Questions Published Yet
-              </h3>
-              <p className="text-xs sm:text-sm text-[#555555] max-w-xl mx-auto leading-relaxed mb-6">
-                Topic-wise diagnostic quizzes, CBSE board exam questions (PYQs), and timed numerical problem sets for{" "}
-                <span className="font-semibold text-black">{chapterName}</span> will be available here soon.
-              </p>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 text-[11px] font-semibold text-neutral-600 border border-neutral-200">
-                <Info className="w-3.5 h-3.5" />
-                <span>CBSE question bank and step-by-step rationales in preparation</span>
-              </div>
-            </div>
-          )}
-
-          {/* Module 6: Progress (Authentic tracking, zero fake stats) */}
+          {/* Module 6: Progress */}
           {moduleSlug === "progress" && (
-            <div className="space-y-6">
-              <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs">
-                <div className="mb-6">
-                  <SectionTitle className="text-xl font-bold mb-1">
-                    Chapter Progress — {chapterName}
-                  </SectionTitle>
-                  <CaptionText className="text-[#555555]">
-                    Real-time metrics tracking your test performance, topic accuracy, and completion status.
-                  </CaptionText>
-                </div>
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl overflow-hidden">
+              {/* Heading */}
+              <div className="px-5 sm:px-6 pt-5 sm:pt-6 text-center">
+                <h2 className="text-base sm:text-lg font-semibold text-black tracking-tight">
+                  Overall Progress
+                </h2>
+                <p className="text-sm text-[#555555] mt-0.5">{chapterName}</p>
+              </div>
 
-                {/* Honest Real Metrics */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                    <span className="text-[10px] font-bold text-[#555555] uppercase tracking-wider block mb-1">
-                      Chapter Mastery
-                    </span>
-                    <div className="font-extrabold text-2xl text-black">0%</div>
-                    <p className="text-[10px] text-neutral-500 mt-2">
-                      Awaiting diagnostic test completion
-                    </p>
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                    <span className="text-[10px] font-bold text-[#555555] uppercase tracking-wider block mb-1">
-                      Quizzes Completed
-                    </span>
-                    <div className="font-extrabold text-2xl text-black">0</div>
-                    <p className="text-[10px] text-neutral-500 mt-2">
-                      0 questions attempted
-                    </p>
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                    <span className="text-[10px] font-bold text-[#555555] uppercase tracking-wider block mb-1">
-                      Saved Study Notes
-                    </span>
-                    <div className="font-extrabold text-2xl text-black">
-                      {savedNotes.length}
-                    </div>
-                    <p className="text-[10px] text-neutral-500 mt-2">
-                      Personal chapter memos
-                    </p>
+              {/* Speedometer */}
+              <div className="px-5 sm:px-6 pt-4 pb-6">
+                <div className="relative">
+                  <ProgressGauge percent={progressPercent} />
+                  <div className="absolute inset-x-0 bottom-0 translate-y-full -mt-2 text-center">
+                    <span className="sr-only">Progress</span>
                   </div>
                 </div>
-
-                <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <Info className="w-4 h-4 text-teal-600" />
-                    <h4 className="font-bold text-xs text-black uppercase tracking-wider">
-                      Tracking Initialization
-                    </h4>
+                <div className="text-center -mt-1">
+                  <div className="text-4xl font-bold text-black tracking-tight tabular-nums">
+                    {progressPercent}%
                   </div>
-                  <p className="text-xs text-[#555555] leading-relaxed">
-                    Progress metrics will automatically update as you complete practice exercises, view 3D simulations, and take diagnostic tests for {chapterName}.
+                  <p className="mt-1 text-xs text-neutral-500 tabular-nums">
+                    {totalQuestions > 0
+                      ? `${correctQuestions} of ${totalQuestions} questions answered correctly`
+                      : "0 questions in practice arena"}
                   </p>
                 </div>
               </div>
-            </div>
-          )}
 
-          {/* Module 7: Flash Cards */}
-          {moduleSlug === "flash-cards" && (
-            <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs text-center flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 mb-5 shadow-xs">
-                <Zap className="w-8 h-8 stroke-[2.2]" />
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-black mb-2 tracking-tight">
-                No Flashcards Published Yet
-              </h3>
-              <p className="text-xs sm:text-sm text-[#555555] max-w-xl mx-auto leading-relaxed mb-6">
-                Active recall flipcards for high-yield definitions, naming reactions, and key formulas for{" "}
-                <span className="font-semibold text-black">{chapterName}</span> will be available here soon.
-              </p>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 text-[11px] font-semibold text-neutral-600 border border-neutral-200">
-                <Info className="w-3.5 h-3.5" />
-                <span>Spaced-repetition revision flipcards in preparation</span>
+              {/* Topic-Wise Mastery Feature */}
+              <div className="border-t border-[#E5E5E5] p-5 sm:p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 className="text-sm sm:text-base font-bold text-black tracking-tight">
+                      Topic-Wise Mastery
+                    </h3>
+                    <p className="text-xs text-[#555555]">
+                      Percentage based on questions answered correctly in each topic
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 border border-neutral-200">
+                    {topicMasteryList.length} Topics
+                  </span>
+                </div>
+
+                <div className="space-y-2.5">
+                  {topicMasteryList.map((tm, idx) => {
+                    const topicNumber = String(idx + 1).padStart(2, "0");
+                    return (
+                      <div
+                        key={tm.topicSlug}
+                        className="p-3 sm:p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-neutral-300 transition-colors"
+                      >
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          <span className="font-mono text-xs font-bold text-[#C0222E] shrink-0">
+                            {topicNumber}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <h4 className="text-xs sm:text-sm font-bold text-black truncate">
+                              {tm.topicName}
+                            </h4>
+                            <p className="text-[11px] text-neutral-500 mt-0.5">
+                              {tm.totalQuestions > 0
+                                ? `${tm.correctQuestions} of ${tm.totalQuestions} questions answered correctly`
+                                : "0 questions in practice arena"}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Progress Bar & Percentage */}
+                        <div className="flex items-center gap-3 shrink-0 sm:w-56">
+                          <div className="flex-1 h-2 rounded-full bg-neutral-200 overflow-hidden">
+                            <div
+                              className={`h-full rounded-full transition-all duration-500 ${
+                                tm.masteryPercent === 100
+                                  ? "bg-emerald-600"
+                                  : tm.masteryPercent > 0
+                                  ? "bg-[#C0222E]"
+                                  : "bg-transparent"
+                              }`}
+                              style={{ width: `${tm.masteryPercent}%` }}
+                            />
+                          </div>
+                          <span
+                            className={`min-w-[42px] text-right text-xs font-bold tabular-nums ${
+                              tm.masteryPercent === 100
+                                ? "text-emerald-600"
+                                : tm.masteryPercent > 0
+                                ? "text-black"
+                                : "text-neutral-400"
+                            }`}
+                          >
+                            {tm.masteryPercent}%
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           )}
@@ -450,7 +535,7 @@ export function ChapterWorkspaceView({
     )}
 
       {/* Academy Footer - rendered only for scrollable multi-card workspaces */}
-      {moduleSlug !== "learning-hub" && (
+      {!isSplitPaneModule && (
         <Footer className="border-t border-[#E5E5E5] bg-white mt-auto shrink-0" />
       )}
     </div>
