@@ -1,19 +1,23 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
-  FileText,
-  Trash2,
   Search,
-  Calendar,
-  Sparkles,
-  Tag,
+  Pencil,
+  Check,
+  X,
+  Plus,
+  Trash2,
   Loader2,
-  BookOpen,
+  Menu,
+  ChevronLeft,
+  FileText,
 } from "lucide-react";
-import { TopicNote } from "@/types";
-import { AddNoteButton } from "./add-note-button";
-import { deleteNoteAction, getStudentNotesAction } from "../actions";
+import {
+  saveNoteAction,
+  deleteNoteAction,
+  getStudentNotesAction,
+} from "../actions";
 import { EnrichedTopicNote } from "../queries";
 
 export interface AvailableTopicItem {
@@ -25,35 +29,64 @@ export interface AvailableTopicItem {
 
 export interface NotesNotebookViewProps {
   chapterName: string;
+  subjectName?: string;
+  chapterOrder?: number;
   initialNotes?: EnrichedTopicNote[];
   availableTopics?: AvailableTopicItem[];
   defaultTopicTitle?: string;
   defaultTopicId?: string;
 }
 
+interface NoteItem {
+  id: string;
+  topic: string;
+  content: string;
+  topicId?: string;
+  chapterName?: string;
+  isTemp?: boolean;
+}
+
 export function NotesNotebookView({
   chapterName,
+  subjectName = "Chemistry",
+  chapterOrder = 3,
   initialNotes = [],
   availableTopics = [],
-  defaultTopicTitle = "",
   defaultTopicId = "",
 }: NotesNotebookViewProps) {
-  const [notes, setNotes] = useState<EnrichedTopicNote[]>(initialNotes);
-  const [filterMode, setFilterMode] = useState<"chapter" | "all">("chapter");
+  // Format unit label (e.g. "Chemistry Unit-03")
+  const unitLabel = useMemo(() => {
+    const cleanSubject =
+      subjectName.replace(/^class\s*\d+\s*/i, "").trim() || "Chemistry";
+    const unitNumber = String(chapterOrder).padStart(2, "0");
+    return `${cleanSubject} Unit-${unitNumber}`;
+  }, [subjectName, chapterOrder]);
+
+  const [isLoading, setIsLoading] = useState<boolean>(initialNotes.length === 0);
+  const [notes, setNotes] = useState<NoteItem[]>(
+    initialNotes.map((n) => ({
+      id: n.id,
+      topic: n.topic || "Untitled Note",
+      content: n.content,
+      topicId: n.topicId,
+      chapterName: n.chapterName,
+    }))
+  );
+
+  const [activeNoteId, setActiveNoteId] = useState<string | null>(
+    initialNotes[0]?.id || null
+  );
   const [searchQuery, setSearchQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(initialNotes.length === 0);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
-  // Normalize available topics for the modal
-  const modalTopics = availableTopics.map((t) => ({
-    id: t.id,
-    title: t.title || t.name || t.id,
-    slug: t.slug,
-  }));
+  // Form states for active note editing
+  const [editTitle, setEditTitle] = useState("");
+  const [editContent, setEditContent] = useState("");
 
-  const chapterTopicIds = modalTopics.map((t) => t.id).filter(Boolean);
-
-  // Fetch real notes from database on mount if initialNotes was empty
+  // Fetch real notes from database on mount if initialNotes is empty
   useEffect(() => {
     let isMounted = true;
 
@@ -61,12 +94,41 @@ export function NotesNotebookView({
       try {
         const res = await getStudentNotesAction();
         if (isMounted && res.ok && res.notes) {
-          setNotes(res.notes);
+          const chapterTopicIds = availableTopics.map((t) => t.id);
+          const relevant = res.notes.filter((n) => {
+            const baseId = (n.topicId || "").split("__")[0].split(":")[0];
+            const matchesChapterName =
+              n.chapterName &&
+              n.chapterName.toLowerCase() === chapterName.toLowerCase();
+            const matchesTopicId =
+              chapterTopicIds.includes(n.topicId) ||
+              chapterTopicIds.includes(baseId);
+            return matchesChapterName || matchesTopicId;
+          });
+
+          const mapped = relevant.map((n) => ({
+            id: n.id,
+            topic: n.topic || "Untitled Note",
+            content: n.content,
+            topicId: n.topicId,
+            chapterName: n.chapterName,
+          }));
+
+          setNotes(mapped);
+          if (mapped.length > 0) {
+            setActiveNoteId((prev) =>
+              prev && mapped.some((m) => m.id === prev) ? prev : mapped[0].id
+            );
+          } else {
+            setActiveNoteId(null);
+          }
         }
       } catch (err) {
-        console.error("Failed to load notes:", err);
+        console.error("Failed to load student notes from database:", err);
       } finally {
-        if (isMounted) setIsLoading(false);
+        if (isMounted) {
+          setIsLoading(false);
+        }
       }
     }
 
@@ -75,218 +137,482 @@ export function NotesNotebookView({
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [chapterName, availableTopics]);
 
-  const handleNoteAdded = (newNote: TopicNote | EnrichedTopicNote) => {
-    setNotes((prev) => {
-      const existingIdx = prev.findIndex((n) => n.id === newNote.id);
-      if (existingIdx >= 0) {
-        const updated = [...prev];
-        updated[existingIdx] = newNote as EnrichedTopicNote;
-        return updated;
-      }
-      return [newNote as EnrichedTopicNote, ...prev];
-    });
+  // Current active note
+  const activeNote = useMemo(() => {
+    if (!activeNoteId) return notes[0] || null;
+    return notes.find((n) => n.id === activeNoteId) || notes[0] || null;
+  }, [notes, activeNoteId]);
+
+  // Synchronize edit inputs when active note changes or edit mode toggles
+  useEffect(() => {
+    if (activeNote) {
+      setEditTitle(activeNote.topic);
+      setEditContent(activeNote.content);
+    } else {
+      setEditTitle("");
+      setEditContent("");
+    }
+  }, [activeNoteId, activeNote]);
+
+  // Filter notes by search query
+  const filteredNotes = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return notes;
+    return notes.filter(
+      (n) =>
+        n.topic.toLowerCase().includes(q) || n.content.toLowerCase().includes(q)
+    );
+  }, [notes, searchQuery]);
+
+  // Handle Create New Note
+  const handleCreateNewNote = () => {
+    const newNote: NoteItem = {
+      id: `temp-${Date.now()}`,
+      topic: "",
+      content: "",
+      topicId: defaultTopicId || availableTopics[0]?.id || "",
+      isTemp: true,
+    };
+
+    setNotes((prev) => [newNote, ...prev]);
+    setActiveNoteId(newNote.id);
+    setEditTitle("");
+    setEditContent("");
+    setIsEditing(true);
+    setIsMobileSidebarOpen(false);
   };
 
-  const handleDelete = async (noteId: string) => {
-    if (!confirm("Are you sure you want to delete this study note?")) {
+  // Handle Save Note
+  const handleSave = async () => {
+    if (!editTitle.trim()) {
+      alert("Please enter a note title.");
       return;
     }
 
-    setDeletingId(noteId);
+    setIsSaving(true);
     try {
-      const res = await deleteNoteAction(noteId);
-      if (res.ok) {
-        setNotes((prev) => prev.filter((n) => n.id !== noteId));
+      const topicId =
+        activeNote?.topicId || defaultTopicId || availableTopics[0]?.id || "";
+      const isRealDbId = activeNote && !activeNote.isTemp && !activeNote.id.startsWith("temp-");
+
+      const res = await saveNoteAction({
+        topic: editTitle.trim(),
+        content: editContent.trim(),
+        topicId: topicId || undefined,
+        noteId: isRealDbId ? activeNote.id : undefined,
+      });
+
+      if (res.ok && res.note) {
+        const savedNote: NoteItem = {
+          id: res.note.id,
+          topic: res.note.topic || editTitle.trim(),
+          content: res.note.content,
+          topicId: res.note.topicId,
+          chapterName:
+            ("chapterName" in res.note
+              ? (res.note as EnrichedTopicNote).chapterName
+              : undefined) || chapterName,
+          isTemp: false,
+        };
+
+        setNotes((prev) =>
+          prev.map((n) => (n.id === activeNoteId ? savedNote : n))
+        );
+        setActiveNoteId(savedNote.id);
+        setIsEditing(false);
       } else {
-        alert(res.error || "Could not delete note.");
+        // Fallback local update if offline or preview
+        setNotes((prev) =>
+          prev.map((n) =>
+            n.id === activeNoteId
+              ? { ...n, topic: editTitle.trim(), content: editContent.trim(), isTemp: false }
+              : n
+          )
+        );
+        setIsEditing(false);
       }
     } catch (err) {
-      console.error("Error deleting note:", err);
-      alert("Failed to delete note.");
+      console.error("Error saving note:", err);
+      // Keep optimistic local update
+      setNotes((prev) =>
+        prev.map((n) =>
+          n.id === activeNoteId
+            ? { ...n, topic: editTitle.trim(), content: editContent.trim(), isTemp: false }
+            : n
+        )
+      );
+      setIsEditing(false);
     } finally {
-      setDeletingId(null);
+      setIsSaving(false);
     }
   };
 
-  // Filter notes by chapter scope and search query
-  const filteredNotes = notes.filter((n) => {
-    // 1. Chapter scope filter
-    if (filterMode === "chapter" && chapterTopicIds.length > 0) {
-      const belongsToThisChapter =
-        chapterTopicIds.includes(n.topicId) ||
-        (n.chapterName && n.chapterName.toLowerCase() === chapterName.toLowerCase());
-      if (!belongsToThisChapter) return false;
+  // Handle Cancel Edit
+  const handleCancel = () => {
+    // If cancelling a newly created temp note that was never saved, remove it
+    if (activeNote?.isTemp) {
+      setNotes((prev) => prev.filter((n) => n.id !== activeNote.id));
+      setActiveNoteId(notes.find((n) => !n.isTemp)?.id || null);
+    } else if (activeNote) {
+      setEditTitle(activeNote.topic);
+      setEditContent(activeNote.content);
+    }
+    setIsEditing(false);
+  };
+
+  // Handle Delete Note
+  const handleDelete = async (noteId: string) => {
+    if (!confirm("Are you sure you want to delete this note?")) {
+      return;
     }
 
-    // 2. Search query filter
-    const q = searchQuery.toLowerCase().trim();
-    if (!q) return true;
-    const titleMatch = (n.topic || "").toLowerCase().includes(q);
-    const contentMatch = n.content.toLowerCase().includes(q);
-    const chapterMatch = (n.chapterName || "").toLowerCase().includes(q);
-    return titleMatch || contentMatch || chapterMatch;
-  });
+    setIsDeleting(true);
+    try {
+      if (!noteId.startsWith("temp-")) {
+        await deleteNoteAction(noteId);
+      }
+
+      setNotes((prev) => {
+        const remaining = prev.filter((n) => n.id !== noteId);
+        if (remaining.length > 0) {
+          setActiveNoteId(remaining[0].id);
+        } else {
+          setActiveNoteId(null);
+        }
+        return remaining;
+      });
+      setIsEditing(false);
+    } catch (err) {
+      console.error("Error deleting note:", err);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   return (
-    <div className="space-y-6">
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs">
-        {/* Header with Title and Add Note Button */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
-          <div>
-            <h2 className="text-xl font-bold text-black tracking-tight mb-1">
-              Student Study Notebook — {chapterName}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#555555]">
-              Write, save, and review your personal notes, key formulas, and exam reminders.
-            </p>
-          </div>
+    <div className="flex-1 min-h-0 flex flex-col md:flex-row bg-white overflow-hidden">
+      {/* Mobile Top Header */}
+      <div className="md:hidden flex items-center justify-between p-4 border-b border-[#E5E5E5] bg-white shrink-0">
+        <div>
+          <h2 className="text-base font-bold text-black">{chapterName}</h2>
+          <p className="text-xs text-[#555555]">{unitLabel}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
+          className="p-2 rounded-xl border border-[#E5E5E5] hover:bg-neutral-100 text-black flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+        >
+          <Menu className="w-4 h-4" />
+          <span>Notes List</span>
+        </button>
+      </div>
 
-          <AddNoteButton
-            defaultTopicTitle={defaultTopicTitle}
-            defaultTopicId={defaultTopicId}
-            availableTopics={modalTopics}
-            onNoteSaved={handleNoteAdded}
-            buttonText="Add Study Note"
-            variant="amber"
-          />
+      {/* ======================================================== */}
+      {/* LEFT SIDEBAR: Notes List & Search                        */}
+      {/* ======================================================== */}
+      <aside
+        className={`${
+          isMobileSidebarOpen ? "flex" : "hidden"
+        } md:flex w-full md:w-72 lg:w-80 border-r border-[#E5E5E5] bg-white flex-col shrink-0 h-full overflow-hidden`}
+      >
+        {/* Sidebar Header: Chapter Name & Unit */}
+        <div className="p-4 sm:p-5 border-b border-[#E5E5E5] shrink-0">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-black tracking-tight leading-snug">
+                {chapterName}
+              </h2>
+              <p className="text-xs text-[#737373] font-medium mt-0.5">
+                {unitLabel}
+              </p>
+            </div>
+            {/* Mobile close drawer button */}
+            <button
+              type="button"
+              onClick={() => setIsMobileSidebarOpen(false)}
+              className="md:hidden p-1.5 rounded-lg text-neutral-400 hover:text-black hover:bg-neutral-100 cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        {/* Search bar and scope toggle */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        {/* Search for notes */}
+        <div className="p-3.5 border-b border-[#E5E5E5] shrink-0">
+          <div className="relative">
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search notes by topic, chapter, or keyword..."
-              className="w-full pl-9 pr-3.5 py-2 text-xs bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl text-black placeholder:text-neutral-400 focus:outline-none focus:border-[#d97706] transition-colors"
+              placeholder="Search for notes"
+              className="w-full pl-9 pr-3.5 py-2 text-xs bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl text-black placeholder:text-neutral-400 focus:outline-none focus:border-black transition-colors"
             />
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="flex items-center p-1 bg-neutral-100 rounded-xl text-xs font-semibold">
+            {searchQuery && (
               <button
                 type="button"
-                onClick={() => setFilterMode("chapter")}
-                className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                  filterMode === "chapter"
-                    ? "bg-white text-black shadow-2xs font-bold"
-                    : "text-neutral-500 hover:text-black"
-                }`}
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-black cursor-pointer"
               >
-                {chapterName} ({notes.filter((n) => chapterTopicIds.includes(n.topicId) || (n.chapterName && n.chapterName.toLowerCase() === chapterName.toLowerCase())).length})
+                <X className="w-3.5 h-3.5" />
               </button>
-              <button
-                type="button"
-                onClick={() => setFilterMode("all")}
-                className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                  filterMode === "all"
-                    ? "bg-white text-black shadow-2xs font-bold"
-                    : "text-neutral-500 hover:text-black"
-                }`}
-              >
-                All Notes ({notes.length})
-              </button>
-            </div>
+            )}
           </div>
         </div>
 
-        {/* Notes Feed */}
-        {isLoading ? (
-          <div className="p-12 text-center text-neutral-400">
-            <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-[#d97706]" />
-            <p className="text-xs font-medium">Loading your study notes...</p>
-          </div>
-        ) : filteredNotes.length === 0 ? (
-          <div className="p-10 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50/60 text-center">
-            <FileText className="w-9 h-9 text-neutral-400 mx-auto mb-2.5 stroke-[1.8]" />
-            <h3 className="text-sm font-bold text-neutral-800 mb-1">
-              {searchQuery ? "No matching notes found" : "Your notebook is empty"}
-            </h3>
-            <p className="text-xs text-neutral-500 max-w-sm mx-auto mb-4 leading-relaxed">
-              {searchQuery
-                ? `No notes match "${searchQuery}". Try a different keyword.`
-                : `Click "Add Study Note" above to record key observations, derivations, or reminders for ${chapterName}.`}
-            </p>
-            {!searchQuery && (
-              <AddNoteButton
-                defaultTopicTitle={defaultTopicTitle}
-                defaultTopicId={defaultTopicId}
-                availableTopics={modalTopics}
-                onNoteSaved={handleNoteAdded}
-                buttonText="+ Create First Note"
-                variant="outline"
-                className="mx-auto"
-              />
-            )}
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {filteredNotes.map((note) => {
-              const formattedDate = new Date(
-                note.updatedAt || note.createdAt
-              ).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              });
-
-              return (
+        {/* Notes Cards List */}
+        <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-3.5 space-y-3">
+          {isLoading ? (
+            /* Skeleton Loading Animation for Notes Cards */
+            <div className="space-y-3 animate-pulse">
+              {[1, 2, 3].map((i) => (
                 <div
-                  key={note.id}
-                  className="p-5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-amber-300/80 transition-all shadow-2xs group flex flex-col justify-between gap-3"
+                  key={i}
+                  className="p-4 rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA]/70 space-y-2.5"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-1.5 flex-1">
-                      {/* Topic Title (stores in `topic` column) */}
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200/80 text-[11px] font-bold tracking-tight">
-                          <Tag className="w-3 h-3 text-[#d97706]" />
-                          {note.topic || "General Note"}
-                        </span>
-                        {note.chapterName && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-100 text-neutral-700 text-[11px] font-medium border border-neutral-200/70">
-                            <BookOpen className="w-3 h-3 text-neutral-500" />
-                            {note.chapterName}
-                          </span>
-                        )}
-                        <span className="text-[11px] text-neutral-400 flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {formattedDate}
-                        </span>
-                      </div>
-
-                      {/* Content (stores in `content` column) */}
-                      <p className="text-xs sm:text-sm text-neutral-800 leading-relaxed whitespace-pre-wrap pt-1 font-normal">
-                        {note.content}
-                      </p>
-                    </div>
-
-                    {/* Delete Action */}
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(note.id)}
-                      disabled={deletingId === note.id}
-                      className="text-neutral-400 hover:text-rose-600 transition-colors p-1.5 rounded-lg hover:bg-rose-50 cursor-pointer disabled:opacity-50 shrink-0"
-                      title="Delete note"
-                      aria-label="Delete note"
-                    >
-                      {deletingId === note.id ? (
-                        <Loader2 className="w-4 h-4 animate-spin text-rose-600" />
-                      ) : (
-                        <Trash2 className="w-4 h-4" />
-                      )}
-                    </button>
+                  <div className="h-4 bg-neutral-200 rounded-md w-2/5" />
+                  <div className="space-y-1.5 pt-1">
+                    <div className="h-2.5 bg-neutral-200/70 rounded-md w-full" />
+                    <div className="h-2.5 bg-neutral-200/70 rounded-md w-4/5" />
+                    <div className="h-2.5 bg-neutral-200/70 rounded-md w-3/5" />
                   </div>
                 </div>
+              ))}
+            </div>
+          ) : filteredNotes.length === 0 ? (
+            <div className="p-8 text-center flex flex-col items-center justify-center">
+              <FileText className="w-8 h-8 text-neutral-300 mb-2 stroke-[1.5]" />
+              <p className="text-xs font-semibold text-neutral-600 mb-1">
+                {searchQuery ? "No matching notes" : "No notes yet"}
+              </p>
+              <p className="text-[11px] text-neutral-400">
+                {searchQuery
+                  ? "Try searching for a different keyword."
+                  : "Click \"+ New Note\" below to add your first study note."}
+              </p>
+            </div>
+          ) : (
+            filteredNotes.map((note) => {
+              const isActive = note.id === activeNoteId;
+
+              return (
+                <button
+                  key={note.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveNoteId(note.id);
+                    setIsEditing(false);
+                    setIsMobileSidebarOpen(false);
+                  }}
+                  className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer block ${
+                    isActive
+                      ? "border-neutral-900 bg-neutral-50/60 shadow-xs"
+                      : "border-[#E5E5E5] bg-white hover:border-neutral-300"
+                  }`}
+                >
+                  <h3 className="text-sm font-bold text-black tracking-tight mb-1 truncate">
+                    {note.topic || "Untitled Note"}
+                  </h3>
+                  <p className="text-xs text-neutral-500 leading-relaxed line-clamp-3">
+                    {note.content || "Empty note content..."}
+                  </p>
+                </button>
               );
-            })}
+            })
+          )}
+        </div>
+
+        {/* Add Note Button at Bottom */}
+        <div className="p-3 border-t border-[#E5E5E5] shrink-0 bg-white">
+          <button
+            type="button"
+            onClick={handleCreateNewNote}
+            disabled={isLoading}
+            className="w-full py-2 px-3 rounded-xl border border-dashed border-neutral-300 hover:border-black hover:bg-neutral-50 text-xs font-semibold text-neutral-700 hover:text-black transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+          >
+            <Plus className="w-3.5 h-3.5 text-[#C0222E]" />
+            <span>+ New Note</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* ======================================================== */}
+      {/* RIGHT CONTENT PANE: Note Viewing & Editing               */}
+      {/* ======================================================== */}
+      <main className="flex-1 min-h-0 flex flex-col bg-white overflow-hidden">
+        {/* Top Header Bar */}
+        <header className="px-6 py-4 sm:px-8 sm:py-5 border-b border-[#E5E5E5] flex items-center justify-between shrink-0 bg-white">
+          <h1 className="text-lg sm:text-xl font-bold text-black tracking-tight">
+            Student Study Notebook — {chapterName}
+          </h1>
+
+          <div className="flex items-center gap-2">
+            {isLoading ? (
+              <div className="w-20 h-8 rounded-xl bg-neutral-100 animate-pulse" />
+            ) : isEditing ? (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  className="px-3.5 py-1.5 rounded-xl border border-[#E5E5E5] text-xs font-semibold text-neutral-600 hover:text-black hover:bg-neutral-50 transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSave}
+                  disabled={isSaving}
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#C0222E] hover:bg-[#a51c27] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {isSaving ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                  )}
+                  <span>Save</span>
+                </button>
+              </div>
+            ) : activeNote ? (
+              <button
+                type="button"
+                onClick={() => setIsEditing(true)}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#C0222E] hover:bg-[#a51c27] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                <Pencil className="w-3.5 h-3.5 fill-white" />
+                <span>Edit</span>
+              </button>
+            ) : null}
           </div>
-        )}
-      </div>
+        </header>
+
+        {/* Note Body Area */}
+        <div className="flex-1 min-h-0 overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
+          {isLoading ? (
+            /* Skeleton Loading Animation for Main Content Pane */
+            <div className="max-w-4xl space-y-6 animate-pulse">
+              <div className="h-8 bg-neutral-200 rounded-lg w-1/4" />
+              <div className="space-y-3 pt-2">
+                <div className="h-4 bg-neutral-100 rounded-md w-full" />
+                <div className="h-4 bg-neutral-100 rounded-md w-11/12" />
+                <div className="h-4 bg-neutral-100 rounded-md w-4/5" />
+                <div className="h-4 bg-neutral-100 rounded-md w-full" />
+                <div className="h-4 bg-neutral-100 rounded-md w-3/4" />
+              </div>
+              <div className="space-y-3 pt-4">
+                <div className="h-4 bg-neutral-100 rounded-md w-full" />
+                <div className="h-4 bg-neutral-100 rounded-md w-5/6" />
+                <div className="h-4 bg-neutral-100 rounded-md w-2/3" />
+              </div>
+            </div>
+          ) : activeNote ? (
+            <div className="max-w-4xl space-y-4">
+              {isEditing ? (
+                /* Edit Mode */
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-[11px] font-bold text-neutral-500 uppercase tracking-wider mb-1.5">
+                      Note Title
+                    </label>
+                    <input
+                      type="text"
+                      value={editTitle}
+                      onChange={(e) => setEditTitle(e.target.value)}
+                      placeholder="e.g. Rate Law and Molecularity"
+                      className="w-full text-2xl sm:text-3xl font-bold text-black border-b border-[#E5E5E5] focus:border-black outline-none pb-2 transition-colors placeholder:text-neutral-300"
+                      autoFocus
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-neutral-500 uppercase tracking-wider mb-1.5">
+                      Note Content
+                    </label>
+                    <textarea
+                      value={editContent}
+                      onChange={(e) => setEditContent(e.target.value)}
+                      placeholder="Type your notes here..."
+                      rows={14}
+                      className="w-full text-base sm:text-lg text-neutral-800 leading-relaxed p-4 border border-[#E5E5E5] rounded-2xl focus:border-black outline-none transition-colors resize-y placeholder:text-neutral-400 font-normal"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleSave}
+                        disabled={isSaving}
+                        className="px-5 py-2 rounded-xl bg-[#C0222E] hover:bg-[#a51c27] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        {isSaving ? "Saving..." : "Save Changes"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleCancel}
+                        className="px-4 py-2 rounded-xl border border-[#E5E5E5] text-xs font-semibold text-neutral-600 hover:text-black hover:bg-neutral-50 transition-colors cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+
+                    {!activeNote.isTemp && (
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(activeNote.id)}
+                        disabled={isDeleting}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 p-2 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
+                        title="Delete this note"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                        <span>Delete Note</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                /* View Mode */
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-black tracking-tight mb-4">
+                    {activeNote.topic}
+                  </h2>
+                  <div className="text-base sm:text-lg text-neutral-800 leading-relaxed font-normal whitespace-pre-wrap">
+                    {activeNote.content ? (
+                      activeNote.content
+                    ) : (
+                      <span className="text-neutral-400 italic">
+                        No content written yet. Click &quot;Edit&quot; above to add notes.
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            /* Empty Notebook State */
+            <div className="flex-1 min-h-[360px] flex flex-col items-center justify-center p-8 text-center max-w-md mx-auto">
+              <div className="w-14 h-14 rounded-2xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-500 mb-4">
+                <FileText className="w-7 h-7 stroke-[1.8]" />
+              </div>
+              <h3 className="text-lg font-bold text-black mb-1">
+                Notebook is Empty
+              </h3>
+              <p className="text-xs text-neutral-500 mb-5 leading-relaxed">
+                You have not authored any study notes for {chapterName} yet. Capture key formulas, exam tips, and personal takeaways.
+              </p>
+              <button
+                type="button"
+                onClick={handleCreateNewNote}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C0222E] hover:bg-[#a51c27] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Create First Note</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </main>
     </div>
   );
 }

@@ -97,4 +97,24 @@ describe("Notes Feature Contract & Schemas", () => {
     assert.equal(enriched.subjectName, "Class 12 Chemistry");
     assert.equal(enriched.subjectSlug, "chemistry");
   });
+
+  it("should correctly resolve chapter context for notebook notes with unique suffixes", async () => {
+    const { enrichNoteWithContext } = await import("../../src/features/notes/queries.js");
+
+    const notebookNote = {
+      id: "note-unique-999",
+      studentId: "student-456",
+      topicId: "chem-c03-t01__random-uuid-1234",
+      topic: "Second note in Chapter",
+      content: "This is a distinct note in the same chapter.",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+
+    const enriched = enrichNoteWithContext(notebookNote);
+
+    assert.equal(enriched.chapterName, "Chemical Kinetics");
+    assert.equal(enriched.chapterSlug, "chemical-kinetics");
+    assert.equal(enriched.subjectSlug, "chemistry");
+  });
 });

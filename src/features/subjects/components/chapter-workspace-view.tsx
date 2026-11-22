@@ -210,7 +210,9 @@ export function ChapterWorkspaceView({
         }));
 
   const isSplitPaneModule =
-    moduleSlug === "learning-hub" || moduleSlug === "practice-arena";
+    moduleSlug === "learning-hub" ||
+    moduleSlug === "practice-arena" ||
+    moduleSlug === "notes";
 
   return (
     <div
@@ -327,6 +329,16 @@ export function ChapterWorkspaceView({
             chapterOrder={chapterOrder}
           />
         </div>
+      ) : moduleSlug === "notes" ? (
+        <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
+          <NotesNotebookView
+            chapterName={chapterName}
+            subjectName={subjectName}
+            chapterOrder={chapterOrder}
+            availableTopics={topics}
+            defaultTopicId={topics[0]?.id}
+          />
+        </div>
       ) : (
         <main className="flex-1 w-full bg-[#FAFAFA] py-8 sm:py-10">
           <div className="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -348,14 +360,6 @@ export function ChapterWorkspaceView({
                 <span>WebGL 3D visualizers will activate upon model deployment</span>
               </div>
             </div>
-          )}
-
-          {/* Module 4: Notes (Fully functional personal notebook with persistent database storage) */}
-          {moduleSlug === "notes" && (
-            <NotesNotebookView
-              chapterName={chapterName}
-              availableTopics={topics}
-            />
           )}
 
           {/* Module 6: Progress */}

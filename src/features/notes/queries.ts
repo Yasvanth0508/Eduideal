@@ -32,24 +32,27 @@ export function enrichNoteWithContext(note: {
   createdAt: Date;
   updatedAt: Date;
 }): EnrichedTopicNote {
-  const meta = contentRegistry.getTopicMetadata(note.topicId);
-  if (!meta) {
-    return {
-      ...note,
-      chapterName: undefined,
-      subjectName: undefined,
-    };
-  }
+  // Strip any custom suffix separator (e.g. "chem-c03-t01__abc123" -> "chem-c03-t01")
+  const baseId = (note.topicId || "").split("__")[0].split(":")[0];
+  const meta = contentRegistry.getTopicMetadata(baseId);
 
-  const chapter = contentRegistry.getChapterById(meta.chapterId);
-  const subject = contentRegistry.getSubject(meta.subjectId);
+  // If baseId matches a chapter directly (e.g. "chem-c03") or via topic metadata
+  const chapter = meta
+    ? contentRegistry.getChapterById(meta.chapterId)
+    : contentRegistry.getChapterById(baseId);
+
+  const subject = meta
+    ? contentRegistry.getSubject(meta.subjectId)
+    : chapter
+    ? contentRegistry.getSubject(chapter.subjectId)
+    : undefined;
 
   return {
     ...note,
-    chapterId: meta.chapterId,
+    chapterId: meta?.chapterId || chapter?.id,
     chapterName: chapter?.title,
     chapterSlug: chapter?.slug,
-    subjectId: meta.subjectId,
+    subjectId: meta?.subjectId || subject?.id,
     subjectName: subject?.title,
     subjectSlug: subject?.slug,
   };
@@ -153,10 +156,10 @@ export async function saveStudentNote(
       )
       .returning();
 
-    return updated || null;
+    return updated ? enrichNoteWithContext(updated) : null;
   }
 
-  // Derive or resolve a valid topicId
+  // Derive or resolve a valid base topicId
   let resolvedTopicId = params.topicId?.trim();
   if (!resolvedTopicId) {
     // If topic title matches any registered topic slug or title in ContentRegistry, use that ID
@@ -168,31 +171,25 @@ export async function saveStudentNote(
     if (contentRegistry.hasTopic(slugCandidate)) {
       resolvedTopicId = slugCandidate;
     } else {
-      // Generate a unique topic identifier for this personal note
-      resolvedTopicId = `note-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      resolvedTopicId = "general";
     }
   }
+
+  // Generate a distinct topicId per note to allow multiple notes per chapter/topic without constraint conflicts
+  const uniqueTopicId = `${resolvedTopicId}__${crypto.randomUUID()}`;
 
   const [saved] = await db
     .insert(topicNotes)
     .values({
       studentId,
-      topicId: resolvedTopicId,
+      topicId: uniqueTopicId,
       topic: trimmedTopic,
       content: trimmedContent,
       updatedAt: new Date(),
     })
-    .onConflictDoUpdate({
-      target: [topicNotes.studentId, topicNotes.topicId],
-      set: {
-        topic: trimmedTopic,
-        content: trimmedContent,
-        updatedAt: new Date(),
-      },
-    })
     .returning();
 
-  return saved;
+  return saved ? enrichNoteWithContext(saved) : null;
 }
 
 /**
@@ -249,17 +246,23 @@ export async function getStudentNotes(
     const rawNotes = await db
       .select()
       .from(topicNotes)
-      .where(
-        topicIds && topicIds.length > 0
-          ? and(
-              eq(topicNotes.studentId, studentId),
-              inArray(topicNotes.topicId, topicIds)
-            )
-          : eq(topicNotes.studentId, studentId)
-      )
+      .where(eq(topicNotes.studentId, studentId))
       .orderBy(desc(topicNotes.updatedAt));
 
-    return rawNotes.map(enrichNoteWithContext);
+    const enriched = rawNotes.map(enrichNoteWithContext);
+
+    if (topicIds && topicIds.length > 0) {
+      return enriched.filter((n) => {
+        const baseId = (n.topicId || "").split("__")[0].split(":")[0];
+        return (
+          topicIds.includes(baseId) ||
+          (n.chapterId && topicIds.includes(n.chapterId)) ||
+          (n.topicId && topicIds.includes(n.topicId))
+        );
+      });
+    }
+
+    return enriched;
   } catch (error) {
     console.error(`Error fetching notes for student ${studentId}:`, error);
     return [];
