@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { Search, ChevronRight, Menu, X } from "lucide-react";
+import { motion } from "motion/react";
 
 export interface ChapterTopicItem {
   slug: string;
@@ -181,13 +182,21 @@ export function ChapterTopicsSidebar({
                     onSelectTopic(topic.slug);
                     setIsMobileDrawerOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer ${
+                  className={`relative w-full text-left px-3 py-2.5 rounded-xl text-xs transition-colors flex items-center justify-between gap-2.5 cursor-pointer ${
                     isActive
-                      ? "bg-white text-black font-bold shadow-2xs border border-[#E5E5E5]"
-                      : "text-neutral-700 hover:text-black hover:bg-neutral-200/50"
+                      ? "text-black font-bold"
+                      : "text-neutral-700 hover:text-black hover:bg-neutral-200/40"
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeTopicSidebarHighlight"
+                      className="absolute inset-0 bg-white rounded-xl shadow-2xs border border-[#E5E5E5] z-0"
+                      transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                    />
+                  )}
+
+                  <div className="relative z-10 flex items-center gap-2.5 min-w-0">
                     <span
                       className={`text-[11px] font-mono shrink-0 ${
                         isActive
@@ -204,7 +213,7 @@ export function ChapterTopicsSidebar({
 
                   {isActive && (
                     <ChevronRight
-                      className={`w-3.5 h-3.5 ${accentColorClass} shrink-0`}
+                      className={`relative z-10 w-3.5 h-3.5 ${accentColorClass} shrink-0`}
                     />
                   )}
                 </button>

@@ -7,6 +7,7 @@ import {
   Clock,
   Sparkles,
 } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import { TopicListItem } from "@/features/subjects/types";
 import { getTopicPageComponent } from "@/class 12/topic-resolver";
 import { AddNoteButton } from "@/features/notes/components/add-note-button";
@@ -55,6 +56,14 @@ export function LearningHubView({
   const [activeTopicSlug, setActiveTopicSlug] = useState<string>(() => {
     return allTopics[0]?.slug || "";
   });
+  const [slideDirection, setSlideDirection] = useState<number>(1);
+
+  const handleSelectTopic = (newSlug: string) => {
+    const currentIndex = allTopics.findIndex((t) => t.slug === activeTopicSlug);
+    const nextIndex = allTopics.findIndex((t) => t.slug === newSlug);
+    setSlideDirection(nextIndex >= currentIndex ? 1 : -1);
+    setActiveTopicSlug(newSlug);
+  };
 
   // Active topic object
   const activeTopic = useMemo(() => {
@@ -83,14 +92,22 @@ export function LearningHubView({
         unitLabel={unitLabel}
         topics={allTopics}
         activeTopicSlug={activeTopic?.slug || ""}
-        onSelectTopic={(slug) => setActiveTopicSlug(slug)}
+        onSelectTopic={handleSelectTopic}
         accentColorClass="text-[#C0222E]"
       />
 
       {/* Main Lesson Viewport (Right Area): Clean white canvas with INDEPENDENT SCROLL */}
       <main className="flex-1 min-w-0 h-full overflow-y-auto bg-white p-6 sm:p-8 lg:p-10 flex flex-col">
         {activeTopic ? (
-          <div className="space-y-8 w-full">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeTopic.slug}
+              initial={{ opacity: 0, x: slideDirection > 0 ? 32 : -32 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: slideDirection > 0 ? -32 : 32 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="space-y-8 w-full"
+            >
             {/* Topic Header */}
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-[#E5E5E5] pb-6">
               <div className="space-y-3 flex-1 min-w-0">
@@ -139,7 +156,8 @@ export function LearningHubView({
                 <TopicPageComponent />
               </div>
             ) : null}
-          </div>
+            </motion.div>
+          </AnimatePresence>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8 sm:p-12 my-auto">
             <div className="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-200/80 flex items-center justify-center text-[#C0222E] mb-5 shadow-xs">
