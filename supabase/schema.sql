@@ -167,6 +167,7 @@ CREATE TABLE IF NOT EXISTS "questions" (
   "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
   "subject_id" uuid NOT NULL REFERENCES "subjects"("id") ON DELETE CASCADE,
   "chapter_id" text NOT NULL,
+  "topic_id" text,
   "question_type" "question_type" NOT NULL,
   "question_text" text NOT NULL,
   "option_a" text,
@@ -198,6 +199,7 @@ CREATE TABLE IF NOT EXISTS "questions" (
 
 CREATE INDEX IF NOT EXISTS "questions_subject_id_idx" ON "questions" ("subject_id");
 CREATE INDEX IF NOT EXISTS "questions_chapter_id_idx" ON "questions" ("chapter_id");
+CREATE INDEX IF NOT EXISTS "questions_topic_id_idx" ON "questions" ("topic_id");
 CREATE INDEX IF NOT EXISTS "questions_subject_chapter_idx" ON "questions" ("subject_id", "chapter_id");
 
 -- ------------------------------------------------------------------------------

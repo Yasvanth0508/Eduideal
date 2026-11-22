@@ -189,6 +189,7 @@ export const questions = pgTable(
       .notNull()
       .references(() => subjects.id, { onDelete: "cascade" }),
     chapterId: text("chapter_id").notNull(),
+    topicId: text("topic_id"),
     questionType: questionTypeEnum("question_type").notNull(),
     questionText: text("question_text").notNull(),
     optionA: text("option_a"), // NULL for NUMERICAL
