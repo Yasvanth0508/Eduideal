@@ -1,9 +1,18 @@
 import React from "react";
+import { contentRegistry } from "@/content/registry";
 import { chemicalKineticsTopicPages } from "./chemistry/chemical-kinetics";
+import { aldehydesKetonesAcidsTopicPages } from "./chemistry/aldehydes-ketones-acids";
 
 const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.ComponentType>>> = {
   chemistry: {
     "chemical-kinetics": chemicalKineticsTopicPages,
+    "chem-c03": chemicalKineticsTopicPages,
+    "unit-3-chemical-kinetics": chemicalKineticsTopicPages,
+    "aldehydes-ketones-acids": aldehydesKetonesAcidsTopicPages,
+    "aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcidsTopicPages,
+    "unit-8-aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcidsTopicPages,
+    "unit-8-aldehydes-ketones-acids": aldehydesKetonesAcidsTopicPages,
+    "chem-c08": aldehydesKetonesAcidsTopicPages,
   },
 };
 
@@ -16,9 +25,32 @@ export function getTopicPageComponent(
   chapterSlug: string,
   topicSlug: string
 ): React.ComponentType | null {
-  const sub = subjectSlug.toLowerCase();
-  const ch = chapterSlug.toLowerCase();
-  const top = topicSlug.toLowerCase();
+  if (!subjectSlug || !chapterSlug || !topicSlug) return null;
+  const sub = subjectSlug.toLowerCase().trim();
+  const ch = chapterSlug.toLowerCase().trim();
+  const top = topicSlug.toLowerCase().trim();
 
-  return TOPIC_REGISTRY[sub]?.[ch]?.[top] || null;
+  // 1. Direct lookup
+  let component = TOPIC_REGISTRY[sub]?.[ch]?.[top];
+  if (component) return component;
+
+  // 2. Canonical chapter lookup via contentRegistry
+  const regChapter =
+    contentRegistry.getChapter(sub, ch) ||
+    contentRegistry.getChapterById(ch);
+  if (regChapter) {
+    component =
+      TOPIC_REGISTRY[sub]?.[regChapter.slug]?.[top] ||
+      TOPIC_REGISTRY[sub]?.[regChapter.id]?.[top];
+    if (component) return component;
+  }
+
+  // 3. Robust fallback: search across all registered chapters for this subject
+  for (const chapterKey of Object.keys(TOPIC_REGISTRY[sub] || {})) {
+    if (TOPIC_REGISTRY[sub][chapterKey]?.[top]) {
+      return TOPIC_REGISTRY[sub][chapterKey][top];
+    }
+  }
+
+  return null;
 }

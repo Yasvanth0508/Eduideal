@@ -58,6 +58,16 @@ export function LearningHubView({
   });
   const [slideDirection, setSlideDirection] = useState<number>(1);
 
+  // Synchronize active topic when navigating between chapters or when topics change
+  React.useEffect(() => {
+    if (
+      allTopics.length > 0 &&
+      (!activeTopicSlug || !allTopics.some((t) => t.slug === activeTopicSlug))
+    ) {
+      setActiveTopicSlug(allTopics[0].slug);
+    }
+  }, [allTopics, activeTopicSlug]);
+
   const handleSelectTopic = (newSlug: string) => {
     const currentIndex = allTopics.findIndex((t) => t.slug === activeTopicSlug);
     const nextIndex = allTopics.findIndex((t) => t.slug === newSlug);

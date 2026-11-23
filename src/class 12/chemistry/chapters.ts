@@ -79,6 +79,80 @@ export const chemistryChapters: ChapterItem[] = [
       },
     ],
   },
+  {
+    id: "chem-c08",
+    slug: "aldehydes-ketones-acids",
+    title: "Aldehydes, Ketones and Carboxylic Acids",
+    order: 8,
+    description: "Unit - 08: Aldehydes, Ketones and Carboxylic Acids",
+    topics: [
+      {
+        id: "chem-c08-t01",
+        slug: "introduction-nomenclature-and-structure-of-the-carbonyl-group",
+        title: "Introduction, Nomenclature and Structure of the Carbonyl Group",
+        order: 1,
+      },
+      {
+        id: "chem-c08-t02",
+        slug: "preparation-of-aldehydes-and-ketones",
+        title: "Preparation of Aldehydes and Ketones",
+        order: 2,
+      },
+      {
+        id: "chem-c08-t03",
+        slug: "physical-properties-and-reactivity-toward-nucleophilic-addition",
+        title: "Physical Properties and Reactivity Toward Nucleophilic Addition",
+        order: 3,
+      },
+      {
+        id: "chem-c08-t04",
+        slug: "nucleophilic-addition-reactions",
+        title:
+          "Nucleophilic Addition Reactions (HCN, NaHSO₃, Grignard, Alcohols, Ammonia Derivatives)",
+        order: 4,
+      },
+      {
+        id: "chem-c08-t05",
+        slug: "reduction-oxidation-and-chemical-tests",
+        title:
+          "Reduction, Oxidation and Chemical Tests (Distinguishing Reactions)",
+        order: 5,
+      },
+      {
+        id: "chem-c08-t06",
+        slug: "reactions-of-alpha-hydrogen-aldol-cannizzaro-and-electrophilic-substitution",
+        title:
+          "Reactions of α-Hydrogen, Aldol, Cannizzaro and Electrophilic Substitution",
+        order: 6,
+      },
+      {
+        id: "chem-c08-t07",
+        slug: "carboxylic-acids-nomenclature-structure-and-methods-of-preparation",
+        title:
+          "Carboxylic Acids: Nomenclature, Structure and Methods of Preparation",
+        order: 7,
+      },
+      {
+        id: "chem-c08-t08",
+        slug: "carboxylic-acids-physical-properties-and-acidity",
+        title: "Carboxylic Acids: Physical Properties and Acidity",
+        order: 8,
+      },
+      {
+        id: "chem-c08-t09",
+        slug: "carboxylic-acids-chemical-reactions-and-uses",
+        title: "Carboxylic Acids: Chemical Reactions and Uses",
+        order: 9,
+      },
+      {
+        id: "chem-c08-t10",
+        slug: "integrated-problem-solving-identification-of-unknown-compounds-and-name-reaction-master-map",
+        title:
+          "Integrated Problem Solving: Identification of Unknown Compounds and Name-Reaction Master Map",
+        order: 10,
+      },
+    ],
+  },
 ];
 
 export default chemistryChapters;

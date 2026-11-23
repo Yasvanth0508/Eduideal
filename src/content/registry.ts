@@ -303,3 +303,30 @@ contentRegistry.registerTopicAlias(
   "pseudo-first-order-reactionstemperature-dependence-arrhenius-equation-and-activation-energy",
   "chem-c03-t06"
 );
+contentRegistry.registerChapterAlias(
+  "chemistry",
+  "aldehydes-ketones-and-carboxylic-acids",
+  "chem-c08"
+);
+contentRegistry.registerChapterAlias(
+  "chemistry",
+  "unit-8-aldehydes-ketones-and-carboxylic-acids",
+  "chem-c08"
+);
+contentRegistry.registerChapterAlias(
+  "chemistry",
+  "unit-8-aldehydes-ketones-acids",
+  "chem-c08"
+);
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "aldehydes-ketones-acids",
+  "integrated-problem-solving-identification-of-unknown-compounds",
+  "chem-c08-t10"
+);
+contentRegistry.registerTopicAlias(
+  "chemistry",
+  "aldehydes-ketones-and-carboxylic-acids",
+  "integrated-problem-solving-identification-of-unknown-compounds",
+  "chem-c08-t10"
+);
