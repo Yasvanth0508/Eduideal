@@ -121,101 +121,74 @@ export function FlashCardGroupViewer({
         onTouchEnd={(e) => {
           if (touchX.current === null) return;
           const dx = e.changedTouches[0].clientX - touchX.current;
+          if (dx < -50) setIndex((i) => Math.min(i + 1, total - 1));
+          if (dx > 50) setIndex((i) => Math.max(i - 1, 0));
           touchX.current = null;
-          if (dx < -50) go(index + 1);
-          if (dx > 50) go(index - 1);
         }}
       >
         <div
-          className="mx-auto w-full max-w-[620px]"
-          style={{ zoom: zoom / 100 }}
+          className="mx-auto flex min-h-full items-center justify-center transition-transform"
+          style={{ transform: `scale(${zoom / 100})`, transformOrigin: "top center" }}
         >
-          <NoteCard
-            key={card.id}
-            card={card}
-            tone={group.tone}
-            index={index}
-            total={total}
-          />
+          <NoteCard card={card} tone={group.tone} index={index} total={total} />
         </div>
       </div>
 
-      {/* Side arrows (tablet and desktop) */}
+      {/* Left arrow */}
       {!isFirst && (
         <button
           type="button"
-          onClick={() => go(index - 1)}
+          onClick={() => setIndex((i) => Math.max(i - 1, 0))}
           aria-label="Previous card"
-          className="absolute left-3 top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-neutral-200 bg-white p-3 text-neutral-800 shadow-md hover:bg-neutral-50 sm:block lg:left-8"
+          className="absolute left-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-lg backdrop-blur hover:bg-white sm:left-4"
         >
-          <ChevronLeft className="h-6 w-6" />
+          <ChevronLeft className="h-6 w-6 text-neutral-800" />
         </button>
       )}
+
+      {/* Right arrow */}
       {!isLast && (
         <button
           type="button"
-          onClick={() => go(index + 1)}
+          onClick={() => setIndex((i) => Math.min(i + 1, total - 1))}
           aria-label="Next card"
-          className="absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-neutral-200 bg-white p-3 text-neutral-800 shadow-md hover:bg-neutral-50 sm:block lg:right-8"
+          className="absolute right-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-lg backdrop-blur hover:bg-white sm:right-4"
         >
-          <ChevronRight className="h-6 w-6" />
+          <ChevronRight className="h-6 w-6 text-neutral-800" />
         </button>
       )}
 
-      {/* Bottom bar (phones) */}
-      <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur sm:hidden">
-        <button
-          type="button"
-          onClick={() => go(index - 1)}
-          disabled={isFirst}
-          className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-800 disabled:opacity-40"
-        >
-          <ChevronLeft className="h-4 w-4" />
-          Previous
-        </button>
-        <span className="text-sm tabular-nums text-neutral-500">
-          {index + 1} / {total}
-        </span>
-        <button
-          type="button"
-          onClick={() => go(index + 1)}
-          disabled={isLast}
-          className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-800 disabled:opacity-40"
-        >
-          Next
-          <ChevronRight className="h-4 w-4" />
-        </button>
-      </div>
+      {/* Bottom bar: zoom & card counter */}
+      <footer className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-neutral-200/60 bg-white/90 px-4 py-2.5 backdrop-blur sm:px-8">
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setZoom((z) => Math.max(z - ZOOM_STEP, ZOOM_MIN))}
+            disabled={zoom <= ZOOM_MIN}
+            aria-label="Zoom out"
+            className="rounded p-1 text-neutral-600 hover:bg-neutral-100 disabled:opacity-30"
+          >
+            <Minus className="h-4 w-4" />
+          </button>
+          <span className="w-12 text-center text-xs tabular-nums text-neutral-600">
+            {zoom}%
+          </span>
+          <button
+            type="button"
+            onClick={() => setZoom((z) => Math.min(z + ZOOM_STEP, ZOOM_MAX))}
+            disabled={zoom >= ZOOM_MAX}
+            aria-label="Zoom in"
+            className="rounded p-1 text-neutral-600 hover:bg-neutral-100 disabled:opacity-30"
+          >
+            <Plus className="h-4 w-4" />
+          </button>
+        </div>
 
-      {/* Zoom */}
-      <div className="absolute bottom-20 right-3 z-10 flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-2 py-1 shadow-md sm:bottom-5 sm:right-5">
-        <button
-          type="button"
-          onClick={() => setZoom((z) => Math.max(ZOOM_MIN, z - ZOOM_STEP))}
-          disabled={zoom <= ZOOM_MIN}
-          aria-label="Zoom out"
-          className="rounded-full p-1.5 text-neutral-700 hover:bg-neutral-100 disabled:opacity-40"
-        >
-          <Minus className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setZoom(100)}
-          aria-label="Reset zoom"
-          className="min-w-[3rem] text-center text-sm tabular-nums text-neutral-800"
-        >
-          {zoom}%
-        </button>
-        <button
-          type="button"
-          onClick={() => setZoom((z) => Math.min(ZOOM_MAX, z + ZOOM_STEP))}
-          disabled={zoom >= ZOOM_MAX}
-          aria-label="Zoom in"
-          className="rounded-full p-1.5 text-neutral-700 hover:bg-neutral-100 disabled:opacity-40"
-        >
-          <Plus className="h-4 w-4" />
-        </button>
-      </div>
+        <div className="text-xs text-neutral-500">
+          Swipe or use <kbd className="rounded border bg-neutral-100 px-1">←</kbd>{" "}
+          <kbd className="rounded border bg-neutral-100 px-1">→</kbd>
+        </div>
+      </footer>
     </div>
   );
 }

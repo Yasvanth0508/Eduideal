@@ -17,9 +17,9 @@ export type NotePoint = {
 export type NoteCardData = {
   id: string;
   title: string;
-  /** Blue box under the title */
+  /** Colored box under the title */
   intro?: string;
-  /** Numbered colour boxes. A plain string is the same as { text } */
+  /** Numbered color boxes. A plain string is the same as { text } */
   points: (string | NotePoint)[];
   /** Bullets in the dashed "Remember!" box */
   remember?: string[];
@@ -118,6 +118,4 @@ export const POINT_TONES: Tone[] = [
   "violet",
   "rose",
   "teal",
-  "sky",
-  "pink",
 ];

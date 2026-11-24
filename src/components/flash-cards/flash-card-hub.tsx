@@ -18,9 +18,9 @@ const DECK: Record<Tone, { front: string; back1: string; back2: string }> = {
   pink: { front: "border-pink-500", back1: "border-pink-300", back2: "border-pink-200" },
 };
 
-const PREVIEW_WIDTH = 560;
+const PREVIEW_WIDTH = 580;
 
-/* Scaled-down, cropped copy of the first card */
+/* Scaled-down, cropped copy of the first card in A4 portrait ratio */
 function DeckPreview({
   card,
   tone,
@@ -55,7 +55,7 @@ function DeckPreview({
     <div
       ref={ref}
       aria-hidden
-      className="relative h-56 w-full overflow-hidden rounded-[1.1rem] bg-white"
+      className="relative aspect-[210/297] w-full overflow-hidden rounded-[1rem] bg-white shadow-2xs"
     >
       <div
         className="pointer-events-none origin-top-left select-none"
@@ -63,12 +63,12 @@ function DeckPreview({
       >
         <NoteCard card={card} tone={tone} index={0} total={total} />
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/80 to-transparent" />
     </div>
   );
 }
 
-export default function FlashCardHub({
+export function FlashCardHub({
   title,
   subtitle,
   parentTitle,
@@ -103,7 +103,7 @@ export default function FlashCardHub({
         )}
       </header>
 
-      <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-x-8 sm:gap-y-10">
+      <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-x-8 sm:gap-y-12">
         {groups.map((g) => {
           const d = DECK[g.tone];
           return (
@@ -112,34 +112,45 @@ export default function FlashCardHub({
               type="button"
               onClick={() => setSelected(g.slug)}
               aria-label={`Open ${g.title}, ${g.cards.length} cards`}
-              className="group block text-left focus:outline-none cursor-pointer"
+              className="group flex flex-col text-left focus:outline-none cursor-pointer"
             >
-              {/* Stacked deck */}
-              <span className="relative block pb-3 pr-3 transition-transform duration-200 group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
-                <span
-                  className={`absolute inset-0 translate-x-3 translate-y-3 rounded-[1.4rem] border-2 bg-white ${d.back2}`}
+              {/* Stacked deck with dedicated margin to prevent overlapping text */}
+              <div className="relative mb-5 mr-3 transition-transform duration-200 group-hover:-translate-y-1.5 group-focus-visible:-translate-y-1.5">
+                {/* 3rd card in stack (back) */}
+                <div
+                  aria-hidden
+                  className={`pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[1.25rem] border-2 bg-white ${d.back2}`}
                 />
-                <span
-                  className={`absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-[1.4rem] border-2 bg-white ${d.back1}`}
+                {/* 2nd card in stack (middle) */}
+                <div
+                  aria-hidden
+                  className={`pointer-events-none absolute inset-0 translate-x-1.25 translate-y-1.25 rounded-[1.25rem] border-2 bg-white ${d.back1}`}
                 />
-                <span
-                  className={`relative block rounded-[1.4rem] border-2 bg-white p-2 group-focus-visible:ring-2 group-focus-visible:ring-neutral-900 ${d.front}`}
+                {/* Front card */}
+                <div
+                  className={`relative rounded-[1.25rem] border-2 bg-white p-2 shadow-xs transition-shadow group-hover:shadow-md ${d.front}`}
                 >
                   <DeckPreview
                     card={g.cards[0]}
                     tone={g.tone}
                     total={g.cards.length}
                   />
-                </span>
-              </span>
+                </div>
+              </div>
 
-              <span className="mt-3 block text-base font-bold leading-snug text-neutral-900">
-                {g.title}
-              </span>
-              <span className="mt-1 flex items-center gap-1.5 text-sm text-neutral-500">
-                <Layers className="h-4 w-4" aria-hidden />
-                {g.cards.length}
-              </span>
+              {/* Title & count */}
+              <div className="flex items-start justify-between gap-2">
+                <h2 className="text-base font-bold text-neutral-900 group-hover:text-black">
+                  {g.title}
+                </h2>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">
+                  <Layers className="h-3 w-3" aria-hidden />
+                  {g.cards.length}
+                </span>
+              </div>
+              <p className="mt-1 line-clamp-2 text-xs text-neutral-500">
+                {g.description}
+              </p>
             </button>
           );
         })}
@@ -147,12 +158,13 @@ export default function FlashCardHub({
 
       {open && (
         <FlashCardGroupViewer
-          key={open.slug}
           group={open}
-          parentTitle={parentTitle ?? title}
+          parentTitle={parentTitle}
           onClose={() => setSelected(null)}
         />
       )}
     </div>
   );
 }
+
+export default FlashCardHub;

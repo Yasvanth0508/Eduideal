@@ -21,6 +21,17 @@ describe("Flash Cards Architecture & Flow Contract", () => {
     assert.ok(ChapterHub !== null, "Chemical kinetics chapter flash cards hub must exist");
   });
 
+  it("should resolve the chapter-level flash card component for Aldehydes, Ketones and Carboxylic Acids", () => {
+    const ChapterHub = getChapterFlashCardsComponent("chemistry", "aldehydes-ketones-acids");
+    assert.ok(ChapterHub !== null, "Aldehydes & ketones chapter flash cards hub must exist");
+
+    const ChapterHubLongSlug = getChapterFlashCardsComponent(
+      "chemistry",
+      "aldehydes-ketones-and-carboxylic-acids"
+    );
+    assert.ok(ChapterHubLongSlug !== null, "Aldehydes & ketones long slug chapter hub must exist");
+  });
+
   it("should return null for unauthored chapter flash card components", () => {
     const unauthoredChapter = getChapterFlashCardsComponent("chemistry", "solutions");
     assert.equal(unauthoredChapter, null);
@@ -37,6 +48,19 @@ describe("Flash Cards Architecture & Flow Contract", () => {
     );
 
     assert.ok(Component !== null, "Rate of reaction flash card component must exist");
+  });
+
+  it("should resolve the flash card component for Aldehydes & Ketones topics", () => {
+    const Component = getFlashCardPageComponent(
+      "chemistry",
+      "aldehydes-ketones-acids",
+      "introduction-nomenclature-and-structure-of-the-carbonyl-group"
+    );
+
+    assert.ok(
+      Component !== null,
+      "Introduction topic flash card component must exist for aldehydes-ketones-acids"
+    );
   });
 
   it("should return null for unauthored topics, chapters, or subjects without mock fallbacks", () => {

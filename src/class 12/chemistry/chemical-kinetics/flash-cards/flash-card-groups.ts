@@ -1,4 +1,4 @@
-import type { FlashCardGroup } from "./flash-card-types";
+import type { FlashCardGroup } from "@/components/flash-cards";
 
 const t = String.raw;
 

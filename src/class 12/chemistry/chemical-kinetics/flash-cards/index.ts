@@ -4,9 +4,13 @@ import { flashCardGroups } from "./flash-card-groups";
 
 const groupPage = (slug: string): React.ComponentType =>
   dynamic(() =>
-    import("./flash-card-group-page").then((m) => {
+    import("@/components/flash-cards").then((m) => {
       const Page = () =>
-        React.createElement(m.FlashCardGroupPage, { slug });
+        React.createElement(m.FlashCardGroupPage, {
+          slug,
+          groups: flashCardGroups,
+          parentTitle: "Chemical Kinetics",
+        });
       return Page;
     })
   );

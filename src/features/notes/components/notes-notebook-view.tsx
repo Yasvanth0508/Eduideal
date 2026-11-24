@@ -433,7 +433,7 @@ export function NotesNotebookView({
             className="w-full py-2 px-3 rounded-xl border border-dashed border-neutral-300 hover:border-black hover:bg-neutral-50 text-xs font-semibold text-neutral-700 hover:text-black transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Plus className="w-3.5 h-3.5 text-[#C0222E]" />
-            <span>+ New Note</span>
+            <span>New Note</span>
           </button>
         </div>
       </aside>
