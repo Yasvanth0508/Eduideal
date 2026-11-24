@@ -1,0 +1,41 @@
+import React from "react";
+import {
+  aldehydesKetonesAcids3DModels,
+  Model3DItem,
+} from "./chemistry/aldehydes-ketones-acids/3d-models";
+import { chemicalKinetics3DModels } from "./chemistry/chemical-kinetics/3d-models";
+
+export type { Model3DItem };
+
+/**
+ * Registry of chapter-level 3D models across all subjects and chapters.
+ */
+const CHAPTER_3D_MODEL_REGISTRY: Record<
+  string,
+  Record<string, Model3DItem[]>
+> = {
+  chemistry: {
+    "chemical-kinetics": chemicalKinetics3DModels,
+    "chem-c03": chemicalKinetics3DModels,
+    "unit-3-chemical-kinetics": chemicalKinetics3DModels,
+    "aldehydes-ketones-acids": aldehydesKetonesAcids3DModels,
+    "aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcids3DModels,
+    "unit-8-aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcids3DModels,
+    "unit-8-aldehydes-ketones-acids": aldehydesKetonesAcids3DModels,
+    "chem-c08": aldehydesKetonesAcids3DModels,
+  },
+};
+
+/**
+ * Resolves the list of authored 3D models for a given subject and chapter.
+ * Returns an empty array if no 3D models are authored yet for that chapter.
+ */
+export function getChapter3DModels(
+  subjectSlug: string,
+  chapterSlug: string
+): Model3DItem[] {
+  const sub = subjectSlug.toLowerCase().trim();
+  const ch = chapterSlug.toLowerCase().trim();
+
+  return CHAPTER_3D_MODEL_REGISTRY[sub]?.[ch] || [];
+}

@@ -1,0 +1,53 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
+import { ThreeDModelsView } from "../../src/features/3d-models/index.js";
+
+describe("3D Models Architecture & Resolver Contract", () => {
+  it("should export ThreeDModelsView as a React function component", () => {
+    assert.equal(typeof ThreeDModelsView, "function");
+  });
+
+  it("should resolve authored 3D models for Aldehydes, Ketones and Carboxylic Acids", () => {
+    const models = getChapter3DModels("chemistry", "aldehydes-ketones-acids");
+    assert.ok(Array.isArray(models), "Models must be an array");
+    assert.ok(models.length >= 1, "Expected at least 1 authored 3D model");
+
+    const hasAldolModel = models.some((m) => m.slug === "aldol-product-3-hydroxybutanal");
+    assert.ok(hasAldolModel, "Expected aldol-product-3-hydroxybutanal model to be resolved");
+  });
+
+  it("should resolve models with alternative chapter slugs", () => {
+    const longSlugModels = getChapter3DModels(
+      "chemistry",
+      "aldehydes-ketones-and-carboxylic-acids"
+    );
+    assert.ok(longSlugModels.length >= 1);
+
+    const idModels = getChapter3DModels("chemistry", "chem-c08");
+    assert.ok(idModels.length >= 1);
+  });
+
+  it("should return empty array for Chemical Kinetics (no 3D models)", () => {
+    const kineticsModels = getChapter3DModels("chemistry", "chemical-kinetics");
+    assert.deepEqual(kineticsModels, []);
+  });
+
+  it("should return empty array for unauthored chapters or subjects", () => {
+    const unauthoredChapter = getChapter3DModels("chemistry", "solutions");
+    assert.deepEqual(unauthoredChapter, []);
+
+    const unknownSubject = getChapter3DModels("physics", "aldehydes-ketones-acids");
+    assert.deepEqual(unknownSubject, []);
+  });
+
+  it("should guarantee every model has a title, category, and React component", () => {
+    const models = getChapter3DModels("chemistry", "aldehydes-ketones-acids");
+    for (const m of models) {
+      assert.ok(m.slug, `Model missing slug: ${m.title}`);
+      assert.ok(m.title, `Model missing title: ${m.slug}`);
+      assert.ok(m.category, `Model missing category: ${m.slug}`);
+      assert.ok(m.component, `Model missing component: ${m.slug}`);
+    }
+  });
+});

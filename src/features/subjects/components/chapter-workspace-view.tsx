@@ -31,6 +31,7 @@ import { NotesNotebookView } from "@/features/notes/components/notes-notebook-vi
 import { PracticeArenaView } from "@/features/practice-arena/components/practice-arena-view";
 import { FlashCardsView } from "@/features/flash-cards/components/flash-cards-view";
 import { FormulaStudioView } from "@/features/formula-studio";
+import { ThreeDModelsView } from "@/features/3d-models";
 import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
 
 export type ChapterProgress = ChapterProgressStats;
@@ -339,30 +340,20 @@ export function ChapterWorkspaceView({
             defaultTopicId={topics[0]?.id}
           />
         </div>
+      ) : moduleSlug === "3d-models" ? (
+        <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
+          <ThreeDModelsView
+            subjectSlug={subjectSlug}
+            chapterSlug={chapterSlug}
+            chapterName={chapterName}
+            subjectName={subjectName}
+            chapterOrder={chapterOrder}
+          />
+        </div>
       ) : (
         <main className="flex-1 w-full bg-[#FAFAFA] py-8 sm:py-10">
           <div className="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            {/* Module 2: 3D Models */}
-          {moduleSlug === "3d-models" && (
-            <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs text-center flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 mb-5 shadow-xs">
-                <Boxes className="w-8 h-8 stroke-[2.2]" />
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-black mb-2 tracking-tight">
-                No 3D Models Available Yet
-              </h3>
-              <p className="text-xs sm:text-sm text-[#555555] max-w-xl mx-auto leading-relaxed mb-6">
-                Interactive 3D molecular simulations, crystal lattices, and spatial geometry models for{" "}
-                <span className="font-semibold text-black">{chapterName}</span> will appear here once published.
-              </p>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 text-[11px] font-semibold text-neutral-600 border border-neutral-200">
-                <Info className="w-3.5 h-3.5" />
-                <span>WebGL 3D visualizers will activate upon model deployment</span>
-              </div>
-            </div>
-          )}
-
-          {/* Module 6: Progress */}
+            {/* Module 6: Progress */}
           {moduleSlug === "progress" && (
             <div className="bg-white border border-[#E5E5E5] rounded-2xl overflow-hidden">
               {/* Heading */}
