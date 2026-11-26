@@ -4,6 +4,10 @@ import {
   ChemicalKineticsFlashCardsHub,
 } from "./chemistry/chemical-kinetics/flash-cards";
 import {
+  dAndFBlockElementsFlashCardPages,
+  DAndFBlockElementsFlashCardsHub,
+} from "./chemistry/d-and-f-block-elements/flash-cards";
+import {
   aldehydesKetonesAcidsFlashCardPages,
   AldehydesKetonesAcidsFlashCardsHub,
 } from "./chemistry/aldehydes-ketones-acids/flash-cards";
@@ -14,6 +18,10 @@ const CHAPTER_FLASH_CARD_REGISTRY: Record<
 > = {
   chemistry: {
     "chemical-kinetics": ChemicalKineticsFlashCardsHub,
+    "d-and-f-block-elements": DAndFBlockElementsFlashCardsHub,
+    "d-f-block-elements": DAndFBlockElementsFlashCardsHub,
+    "unit-4-d-and-f-block-elements": DAndFBlockElementsFlashCardsHub,
+    "chem-c04": DAndFBlockElementsFlashCardsHub,
     "aldehydes-ketones-acids": AldehydesKetonesAcidsFlashCardsHub,
     "aldehydes-ketones-and-carboxylic-acids": AldehydesKetonesAcidsFlashCardsHub,
     "unit-8-aldehydes-ketones-and-carboxylic-acids": AldehydesKetonesAcidsFlashCardsHub,
@@ -52,6 +60,14 @@ export function getFlashCardPageComponent(
   if (sub === "chemistry") {
     if (ch === "chemical-kinetics" || ch === "chem-c03" || ch === "unit-3-chemical-kinetics") {
       return chemicalKineticsFlashCardPages[top] || null;
+    }
+    if (
+      ch === "d-and-f-block-elements" ||
+      ch === "d-f-block-elements" ||
+      ch === "unit-4-d-and-f-block-elements" ||
+      ch === "chem-c04"
+    ) {
+      return dAndFBlockElementsFlashCardPages[top] || null;
     }
     if (
       ch === "aldehydes-ketones-acids" ||
