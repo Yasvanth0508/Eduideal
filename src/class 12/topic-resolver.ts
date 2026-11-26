@@ -1,6 +1,7 @@
 import React from "react";
 import { contentRegistry } from "@/content/registry";
 import { chemicalKineticsTopicPages } from "./chemistry/chemical-kinetics";
+import { dAndFBlockElementsTopicPages } from "./chemistry/d-and-f-block-elements";
 import { aldehydesKetonesAcidsTopicPages } from "./chemistry/aldehydes-ketones-acids";
 
 const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.ComponentType>>> = {
@@ -8,6 +9,10 @@ const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.Compone
     "chemical-kinetics": chemicalKineticsTopicPages,
     "chem-c03": chemicalKineticsTopicPages,
     "unit-3-chemical-kinetics": chemicalKineticsTopicPages,
+    "d-and-f-block-elements": dAndFBlockElementsTopicPages,
+    "d-f-block-elements": dAndFBlockElementsTopicPages,
+    "unit-4-d-and-f-block-elements": dAndFBlockElementsTopicPages,
+    "chem-c04": dAndFBlockElementsTopicPages,
     "aldehydes-ketones-acids": aldehydesKetonesAcidsTopicPages,
     "aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcidsTopicPages,
     "unit-8-aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcidsTopicPages,

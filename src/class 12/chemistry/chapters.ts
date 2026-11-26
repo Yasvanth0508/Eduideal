@@ -80,6 +80,73 @@ export const chemistryChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "chem-c04",
+    slug: "d-and-f-block-elements",
+    title: "d & f Block Elements",
+    order: 4,
+    description: "Unit - 04: d & f Block Elements",
+    topics: [
+      {
+        id: "chem-c04-t01",
+        slug: "position-in-the-periodic-table-and-electronic-configuration",
+        title: "Position in the Periodic Table and Electronic Configuration",
+        order: 1,
+      },
+      {
+        id: "chem-c04-t02",
+        slug: "physical-properties",
+        title:
+          "Physical Properties (Metallic Character, Melting Point, Enthalpy of Atomisation, Atomic Radius and Density)",
+        order: 2,
+      },
+      {
+        id: "chem-c04-t03",
+        slug: "ionisation-enthalpy-and-standard-electrode-potential",
+        title:
+          "Ionisation Enthalpy and Standard Electrode Potential (Redox Stability)",
+        order: 3,
+      },
+      {
+        id: "chem-c04-t04",
+        slug: "oxidation-states-fajans-rule-and-oxides-of-transition-elements",
+        title:
+          "Oxidation States, Fajan's Rule and Oxides of Transition Elements",
+        order: 4,
+      },
+      {
+        id: "chem-c04-t05",
+        slug: "colour-magnetic-properties-and-complex-formation",
+        title: "Colour, Magnetic Properties and Complex Formation",
+        order: 5,
+      },
+      {
+        id: "chem-c04-t06",
+        slug: "important-compounds-kmno4-and-k2cr2o7",
+        title:
+          "Important Compounds: Potassium Permanganate (KMnO₄) and Potassium Dichromate (K₂Cr₂O₇)",
+        order: 6,
+      },
+      {
+        id: "chem-c04-t07",
+        slug: "lanthanoids",
+        title: "Lanthanoids",
+        order: 7,
+      },
+      {
+        id: "chem-c04-t08",
+        slug: "actinoids",
+        title: "Actinoids",
+        order: 8,
+      },
+      {
+        id: "chem-c04-t09",
+        slug: "catalysis-alloys-interstitial-compounds-and-applications",
+        title: "Catalysis, Alloys, Interstitial Compounds and Applications",
+        order: 9,
+      },
+    ],
+  },
+  {
     id: "chem-c08",
     slug: "aldehydes-ketones-acids",
     title: "Aldehydes, Ketones and Carboxylic Acids",

@@ -305,6 +305,16 @@ contentRegistry.registerTopicAlias(
 );
 contentRegistry.registerChapterAlias(
   "chemistry",
+  "d-f-block-elements",
+  "chem-c04"
+);
+contentRegistry.registerChapterAlias(
+  "chemistry",
+  "unit-4-d-and-f-block-elements",
+  "chem-c04"
+);
+contentRegistry.registerChapterAlias(
+  "chemistry",
   "aldehydes-ketones-and-carboxylic-acids",
   "chem-c08"
 );
