@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { eq, and } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
+import { isSessionExpired } from "@/lib/auth/session-limit";
 import { db } from "@/lib/db";
 import { users, branches, classes, boards, studentSubjects, subjects } from "@/lib/db/schema";
 
@@ -38,6 +39,15 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     } = await supabase.auth.getUser();
 
     if (authError || !authUser) {
+      return null;
+    }
+
+    if (isSessionExpired(authUser.last_sign_in_at)) {
+      try {
+        await supabase.auth.signOut();
+      } catch {
+        // Ignored when called from a Server Component where cookies are read-only
+      }
       return null;
     }
 

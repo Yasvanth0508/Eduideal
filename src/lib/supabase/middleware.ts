@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isSessionExpired } from "@/lib/auth/session-limit";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -34,8 +35,14 @@ export async function updateSession(request: NextRequest) {
 
   // Refresh auth token
   const {
-    data: { user },
+    data: { user: rawUser },
   } = await supabase.auth.getUser();
+
+  let user = rawUser;
+  if (user && isSessionExpired(user.last_sign_in_at)) {
+    await supabase.auth.signOut();
+    user = null;
+  }
 
   const pathname = request.nextUrl.pathname;
 
