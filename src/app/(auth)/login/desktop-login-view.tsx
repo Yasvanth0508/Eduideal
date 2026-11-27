@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useActionState } from "react";
+import React, { useActionState, useState } from "react";
 import Link from "next/link";
 import { Inter } from "next/font/google";
+import { Eye, EyeOff } from "lucide-react";
 import { loginAction } from "@/features/auth/actions";
 
 const inter = Inter({
@@ -27,6 +28,7 @@ interface DesktopLoginViewProps {
 
 export function DesktopLoginView({ next }: DesktopLoginViewProps) {
   const [state, formAction, isPending] = useActionState(loginAction, null);
+  const [showPassword, setShowPassword] = useState(false);
 
   const inputStyle: React.CSSProperties = {
     ...fontStyle,
@@ -171,15 +173,30 @@ export function DesktopLoginView({ next }: DesktopLoginViewProps) {
             >
               Password :
             </label>
-            <input
-              id="desktop-password"
-              name="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              className="w-full bg-white border border-[#D1D5DB] text-black focus:outline-none focus:border-[#B83E3B] focus:ring-1 focus:ring-[#B83E3B] transition-colors"
-              style={inputStyle}
-            />
+            <div className="relative">
+              <input
+                id="desktop-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                required
+                autoComplete="current-password"
+                className="w-full bg-white border border-[#D1D5DB] text-black focus:outline-none focus:border-[#B83E3B] focus:ring-1 focus:ring-[#B83E3B] transition-colors"
+                style={{ ...inputStyle, paddingRight: u(20) }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute top-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer text-[#6B7280] hover:text-[#222222] transition-colors"
+                style={{ right: u(6) }}
+              >
+                {showPassword ? (
+                  <EyeOff style={{ width: u(9), height: u(9) }} />
+                ) : (
+                  <Eye style={{ width: u(9), height: u(9) }} />
+                )}
+              </button>
+            </div>
 
             <button
               type="submit"
