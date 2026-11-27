@@ -2,8 +2,8 @@ import type { FlashCardGroup } from "@/components/flash-cards";
 
 export const flashCardGroups: FlashCardGroup[] = [
   {
-    slug: "position-in-the-periodic-table-and-electronic-configuration",
-    title: "Position and Electronic Configuration",
+    slug: "position-classification-and-electronic-configuration",
+    title: "Position, Classification and Electronic Configuration",
     description:
       "Understand the position, electronic configuration and classification of d- and f-block elements.",
     tone: "sky",
@@ -51,10 +51,10 @@ export const flashCardGroups: FlashCardGroup[] = [
     ],
   },
   {
-    slug: "physical-properties",
-    title: "Physical Properties",
+    slug: "physical-properties-and-periodic-trends",
+    title: "Physical Properties and Periodic Trends",
     description:
-      "Revise atomic radii, metallic character, melting points, densities and other physical trends.",
+      "Revise atomic radii, metallic character, melting points, densities, atomisation and ionisation enthalpy.",
     tone: "emerald",
     cards: [
       {
@@ -95,56 +95,10 @@ export const flashCardGroups: FlashCardGroup[] = [
     ],
   },
   {
-    slug: "ionisation-enthalpy-and-standard-electrode-potential",
-    title: "Ionisation Enthalpy and Electrode Potential",
+    slug: "oxidation-states-and-disproportionation",
+    title: "Oxidation States and Disproportionation",
     description:
-      "Learn the trends and exceptions in ionisation enthalpy and standard electrode potentials.",
-    tone: "amber",
-    cards: [
-      {
-        id: "df-3-1",
-        title: "What is ionisation enthalpy?",
-        points: ["Energy required to remove an electron from an isolated gaseous atom."],
-      },
-      {
-        id: "df-3-2",
-        title: "How does ionisation enthalpy vary across a transition series?",
-        points: ["It generally increases gradually with some irregularities."],
-      },
-      {
-        id: "df-3-3",
-        title: "Why do transition elements show irregular ionisation enthalpy trends?",
-        points: ["Because of the small energy differences between ns and (n−1)d orbitals."],
-      },
-      {
-        id: "df-3-4",
-        title: "What does standard electrode potential measure?",
-        points: ["The tendency of a species to gain or lose electrons under standard conditions."],
-      },
-      {
-        id: "df-3-5",
-        title: "Why is E°(Cu²⁺/Cu) positive?",
-        points: [
-          "The high enthalpy of atomisation and ionisation are not compensated by hydration enthalpy.",
-        ],
-      },
-      {
-        id: "df-3-6",
-        title: "What is the standard electrode potential of the standard hydrogen electrode?",
-        points: ["0.00 V by definition."],
-      },
-      {
-        id: "df-3-7",
-        title: "What does a positive E° value indicate for a reduction reaction?",
-        points: ["A greater tendency for reduction under standard conditions."],
-      },
-    ],
-  },
-  {
-    slug: "oxidation-states-fajans-rule-and-oxides-of-transition-elements",
-    title: "Oxidation States",
-    description:
-      "Understand variable oxidation states, their stability and important examples.",
+      "Understand variable oxidation states, Fajan's rule, disproportionation and important examples.",
     tone: "violet",
     cards: [
       {
@@ -190,10 +144,56 @@ export const flashCardGroups: FlashCardGroup[] = [
     ],
   },
   {
-    slug: "colour-magnetic-properties-and-complex-formation",
-    title: "Colour, Magnetism and Complex Formation",
+    slug: "standard-electrode-potentials-and-redox-stability",
+    title: "Standard Electrode Potentials and Redox Stability",
     description:
-      "Revise d-d transitions, magnetic behaviour and the formation of coordination compounds.",
+      "Learn the trends and exceptions in ionisation enthalpy and standard electrode potentials.",
+    tone: "amber",
+    cards: [
+      {
+        id: "df-3-1",
+        title: "What is ionisation enthalpy?",
+        points: ["Energy required to remove an electron from an isolated gaseous atom."],
+      },
+      {
+        id: "df-3-2",
+        title: "How does ionisation enthalpy vary across a transition series?",
+        points: ["It generally increases gradually with some irregularities."],
+      },
+      {
+        id: "df-3-3",
+        title: "Why do transition elements show irregular ionisation enthalpy trends?",
+        points: ["Because of the small energy differences between ns and (n−1)d orbitals."],
+      },
+      {
+        id: "df-3-4",
+        title: "What does standard electrode potential measure?",
+        points: ["The tendency of a species to gain or lose electrons under standard conditions."],
+      },
+      {
+        id: "df-3-5",
+        title: "Why is E°(Cu²⁺/Cu) positive?",
+        points: [
+          "The high enthalpy of atomisation and ionisation are not compensated by hydration enthalpy.",
+        ],
+      },
+      {
+        id: "df-3-6",
+        title: "What is the standard electrode potential of the standard hydrogen electrode?",
+        points: ["0.00 V by definition."],
+      },
+      {
+        id: "df-3-7",
+        title: "What does a positive E° value indicate for a reduction reaction?",
+        points: ["A greater tendency for reduction under standard conditions."],
+      },
+    ],
+  },
+  {
+    slug: "magnetism-colour-complexes-catalysis-interstitial-compounds-and-alloys",
+    title: "Magnetism, Colour, Complexes, Catalysis & Alloys",
+    description:
+      "Revise d-d transitions, magnetic behaviour, coordination complexes, catalysis, interstitial compounds and alloys.",
     tone: "rose",
     cards: [
       {
@@ -244,11 +244,44 @@ export const flashCardGroups: FlashCardGroup[] = [
     ],
   },
   {
-    slug: "important-compounds-kmno4-and-k2cr2o7",
-    title: "Potassium Permanganate and Potassium Dichromate",
+    slug: "oxides-and-oxoanions-of-transition-metals",
+    title: "Oxides and Oxoanions of Transition Metals",
     description:
-      "Master preparation, properties, reactions and oxidising behaviour of important compounds.",
+      "Review oxide acid–base trends with oxidation state, oxoanions and the chromate–dichromate equilibrium.",
     tone: "orange",
+    cards: [
+      {
+        id: "df-6a-1",
+        title: "How does the acidic character of transition metal oxides vary with oxidation state?",
+        points: [
+          "As oxidation state increases, ionic character decreases and covalent character increases, shifting from basic → amphoteric → acidic.",
+        ],
+      },
+      {
+        id: "df-6a-2",
+        title: "Classify MnO, MnO₂ and Mn₂O₇ by acid–base nature.",
+        points: ["MnO is basic, MnO₂ is amphoteric, and Mn₂O₇ is acidic."],
+      },
+      {
+        id: "df-6a-3",
+        title: "What is the order of oxidising power of oxoanions VO₂⁺, Cr₂O₇²⁻ and MnO₄⁻?",
+        points: ["VO₂⁺ < Cr₂O₇²⁻ < MnO₄⁻."],
+      },
+      {
+        id: "df-6a-4",
+        title: "How does pH affect the chromate–dichromate equilibrium?",
+        points: [
+          "Lowering pH (adding H⁺) forms orange Cr₂O₇²⁻; raising pH (adding OH⁻) forms yellow CrO₄²⁻.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "potassium-permanganate",
+    title: "Potassium Permanganate (KMnO₄)",
+    description:
+      "Master preparation from pyrolusite, properties, oxidising behaviour in all media and uses.",
+    tone: "violet",
     cards: [
       {
         id: "df-6-1",
@@ -270,6 +303,25 @@ export const flashCardGroups: FlashCardGroup[] = [
         title: "What is the reduction product of KMnO₄ in acidic medium?",
         points: ["Mn²⁺ ions."],
       },
+      {
+        id: "df-6-10",
+        title: "What is the colour change when acidified KMnO₄ is reduced?",
+        points: ["Purple to nearly colourless due to Mn²⁺ formation."],
+      },
+      {
+        id: "df-6-11",
+        title: "Which acid is used to acidify KMnO₄ in redox reactions?",
+        points: ["Dilute sulphuric acid (H₂SO₄)."],
+      },
+    ],
+  },
+  {
+    slug: "potassium-dichromate",
+    title: "Potassium Dichromate (K₂Cr₂O₇)",
+    description:
+      "Master preparation from chromite ore, properties, oxidising reactions, tests and uses.",
+    tone: "orange",
+    cards: [
       {
         id: "df-6-5",
         title: "What is the formula of potassium dichromate?",
@@ -295,21 +347,11 @@ export const flashCardGroups: FlashCardGroup[] = [
         title: "What happens when acidified dichromate reacts with Fe²⁺?",
         points: ["Fe²⁺ is oxidised to Fe³⁺ and dichromate is reduced to Cr³⁺."],
       },
-      {
-        id: "df-6-10",
-        title: "What is the colour change when acidified KMnO₄ is reduced?",
-        points: ["Purple to nearly colourless due to Mn²⁺ formation."],
-      },
-      {
-        id: "df-6-11",
-        title: "Which acid is used to acidify KMnO₄ in redox reactions?",
-        points: ["Dilute sulphuric acid (H₂SO₄)."],
-      },
     ],
   },
   {
-    slug: "lanthanoids",
-    title: "Lanthanoids",
+    slug: "the-lanthanoids",
+    title: "The Lanthanoids",
     description:
       "Study lanthanoid configuration, oxidation states, contraction and chemical properties.",
     tone: "teal",
@@ -362,10 +404,10 @@ export const flashCardGroups: FlashCardGroup[] = [
     ],
   },
   {
-    slug: "actinoids",
-    title: "Actinoids",
+    slug: "the-actinoids-comparison-and-applications",
+    title: "The Actinoids, Comparison and Applications",
     description:
-      "Explore actinoid electronic configurations, oxidation states, radioactivity and contraction.",
+      "Explore actinoid properties, lanthanoid–actinoid comparison and industrial applications.",
     tone: "pink",
     cards: [
       {
@@ -413,15 +455,6 @@ export const flashCardGroups: FlashCardGroup[] = [
         title: "Which actinoid is used as nuclear fuel?",
         points: ["Uranium-235."],
       },
-    ],
-  },
-  {
-    slug: "catalysis-alloys-interstitial-compounds-and-applications",
-    title: "Applications and Important Facts",
-    description:
-      "Quick revision of important uses and exam-oriented facts from the d- and f-block elements.",
-    tone: "sky",
-    cards: [
       {
         id: "df-9-1",
         title: "Which transition metal is used in stainless steel?",

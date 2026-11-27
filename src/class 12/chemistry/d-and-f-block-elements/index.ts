@@ -2,25 +2,31 @@ import dynamic from "next/dynamic";
 import React from "react";
 
 export const dAndFBlockElementsTopicPages: Record<string, React.ComponentType> = {
-  "position-in-the-periodic-table-and-electronic-configuration": dynamic(
-    () => import("./position-in-the-periodic-table-and-electronic-configuration")
+  "position-classification-and-electronic-configuration": dynamic(
+    () => import("./position-classification-and-electronic-configuration")
   ),
-  "physical-properties": dynamic(() => import("./physical-properties")),
-  "ionisation-enthalpy-and-standard-electrode-potential": dynamic(
-    () => import("./ionisation-enthalpy-and-standard-electrode-potential")
+  "physical-properties-and-periodic-trends": dynamic(
+    () => import("./physical-properties-and-periodic-trends")
   ),
-  "oxidation-states-fajans-rule-and-oxides-of-transition-elements": dynamic(
-    () => import("./oxidation-states-fajans-rule-and-oxides-of-transition-elements")
+  "oxidation-states-and-disproportionation": dynamic(
+    () => import("./oxidation-states-and-disproportionation")
   ),
-  "colour-magnetic-properties-and-complex-formation": dynamic(
-    () => import("./colour-magnetic-properties-and-complex-formation")
+  "standard-electrode-potentials-and-redox-stability": dynamic(
+    () => import("./standard-electrode-potentials-and-redox-stability")
   ),
-  "important-compounds-kmno4-and-k2cr2o7": dynamic(
-    () => import("./important-compounds-kmno4-and-k2cr2o7")
+  "magnetism-colour-complexes-catalysis-interstitial-compounds-and-alloys": dynamic(
+    () =>
+      import(
+        "./magnetism-colour-complexes-catalysis-interstitial-compounds-and-alloys"
+      )
   ),
-  "lanthanoids": dynamic(() => import("./lanthanoids")),
-  "actinoids": dynamic(() => import("./actinoids")),
-  "catalysis-alloys-interstitial-compounds-and-applications": dynamic(
-    () => import("./catalysis-alloys-interstitial-compounds-and-applications")
+  "oxides-and-oxoanions-of-transition-metals": dynamic(
+    () => import("./oxides-and-oxoanions-of-transition-metals")
+  ),
+  "potassium-permanganate": dynamic(() => import("./potassium-permanganate")),
+  "potassium-dichromate": dynamic(() => import("./potassium-dichromate")),
+  "the-lanthanoids": dynamic(() => import("./the-lanthanoids")),
+  "the-actinoids-comparison-and-applications": dynamic(
+    () => import("./the-actinoids-comparison-and-applications")
   ),
 };

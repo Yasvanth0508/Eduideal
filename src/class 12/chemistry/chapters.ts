@@ -88,61 +88,66 @@ export const chemistryChapters: ChapterItem[] = [
     topics: [
       {
         id: "chem-c04-t01",
-        slug: "position-in-the-periodic-table-and-electronic-configuration",
-        title: "Position in the Periodic Table and Electronic Configuration",
+        slug: "position-classification-and-electronic-configuration",
+        title: "Position, Classification and Electronic Configuration",
         order: 1,
       },
       {
         id: "chem-c04-t02",
-        slug: "physical-properties",
+        slug: "physical-properties-and-periodic-trends",
         title:
-          "Physical Properties (Metallic Character, Melting Point, Enthalpy of Atomisation, Atomic Radius and Density)",
+          "Physical Properties and Periodic Trends (Metallic Character, M.P., Atomisation, Density, Radii, I.E.)",
         order: 2,
       },
       {
         id: "chem-c04-t03",
-        slug: "ionisation-enthalpy-and-standard-electrode-potential",
-        title:
-          "Ionisation Enthalpy and Standard Electrode Potential (Redox Stability)",
+        slug: "oxidation-states-and-disproportionation",
+        title: "Oxidation States and Disproportionation",
         order: 3,
       },
       {
         id: "chem-c04-t04",
-        slug: "oxidation-states-fajans-rule-and-oxides-of-transition-elements",
-        title:
-          "Oxidation States, Fajan's Rule and Oxides of Transition Elements",
+        slug: "standard-electrode-potentials-and-redox-stability",
+        title: "Standard Electrode Potentials and Redox Stability",
         order: 4,
       },
       {
         id: "chem-c04-t05",
-        slug: "colour-magnetic-properties-and-complex-formation",
-        title: "Colour, Magnetic Properties and Complex Formation",
+        slug: "magnetism-colour-complexes-catalysis-interstitial-compounds-and-alloys",
+        title:
+          "Magnetism, Colour, Complexes, Catalysis, Interstitial Compounds and Alloys",
         order: 5,
       },
       {
         id: "chem-c04-t06",
-        slug: "important-compounds-kmno4-and-k2cr2o7",
-        title:
-          "Important Compounds: Potassium Permanganate (KMnO₄) and Potassium Dichromate (K₂Cr₂O₇)",
+        slug: "oxides-and-oxoanions-of-transition-metals",
+        title: "Oxides and Oxoanions of Transition Metals",
         order: 6,
       },
       {
         id: "chem-c04-t07",
-        slug: "lanthanoids",
-        title: "Lanthanoids",
+        slug: "potassium-permanganate",
+        title: "Potassium Permanganate (KMnO₄)",
         order: 7,
       },
       {
         id: "chem-c04-t08",
-        slug: "actinoids",
-        title: "Actinoids",
+        slug: "potassium-dichromate",
+        title: "Potassium Dichromate (K₂Cr₂O₇)",
         order: 8,
       },
       {
         id: "chem-c04-t09",
-        slug: "catalysis-alloys-interstitial-compounds-and-applications",
-        title: "Catalysis, Alloys, Interstitial Compounds and Applications",
+        slug: "the-lanthanoids",
+        title: "The Lanthanoids",
         order: 9,
+      },
+      {
+        id: "chem-c04-t10",
+        slug: "the-actinoids-comparison-and-applications",
+        title:
+          "The Actinoids, Lanthanoid–Actinoid Comparison and Applications",
+        order: 10,
       },
     ],
   },
