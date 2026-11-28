@@ -3,6 +3,7 @@ import {
   chemicalKineticsFormulas,
   FormulaItem,
 } from "./chemistry/chemical-kinetics/formulas";
+import { dAndFBlockElementsFormulas } from "./chemistry/d-and-f-block-elements/formulas";
 
 export type { FormulaItem };
 
@@ -15,6 +16,10 @@ const CHAPTER_FORMULA_REGISTRY: Record<
 > = {
   chemistry: {
     "chemical-kinetics": chemicalKineticsFormulas,
+    "d-and-f-block-elements": dAndFBlockElementsFormulas,
+    "d-f-block-elements": dAndFBlockElementsFormulas,
+    "unit-4-d-and-f-block-elements": dAndFBlockElementsFormulas,
+    "chem-c04": dAndFBlockElementsFormulas,
   },
 };
 
