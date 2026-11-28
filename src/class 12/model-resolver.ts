@@ -4,6 +4,7 @@ import {
   Model3DItem,
 } from "./chemistry/aldehydes-ketones-acids/3d-models";
 import { chemicalKinetics3DModels } from "./chemistry/chemical-kinetics/3d-models";
+import { dAndFBlockElements3DModels } from "./chemistry/d-and-f-block-elements/3d-models";
 
 export type { Model3DItem };
 
@@ -18,6 +19,10 @@ const CHAPTER_3D_MODEL_REGISTRY: Record<
     "chemical-kinetics": chemicalKinetics3DModels,
     "chem-c03": chemicalKinetics3DModels,
     "unit-3-chemical-kinetics": chemicalKinetics3DModels,
+    "d-and-f-block-elements": dAndFBlockElements3DModels,
+    "d-f-block-elements": dAndFBlockElements3DModels,
+    "unit-4-d-and-f-block-elements": dAndFBlockElements3DModels,
+    "chem-c04": dAndFBlockElements3DModels,
     "aldehydes-ketones-acids": aldehydesKetonesAcids3DModels,
     "aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcids3DModels,
     "unit-8-aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcids3DModels,
