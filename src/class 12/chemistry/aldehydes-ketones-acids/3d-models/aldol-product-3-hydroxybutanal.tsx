@@ -12,7 +12,6 @@ import {
   Play,
   Pause,
   Layers,
-  Sparkles,
 } from "lucide-react";
 
 // ─── Atom colours and radii (CPK) ────────────────────────────────────────────
@@ -453,10 +452,6 @@ export default function AldolProduct3Hydroxybutanal({
       <div className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[11px] font-bold tracking-wider uppercase flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3 text-purple-400" />
-              <span>Interactive 3D Simulation</span>
-            </span>
             <span className="font-mono text-xs text-slate-300 font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
               CH₃CH(OH)CH₂CHO
             </span>

@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   Maximize2, Minimize2, ZoomIn, ZoomOut,
-  RotateCcw, Play, Pause, Layers, Sparkles,
+  RotateCcw, Play, Pause, Layers,
 } from "lucide-react";
 
 export const CPK_METAL: Record<string, { color: number; radius: number }> = {
@@ -199,10 +199,6 @@ export function ModelShell<TMode extends string>({
       <div className="flex items-center justify-between border-b border-slate-800/80 bg-slate-900/60 px-5 pb-3 pt-4 backdrop-blur-md">
         <div>
           <div className="mb-1 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-purple-300">
-              <Sparkles className="h-3 w-3 text-purple-400" />
-              Interactive 3D Simulation
-            </span>
             <span className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-xs font-semibold text-slate-300">
               {formula}
             </span>
