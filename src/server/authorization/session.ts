@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { eq, and } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
@@ -30,7 +31,7 @@ export interface CurrentUser {
  * joined with branches.
  * Returns null if there is no auth user, no matching users row, or if any error occurs.
  */
-export async function getCurrentUser(): Promise<CurrentUser | null> {
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   try {
     const supabase = await createClient();
     const {
@@ -110,7 +111,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     console.error("[getCurrentUser] Failed to resolve current user session:", error);
     return null;
   }
-}
+});
 
 /**
  * Ensures a valid and active user session exists.

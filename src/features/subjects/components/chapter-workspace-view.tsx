@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import {
   ChevronRight,
   BookOpen,
@@ -25,14 +27,33 @@ import {
   CaptionText,
 } from "@/components/ui/typography";
 import { CHAPTER_MODULES } from "./chapter-workspace-grid";
-import { LearningHubView } from "./learning-hub-view";
 import { TopicListItem } from "@/features/subjects/types";
-import { NotesNotebookView } from "@/features/notes/components/notes-notebook-view";
-import { PracticeArenaView } from "@/features/practice-arena/components/practice-arena-view";
-import { FlashCardsView } from "@/features/flash-cards/components/flash-cards-view";
-import { FormulaStudioView } from "@/features/formula-studio";
-import { ThreeDModelsView } from "@/features/3d-models";
 import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
+
+const LearningHubView = dynamic(() =>
+  import("./learning-hub-view").then((m) => m.LearningHubView)
+);
+const NotesNotebookView = dynamic(() =>
+  import("@/features/notes/components/notes-notebook-view").then(
+    (m) => m.NotesNotebookView
+  )
+);
+const PracticeArenaView = dynamic(() =>
+  import("@/features/practice-arena/components/practice-arena-view").then(
+    (m) => m.PracticeArenaView
+  )
+);
+const FlashCardsView = dynamic(() =>
+  import("@/features/flash-cards/components/flash-cards-view").then(
+    (m) => m.FlashCardsView
+  )
+);
+const FormulaStudioView = dynamic(() =>
+  import("@/features/formula-studio").then((m) => m.FormulaStudioView)
+);
+const ThreeDModelsView = dynamic(() =>
+  import("@/features/3d-models").then((m) => m.ThreeDModelsView)
+);
 
 export type ChapterProgress = ChapterProgressStats;
 
@@ -184,6 +205,9 @@ export function ChapterWorkspaceView({
   user = null,
   progress = EMPTY_PROGRESS,
 }: ChapterWorkspaceViewProps) {
+  const searchParams = useSearchParams();
+  const initialModelSlug = searchParams.get("model");
+  const initialFormulaSlug = searchParams.get("formula");
   const currentModule =
     CHAPTER_MODULES.find((m) => m.slug === moduleSlug) || CHAPTER_MODULES[0];
 
@@ -328,6 +352,7 @@ export function ChapterWorkspaceView({
             chapterName={chapterName}
             subjectName={subjectName}
             chapterOrder={chapterOrder}
+            initialFormulaSlug={initialFormulaSlug}
           />
         </div>
       ) : moduleSlug === "notes" ? (
@@ -348,6 +373,7 @@ export function ChapterWorkspaceView({
             chapterName={chapterName}
             subjectName={subjectName}
             chapterOrder={chapterOrder}
+            initialModelSlug={initialModelSlug}
           />
         </div>
       ) : (

@@ -47,11 +47,13 @@ export async function generateMetadata({
 
 export default async function DynamicTopicPage({ params }: DynamicTopicPageProps) {
   const { subjectSlug, chapterSlug, topicSlug } = await params;
-  const user = await requireSubjectAccess(subjectSlug);
   const workspaceModule = CHAPTER_MODULES.find((m) => m.slug === topicSlug);
 
   if (workspaceModule) {
-    const chapterData = await getChapterWithTopics(subjectSlug, chapterSlug);
+    const [user, chapterData] = await Promise.all([
+      requireSubjectAccess(subjectSlug),
+      getChapterWithTopics(subjectSlug, chapterSlug),
+    ]);
     if (!chapterData) {
       notFound();
     }
@@ -82,6 +84,7 @@ export default async function DynamicTopicPage({ params }: DynamicTopicPageProps
     );
   }
 
+  const user = await requireSubjectAccess(subjectSlug);
   return (
     <TopicDetailView
       subjectSlug={subjectSlug}

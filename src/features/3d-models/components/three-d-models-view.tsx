@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import {
   Boxes,
   Search,
@@ -23,10 +23,39 @@ function ModelCardPreview({
   component: React.ComponentType<{ preview?: boolean }>;
   title: string;
 }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { rootMargin: "120px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800/80 mb-4 group-hover:border-slate-700 transition-colors shadow-2xs">
+    <div
+      ref={containerRef}
+      className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800/80 mb-4 group-hover:border-slate-700 transition-colors shadow-2xs"
+    >
       <div className="absolute inset-0 pointer-events-none select-none">
-        <Component preview />
+        {isVisible ? (
+          <Component preview />
+        ) : (
+          <div className="h-full w-full flex items-center justify-center bg-slate-900/40 text-[11px] font-medium text-slate-500">
+            {title}
+          </div>
+        )}
       </div>
 
       {/* Interactive 3D badge */}
