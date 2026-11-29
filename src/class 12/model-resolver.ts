@@ -3,6 +3,7 @@ import {
   aldehydesKetonesAcids3DModels,
   Model3DItem,
 } from "./chemistry/aldehydes-ketones-acids/3d-models";
+import { solutions3DModels } from "./chemistry/solutions/3d-models";
 import { chemicalKinetics3DModels } from "./chemistry/chemical-kinetics/3d-models";
 import { dAndFBlockElements3DModels } from "./chemistry/d-and-f-block-elements/3d-models";
 
@@ -16,6 +17,9 @@ const CHAPTER_3D_MODEL_REGISTRY: Record<
   Record<string, Model3DItem[]>
 > = {
   chemistry: {
+    "solutions": solutions3DModels,
+    "chem-c01": solutions3DModels,
+    "unit-1-solutions": solutions3DModels,
     "chemical-kinetics": chemicalKinetics3DModels,
     "chem-c03": chemicalKinetics3DModels,
     "unit-3-chemical-kinetics": chemicalKinetics3DModels,

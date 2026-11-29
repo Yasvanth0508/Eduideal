@@ -17,6 +17,75 @@ export interface ChapterItem {
 
 export const chemistryChapters: ChapterItem[] = [
   {
+    id: "chem-c01",
+    slug: "solutions",
+    title: "Solutions",
+    order: 1,
+    description: "Unit - 01: Solutions",
+    topics: [
+      {
+        id: "chem-c01-t01",
+        slug: "introduction-to-solutions",
+        title: "Introduction to Solutions",
+        order: 1,
+      },
+      {
+        id: "chem-c01-t02",
+        slug: "types-of-solutions",
+        title: "Types of Solutions",
+        order: 2,
+      },
+      {
+        id: "chem-c01-t03",
+        slug: "concentration-of-solutions",
+        title: "Concentration of Solutions",
+        order: 3,
+      },
+      {
+        id: "chem-c01-t04",
+        slug: "mole-fraction-ppm-ppb-molarity-molality-and-mass-fraction",
+        title: "Mole Fraction, PPM, PPB, Molarity, Molality and Mass Fraction",
+        order: 4,
+      },
+      {
+        id: "chem-c01-t05",
+        slug: "normality-and-equivalent-mass",
+        title: "Normality and Equivalent Mass",
+        order: 5,
+      },
+      {
+        id: "chem-c01-t06",
+        slug: "solubility",
+        title: "Solubility",
+        order: 6,
+      },
+      {
+        id: "chem-c01-t07",
+        slug: "solubility-of-gases-and-henrys-law",
+        title: "Solubility of Gases and Henry’s Law",
+        order: 7,
+      },
+      {
+        id: "chem-c01-t08",
+        slug: "vapour-pressure-and-raoults-law",
+        title: "Vapour Pressure and Raoult’s Law",
+        order: 8,
+      },
+      {
+        id: "chem-c01-t09",
+        slug: "ideal-and-non-ideal-solutions",
+        title: "Ideal and Non-Ideal Solutions",
+        order: 9,
+      },
+      {
+        id: "chem-c01-t10",
+        slug: "colligative-properties-osmotic-pressure-and-abnormal-molar-mass",
+        title: "Colligative Properties, Osmotic Pressure and Abnormal Molar Mass",
+        order: 10,
+      },
+    ],
+  },
+  {
     id: "chem-c03",
     slug: "chemical-kinetics",
     title: "Chemical Kinetics",

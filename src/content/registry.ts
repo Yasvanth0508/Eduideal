@@ -294,6 +294,11 @@ for (const sub of SUBJECTS) {
 // Aliases for compatibility
 contentRegistry.registerChapterAlias(
   "chemistry",
+  "unit-1-solutions",
+  "chem-c01"
+);
+contentRegistry.registerChapterAlias(
+  "chemistry",
   "unit-3-chemical-kinetics",
   "chem-c03"
 );

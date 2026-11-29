@@ -1,11 +1,15 @@
 import React from "react";
 import { contentRegistry } from "@/content/registry";
+import { solutionsTopicPages } from "./chemistry/solutions";
 import { chemicalKineticsTopicPages } from "./chemistry/chemical-kinetics";
 import { dAndFBlockElementsTopicPages } from "./chemistry/d-and-f-block-elements";
 import { aldehydesKetonesAcidsTopicPages } from "./chemistry/aldehydes-ketones-acids";
 
 const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.ComponentType>>> = {
   chemistry: {
+    "solutions": solutionsTopicPages,
+    "chem-c01": solutionsTopicPages,
+    "unit-1-solutions": solutionsTopicPages,
     "chemical-kinetics": chemicalKineticsTopicPages,
     "chem-c03": chemicalKineticsTopicPages,
     "unit-3-chemical-kinetics": chemicalKineticsTopicPages,
