@@ -1,5 +1,5 @@
 import React from "react";
-import { Section, M, Formula, Note, Box } from "./topic-ui";
+import { Section, M, Formula, Note, Box, View3DButton } from "./topic-ui";
 
 export default function SolubilityOfGasesAndHenrysLawTopic() {
   return (
@@ -69,7 +69,11 @@ export default function SolubilityOfGasesAndHenrysLawTopic() {
           the liquid, at constant temperature.
         </p>
 
-        <Formula expression="p \propto x \implies p = K_H\,x" />
+        <Formula
+          expression="p \propto x \implies p = K_H\,x"
+          formulaSlug="henrys-law"
+          studioLabel="Formula Studio: Henry's Law"
+        />
 
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
@@ -112,6 +116,10 @@ export default function SolubilityOfGasesAndHenrysLawTopic() {
               opened, <M tex="\mathrm{CO_2}" /> bubbles come out because the
               partial pressure of <M tex="\mathrm{CO_2}" /> decreases.
             </p>
+            <View3DButton
+              modelSlug="carbonated-beverage"
+              label="View 3D: Carbonated Beverage"
+            />
           </Box>
 
           <Box title="2. Scuba divers" tone="muted">
@@ -134,6 +142,10 @@ export default function SolubilityOfGasesAndHenrysLawTopic() {
                 <strong>diluted with helium</strong>.
               </li>
             </ul>
+            <View3DButton
+              modelSlug="scuba-divers"
+              label="View 3D: Scuba Divers & Bends"
+            />
           </Box>
 
           <Box title="3. Mountain climbers (Anoxia)" tone="muted">
@@ -144,6 +156,10 @@ export default function SolubilityOfGasesAndHenrysLawTopic() {
               resulting in <strong>anoxia</strong>, in which climbers feel weak
               and unable to think properly.
             </p>
+            <View3DButton
+              modelSlug="mountain-climbing-anoxia"
+              label="View 3D: Mountain Climbing (Anoxia)"
+            />
           </Box>
         </div>
       </Section>

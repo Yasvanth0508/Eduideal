@@ -1,5 +1,5 @@
 import React from "react";
-import { Section, Formula, Note, Box } from "./topic-ui";
+import { Section, Formula, Note, Box, View3DButton } from "./topic-ui";
 
 export default function SolubilityTopic() {
   return (
@@ -22,6 +22,11 @@ export default function SolubilityTopic() {
           concentration of solution keeps on increasing. This process is known
           as <strong>dissolution</strong>.
         </p>
+
+        <View3DButton
+          modelSlug="dissolution"
+          label="View 3D: Dissolution"
+        />
       </Section>
 
       {/* 6.3 */}
@@ -31,6 +36,11 @@ export default function SolubilityTopic() {
           solid forms from its solution by cooling or evaporation in the form of
           crystals.
         </p>
+
+        <View3DButton
+          modelSlug="crystallization"
+          label="View 3D: Crystallization"
+        />
       </Section>
 
       {/* 6.4 */}
@@ -42,6 +52,12 @@ export default function SolubilityTopic() {
             temperature and pressure.
           </p>
         </Box>
+
+        <View3DButton
+          modelSlug="saturated-unsaturated"
+          mode="sat"
+          label="View 3D: Saturated Solution"
+        />
       </Section>
 
       {/* 6.5 */}
@@ -53,6 +69,12 @@ export default function SolubilityTopic() {
             at a given temperature and pressure.
           </p>
         </Box>
+
+        <View3DButton
+          modelSlug="saturated-unsaturated"
+          mode="unsat"
+          label="View 3D: Unsaturated Solution"
+        />
       </Section>
 
       {/* 6.6 */}

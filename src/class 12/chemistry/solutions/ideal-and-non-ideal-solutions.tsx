@@ -1,5 +1,5 @@
 import React from "react";
-import { Section, M, Note, Table, Box } from "./topic-ui";
+import { Section, M, Note, Table, Box, FormulaStudioButton } from "./topic-ui";
 
 function SolutionDeviationGraph({
   mode,
@@ -238,6 +238,11 @@ export default function IdealAndNonIdealSolutionsTopic() {
           <strong>maximum boiling azeotropes</strong> (e.g. Nitric acid +
           water).
         </Note>
+
+        <FormulaStudioButton
+          formulaSlug="ideal-non-ideal-solutions"
+          label="Formula Studio: Ideal & Non-Ideal Graph"
+        />
       </Section>
     </div>
   );

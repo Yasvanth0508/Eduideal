@@ -6,11 +6,6 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   Maximize2,
   Minimize2,
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
-  Play,
-  Pause,
 } from "lucide-react";
 
 /**
@@ -72,12 +67,12 @@ export function useCameraControls(
 export interface SolutionsModelShellProps {
   title: string;
   badge: string;
-  toolbarLeft: React.ReactNode;
-  rotating: boolean;
-  onRotatingChange: (r: boolean) => void;
-  onZoomIn: () => void;
-  onZoomOut: () => void;
-  onResetView: () => void;
+  toolbarLeft?: React.ReactNode;
+  rotating?: boolean;
+  onRotatingChange?: (r: boolean) => void;
+  onZoomIn?: () => void;
+  onZoomOut?: () => void;
+  onResetView?: () => void;
   mountRef: React.RefObject<HTMLDivElement | null>;
   canvasOverlay?: React.ReactNode;
   hint?: string;
@@ -93,11 +88,6 @@ export function SolutionsModelShell({
   title,
   badge,
   toolbarLeft,
-  rotating,
-  onRotatingChange,
-  onZoomIn,
-  onZoomOut,
-  onResetView,
   mountRef,
   canvasOverlay,
   hint = "DRAG TO ROTATE · SCROLL TO ZOOM",
@@ -172,54 +162,11 @@ export function SolutionsModelShell({
       </div>
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-white px-5 py-2.5">
-        <div className="flex flex-wrap items-center gap-3">{toolbarLeft}</div>
-
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => onRotatingChange(!rotating)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-100"
-            title={rotating ? "Pause Rotation" : "Auto-Rotate"}
-          >
-            {rotating ? (
-              <Pause className="h-3.5 w-3.5" />
-            ) : (
-              <Play className="h-3.5 w-3.5" />
-            )}
-            <span className="hidden sm:inline">
-              {rotating ? "Pause" : "Rotate"}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={onZoomIn}
-            className="cursor-pointer rounded-lg border border-neutral-200 bg-neutral-50 p-1.5 text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-100"
-            title="Zoom In"
-            aria-label="Zoom In"
-          >
-            <ZoomIn className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={onZoomOut}
-            className="cursor-pointer rounded-lg border border-neutral-200 bg-neutral-50 p-1.5 text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-100"
-            title="Zoom Out"
-            aria-label="Zoom Out"
-          >
-            <ZoomOut className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={onResetView}
-            className="cursor-pointer rounded-lg border border-neutral-200 bg-neutral-50 p-1.5 text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-100"
-            title="Reset View"
-            aria-label="Reset View"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
+      {toolbarLeft && (
+        <div className="flex flex-wrap items-center gap-3 border-b border-neutral-200 bg-white px-5 py-2.5">
+          {toolbarLeft}
         </div>
-      </div>
+      )}
 
       {/* Main Split: 3D Canvas (Left) + Side Panel (Right) */}
       <div className="grid flex-1 min-h-0 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px]">

@@ -492,17 +492,18 @@ export default function ConcentrationCalculatorFormula() {
                 </label>
                 <input
                   id={`conc-${field.id}`}
-                  type="number"
-                  step="any"
-                  min="0"
+                  type="text"
+                  inputMode="decimal"
                   placeholder={field.hint ? `Enter value (${field.hint})` : "Enter value"}
                   value={values[field.id] ?? ""}
-                  onChange={(ev) =>
+                  onChange={(ev) => {
+                    const v = ev.target.value;
+                    if (!/^\d*\.?\d*$/.test(v)) return;
                     setValues((prev) => ({
                       ...prev,
-                      [field.id]: ev.target.value,
-                    }))
-                  }
+                      [field.id]: v,
+                    }));
+                  }}
                   className="w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-[#C0222E] focus:outline-none focus:ring-1 focus:ring-[#C0222E]"
                 />
               </div>

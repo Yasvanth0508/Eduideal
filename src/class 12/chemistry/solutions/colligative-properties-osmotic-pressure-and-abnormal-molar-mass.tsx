@@ -1,5 +1,5 @@
 import React from "react";
-import { Section, M, Formula, Solution, Note, Table, Box } from "./topic-ui";
+import { Section, M, Formula, Solution, Note, Table, Box, FormulaStudioButton, View3DButton } from "./topic-ui";
 
 function BoilingPointElevationGraph() {
   return (
@@ -265,6 +265,10 @@ P_S &= X_1 P^\circ \implies \frac{P_S}{P^\circ} = X_1 = \frac{n_1}{n_1 + n_2} \q
         </Note>
 
         <Formula expression="\frac{P^\circ - P_S}{P_S} = \frac{n_2}{n_1} \qquad (\text{valid for dilute as well as concentrated solutions})" />
+        <FormulaStudioButton
+          formulaSlug="relative-lowering-vapour-pressure"
+          label="Formula Studio: Relative Lowering of Vapour Pressure"
+        />
       </Section>
 
       {/* 10.3 */}
@@ -304,6 +308,11 @@ P_S &= X_1 P^\circ \implies \frac{P_S}{P^\circ} = X_1 = \frac{n_1}{n_1 + n_2} \q
         <div className="pt-1">
           <BoilingPointElevationGraph />
         </div>
+
+        <FormulaStudioButton
+          formulaSlug="elevation-in-boiling-point"
+          label="Formula Studio: Elevation in Boiling Point"
+        />
       </Section>
 
       {/* 10.5 */}
@@ -332,6 +341,11 @@ P_S &= X_1 P^\circ \implies \frac{P_S}{P^\circ} = X_1 = \frac{n_1}{n_1 + n_2} \q
         <div className="pt-1">
           <FreezingPointDepressionGraph />
         </div>
+
+        <FormulaStudioButton
+          formulaSlug="depression-in-freezing-point"
+          label="Formula Studio: Depression in Freezing Point"
+        />
 
         <Box title="10.5.2 Constants Kf and Kb" tone="muted">
           <div className="space-y-2.5">
@@ -374,7 +388,11 @@ P_S &= X_1 P^\circ \implies \frac{P_S}{P^\circ} = X_1 = \frac{n_1}{n_1 + n_2} \q
           </li>
         </ul>
 
-        <Formula expression="\pi = MRT = CRT \qquad (R = 0.082\ \mathrm{atm\,L\,mol^{-1}\,K^{-1}})" />
+        <Formula
+          expression="\pi = MRT = CRT \qquad (R = 0.082\ \mathrm{atm\,L\,mol^{-1}\,K^{-1}})"
+          formulaSlug="osmotic-pressure"
+          studioLabel="Formula Studio: Osmotic Pressure"
+        />
 
         <Note>
           <strong>Note:</strong> Applied pressure must be greater than osmotic
@@ -427,6 +445,11 @@ P_S &= X_1 P^\circ \implies \frac{P_S}{P^\circ} = X_1 = \frac{n_1}{n_1 + n_2} \q
           pressure) to remove ions, unwanted molecules, and large particles
           (like bacteria and salts) from water.
         </p>
+
+        <View3DButton
+          modelSlug="osmosis-reverse-osmosis"
+          label="View 3D: Osmosis & Reverse Osmosis"
+        />
       </Section>
 
       {/* 10.10 */}
@@ -446,12 +469,18 @@ P_S &= X_1 P^\circ \implies \frac{P_S}{P^\circ} = X_1 = \frac{n_1}{n_1 + n_2} \q
           extent of dissociation or association:
         </p>
 
-        <Solution
-          expression={String.raw`\begin{aligned}
-i &= \frac{\text{total moles of solute after dissociation or association}}{\text{total moles of solute before dissociation or association}} \\
-i &= \frac{\text{observed (actual) colligative property}}{\text{calculated colligative property}} = \frac{\text{normal molar mass}}{\text{observed molar mass}}
-\end{aligned}`}
-        />
+        <div className="space-y-2.5 py-1">
+          <Formula
+            expression={String.raw`i = \frac{\text{total moles of solute after dissociation or association}}{\text{total moles of solute before dissociation or association}}`}
+          />
+          <Formula
+            expression={String.raw`i = \frac{\text{observed (actual) colligative property}}{\text{calculated colligative property}} = \frac{\text{normal molar mass}}{\text{observed molar mass}}`}
+          />
+          <FormulaStudioButton
+            formulaSlug="vant-hoff-factor"
+            label="Formula Studio: Van't Hoff Factor"
+          />
+        </div>
 
         <div className="space-y-3 pt-1">
           <Box title="10.11.1 Example: dissociation of K₄[Fe(CN)₆]" tone="muted">
@@ -515,9 +544,9 @@ i &= \frac{\text{observed (actual) colligative property}}{\text{calculated colli
           >
             <Solution
               expression={String.raw`\begin{aligned}
-1.\quad \frac{P_1^\circ - P_1}{P_1^\circ} &= i \times \frac{n_2}{n_1} \\
-2.\quad \Delta T_b &= i\,K_b\,m \\
-3.\quad \Delta T_f &= i\,K_f\,m \\
+1.\quad \frac{P_1^\circ - P_1}{P_1^\circ} &= i \times \frac{n_2}{n_1} \\[0.85em]
+2.\quad \Delta T_b &= i\,K_b\,m \\[0.85em]
+3.\quad \Delta T_f &= i\,K_f\,m \\[0.85em]
 4.\quad \pi &= i\,CRT
 \end{aligned}`}
             />

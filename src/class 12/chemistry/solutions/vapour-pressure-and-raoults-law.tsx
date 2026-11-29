@@ -1,5 +1,5 @@
 import React from "react";
-import { Section, M, Formula, Solution, Note, Box } from "./topic-ui";
+import { Section, M, Formula, Solution, Note, Box, FormulaStudioButton } from "./topic-ui";
 
 function RaoultGraph() {
   return (
@@ -169,6 +169,11 @@ export default function VapourPressureAndRaoultsLawTopic() {
             </p>
           </Box>
         </div>
+
+        <FormulaStudioButton
+          formulaSlug="raoults-law"
+          label="Formula Studio: Raoult's Law"
+        />
       </Section>
 
       {/* 8.4 */}
