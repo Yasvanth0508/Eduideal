@@ -1,231 +1,192 @@
-// carboxylic-acids-nomenclature-structure-and-methods-of-preparation.tsx
 import React from "react";
-import {
-  Section, M, Formula, Solution, Note, Table, Box, Example,
-  ReactionScheme,
-} from "./topic-ui";
+import { Section, M, Formula, Box, Note, Table } from "./topic-ui";
 
-const nameTable = [
-  { f: String.raw`\mathrm{HCOOH}`, common: "Formic acid", iupac: "Methanoic acid" },
-  { f: String.raw`\mathrm{CH_3COOH}`, common: "Acetic acid", iupac: "Ethanoic acid" },
-  { f: String.raw`\mathrm{CH_3CH_2COOH}`, common: "Propionic acid", iupac: "Propanoic acid" },
-  { f: String.raw`\mathrm{CH_3(CH_2)_2COOH}`, common: "Butyric acid", iupac: "Butanoic acid" },
-  { f: String.raw`\mathrm{(CH_3)_2CHCOOH}`, common: "Isobutyric acid", iupac: "2-Methylpropanoic acid" },
-  { f: String.raw`\mathrm{HOOC{-}COOH}`, common: "Oxalic acid", iupac: "Ethanedioic acid" },
-  { f: String.raw`\mathrm{HOOCCH_2COOH}`, common: "Malonic acid", iupac: "Propanedioic acid" },
-  { f: String.raw`\mathrm{HOOC(CH_2)_2COOH}`, common: "Succinic acid", iupac: "Butanedioic acid" },
-  { f: String.raw`\mathrm{HOOC(CH_2)_3COOH}`, common: "Glutaric acid", iupac: "Pentanedioic acid" },
-  { f: String.raw`\mathrm{HOOC(CH_2)_4COOH}`, common: "Adipic acid", iupac: "Hexanedioic acid" },
-  { f: String.raw`\mathrm{C_6H_5COOH}`, common: "Benzoic acid", iupac: "Benzenecarboxylic acid" },
-  { f: String.raw`\mathrm{C_6H_5CH_2COOH}`, common: "Phenylacetic acid", iupac: "2-Phenylethanoic acid" },
-];
-
-export default function CarboxylicAcidsNomenclatureTopic() {
+export default function CarboxylicAcidsPreparationTopic() {
   return (
     <div className="w-full text-neutral-900">
-
-      {/* 7.1 */}
-      <Section topic={7} n={1} title="Introduction and definition">
+      {/* 9.1 */}
+      <Section topic={9} n={1} title="Definition and classification">
         <p>
           Carboxylic acids are organic compounds containing the{" "}
-          <strong>carboxyl group (–COOH)</strong>, which is a combination of a carbonyl
-          group (C=O) and a hydroxyl group (–OH) on the same carbon. They can be
-          aliphatic (R–COOH) or aromatic (Ar–COOH).
+          <strong>carboxyl functional group (–COOH)</strong>.
         </p>
-        <Box title="Fatty acids" tone="muted">
-          <p className="text-neutral-700">
-            Higher aliphatic carboxylic acids (C₁₂ to C₁₈) are called{" "}
-            <strong>fatty acids</strong>. They occur naturally in fats and oils as
-            glycerol esters (triesters of glycerol). Examples: stearic acid
-            (C₁₇H₃₅COOH), palmitic acid (C₁₅H₃₁COOH), oleic acid (C₁₇H₃₃COOH).
-          </p>
-        </Box>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            General formula: <strong>R–COOH</strong>
+          </li>
+          <li>
+            They may be <strong>aliphatic</strong> (R is an alkyl group) or{" "}
+            <strong>aromatic</strong> (the –COOH group is attached to an
+            aromatic ring).
+          </li>
+          <li>
+            <strong>Fatty acids</strong> are higher aliphatic carboxylic acids (
+            <M tex="\mathrm{C_{12}{-}C_{18}}" /> acids occurring in natural fats
+            as esters of glycerol).
+          </li>
+        </ul>
       </Section>
 
-      {/* 7.2 */}
-      <Section topic={7} n={2} title="Nomenclature">
-        <Box title="IUPAC rules">
-          <ul className="list-disc space-y-1.5 pl-5 text-neutral-700">
-            <li>Replace the terminal –e of the alkane with <strong>–oic acid</strong>. The carboxyl carbon is always <strong>C-1</strong>.</li>
-            <li>For dicarboxylic acids use the prefix <strong>di</strong> before carboxylic acid or use the dioic acid ending.</li>
-            <li>For acids where –COOH is attached to a ring, add the suffix <strong>carboxylic acid</strong> after the ring name.</li>
-          </ul>
-        </Box>
-        <Box title="Common names" tone="muted">
-          <p className="text-neutral-700">
-            Common names are derived from Latin or Greek names of natural sources.
-            They end in <strong>–ic acid</strong>. Example: formic acid (Latin
-            <em>formica</em> = ant), acetic acid (Latin <em>acetum</em> = vinegar).
-          </p>
-        </Box>
+      {/* 9.2 */}
+      <Section topic={9} n={2} title="Nomenclature">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong>Common names:</strong> Often derived from the natural source
+            from which the acid was first obtained; many end in{" "}
+            <strong>“-ic acid”</strong>.
+          </li>
+          <li>
+            <strong>IUPAC names:</strong> Replace the terminal{" "}
+            <strong>“-e”</strong> of the parent alkane with{" "}
+            <strong>“-oic acid”</strong>. The carboxyl carbon is included in the
+            parent chain and is carbon 1. For compounds with more than one –COOH
+            group, use <strong>“-dioic acid”</strong>,{" "}
+            <strong>“-trioic acid”</strong>, etc.
+          </li>
+        </ul>
+      </Section>
+
+      {/* 9.3 */}
+      <Section topic={9} n={3} title="Table of common and IUPAC names">
         <Table
-          minWidth="min-w-[520px]"
-          head={["Structure", "Common name", "IUPAC name"]}
-          rows={nameTable.map((r) => [
-            <M key="f" tex={r.f} />, r.common, r.iupac,
-          ])}
+          minWidth="min-w-[540px]"
+          head={["Structure / Formula", "Common Name", "IUPAC Name"]}
+          rows={[
+            [<M key="c1" tex="\mathrm{HCOOH}" />, "Formic acid", "Methanoic acid"],
+            [<M key="c2" tex="\mathrm{CH_3COOH}" />, "Acetic acid", "Ethanoic acid"],
+            [<M key="c3" tex="\mathrm{CH_3CH_2COOH}" />, "Propionic acid", "Propanoic acid"],
+            [<M key="c4" tex="\mathrm{CH_3CH_2CH_2COOH}" />, "Butyric acid", "Butanoic acid"],
+            [<M key="c5" tex="\mathrm{(CH_3)_2CHCOOH}" />, "Isobutyric acid", "2-Methylpropanoic acid"],
+            [<M key="c6" tex="\mathrm{HOOC{-}COOH}" />, "Oxalic acid", "Ethanedioic acid"],
+            [<M key="c7" tex="\mathrm{HOOC{-}CH_2{-}COOH}" />, "Malonic acid", "Propanedioic acid"],
+            [<M key="c8" tex="\mathrm{HOOC{-}(CH_2)_2{-}COOH}" />, "Succinic acid", "Butanedioic acid"],
+            [<M key="c9" tex="\mathrm{HOOC{-}(CH_2)_3{-}COOH}" />, "Glutaric acid", "Pentanedioic acid"],
+            [<M key="c10" tex="\mathrm{HOOC{-}(CH_2)_4{-}COOH}" />, "Adipic acid", "Hexanedioic acid"],
+            [
+              <M key="c11" tex="\mathrm{HOOC{-}CH_2{-}CH(COOH){-}CH_2{-}COOH}" />,
+              "Tricarballylic acid",
+              "Propane-1,2,3-tricarboxylic acid",
+            ],
+            [
+              <M key="c12" tex="\mathrm{C_6H_5COOH}" />,
+              "Benzoic acid",
+              "Benzenecarboxylic acid / benzoic acid",
+            ],
+            [
+              <M key="c13" tex="\mathrm{C_6H_5CH_2COOH}" />,
+              "Phenylacetic acid",
+              "2-Phenylethanoic acid",
+            ],
+            [
+              <M key="c14" tex="\text{Benzene-1,2-}\mathrm{(COOH)_2}" />,
+              "Phthalic acid",
+              "Benzene-1,2-dicarboxylic acid",
+            ],
+          ]}
         />
       </Section>
 
-      {/* 7.3 */}
-      <Section topic={7} n={3} title="Structure of the carboxyl group">
-        <p>
-          The carboxyl carbon is <strong>sp² hybridised</strong>. The three bonds
-          around it lie in one plane at about 120°. The C=O and C–OH bonds are not
-          equivalent — the carboxyl group is resonance-stabilised.
-        </p>
-        <Box title="Resonance of the carboxyl group">
-          <Formula expression={String.raw`\mathrm{R{-}C\!\begin{pmatrix}=O\\{-}OH\end{pmatrix}} \longleftrightarrow \mathrm{R{-}C\!\begin{pmatrix}^-O\\\!\!=OH\end{pmatrix}}`} />
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-700">
-            <li>Resonance delocalises the lone pair of –OH into the C=O, reducing the electrophilicity of the carbonyl carbon.</li>
-            <li>Therefore carboxylic acids do <strong>not</strong> undergo the nucleophilic addition reactions typical of aldehydes and ketones.</li>
-          </ul>
-        </Box>
+      {/* 9.4 */}
+      <Section topic={9} n={4} title="Structure of the carboxyl group">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            The carboxyl carbon is{" "}
+            <strong>
+              <M tex="\mathrm{sp^2}" />-hybridised
+            </strong>
+            .
+          </li>
+          <li>
+            The bonds around the carboxyl carbon lie in one plane and are
+            separated by angles of approximately <strong>120°</strong>.
+          </li>
+          <li>
+            The carboxyl group exhibits <strong>resonance</strong>. Electron
+            delocalisation makes the carbonyl carbon{" "}
+            <strong>less electrophilic</strong> than the carbonyl carbon in
+            aldehydes and ketones.
+          </li>
+          <li>
+            The two <M tex="\mathrm{C{-}O}" /> bonds in the carboxylate ion
+            become equivalent due to resonance.
+          </li>
+        </ul>
       </Section>
 
-      {/* 7.4 */}
-      <Section topic={7} n={4} title="Methods of preparation">
+      {/* 9.5 */}
+      <Section topic={9} n={5} title="Preparation of carboxylic acids">
+        <div className="space-y-3">
+          <Box title="(a) Oxidation of primary alcohols and aldehydes" tone="muted">
+            <p className="mb-2 text-neutral-700">
+              Primary alcohols are oxidised to carboxylic acids using strong
+              oxidising agents such as alkaline <M tex="\mathrm{KMnO_4}" /> or
+              acidified dichromate / Jones reagent (<M tex="\mathrm{CrO_3/H_2SO_4}" />).
+              Aldehydes are oxidised using mild oxidising agents.
+            </p>
+            <div className="space-y-2">
+              <Formula expression="\mathrm{RCH_2OH \xrightarrow{\text{oxidation}} RCOOH}" />
+              <Formula expression="\mathrm{CH_3(CH_2)_3CH_2OH \xrightarrow{CrO_3\,/\,H_2SO_4} CH_3(CH_2)_3COOH}" />
+              <Formula expression="\mathrm{RCHO + [O] \longrightarrow RCOOH}" />
+            </div>
+          </Box>
 
-        <Box title="1. Oxidation of primary alcohols and aldehydes">
-          <ReactionScheme
-            label="Primary alcohol → carboxylic acid"
-            steps={[
-              { node: <M tex="\mathrm{RCH_2OH}" />,
-                arrow: { above: "KMnO₄, KOH, Δ; then H₃O⁺", width: 200 } },
-              { node: <M tex="\mathrm{RCOOH}" /> },
-            ]}
-          />
-          <ReactionScheme
-            label="Aldehyde → carboxylic acid"
-            steps={[
-              { node: <M tex="\mathrm{RCHO}" />,
-                arrow: { above: "mild [O] e.g. Tollens', KMnO₄", width: 195 } },
-              { node: <M tex="\mathrm{RCOOH}" /> },
-            ]}
-          />
-          <Example
-            title="Example: 1-decanol to decanoic acid"
-            problem="Write the equation for converting 1-decanol to decanoic acid."
-            solution={String.raw`\mathrm{CH_3(CH_2)_8CH_2OH}
-  \xrightarrow{\ \mathrm{CrO_3\text{–}H_2SO_4}\ }
-  \mathrm{CH_3(CH_2)_8COOH}`}
-          />
-        </Box>
+          <Box title="(b) From alkylbenzenes" tone="muted">
+            <p className="mb-2 text-neutral-700">
+              Aromatic carboxylic acids are prepared by vigorous oxidation of
+              alkylbenzenes. The entire side chain is oxidised to a carboxyl
+              group, regardless of its length, provided a benzylic hydrogen is
+              present.
+            </p>
+            <Formula expression="\mathrm{C_6H_5CH_3 \xrightarrow{KMnO_4\,/\,KOH,\;\text{heat; then }H_3O^+} C_6H_5COOH}" />
+          </Box>
 
-        <Box title="2. From alkylbenzenes (vigorous oxidation)">
-          <p className="text-neutral-700">
-            Vigorous oxidation of alkylbenzenes with KMnO₄–KOH at high temperature
-            then acidification converts the entire side chain (however long) to a
-            –COOH group. Only primary and secondary alkyl groups are oxidised this
-            way.
-          </p>
-          <ReactionScheme
-            label="Toluene → benzoic acid"
-            steps={[
-              { node: <M tex="\mathrm{C_6H_5CH_3}" />,
-                arrow: { above: "KMnO₄–KOH, Δ", width: 155 } },
-              { node: <M tex="\mathrm{C_6H_5COOK}" />,
-                arrow: { above: "H₃O⁺", width: 85 } },
-              { node: <M tex="\mathrm{C_6H_5COOH}" /> },
-            ]}
-          />
-          <ReactionScheme
-            label="n-Propylbenzene → benzoic acid (whole chain oxidised)"
-            steps={[
-              { node: <M tex="\mathrm{C_6H_5CH_2CH_2CH_3}" />,
-                arrow: { above: "KMnO₄–KOH, Δ; H₃O⁺", width: 200 } },
-              { node: <M tex="\mathrm{C_6H_5COOH}" /> },
-            ]}
-          />
-        </Box>
+          <Box title="(c) From nitriles and amides" tone="muted">
+            <p className="mb-2 text-neutral-700">
+              Nitriles are hydrolysed to amides, which undergo further
+              hydrolysis to carboxylic acids under acidic or basic conditions.
+            </p>
+            <div className="space-y-2">
+              <Formula expression="\mathrm{RCN \xrightarrow{H_2O\,/\,H^+\text{ or }OH^-} RCONH_2 \xrightarrow{\text{further hydrolysis}} RCOOH}" />
+              <Formula expression="\mathrm{CH_3CONH_2 \xrightarrow{H_3O^+,\;\text{heat}} CH_3COOH}" />
+            </div>
+          </Box>
 
-        <Box title="3. From nitriles and amides (hydrolysis)">
-          <ReactionScheme
-            label="Nitrile → amide → carboxylic acid"
-            steps={[
-              { node: <M tex="\mathrm{RCN}" />,
-                arrow: { above: "H⁺ or OH⁻, H₂O", width: 140 } },
-              { node: <M tex="\mathrm{RCONH_2}" />,
-                arrow: { above: "H⁺ or OH⁻, Δ", width: 130 } },
-              { node: <M tex="\mathrm{RCOOH}" /> },
-            ]}
-          />
-          <ReactionScheme
-            label="Specific example: ethanamide → ethanoic acid"
-            steps={[
-              { node: <M tex="\mathrm{CH_3CONH_2}" />,
-                arrow: { above: "H₃O⁺, Δ", width: 100 } },
-              { node: <M tex="\mathrm{CH_3COOH + NH_3}" /> },
-            ]}
-          />
-        </Box>
+          <Box title="(d) From Grignard reagents" tone="muted">
+            <p className="mb-2 text-neutral-700">
+              Grignard reagents react with carbon dioxide (dry ice) to form
+              magnesium carboxylates. Acidic hydrolysis gives carboxylic acids
+              containing one more carbon atom than the original Grignard alkyl
+              group.
+            </p>
+            <Formula expression="\mathrm{RMgX + CO_2 \longrightarrow RCOOMgX \xrightarrow{H_3O^+} RCOOH}" />
+          </Box>
 
-        <Box title="4. From Grignard reagents (carbonation)">
-          <p className="text-neutral-700">
-            Grignard reagents react with <strong>dry ice (solid CO₂)</strong> to give
-            a magnesium salt of the carboxylic acid. Hydrolysis with dilute acid gives
-            the acid itself. This is a chain-extension reaction: one carbon is added.
-          </p>
-          <ReactionScheme
-            label="Grignard + dry ice → carboxylic acid"
-            steps={[
-              { node: <M tex="\mathrm{RMgX + CO_2}" />,
-                arrow: { above: "dry ether", width: 100 } },
-              { node: <M tex="\mathrm{RCOOMgX}" />,
-                arrow: { above: "H⁺ / H₂O", width: 95 } },
-              { node: <M tex="\mathrm{RCOOH + Mg(OH)X}" /> },
-            ]}
-          />
-          <Example
-            title="Example: bromobenzene → benzoic acid"
-            problem="How would you convert bromobenzene to benzoic acid?"
-            solution={String.raw`\begin{aligned}
-\mathrm{C_6H_5Br} &\xrightarrow{\ \mathrm{Mg,\;dry\;ether}\ } \mathrm{C_6H_5MgBr}\\[6pt]
-\mathrm{C_6H_5MgBr} &\xrightarrow{\ \text{dry ice (CO}_2\text{)}\ } \mathrm{C_6H_5COOMgBr}\\[6pt]
-&\xrightarrow{\ \mathrm{H_3O^+}\ } \mathrm{C_6H_5COOH}
-\end{aligned}`}
-          />
-        </Box>
+          <Box title="(e) From acyl halides and anhydrides" tone="muted">
+            <div className="space-y-2">
+              <Formula expression="\mathrm{RCOCl + H_2O \longrightarrow RCOOH + HCl}" />
+              <Formula expression="\mathrm{(RCO)_2O + H_2O \longrightarrow 2\,RCOOH}" />
+              <Formula expression="\mathrm{(C_6H_5CO)_2O + H_2O \longrightarrow 2\,C_6H_5COOH}" />
+              <Formula expression="\mathrm{C_6H_5CO{-}O{-}COCH_3 + H_2O \longrightarrow C_6H_5COOH + CH_3COOH}" />
+            </div>
+          </Box>
 
-        <Box title="5. From acyl halides and anhydrides (hydrolysis)">
-          <ReactionScheme
-            label="Acyl chloride + water"
-            steps={[
-              { node: <M tex="\mathrm{RCOCl + H_2O}" />,
-                arrow: { above: "", width: 60 } },
-              { node: <M tex="\mathrm{RCOOH + HCl}" /> },
-            ]}
-          />
-          <ReactionScheme
-            label="Acid anhydride + water"
-            steps={[
-              { node: <M tex="\mathrm{(RCO)_2O + H_2O}" />,
-                arrow: { above: "", width: 60 } },
-              { node: <M tex="2\,\mathrm{RCOOH}" /> },
-            ]}
-          />
-        </Box>
-
-        <Box title="6. From esters (hydrolysis)" tone="muted">
-          <ReactionScheme
-            label="Acidic hydrolysis"
-            steps={[
-              { node: <M tex="\mathrm{RCOOR' + H_2O}" />,
-                arrow: { above: "H⁺, Δ", eq: true, width: 90 } },
-              { node: <M tex="\mathrm{RCOOH + R'OH}" /> },
-            ]}
-          />
-          <ReactionScheme
-            label="Basic hydrolysis (saponification)"
-            steps={[
-              { node: <M tex="\mathrm{RCOOR' + NaOH}" />,
-                arrow: { above: "Δ", width: 70 } },
-              { node: <M tex="\mathrm{RCOONa + R'OH}" />,
-                arrow: { above: "H₃O⁺", width: 80 } },
-              { node: <M tex="\mathrm{RCOOH}" /> },
-            ]}
-          />
-        </Box>
+          <Box title="(f) From esters" tone="muted">
+            <p className="mb-2 text-neutral-700">
+              Esters are hydrolysed to carboxylic acids by acidic hydrolysis or
+              to carboxylate salts by basic hydrolysis (saponification).
+              Acidification of the salt gives the carboxylic acid.
+            </p>
+            <div className="space-y-2">
+              <Formula expression="\mathrm{RCOOR' + H_2O \xrightarrow{H^+} RCOOH + R'OH}" />
+              <Formula expression="\mathrm{RCOOR' + OH^- \longrightarrow RCOO^- + R'OH}" />
+            </div>
+            <Note>
+              Examples: Ethyl benzoate → benzoic acid + ethanol (acidic
+              hydrolysis); Ethyl butanoate → butanoate salt under alkaline
+              hydrolysis, giving butanoic acid on acidification.
+            </Note>
+          </Box>
+        </div>
       </Section>
     </div>
   );
