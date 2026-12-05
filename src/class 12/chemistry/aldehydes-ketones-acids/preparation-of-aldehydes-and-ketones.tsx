@@ -75,7 +75,11 @@ export default function PreparationOfAldehydesAndKetonesTopic() {
           <M tex="\mathrm{Pd/BaSO_4}" />) to give aldehydes. This is called the{" "}
           <strong>Rosenmund reduction</strong>.
         </p>
-        <Formula expression="\mathrm{RCOCl + H_2 \xrightarrow{Pd/BaSO_4} RCHO + HCl}" />
+        <Formula
+          expression="\mathrm{RCOCl + H_2 \xrightarrow{Pd/BaSO_4} RCHO + HCl}"
+          modelSlug="rosenmund-reduction"
+          modelLabel="View 3D: Rosenmund Reduction"
+        />
         <Box title="Example: Benzoyl chloride → Benzaldehyde" tone="muted">
           <Formula expression="\mathrm{C_6H_5COCl \xrightarrow{H_2,\;Pd/BaSO_4} C_6H_5CHO}" />
         </Box>

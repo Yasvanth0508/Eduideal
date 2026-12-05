@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+import { Boxes } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
 
 export const CHAPTER_ID = "chem-c08";
@@ -54,11 +56,37 @@ export function M({ tex }: { tex: string }) {
   );
 }
 
-/* Standalone block formula (centred) */
-export function Formula({ expression }: { expression: string }) {
+/* Standalone block formula (centred, with optional inline 3D model button) */
+export function Formula({
+  expression,
+  modelSlug,
+  modelLabel = "View 3D",
+}: {
+  expression: string;
+  modelSlug?: string;
+  modelLabel?: string;
+}) {
+  if (!modelSlug) {
+    return (
+      <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-center [&_.katex-display]:!my-0">
+        <MathFormula expression={expression} display />
+      </div>
+    );
+  }
+
+  const params = new URLSearchParams({ model: modelSlug });
   return (
-    <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-center [&_.katex-display]:!my-0">
-      <MathFormula expression={expression} display />
+    <div className="flex flex-col gap-2.5 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 flex-1 overflow-x-auto text-center [&_.katex-display]:!my-0">
+        <MathFormula expression={expression} display />
+      </div>
+      <Link
+        href={`/chemistry/aldehydes-ketones-acids/3d-models?${params.toString()}`}
+        className="inline-flex shrink-0 self-end sm:self-center items-center gap-1.5 rounded-lg bg-[#C0222E] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+      >
+        <Boxes className="h-3.5 w-3.5 text-white" />
+        <span>{modelLabel}</span>
+      </Link>
     </div>
   );
 }
@@ -317,5 +345,26 @@ export function MethodLabel({ children }: { children: React.ReactNode }) {
       style={{ fontSize: 11 }}>
       {children}
     </p>
+  );
+}
+
+export function View3DButton({
+  modelSlug,
+  label = "View 3D",
+}: {
+  modelSlug: string;
+  label?: string;
+}) {
+  const params = new URLSearchParams({ model: modelSlug });
+  return (
+    <div className="pt-1">
+      <Link
+        href={`/chemistry/aldehydes-ketones-acids/3d-models?${params.toString()}`}
+        className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+      >
+        <Boxes className="h-4 w-4 text-white" />
+        <span>{label}</span>
+      </Link>
+    </div>
   );
 }
