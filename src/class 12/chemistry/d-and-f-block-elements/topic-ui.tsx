@@ -1,7 +1,7 @@
 import React from "react";
 import { MathFormula } from "@/components/ui/math-formula";
 
-export const CHAPTER_ID = "chem-d-and-f-block";
+export const CHAPTER_ID = "chem-c04";
 
 export function Section({
   topic,
@@ -33,6 +33,7 @@ export function Section({
   );
 }
 
+/* Inline math */
 export function M({ tex }: { tex: string }) {
   return (
     <span className="mx-0.5 inline-block align-middle leading-none [&_.katex-display]:!m-0 [&_.katex-display]:!inline-block">
@@ -41,6 +42,7 @@ export function M({ tex }: { tex: string }) {
   );
 }
 
+/* Standalone block formula */
 export function Formula({ expression }: { expression: string }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-center [&_.katex-display]:!my-0">
@@ -49,17 +51,30 @@ export function Formula({ expression }: { expression: string }) {
   );
 }
 
-export function Solution({ expression }: { expression: string }) {
+export function Note({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-md bg-neutral-50 px-3 py-2 [&_.katex-display]:!my-0 [&_.katex-display>.katex]:!text-left">
-      <MathFormula expression={expression} display />
+    <div className="border-l-2 border-[#C0222E] pl-4 text-sm leading-6 text-neutral-700">
+      {children}
     </div>
   );
 }
 
-export function Note({ children }: { children: React.ReactNode }) {
+export function Box({
+  title,
+  children,
+  tone = "plain",
+}: {
+  title?: string;
+  children: React.ReactNode;
+  tone?: "plain" | "muted";
+}) {
   return (
-    <div className="border-l-2 border-[#C0222E] pl-4 text-sm leading-6 text-neutral-700">
+    <div
+      className={`rounded-lg border border-neutral-200 p-4 text-sm leading-6 ${
+        tone === "muted" ? "bg-neutral-50" : "bg-white"
+      }`}
+    >
+      {title && <h3 className="mb-1.5 font-semibold text-neutral-900">{title}</h3>}
       {children}
     </div>
   );
@@ -92,9 +107,7 @@ export function Table({
               {row.map((cell, c) => (
                 <td
                   key={c}
-                  className={`px-4 py-2 ${
-                    c === 0 ? "font-medium text-neutral-900" : ""
-                  }`}
+                  className={`px-4 py-2 ${c === 0 ? "font-medium text-neutral-900" : ""}`}
                 >
                   {cell}
                 </td>
@@ -104,237 +117,5 @@ export function Table({
         </tbody>
       </table>
     </div>
-  );
-}
-
-export function Box({
-  title,
-  children,
-  tone = "plain",
-}: {
-  title?: string;
-  children: React.ReactNode;
-  tone?: "plain" | "muted";
-}) {
-  return (
-    <div
-      className={`rounded-lg border border-neutral-200 p-4 text-sm leading-6 ${
-        tone === "muted" ? "bg-neutral-50" : "bg-white"
-      }`}
-    >
-      {title && (
-        <h3 className="mb-1.5 font-semibold text-neutral-900">{title}</h3>
-      )}
-      {children}
-    </div>
-  );
-}
-
-export function Example({
-  title,
-  problem,
-  solution,
-  extra,
-  note,
-  wide = false,
-}: {
-  title: string;
-  problem: React.ReactNode;
-  solution: string;
-  extra?: React.ReactNode;
-  note?: React.ReactNode;
-  wide?: boolean;
-}) {
-  return (
-    <div
-      className={`flex flex-col rounded-lg border border-neutral-200 bg-white p-4 text-sm leading-6 ${
-        wide ? "lg:col-span-2" : ""
-      }`}
-    >
-      <h3 className="font-semibold text-neutral-900">{title}</h3>
-      <div className="mt-1 text-neutral-700">{problem}</div>
-      {extra && <div className="mt-2">{extra}</div>}
-      <div className="mt-3">
-        <Solution expression={solution} />
-      </div>
-      {note && <p className="mt-2 text-neutral-600">{note}</p>}
-    </div>
-  );
-}
-
-export type SchemaStep = {
-  node: React.ReactNode;
-  arrow?: {
-    above?: React.ReactNode;
-    below?: React.ReactNode;
-    eq?: boolean;
-    width?: number;
-  };
-};
-
-export function Arrow({
-  above,
-  below,
-  width = 120,
-}: {
-  above?: React.ReactNode;
-  below?: React.ReactNode;
-  width?: number;
-}) {
-  const id = `arr-${width}-${Math.round(Math.random() * 1e6)}`;
-  return (
-    <span
-      className="inline-flex flex-col items-center"
-      style={{ width, verticalAlign: "middle" }}
-    >
-      {above && (
-        <span
-          className="w-full text-center whitespace-nowrap leading-5"
-          style={{ fontSize: 11, color: "#6b7280" }}
-        >
-          {above}
-        </span>
-      )}
-      <svg
-        viewBox={`0 0 ${width} 16`}
-        style={{ width, height: 16, display: "block", overflow: "visible" }}
-        aria-hidden
-      >
-        <defs>
-          <marker
-            id={id}
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto"
-          >
-            <path d="M0 0L10 5L0 10z" fill="currentColor" />
-          </marker>
-        </defs>
-        <line
-          x1="4"
-          y1="8"
-          x2={width - 8}
-          y2="8"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          markerEnd={`url(#${id})`}
-        />
-      </svg>
-      {below && (
-        <span
-          className="w-full text-center whitespace-nowrap leading-5"
-          style={{ fontSize: 11, color: "#6b7280" }}
-        >
-          {below}
-        </span>
-      )}
-    </span>
-  );
-}
-
-export function EqArrow({ width = 80 }: { width?: number }) {
-  return (
-    <svg
-      viewBox={`0 0 ${width} 20`}
-      style={{
-        width,
-        height: 20,
-        display: "inline-block",
-        verticalAlign: "middle",
-      }}
-      aria-hidden
-    >
-      <defs>
-        <marker
-          id="eq-r"
-          viewBox="0 0 8 8"
-          refX="7"
-          refY="4"
-          markerWidth="5"
-          markerHeight="5"
-          orient="auto"
-        >
-          <path d="M0 0L8 4L0 8z" fill="currentColor" />
-        </marker>
-        <marker
-          id="eq-l"
-          viewBox="0 0 8 8"
-          refX="1"
-          refY="4"
-          markerWidth="5"
-          markerHeight="5"
-          orient="auto-start-reverse"
-        >
-          <path d="M8 0L0 4L8 8z" fill="currentColor" />
-        </marker>
-      </defs>
-      <line
-        x1="4"
-        y1="6"
-        x2={width - 4}
-        y2="6"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        markerEnd="url(#eq-r)"
-      />
-      <line
-        x1="4"
-        y1="14"
-        x2={width - 4}
-        y2="14"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        markerStart="url(#eq-l)"
-      />
-    </svg>
-  );
-}
-
-export function ReactionScheme({
-  steps,
-  label,
-}: {
-  steps: SchemaStep[];
-  label?: string;
-}) {
-  return (
-    <figure className="my-3 overflow-x-auto rounded-lg border border-neutral-200 bg-white px-4 py-4">
-      {label && (
-        <p
-          className="mb-3 font-medium uppercase tracking-wide text-neutral-500"
-          style={{ fontSize: 11 }}
-        >
-          {label}
-        </p>
-      )}
-      <div
-        className="flex flex-wrap items-center gap-x-1 gap-y-3"
-        style={{ lineHeight: 1 }}
-      >
-        {steps.map((s, i) => (
-          <React.Fragment key={i}>
-            <span
-              className="inline-flex items-center text-sm text-neutral-900"
-              style={{ verticalAlign: "middle" }}
-            >
-              {s.node}
-            </span>
-            {s.arrow &&
-              (s.arrow.eq ? (
-                <EqArrow width={s.arrow.width ?? 80} />
-              ) : (
-                <Arrow
-                  above={s.arrow.above}
-                  below={s.arrow.below}
-                  width={s.arrow.width ?? 120}
-                />
-              ))}
-          </React.Fragment>
-        ))}
-      </div>
-    </figure>
   );
 }

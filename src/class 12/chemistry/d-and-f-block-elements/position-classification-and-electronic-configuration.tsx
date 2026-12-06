@@ -1,206 +1,281 @@
 import React from "react";
-import { Section, M, Note, Table, Box } from "./topic-ui";
+import { Section, M, Note, Table } from "./topic-ui";
 
 export default function PositionClassificationAndElectronicConfigurationTopic() {
   return (
     <div className="w-full text-neutral-900">
-      {/* 1.1 */}
-      <Section topic={1} n={1} title="The d-block">
+      <Section topic={1} n={1} title="d-block elements">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            Covers <strong>groups 3–12</strong> of the modern periodic table. The
-            last electron enters the <M tex="(n-1)d" /> orbital.
+            The elements found in groups 3 to 12 of the modern periodic table
+            are called d-block elements.
           </li>
           <li>
-            Called <strong>transition elements</strong> because they show
-            bridging behaviour between the highly electropositive{" "}
-            <strong>s-block</strong> and the electronegative{" "}
-            <strong>p-block</strong>.
+            Valence electrons of these elements fall under the{" "}
+            <M tex="d" />-orbital.
           </li>
           <li>
-            Across a series, the valence shell (<M tex="ns" />) stays constant
-            while the penultimate shell (<M tex="(n-1)d" />) keeps filling.
+            d-block elements are also called transition elements because they
+            exhibit transitional (bridging) behaviour between s- and p-block.
+          </li>
+          <li>
+            In d-block elements, the valence shell has a constant number of
+            electrons, whereas the number of electrons in the penultimate shell
+            goes on increasing.
+          </li>
+        </ul>
+      </Section>
+
+      <Section topic={1} n={2} title="Transition elements">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            An element having a <M tex="d" />-subshell that is partially filled
+            with electrons, or an element that has the ability to form stable
+            cations with an incompletely filled <M tex="d" />-orbital.
+          </li>
+        </ul>
+      </Section>
+
+      <Section topic={1} n={3} title="Exceptions and pseudo-transition elements">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <M tex="\mathrm{Zn} \to 4s^2\,3d^{10}" />;{" "}
+            <M tex="\mathrm{Zn^{2+}} \to 4s^0\,3d^{10}" />
+          </li>
+          <li>
+            <M tex="\mathrm{Cd} \to 5s^2\,4d^{10}" />;{" "}
+            <M tex="\mathrm{Cd^{2+}} \to 5s^0\,4d^{10}" />
+          </li>
+          <li>
+            <M tex="\mathrm{Hg} \to 6s^2\,5d^{10}" />;{" "}
+            <M tex="\mathrm{Hg^{2+}} \to 6s^0\,5d^{10}" />
+          </li>
+          <li>
+            <M tex="\mathrm{Cn} \to" /> (configuration not written);{" "}
+            <M tex="\mathrm{Cn^{2+}} \to" /> (not written)
+          </li>
+          <li>
+            These three have fully filled <M tex="d" />-orbitals, so they are
+            not transition elements and are known as pseudo-transition elements.
+          </li>
+        </ul>
+        <Note>
+          &ldquo;All transition elements are d-block elements but all d-block
+          elements are not transition elements.&rdquo;
+        </Note>
+      </Section>
+
+      <Section topic={1} n={4} title="f-block elements">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>Also called inner transition elements.</li>
+          <li>
+            The elements in which the electron enters the{" "}
+            <M tex="(n-2)f" /> orbitals are called f-block elements.
+          </li>
+          <li>
+            f-block elements are placed separately at the bottom of the periodic
+            table. They are a subset of the 6th and 7th periods.
+          </li>
+          <li>
+            In G-3 and <M tex="n = 6" />, after{" "}
+            <M tex="{}_{57}\mathrm{La} - 6s^2\,5d^1" />.
+          </li>
+          <li>
+            <strong>4f series &rarr; lanthanoids:</strong>{" "}
+            <M tex="{}_{58}\mathrm{Ce}" /> to <M tex="{}_{71}\mathrm{Lu}" /> (as
+            they are found after lanthanum). 14 elements have valence electrons
+            in <M tex="4f" />-orbitals.
+          </li>
+          <li>
+            In G-3 and <M tex="n = 7" />, after{" "}
+            <M tex="{}_{89}\mathrm{Ac} - 7s^2\,6d^1" />.
+          </li>
+          <li>
+            <strong>5f series &rarr; actinoids:</strong>{" "}
+            <M tex="{}_{90}\mathrm{Th}" /> to <M tex="{}_{103}\mathrm{Lr}" />. 14
+            elements have valence electrons in <M tex="5f" />-orbitals.
+          </li>
+          <li>Lanthanoids and actinoids form inner-transitional elements.</li>
+        </ul>
+      </Section>
+
+      <Section topic={1} n={5} title="Series by principal quantum number">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <M tex="n = 4 \to 3d\text{-series}" />
+          </li>
+          <li>
+            <M tex="n = 5 \to 4d\text{-series}" />
+          </li>
+          <li>
+            <M tex="n = 6 \to 5d\text{-series}" />
+          </li>
+          <li>
+            <M tex="n = 7 \to 6d\text{-series}" />
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        topic={1}
+        n={6}
+        title="General electronic configuration of d-block elements"
+      >
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            General electronic configuration:{" "}
+            <M tex="(n-1)d^{1\text{--}10}\,ns^{1\text{--}2}" />, except for{" "}
+            <M tex="\mathrm{Pd}" />, which has E.C.{" "}
+            <M tex="4d^{10}5s^0" />.
+          </li>
+          <li>
+            In d-block elements, both the <M tex="ns" />-orbital electrons and
+            the <M tex="(n-1)d" />-orbital electrons participate in bonding.
+            There is also a very small energy gap between <M tex="ns" /> and{" "}
+            <M tex="(n-1)d" /> orbitals, so electrons can easily jump and
+            exchange position between orbitals.
           </li>
         </ul>
 
+        <p className="pt-2 font-semibold text-neutral-900">
+          3d-series and 4d-series configurations:
+        </p>
         <Table
-          minWidth="min-w-[460px]"
-          head={["Series", "Period (n)", "Elements"]}
+          minWidth="min-w-[500px]"
+          head={["3d-series", "Configuration", "4d-series", "Configuration"]}
           rows={[
-            ["3d series", "n = 4", "Sc (21) to Zn (30)"],
-            ["4d series", "n = 5", "Y (39) to Cd (48)"],
-            ["5d series", "n = 6", "La (57), Hf (72) to Hg (80)"],
-            ["6d series", "n = 7", "Ac (89), Rf (104) to Cn (112)"],
-          ]}
-        />
-      </Section>
-
-      {/* 1.2 */}
-      <Section topic={1} n={2} title="What is a transition element?">
-        <p>
-          A <strong>transition element</strong> is an element with a{" "}
-          <strong>partially filled d-subshell</strong> in its ground state or in
-          any of its common oxidation states (ability to form stable cations with
-          incompletely filled d-orbitals).
-        </p>
-
-        <div className="grid gap-3 lg:grid-cols-3">
-          <Box title="Scandium (Sc)" tone="muted">
-            <p className="text-neutral-700">
-              Is a transition element because the neutral atom has{" "}
-              <M tex="3d^1" />.
-            </p>
-          </Box>
-          <Box title="Copper (Cu)" tone="muted">
-            <p className="text-neutral-700">
-              Is a transition element because <M tex="\mathrm{Cu^{2+}}" /> has{" "}
-              <M tex="3d^9" />.
-            </p>
-          </Box>
-          <Box title="Calcium (Ca)" tone="muted">
-            <p className="text-neutral-700">
-              Is <strong>not</strong> a transition element because it has no
-              d-electrons in any state.
-            </p>
-          </Box>
-        </div>
-
-        <Note>
-          <strong>Characteristic properties (for 2-mark answers):</strong>{" "}
-          variable oxidation states and catalytic activity. Coloured compounds
-          and paramagnetism also qualify.
-        </Note>
-      </Section>
-
-      {/* 1.3 */}
-      <Section topic={1} n={3} title="Pseudo-transition elements: Zn, Cd, Hg (and Cn)">
-        <p>
-          Zinc, cadmium and mercury have a completely filled <M tex="d^{10}" />{" "}
-          configuration in both their ground state and their common{" "}
-          <M tex="+2" /> oxidation state:
-        </p>
-
-        <Table
-          minWidth="min-w-[440px]"
-          head={["Element", "Ground state", "Common +2 ion"]}
-          rows={[
-            ["Zn", <M key="a1" tex="3d^{10}\,4s^2" />, <M key="a2" tex="\mathrm{Zn^{2+}}: 3d^{10}" />],
-            ["Cd", <M key="b1" tex="4d^{10}\,5s^2" />, <M key="b2" tex="\mathrm{Cd^{2+}}: 4d^{10}" />],
-            ["Hg", <M key="c1" tex="5d^{10}\,6s^2" />, <M key="c2" tex="\mathrm{Hg^{2+}}: 5d^{10}" />],
-          ]}
-        />
-
-        <Note>
-          They are d-block elements, <strong>not</strong> transition elements:{" "}
-          <em>
-            “All transition elements are d-block, but not all d-block elements
-            are transition elements.”
-          </em>
-        </Note>
-      </Section>
-
-      {/* 1.4 */}
-      <Section topic={1} n={4} title="The f-block (inner transition elements)">
-        <p>
-          Electrons enter the <M tex="(n-2)f" /> orbitals. They are placed
-          separately at the bottom of the periodic table and belong to periods 6
-          and 7.
-        </p>
-
-        <div className="grid gap-3 lg:grid-cols-2">
-          <Box title="Lanthanoids (4f series)">
-            <p className="text-neutral-700">
-              Cerium, <M tex="\mathrm{Ce}\ (58)" />, to Lutetium,{" "}
-              <M tex="\mathrm{Lu}\ (71)" /> — 14 elements after Lanthanum (La).
-            </p>
-          </Box>
-          <Box title="Actinoids (5f series)">
-            <p className="text-neutral-700">
-              Thorium, <M tex="\mathrm{Th}\ (90)" />, to Lawrencium,{" "}
-              <M tex="\mathrm{Lr}\ (103)" /> — 14 elements after Actinium (Ac).
-            </p>
-          </Box>
-        </div>
-      </Section>
-
-      {/* 1.5 */}
-      <Section topic={1} n={5} title="General electronic configuration">
-        <p>
-          For the d-block, the general configuration is{" "}
-          <M tex="(n-1)d^{1\text{–}10}\,ns^{1\text{–}2}" />. The energy gap
-          between <M tex="ns" /> and <M tex="(n-1)d" /> is very small, so
-          electrons can shift between them. Exceptions arise from the extra
-          stability of half-filled (<M tex="d^5" />) and fully filled (
-          <M tex="d^{10}" />) sets.
-        </p>
-
-        <Table
-          minWidth="min-w-[420px]"
-          head={["3d series element", "Configuration", "Remark"]}
-          rows={[
-            ["Sc (21)", <M key="sc" tex="[\mathrm{Ar}]\,3d^1\,4s^2" />, "—"],
-            ["Ti (22)", <M key="ti" tex="[\mathrm{Ar}]\,3d^2\,4s^2" />, "—"],
-            ["V (23)", <M key="v" tex="[\mathrm{Ar}]\,3d^3\,4s^2" />, "—"],
             [
-              <strong key="cr-n">Cr (24)</strong>,
-              <strong key="cr-c">
-                <M tex="[\mathrm{Ar}]\,3d^5\,4s^1" />
-              </strong>,
-              "Exception (half-filled 3d⁵ stability)",
+              <M key="sc" tex="{}_{21}\mathrm{Sc}" />,
+              <M key="sc-c" tex="4s^2\,3d^1" />,
+              <M key="y" tex="{}_{39}\mathrm{Y}" />,
+              <M key="y-c" tex="5s^2\,4d^1" />,
             ],
-            ["Mn (25)", <M key="mn" tex="[\mathrm{Ar}]\,3d^5\,4s^2" />, "—"],
-            ["Fe (26)", <M key="fe" tex="[\mathrm{Ar}]\,3d^6\,4s^2" />, "—"],
-            ["Co (27)", <M key="co" tex="[\mathrm{Ar}]\,3d^7\,4s^2" />, "—"],
-            ["Ni (28)", <M key="ni" tex="[\mathrm{Ar}]\,3d^8\,4s^2" />, "—"],
             [
-              <strong key="cu-n">Cu (29)</strong>,
-              <strong key="cu-c">
-                <M tex="[\mathrm{Ar}]\,3d^{10}\,4s^1" />
-              </strong>,
-              "Exception (fully filled 3d¹⁰ stability)",
+              <M key="ti" tex="{}_{22}\mathrm{Ti}" />,
+              <M key="ti-c" tex="4s^2\,3d^2" />,
+              <M key="zr" tex="{}_{40}\mathrm{Zr}" />,
+              <M key="zr-c" tex="5s^2\,4d^2" />,
             ],
-            ["Zn (30)", <M key="zn" tex="[\mathrm{Ar}]\,3d^{10}\,4s^2" />, "—"],
+            [
+              <M key="v" tex="{}_{23}\mathrm{V}" />,
+              <M key="v-c" tex="4s^2\,3d^3" />,
+              <M key="nb" tex="{}_{41}\mathrm{Nb}" />,
+              <M key="nb-c" tex="5s^1\,4d^4" />,
+            ],
+            [
+              <M key="cr" tex="{}_{24}\mathrm{Cr}" />,
+              <M key="cr-c" tex="4s^1\,3d^5" />,
+              <M key="mo" tex="{}_{42}\mathrm{Mo}" />,
+              <M key="mo-c" tex="5s^1\,4d^5" />,
+            ],
+            [
+              <M key="mn" tex="{}_{25}\mathrm{Mn}" />,
+              <M key="mn-c" tex="4s^2\,3d^5" />,
+              <M key="tc" tex="{}_{43}\mathrm{Tc}" />,
+              <M key="tc-c" tex="5s^1\,4d^6" />,
+            ],
+            [
+              <M key="fe" tex="{}_{26}\mathrm{Fe}" />,
+              <M key="fe-c" tex="4s^2\,3d^6" />,
+              <M key="ru" tex="{}_{44}\mathrm{Ru}" />,
+              <M key="ru-c" tex="5s^1\,4d^7" />,
+            ],
+            [
+              <M key="co" tex="{}_{27}\mathrm{Co}" />,
+              <M key="co-c" tex="4s^2\,3d^7" />,
+              <M key="rh" tex="{}_{45}\mathrm{Rh}" />,
+              <M key="rh-c" tex="5s^1\,4d^8" />,
+            ],
+            [
+              <M key="ni" tex="{}_{28}\mathrm{Ni}" />,
+              <M key="ni-c" tex="4s^2\,3d^8" />,
+              <M key="pd" tex="{}_{46}\mathrm{Pd}" />,
+              <M key="pd-c" tex="5s^0\,4d^{10}" />,
+            ],
+            [
+              <M key="cu" tex="{}_{29}\mathrm{Cu}" />,
+              <M key="cu-c" tex="4s^1\,3d^{10}" />,
+              <M key="ag" tex="{}_{47}\mathrm{Ag}" />,
+              <M key="ag-c" tex="5s^1\,4d^{10}" />,
+            ],
+            [
+              <M key="zn" tex="{}_{30}\mathrm{Zn}" />,
+              <M key="zn-c" tex="4s^2\,3d^{10}" />,
+              <M key="cd" tex="{}_{48}\mathrm{Cd}" />,
+              <M key="cd-c" tex="5s^2\,4d^{10}" />,
+            ],
           ]}
         />
 
-        <div className="grid gap-3 lg:grid-cols-2">
-          <Box title="4d and 5d exceptions" tone="muted">
-            <ul className="list-disc space-y-1 pl-5 text-neutral-700">
-              <li>
-                <strong>4d:</strong> Nb (<M tex="4d^4\,5s^1" />), Mo (
-                <M tex="4d^5\,5s^1" />), Ru, Rh, Ag (<M tex="5s^1" />), and{" "}
-                <strong>
-                  Pd (<M tex="4d^{10}\,5s^0" />)
-                </strong>
-                .
-              </li>
-              <li>
-                <strong>5d:</strong> Pt (<M tex="5d^9\,6s^1" />), Au (
-                <M tex="5d^{10}\,6s^1" />).
-              </li>
-            </ul>
-          </Box>
-          <Box title="Ion formation (ns lost first)" tone="muted">
-            <p className="mb-1.5 text-neutral-700">
-              Ions lose the <M tex="ns" /> electrons first, then{" "}
-              <M tex="(n-1)d" />:
-            </p>
-            <ul className="list-disc space-y-1 pl-5 text-neutral-700">
-              <li>
-                <M tex="\mathrm{Cr^{3+}} = [\mathrm{Ar}]\,3d^3" />
-              </li>
-              <li>
-                <M tex="\mathrm{Cu^+} = [\mathrm{Ar}]\,3d^{10}" />
-              </li>
-              <li>
-                <M tex="\mathrm{Co^{2+}} = [\mathrm{Ar}]\,3d^7" />
-              </li>
-              <li>
-                <M tex="\mathrm{Mn^{2+}} = [\mathrm{Ar}]\,3d^5" />
-              </li>
-            </ul>
-          </Box>
-        </div>
+        <p className="pt-2 font-semibold text-neutral-900">
+          5d-series and 6d-series configurations:
+        </p>
+        <Table
+          minWidth="min-w-[500px]"
+          head={["5d-series", "Configuration", "6d-series", "Configuration"]}
+          rows={[
+            [
+              <M key="la" tex="{}_{57}\mathrm{La}" />,
+              <M key="la-c" tex="6s^2\,5d^1" />,
+              <M key="ac" tex="{}_{89}\mathrm{Ac}" />,
+              <M key="ac-c" tex="7s^2\,6d^1" />,
+            ],
+            [
+              <M key="hf" tex="{}_{72}\mathrm{Hf}" />,
+              <M key="hf-c" tex="6s^2\,5d^2" />,
+              <M key="rf" tex="{}_{104}\mathrm{Rf}" />,
+              <M key="rf-c" tex="7s^2\,6d^2" />,
+            ],
+            [
+              <M key="ta" tex="{}_{73}\mathrm{Ta}" />,
+              <M key="ta-c" tex="6s^2\,5d^3" />,
+              <M key="db" tex="{}_{105}\mathrm{Db}" />,
+              <M key="db-c" tex="7s^2\,6d^3" />,
+            ],
+            [
+              <M key="w" tex="{}_{74}\mathrm{W}" />,
+              <M key="w-c" tex="6s^2\,5d^4" />,
+              <M key="sg" tex="{}_{106}\mathrm{Sg}" />,
+              <M key="sg-c" tex="7s^2\,6d^4" />,
+            ],
+            [
+              <M key="re" tex="{}_{75}\mathrm{Re}" />,
+              <M key="re-c" tex="6s^2\,5d^5" />,
+              <M key="bh" tex="{}_{107}\mathrm{Bh}" />,
+              <M key="bh-c" tex="7s^2\,6d^5" />,
+            ],
+            [
+              <M key="os" tex="{}_{76}\mathrm{Os}" />,
+              <M key="os-c" tex="6s^2\,5d^6" />,
+              <M key="hs" tex="{}_{108}\mathrm{Hs}" />,
+              <M key="hs-c" tex="7s^2\,6d^6" />,
+            ],
+            [
+              <M key="ir" tex="{}_{77}\mathrm{Ir}" />,
+              <M key="ir-c" tex="6s^2\,5d^7" />,
+              <M key="mt" tex="{}_{109}\mathrm{Mt}" />,
+              <M key="mt-c" tex="7s^2\,6d^7" />,
+            ],
+            [
+              <M key="pt" tex="{}_{78}\mathrm{Pt}" />,
+              <M key="pt-c" tex="6s^1\,5d^9" />,
+              <M key="ds" tex="{}_{110}\mathrm{Ds}" />,
+              <M key="ds-c" tex="7s^2\,6d^8" />,
+            ],
+            [
+              <M key="au" tex="{}_{79}\mathrm{Au}" />,
+              <M key="au-c" tex="6s^1\,5d^{10}" />,
+              <M key="rg" tex="{}_{111}\mathrm{Rg}" />,
+              <M key="rg-c" tex="7s^1\,6d^{10}" />,
+            ],
+            [
+              <M key="hg" tex="{}_{80}\mathrm{Hg}" />,
+              <M key="hg-c" tex="6s^2\,5d^{10}" />,
+              <M key="cn" tex="{}_{112}\mathrm{Cn}" />,
+              <M key="cn-c" tex="7s^2\,6d^{10}" />,
+            ],
+          ]}
+        />
       </Section>
     </div>
   );

@@ -5,28 +5,31 @@ export const dAndFBlockElementsTopicPages: Record<string, React.ComponentType> =
   "position-classification-and-electronic-configuration": dynamic(
     () => import("./position-classification-and-electronic-configuration")
   ),
-  "physical-properties-and-periodic-trends": dynamic(
-    () => import("./physical-properties-and-periodic-trends")
+  "general-physical-properties-and-trends": dynamic(
+    () => import("./general-physical-properties-and-trends")
   ),
-  "oxidation-states-and-disproportionation": dynamic(
-    () => import("./oxidation-states-and-disproportionation")
+  "atomic-and-ionic-radii-screening-and-oxidation-states": dynamic(
+    () => import("./atomic-and-ionic-radii-screening-and-oxidation-states")
   ),
-  "standard-electrode-potentials-and-redox-stability": dynamic(
-    () => import("./standard-electrode-potentials-and-redox-stability")
+  "ionisation-enthalpy-and-its-trends": dynamic(
+    () => import("./ionisation-enthalpy-and-its-trends")
   ),
-  "magnetism-colour-complexes-catalysis-interstitial-compounds-and-alloys": dynamic(
-    () =>
-      import(
-        "./magnetism-colour-complexes-catalysis-interstitial-compounds-and-alloys"
-      )
+  "standard-electrode-potential-and-redox-behaviour": dynamic(
+    () => import("./standard-electrode-potential-and-redox-behaviour")
   ),
-  "oxides-and-oxoanions-of-transition-metals": dynamic(
-    () => import("./oxides-and-oxoanions-of-transition-metals")
+  "magnetic-properties": dynamic(() => import("./magnetic-properties")),
+  "coloured-compounds-complex-formation-and-catalytic-properties": dynamic(
+    () => import("./coloured-compounds-complex-formation-and-catalytic-properties")
   ),
-  "potassium-permanganate": dynamic(() => import("./potassium-permanganate")),
-  "potassium-dichromate": dynamic(() => import("./potassium-dichromate")),
-  "the-lanthanoids": dynamic(() => import("./the-lanthanoids")),
-  "the-actinoids-comparison-and-applications": dynamic(
-    () => import("./the-actinoids-comparison-and-applications")
+  "interstitial-compounds-alloys-oxides-and-oxoanions": dynamic(
+    () => import("./interstitial-compounds-alloys-oxides-and-oxoanions")
+  ),
+  "preparation-and-properties-of-kmno4-k2cr2o7-and-chromyl-chloride": dynamic(
+    () => import("./preparation-and-properties-of-kmno4-k2cr2o7-and-chromyl-chloride")
+  ),
+  "lanthanoids-and-actinoids": dynamic(
+    () => import("./lanthanoids-and-actinoids")
   ),
 };
+
+export default dAndFBlockElementsTopicPages;
