@@ -1,5 +1,5 @@
 import React from "react";
-import { Section, M, Formula, Table } from "./topic-ui";
+import { Section, M, Formula, Table, ModelButton } from "./topic-ui";
 
 export default function LanthanoidsAndActinoidsTopic() {
   return (
@@ -21,6 +21,10 @@ export default function LanthanoidsAndActinoidsTopic() {
             .
           </li>
         </ul>
+        <ModelButton
+          modelSlug="f-block-electron-visualizer"
+          label="View 3D: f-Block Elements"
+        />
 
         <p className="pt-2 font-semibold text-neutral-900">
           General electronic configuration

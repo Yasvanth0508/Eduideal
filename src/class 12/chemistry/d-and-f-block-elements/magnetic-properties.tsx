@@ -131,7 +131,10 @@ export default function MagneticPropertiesTopic() {
         <ul className="list-disc space-y-1.5 pl-5">
           <li>★ Bohr magneton (BM) and magnetic moment (<M tex="\mu" />):</li>
         </ul>
-        <Formula expression={String.raw`\mu = \sqrt{n(n+2)}\ \mathrm{BM}`} />
+        <Formula
+          expression={String.raw`\mu = \sqrt{n(n+2)}\ \mathrm{BM}`}
+          formulaSlug="spin-only-magnetic-moment"
+        />
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
             where <M tex="n" /> is the number of unpaired electrons.
@@ -177,7 +180,10 @@ export default function MagneticPropertiesTopic() {
       </Section>
 
       <Section topic={6} n={7} title="Spin-only magnetic moment">
-        <Formula expression={String.raw`\mu_s = \sqrt{4S(S+1)}`} />
+        <Formula
+          expression={String.raw`\mu_s = \sqrt{4S(S+1)}`}
+          formulaSlug="spin-only-magnetic-moment"
+        />
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
             Where <M tex="S = \frac{1}{2} \times n" />, <M tex="n =" /> number

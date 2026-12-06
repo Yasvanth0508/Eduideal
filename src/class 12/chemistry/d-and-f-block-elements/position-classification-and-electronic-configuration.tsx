@@ -1,5 +1,5 @@
 import React from "react";
-import { Section, M, Note, Table } from "./topic-ui";
+import { Section, M, Note, Table, ModelButton } from "./topic-ui";
 
 export default function PositionClassificationAndElectronicConfigurationTopic() {
   return (
@@ -24,6 +24,10 @@ export default function PositionClassificationAndElectronicConfigurationTopic() 
             goes on increasing.
           </li>
         </ul>
+        <ModelButton
+          modelSlug="d-block-electron-visualizer"
+          label="View 3D: d-Block Elements"
+        />
       </Section>
 
       <Section topic={1} n={2} title="Transition elements">
@@ -97,6 +101,10 @@ export default function PositionClassificationAndElectronicConfigurationTopic() 
           </li>
           <li>Lanthanoids and actinoids form inner-transitional elements.</li>
         </ul>
+        <ModelButton
+          modelSlug="f-block-electron-visualizer"
+          label="View 3D: f-Block Elements"
+        />
       </Section>
 
       <Section topic={1} n={5} title="Series by principal quantum number">

@@ -173,7 +173,10 @@ export default function AtomicAndIonicRadiiScreeningAndOxidationStatesTopic() {
             valence shell electrons.
           </li>
         </ul>
-        <Formula expression={String.raw`Z_{\text{eff}} = Z - \sigma`} />
+        <Formula
+          expression={String.raw`Z_{\text{eff}} = Z - \sigma`}
+          formulaSlug="effective-nuclear-charge"
+        />
 
         <p className="pt-2 font-semibold text-neutral-900">
           (ii) Screening effect (<M tex="\sigma" />)

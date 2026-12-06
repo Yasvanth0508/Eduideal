@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+import { Boxes, Calculator } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
 
 export const CHAPTER_ID = "chem-c04";
@@ -43,10 +45,82 @@ export function M({ tex }: { tex: string }) {
 }
 
 /* Standalone block formula */
-export function Formula({ expression }: { expression: string }) {
+export function Formula({
+  expression,
+  formulaSlug,
+  eq,
+  studioLabel = "Formula Studio",
+}: {
+  expression: string;
+  formulaSlug?: string;
+  eq?: string;
+  studioLabel?: string;
+}) {
+  if (!formulaSlug) {
+    return (
+      <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-center [&_.katex-display]:!my-0">
+        <MathFormula expression={expression} display />
+      </div>
+    );
+  }
+
+  const params = new URLSearchParams({ formula: formulaSlug });
+  if (eq) params.set("eq", eq);
+
   return (
-    <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-center [&_.katex-display]:!my-0">
-      <MathFormula expression={expression} display />
+    <div className="flex flex-col gap-2.5 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 flex-1 overflow-x-auto text-center [&_.katex-display]:!my-0">
+        <MathFormula expression={expression} display />
+      </div>
+      <Link
+        href={`/chemistry/d-and-f-block-elements/formula-studio?${params.toString()}`}
+        className="inline-flex shrink-0 self-end sm:self-center items-center gap-1.5 rounded-lg bg-[#C0222E] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+      >
+        <Calculator className="h-3.5 w-3.5 text-white" />
+        <span>{studioLabel}</span>
+      </Link>
+    </div>
+  );
+}
+
+export function FormulaButton({
+  formulaSlug,
+  label = "Formula Studio",
+}: {
+  formulaSlug: string;
+  label?: string;
+}) {
+  const params = new URLSearchParams({ formula: formulaSlug });
+  return (
+    <div>
+      <Link
+        href={`/chemistry/d-and-f-block-elements/formula-studio?${params.toString()}`}
+        className="inline-flex items-center gap-1.5 rounded-lg bg-[#C0222E] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+      >
+        <Calculator className="h-3.5 w-3.5 text-white" />
+        <span>{label}</span>
+      </Link>
+    </div>
+  );
+}
+
+export function ModelButton({
+  modelSlug,
+  label = "View 3D Model",
+}: {
+  modelSlug: string;
+  label?: string;
+}) {
+  const params = new URLSearchParams({ model: modelSlug });
+  return (
+    <div>
+      <Link
+        href={`/chemistry/d-and-f-block-elements/3d-models?${params.toString()}`}
+        className="inline-flex items-center gap-1.5 rounded-lg bg-[#C0222E] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+      >
+        <Boxes className="h-3.5 w-3.5 text-white" />
+        <span>{label}</span>
+      </Link>
     </div>
   );
 }

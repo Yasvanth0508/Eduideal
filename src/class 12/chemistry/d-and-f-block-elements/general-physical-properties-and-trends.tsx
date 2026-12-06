@@ -1,5 +1,5 @@
 import React from "react";
-import { Section, M } from "./topic-ui";
+import { Section, M, FormulaButton } from "./topic-ui";
 
 function MeltingPointGraph() {
   // Approximate melting points (in 10^3 K) for 3d, 4d, 5d series (groups 4 to 12: Ti..Zn, Zr..Cd, Hf..Hg)
@@ -29,9 +29,15 @@ function MeltingPointGraph() {
 
   return (
     <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white p-4">
-      <p className="mb-2 text-xs font-semibold text-neutral-700">
-        Trends in melting points of transition elements
-      </p>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-neutral-700">
+          Trends in melting points of transition elements
+        </p>
+        <FormulaButton
+          formulaSlug="melting-point-trend-explorer"
+          label="Formula Studio: Melting-Point Explorer"
+        />
+      </div>
       <svg
         viewBox="0 0 560 255"
         className="w-full max-w-[560px]"
@@ -164,9 +170,15 @@ function AtomisationEnthalpyGraph() {
 
   return (
     <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white p-4">
-      <p className="mb-2 text-xs font-semibold text-neutral-700">
-        Trends in enthalpies of atomisation of transition elements
-      </p>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-neutral-700">
+          Trends in enthalpies of atomisation of transition elements
+        </p>
+        <FormulaButton
+          formulaSlug="atomisation-enthalpy-explorer"
+          label="Formula Studio: Atomisation Enthalpy Explorer"
+        />
+      </div>
       <svg
         viewBox="0 0 560 250"
         className="w-full max-w-[560px]"
