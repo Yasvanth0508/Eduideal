@@ -122,7 +122,11 @@ export default function PreparationOfAldehydesAndKetonesTopic() {
               <M tex="\mathrm{CS_2}" /> to form a chromyl complex; hydrolysis
               gives benzaldehyde.
             </p>
-            <Formula expression="\mathrm{C_6H_5CH_3 \xrightarrow{CrO_2Cl_2\,/\,CS_2} \text{complex} \xrightarrow{H_3O^+} C_6H_5CHO}" />
+            <Formula
+              expression="\mathrm{C_6H_5CH_3 \xrightarrow{CrO_2Cl_2\,/\,CS_2} \text{complex} \xrightarrow{H_3O^+} C_6H_5CHO}"
+              modelSlug="etard-reaction"
+              modelLabel="View 3D: Etard Reaction"
+            />
           </Box>
           <Box title="Chromic anhydride / acetic anhydride" tone="muted">
             <p className="text-neutral-700">

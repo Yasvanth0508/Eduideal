@@ -24,6 +24,15 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
       "3D animated simulation showing H₂ dissociation on Pd/BaSO₄, C–Cl bond breaking, and C–H / H–Cl bond formation.",
     component: d(() => import("./rosenmund-reduction")),
   },
+  {
+    slug: "etard-reaction",
+    title: "Etard Reaction",
+    formula: "C₆H₅CH₃ → C₆H₅CHO",
+    category: "Preparation of Aldehydes",
+    description:
+      "3D animated simulation showing toluene oxidation by chromyl chloride (CrO₂Cl₂) to the Etard chromium complex and hydrolysis to benzaldehyde.",
+    component: d(() => import("./etard-reaction")),
+  },
 ];
 
 export const aldehydesKetonesAcids3DModelsMap: Record<string, Model3DItem> =

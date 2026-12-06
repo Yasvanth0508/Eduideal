@@ -22,39 +22,39 @@ interface StepDef {
 
 const STEPS: StepDef[] = [
   {
-    label: "Step 1 · Starting material",
-    title: "Meet benzoyl chloride",
-    text: "The starting compound is benzoyl chloride (C₆H₅COCl). It contains a benzene ring attached to an acyl chloride group (–COCl).",
-    hint: "Reactant: benzoyl chloride",
-    note: "Identify the acyl chloride group: the carbonyl carbon is bonded to chlorine.",
+    label: "Step 1 · Reactant",
+    title: "Benzoyl chloride (C₆H₅COCl)",
+    text: "The reaction begins on the left with benzoyl chloride — a benzene ring bonded to an acyl chloride group (–COCl).",
+    hint: "Reactant: C₆H₅COCl",
+    note: "Nothing is hidden as the reaction progresses — each stage builds the full 3D reaction line.",
   },
   {
-    label: "Step 2 · Add hydrogen",
-    title: "Hydrogen (H₂) approaches",
-    text: "Hydrogen gas (H₂) approaches the reaction site. The two hydrogen atoms are joined by a covalent H–H bond.",
-    hint: "Hydrogen (H₂) approaches",
-    note: "Hydrogen acts as the reducing agent in the Rosenmund reduction.",
+    label: "Step 2 · Add H₂",
+    title: "Hydrogen gas (+ H₂) is added",
+    text: "Hydrogen (H₂) appears beside benzoyl chloride on the reactant side of the equation.",
+    hint: "Reactants: C₆H₅COCl + H₂",
+    note: "Hydrogen acts as the reducing agent.",
   },
   {
-    label: "Step 3 · Catalyst activation",
-    title: "Pd / BaSO₄ dissociates H₂",
-    text: "Palladium supported on barium sulfate (BaSO₄) adsorbs H₂ and cleaves the H–H bond. The poisoned catalyst moderates reactivity so reduction stops at the aldehyde.",
-    hint: "Catalyst: Pd / BaSO₄ cleaves H–H",
-    note: "BaSO₄ acts as a support/poison to prevent over-reduction to a primary alcohol.",
+    label: "Step 3 · Catalyst & Arrow",
+    title: "Pd / BaSO₄ controls the reduction",
+    text: "The reaction arrow extends with the Pd / BaSO₄ catalyst. Golden BaSO₄ particles physically cover and block excess Pd active sites, moderating Pd's reactivity so it cleaves H₂ without over-reducing the aldehyde.",
+    hint: "BaSO₄ blocks excess Pd sites → stops at aldehyde",
+    note: "Without BaSO₄, unpoisoned Pd is too active and would over-reduce benzaldehyde all the way to benzyl alcohol (C₆H₅CH₂OH).",
   },
   {
     label: "Step 4 · Bond breaking & forming",
-    title: "C–Cl breaks, C–H & H–Cl form",
-    text: "The C–Cl bond stretches and breaks as chlorine leaves. Simultaneously, one hydrogen atom attaches to the carbonyl carbon (forming C–H), while the other pairs with Cl to form HCl.",
-    hint: "Bond breaking (C–Cl) & bond forming (C–H, H–Cl)",
-    note: "Notice how –COCl is selectively converted into –CHO while HCl is released.",
+    title: "C–Cl breaks; C–H and H–Cl form",
+    text: "On the product side, the C–Cl bond stretches and breaks as chlorine leaves. One H attaches to the carbonyl carbon (forming C–H), while the other pairs with Cl to form HCl.",
+    hint: "Bond breaking (C–Cl) & forming (C–H, H–Cl)",
+    note: "Watch the C–Cl bond break while the new C–H and H–Cl bonds grow in 3D.",
   },
   {
-    label: "Step 5 · Product formed",
-    title: "Benzaldehyde is obtained",
-    text: "Benzaldehyde (C₆H₅CHO) is formed cleanly as HCl escapes. Under controlled Rosenmund conditions, reduction stops at the aldehyde stage.",
-    hint: "Product: benzaldehyde (C₆H₅CHO)",
-    note: "Key transformation: acyl chloride → aldehyde using H₂ and Pd/BaSO₄.",
+    label: "Step 5 · Complete reaction line",
+    title: "C₆H₅COCl + H₂ → C₆H₅CHO + HCl",
+    text: "The full textbook reaction is now visible in 3D from left to right: benzoyl chloride + H₂ over Pd/BaSO₄ yields benzaldehyde + HCl.",
+    hint: "C₆H₅COCl + H₂ → C₆H₅CHO + HCl",
+    note: "Both reactants, the Pd/BaSO₄ arrow, and both products remain visible along the line.",
   },
 ];
 
@@ -91,19 +91,55 @@ function orientCylinder(
   mesh.scale.set(scaleRadius, len, scaleRadius);
 }
 
+function makeTextSprite(
+  text: string,
+  color = "#1e293b",
+  bg = "rgba(255,255,255,0.92)",
+  border = "#cbd5e1",
+  fontSize = 34
+): THREE.Sprite {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.clearRect(0, 0, 512, 128);
+    if (bg !== "transparent") {
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(16, 16, 480, 96, 24);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.fillStyle = color;
+    ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, 256, 66);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(2.3, 0.58, 1);
+  return sprite;
+}
+
 export default function RosenmundReductionModel({
   preview = false,
 }: {
   preview?: boolean;
 }) {
   const mountRef = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState<number>(preview ? 3 : 0);
+  const [step, setStep] = useState<number>(preview ? 4 : 0);
   const [playing, setPlaying] = useState<boolean>(false);
 
-  // Continuous animation timeline: 0.0 to 4.0
+  // Continuous timeline: 0.0 (Step 1) -> 4.0 (Step 5)
   const animRef = useRef({
-    currentT: preview ? 2.8 : 0,
-    targetT: preview ? 2.8 : 0,
+    currentT: preview ? 4.0 : 0,
+    targetT: preview ? 4.0 : 0,
     playing: false,
   });
 
@@ -121,7 +157,6 @@ export default function RosenmundReductionModel({
       setPlaying(false);
       return;
     }
-    // If at the end, restart smoothly from 0
     if (animRef.current.currentT >= 3.95) {
       animRef.current.currentT = 0;
       animRef.current.targetT = 0;
@@ -158,30 +193,22 @@ export default function RosenmundReductionModel({
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xffffff);
 
-    const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-    camera.position.set(1.2, 2.8, 9.6);
+    const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+    camera.position.set(0.2, 1.9, 15.2);
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c6d4, 2.2));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.6);
-    keyLight.position.set(5, 8, 6);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    keyLight.position.set(5, 8, 7);
     scene.add(keyLight);
     const fillLight = new THREE.DirectionalLight(0xe0f2fe, 1.3);
     fillLight.position.set(-5, 3, -4);
     scene.add(fillLight);
 
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(5.2, 64),
-      new THREE.MeshStandardMaterial({ color: 0xf7f8fa, roughness: 0.95 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -2.45;
-    scene.add(floor);
-
     const root = new THREE.Group();
     scene.add(root);
 
-    const sphereGeo = new THREE.SphereGeometry(1, 24, 18);
-    const unitCylGeo = new THREE.CylinderGeometry(0.085, 0.085, 1, 14);
+    const sphereGeo = new THREE.SphereGeometry(1, 22, 16);
+    const unitCylGeo = new THREE.CylinderGeometry(0.075, 0.075, 1, 12);
 
     const mats = {
       C: new THREE.MeshStandardMaterial({ color: 0x343b45, roughness: 0.35 }),
@@ -192,12 +219,7 @@ export default function RosenmundReductionModel({
         emissiveIntensity: 0.15,
         roughness: 0.25,
       }),
-      Cl: new THREE.MeshStandardMaterial({
-        color: 0x22c55e,
-        roughness: 0.3,
-        transparent: true,
-        opacity: 1,
-      }),
+      Cl: new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.3 }),
       Pd: new THREE.MeshStandardMaterial({
         color: 0xd8dce4,
         metalness: 0.85,
@@ -212,6 +234,7 @@ export default function RosenmundReductionModel({
       bond: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4 }),
       piBond: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.45 }),
       oBond: new THREE.MeshStandardMaterial({ color: 0xfca5a5, roughness: 0.4 }),
+      arrow: new THREE.MeshStandardMaterial({ color: 0xc0222e, roughness: 0.3 }),
     };
 
     const addSphere = (
@@ -240,163 +263,255 @@ export default function RosenmundReductionModel({
       return m;
     };
 
-    // ---------------- BENZOYL CORE (Static Ring + C=O) ----------------
-    const ringCenterX = -1.35;
-    const ringPts: THREE.Vector3[] = [];
-    for (let i = 0; i < 6; i++) {
-      const a = (Math.PI / 3) * i;
-      ringPts.push(
-        new THREE.Vector3(
-          ringCenterX + Math.cos(a) * 1.45,
-          0.25 + Math.sin(a) * 1.45,
-          0
-        )
+    const buildBenzoylCore = (parent: THREE.Group) => {
+      const ringPts: THREE.Vector3[] = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i;
+        ringPts.push(new THREE.Vector3(Math.cos(a) * 1.05, Math.sin(a) * 1.05, 0));
+      }
+      ringPts.forEach((p) => addSphere(parent, mats.C, p, 0.23));
+      for (let i = 0; i < 6; i++) {
+        addStaticBond(parent, ringPts[i], ringPts[(i + 1) % 6], 0.8, mats.bond);
+      }
+      for (const i of [0, 2, 4]) {
+        const a = ringPts[i];
+        const b = ringPts[(i + 1) % 6];
+        addStaticBond(
+          parent,
+          new THREE.Vector3(a.x * 0.82, a.y * 0.82, -0.09),
+          new THREE.Vector3(b.x * 0.82, b.y * 0.82, -0.09),
+          0.42,
+          mats.piBond
+        );
+      }
+      const posCc = new THREE.Vector3(1.65, 0, 0);
+      const posO = new THREE.Vector3(2.22, 0.56, 0);
+      addSphere(parent, mats.C, posCc, 0.25);
+      addStaticBond(parent, ringPts[0], posCc, 0.85, mats.bond);
+      addSphere(parent, mats.O, posO, 0.23);
+      addStaticBond(parent, posCc, posO, 0.72, mats.bond);
+      addStaticBond(
+        parent,
+        new THREE.Vector3(posCc.x, posCc.y + 0.07, -0.08),
+        new THREE.Vector3(posO.x, posO.y + 0.07, -0.08),
+        0.4,
+        mats.oBond
       );
-    }
-    ringPts.forEach((p) => addSphere(root, mats.C, p, 0.32));
-    for (let i = 0; i < 6; i++) {
-      addStaticBond(root, ringPts[i], ringPts[(i + 1) % 6], 0.9, mats.bond);
-    }
-    for (const i of [0, 2, 4]) {
-      const a = ringPts[i];
-      const b = ringPts[(i + 1) % 6];
-      const q1 = new THREE.Vector3(
-        ringCenterX + (a.x - ringCenterX) * 0.82,
-        0.25 + (a.y - 0.25) * 0.82,
-        -0.11
-      );
-      const q2 = new THREE.Vector3(
-        ringCenterX + (b.x - ringCenterX) * 0.82,
-        0.25 + (b.y - 0.25) * 0.82,
-        -0.11
-      );
-      addStaticBond(root, q1, q2, 0.45, mats.piBond);
-    }
+      return posCc;
+    };
 
-    const posCc = new THREE.Vector3(0.95, 0.25, 0);
-    const posO = new THREE.Vector3(1.75, 0.96, 0);
-    addSphere(root, mats.C, posCc, 0.35);
-    addStaticBond(root, ringPts[0], posCc, 0.95, mats.bond);
-    addSphere(root, mats.O, posO, 0.31);
-    addStaticBond(root, posCc, posO, 0.8, mats.bond);
-    addStaticBond(
-      root,
-      new THREE.Vector3(posCc.x, posCc.y + 0.09, -0.09),
-      new THREE.Vector3(posO.x, posO.y + 0.09, -0.09),
-      0.45,
-      mats.oBond
+    // =========================================================================
+    // 1. LEFT: REACTANT 1 — BENZOYL CHLORIDE (Always visible, never hidden)
+    // =========================================================================
+    const reactantGroup = new THREE.Group();
+    reactantGroup.position.set(-5.0, 0.15, 0);
+    root.add(reactantGroup);
+
+    const rCc = buildBenzoylCore(reactantGroup);
+    const rCl = new THREE.Vector3(2.26, -0.6, 0);
+    addSphere(reactantGroup, mats.Cl, rCl, 0.26);
+    addStaticBond(reactantGroup, rCc, rCl, 0.82, mats.bond);
+
+    const rLabel = makeTextSprite("C₆H₅COCl", "#1e293b");
+    rLabel.position.set(0.6, -1.55, 0);
+    reactantGroup.add(rLabel);
+
+    // =========================================================================
+    // 2. REACTANT 2: "+" AND H₂ MOLECULE (Appears Step 2, stays visible)
+    // =========================================================================
+    const plusLeft = makeTextSprite("+", "#C0222E", "transparent", "transparent", 56);
+    plusLeft.position.set(-2.05, 0.15, 0);
+    plusLeft.visible = false;
+    root.add(plusLeft);
+
+    const h2ReactantGroup = new THREE.Group();
+    h2ReactantGroup.position.set(-1.35, 0.15, 0);
+    h2ReactantGroup.visible = false;
+    root.add(h2ReactantGroup);
+
+    const h2p1 = new THREE.Vector3(-0.28, 0, 0);
+    const h2p2 = new THREE.Vector3(0.28, 0, 0);
+    addSphere(h2ReactantGroup, mats.H, h2p1, 0.18);
+    addSphere(h2ReactantGroup, mats.H, h2p2, 0.18);
+    addStaticBond(h2ReactantGroup, h2p1, h2p2, 0.72, mats.bond);
+
+    const h2Label = makeTextSprite("H₂", "#0284c7");
+    h2Label.position.set(0, -1.55, 0);
+    h2ReactantGroup.add(h2Label);
+
+    // =========================================================================
+    // 3. MIDDLE: 3D REACTION ARROW & Pd / BaSO₄ CATALYST (Appears Step 3)
+    // =========================================================================
+    const arrowGroup = new THREE.Group();
+    arrowGroup.position.set(0.05, 0.15, 0);
+    arrowGroup.visible = false;
+    root.add(arrowGroup);
+
+    const arrowShaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.05, 0.05, 1.35, 14),
+      mats.arrow
     );
+    arrowShaft.rotation.z = -Math.PI / 2;
+    arrowShaft.position.x = -0.15;
+    arrowGroup.add(arrowShaft);
 
-    // ---------------- DYNAMIC ATOMS & BONDS ----------------
-    // Cl atom
-    const clMat = mats.Cl.clone();
-    const clMesh = addSphere(root, clMat, new THREE.Vector3(1.82, -0.62, 0), 0.36);
+    const arrowHead = new THREE.Mesh(
+      new THREE.ConeGeometry(0.16, 0.34, 16),
+      mats.arrow
+    );
+    arrowHead.rotation.z = -Math.PI / 2;
+    arrowHead.position.x = 0.62;
+    arrowGroup.add(arrowHead);
 
-    // H_a (attaches to C_c) & H_b (pairs with Cl)
-    const haMat = mats.H.clone();
-    haMat.transparent = true;
-    const haMesh = addSphere(root, haMat, new THREE.Vector3(1.4, 2.4, 0), 0.23);
+    const catLabel = makeTextSprite("Pd / BaSO₄", "#92400e", "#fef3c7", "#f59e0b", 32);
+    catLabel.position.set(0.05, 0.72, 0);
+    arrowGroup.add(catLabel);
 
-    const hbMat = mats.H.clone();
-    hbMat.transparent = true;
-    const hbMesh = addSphere(root, hbMat, new THREE.Vector3(2.2, 2.4, 0), 0.23);
+    // Compact Pd / BaSO₄ Catalyst below the arrow:
+    // Shows silver Pd active sites, with golden BaSO₄ crystals physically covering/blocking excess Pd sites
+    const catalystGroup = new THREE.Group();
+    catalystGroup.position.set(0.05, -0.82, 0);
+    catalystGroup.visible = false;
+    root.add(catalystGroup);
 
-    // Dynamic bond: C_c - Cl (breaks)
-    const cClBondMat = new THREE.MeshStandardMaterial({
+    const basePlate = new THREE.Mesh(
+      new THREE.BoxGeometry(1.9, 0.14, 1.25),
+      new THREE.MeshStandardMaterial({
+        color: 0xe2e8f0,
+        metalness: 0.35,
+        roughness: 0.45,
+      })
+    );
+    catalystGroup.add(basePlate);
+
+    // 9 Pd active sites on the plate
+    const baso4Blockers: THREE.Mesh[] = [];
+    const blockerGeo = new THREE.CylinderGeometry(0.15, 0.17, 0.16, 12);
+    const blockerMat = new THREE.MeshStandardMaterial({
+      color: 0xe6bd68,
+      metalness: 0.15,
+      roughness: 0.55,
+    });
+
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 3; col++) {
+        const px = -0.58 + col * 0.58;
+        const pz = -0.34 + row * 0.34;
+        // Pd site sphere
+        addSphere(catalystGroup, mats.Pd, new THREE.Vector3(px, 0.14, pz), 0.14);
+
+        // Leave center-front Pd site open for controlled H2 reaction;
+        // cover the surrounding Pd sites with BaSO4 blocker caps!
+        const isOpenSite = row === 1 && col === 1;
+        if (!isOpenSite) {
+          const cap = new THREE.Mesh(blockerGeo, blockerMat);
+          cap.position.set(px, 0.25, pz);
+          catalystGroup.add(cap);
+          baso4Blockers.push(cap);
+        }
+      }
+    }
+
+    const catSupportLabel = makeTextSprite(
+      "BaSO₄ blocks excess Pd",
+      "#92400e",
+      "#fef3c7",
+      "#f59e0b",
+      26
+    );
+    catSupportLabel.scale.set(2.2, 0.5, 1);
+    catSupportLabel.position.set(0, -0.52, 0);
+    catalystGroup.add(catSupportLabel);
+
+    // =========================================================================
+    // 4. RIGHT: PRODUCT SIDE — ANIMATED BOND BREAKING & FORMING (Step 4 -> 5)
+    // =========================================================================
+    const productGroup = new THREE.Group();
+    productGroup.position.set(2.35, 0.15, 0);
+    productGroup.visible = false;
+    root.add(productGroup);
+
+    const pCc = buildBenzoylCore(productGroup);
+
+    // Dynamic Cl atom on product side (detaches from C_c and pairs with Hb)
+    const pClMat = mats.Cl.clone();
+    pClMat.transparent = true;
+    const pClAttached = new THREE.Vector3(2.26, -0.6, 0);
+    const pClFinal = new THREE.Vector3(4.15, 0, 0);
+    const pClMesh = addSphere(productGroup, pClMat, pClAttached, 0.26);
+
+    // Dynamic Ha (attaches to C_c) & Hb (attaches to Cl)
+    const pHaMat = mats.H.clone();
+    pHaMat.transparent = true;
+    const pHaStart = new THREE.Vector3(0.4, 1.55, 0);
+    const pHaFinal = new THREE.Vector3(2.24, -0.56, 0);
+    const pHaMesh = addSphere(productGroup, pHaMat, pHaStart, 0.17);
+
+    const pHbMat = mats.H.clone();
+    pHbMat.transparent = true;
+    const pHbStart = new THREE.Vector3(0.95, 1.55, 0);
+    const pHbFinal = new THREE.Vector3(3.62, 0, 0);
+    const pHbMesh = addSphere(productGroup, pHbMat, pHbStart, 0.17);
+
+    // Dynamic bonds on product side
+    const pCClBondMat = new THREE.MeshStandardMaterial({
       color: 0x94a3b8,
       roughness: 0.4,
       transparent: true,
       opacity: 1,
     });
-    const cClBond = new THREE.Mesh(unitCylGeo, cClBondMat);
-    root.add(cClBond);
+    const pCClBond = new THREE.Mesh(unitCylGeo, pCClBondMat);
+    productGroup.add(pCClBond);
 
-    // Dynamic bond: H_a - H_b (breaks on catalyst)
-    const hhBondMat = new THREE.MeshStandardMaterial({
+    const pHHBondMat = new THREE.MeshStandardMaterial({
       color: 0x7dd3fc,
       roughness: 0.35,
       transparent: true,
       opacity: 1,
     });
-    const hhBond = new THREE.Mesh(unitCylGeo, hhBondMat);
-    root.add(hhBond);
+    const pHHBond = new THREE.Mesh(unitCylGeo, pHHBondMat);
+    productGroup.add(pHHBond);
 
-    // Dynamic bond: C_c - H_a (forms)
-    const cHBondMat = new THREE.MeshStandardMaterial({
+    const pCHBondMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
       roughness: 0.35,
       transparent: true,
       opacity: 0,
     });
-    const cHBond = new THREE.Mesh(unitCylGeo, cHBondMat);
-    root.add(cHBond);
+    const pCHBond = new THREE.Mesh(unitCylGeo, pCHBondMat);
+    productGroup.add(pCHBond);
 
-    // Dynamic bond: H_b - Cl (forms HCl)
-    const hClBondMat = new THREE.MeshStandardMaterial({
+    const pHClBondMat = new THREE.MeshStandardMaterial({
       color: 0x86efac,
       roughness: 0.35,
       transparent: true,
       opacity: 0,
     });
-    const hClBond = new THREE.Mesh(unitCylGeo, hClBondMat);
-    root.add(hClBond);
+    const pHClBond = new THREE.Mesh(unitCylGeo, pHClBondMat);
+    productGroup.add(pHClBond);
 
-    // ---------------- CATALYST SURFACE (Pd / BaSO4) ----------------
-    const catalystGroup = new THREE.Group();
-    root.add(catalystGroup);
+    const plusRight = makeTextSprite("+", "#C0222E", "transparent", "transparent", 56);
+    plusRight.position.set(2.95, 0, 0);
+    plusRight.visible = false;
+    productGroup.add(plusRight);
 
-    const slabMat = new THREE.MeshStandardMaterial({
-      color: 0xb08b4f,
-      metalness: 0.15,
-      roughness: 0.72,
-      transparent: true,
-      opacity: 0.9,
-    });
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.38, 2.8), slabMat);
-    slab.position.set(0.2, -1.95, 0);
-    catalystGroup.add(slab);
+    const pLabel = makeTextSprite("C₆H₅CHO", "#15803d", "#f0fdf4", "#86efac", 34);
+    pLabel.position.set(0.6, -1.55, 0);
+    productGroup.add(pLabel);
 
-    for (let i = 0; i < 14; i++) {
-      const x = 0.2 + ((i * 37) % 100 - 50) * 0.045;
-      const z = ((i * 53) % 100 - 50) * 0.022;
-      addSphere(catalystGroup, mats.Ba, new THREE.Vector3(x, -1.66, z), 0.11);
-      addSphere(
-        catalystGroup,
-        mats.S,
-        new THREE.Vector3(x + 0.15, -1.65, z + 0.11),
-        0.075
-      );
-    }
-    for (let i = 0; i < 8; i++) {
-      const x = -1.6 + i * 0.52;
-      const z = (i % 2 === 0 ? 1 : -1) * 0.42;
-      addSphere(catalystGroup, mats.Pd, new THREE.Vector3(x, -1.58, z), 0.19);
-    }
+    const hclLabel = makeTextSprite("HCl", "#15803d", "#f0fdf4", "#86efac", 34);
+    hclLabel.position.set(3.88, -1.55, 0);
+    hclLabel.visible = false;
+    productGroup.add(hclLabel);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
-    controls.target.set(0.3, 0.0, 0);
-    controls.minDistance = 5.5;
-    controls.maxDistance = 18;
-    controls.enablePan = false;
+    controls.target.set(0.1, -0.1, 0);
+    controls.minDistance = 7;
+    controls.maxDistance = 24;
+    controls.enablePan = true;
     controls.update();
-
-    // Keyframe positions
-    const clAttached = new THREE.Vector3(1.82, -0.62, 0);
-    const clLeaving = new THREE.Vector3(3.05, -0.88, 0.15);
-    const clAway = new THREE.Vector3(4.35, -0.25, 0.25);
-
-    const haStart = new THREE.Vector3(1.25, 2.6, 0);
-    const haApproach = new THREE.Vector3(1.45, 1.55, 0);
-    const haCat = new THREE.Vector3(1.32, -1.25, 0.15);
-    const haProduct = new THREE.Vector3(1.82, -0.62, 0);
-
-    const hbStart = new THREE.Vector3(2.05, 2.6, 0);
-    const hbApproach = new THREE.Vector3(2.25, 1.55, 0);
-    const hbCat = new THREE.Vector3(2.15, -1.25, 0.15);
-    const hbWithCl = new THREE.Vector3(3.65, -0.88, 0.15);
-    const hbAway = new THREE.Vector3(4.95, -0.25, 0.25);
 
     let rafId = 0;
     const clock = new THREE.Clock();
@@ -408,9 +523,8 @@ export default function RosenmundReductionModel({
       const st = animRef.current;
 
       if (preview) {
-        // Gentle continuous loop in preview card
-        st.currentT = 1.5 + Math.sin(elapsed * 0.8) * 1.4;
-        root.rotation.y = Math.sin(elapsed * 0.35) * 0.25;
+        st.currentT = 2.6 + Math.sin(elapsed * 0.7) * 1.4;
+        root.rotation.y = Math.sin(elapsed * 0.3) * 0.14;
       } else if (st.playing) {
         st.currentT = Math.min(4, st.currentT + dt * 0.58);
         const nearest = Math.min(4, Math.floor(st.currentT + 0.05));
@@ -431,138 +545,87 @@ export default function RosenmundReductionModel({
 
       const T = st.currentT;
 
-      // 1. Catalyst vertical slide & visibility (active during T in [1.1, 3.8])
-      let catVis = 0;
-      if (T >= 1.0 && T <= 2.0) {
-        catVis = smoothstep(T - 1.0);
-      } else if (T > 2.0 && T <= 3.3) {
-        catVis = 1;
-      } else if (T > 3.3 && T <= 4.0) {
-        catVis = 1 - smoothstep((T - 3.3) / 0.7);
-      }
-      catalystGroup.visible = catVis > 0.02;
-      catalystGroup.position.y = lerp(-1.2, 0, catVis);
-      slabMat.opacity = 0.9 * catVis;
+      // Step 2 (T >= 0.3): "+" and H₂ appear on the left without hiding C₆H₅COCl
+      const h2Vis = smoothstep((T - 0.2) / 0.6);
+      plusLeft.visible = h2Vis > 0.05;
+      h2ReactantGroup.visible = h2Vis > 0.02;
+      h2ReactantGroup.scale.setScalar(lerp(0.3, 1, h2Vis));
 
-      // 2. Hydrogen positions (Ha, Hb) & H-H bond
-      const bob = Math.sin(elapsed * 2.2) * 0.05;
-      let posHa = haStart.clone();
-      let posHb = hbStart.clone();
-      let hOpacity = 0;
-      let hhBondOpacity = 0;
+      // Step 3 (T >= 1.2): Arrow & Pd/BaSO₄ appear in the middle
+      const arrowVis = smoothstep((T - 1.1) / 0.65);
+      arrowGroup.visible = arrowVis > 0.02;
+      arrowGroup.scale.set(lerp(0.1, 1, arrowVis), 1, 1);
+      catalystGroup.visible = arrowVis > 0.02;
+      catalystGroup.position.y = lerp(-1.4, -0.82, arrowVis);
+      // Animate BaSO4 blocker caps descending onto excess Pd sites to shield them
+      const blockT = smoothstep((T - 1.35) / 0.55);
+      baso4Blockers.forEach((cap, idx) => {
+        cap.position.y = lerp(0.75 + (idx % 3) * 0.08, 0.25, blockT);
+      });
 
-      if (T < 1.0) {
-        const u = smoothstep(T);
-        posHa = lerpVec(haStart, haApproach, u);
-        posHb = lerpVec(hbStart, hbApproach, u);
-        hOpacity = u;
-        hhBondOpacity = u;
-      } else if (T < 2.0) {
-        const u = smoothstep(T - 1.0);
-        posHa = lerpVec(haApproach, haCat, u);
-        posHb = lerpVec(hbApproach, hbCat, u);
-        hOpacity = 1;
-        // H-H bond stretches and breaks as it lands on Pd
-        hhBondOpacity = 1 - smoothstep((u - 0.35) / 0.65);
-      } else if (T < 3.0) {
-        const u = smoothstep(T - 2.0);
-        posHa = lerpVec(haCat, haProduct, u);
-        posHb = lerpVec(hbCat, hbWithCl, u);
-        hOpacity = 1;
-        hhBondOpacity = 0;
-      } else {
-        const u = smoothstep(T - 3.0);
-        posHa = haProduct.clone();
-        posHb = lerpVec(hbWithCl, hbAway, u);
-        hOpacity = 1;
-      }
+      // Step 4 -> 5 (T >= 2.0): Product side appears & animates bond breaking/forming
+      const prodAppear = smoothstep((T - 1.95) / 0.45);
+      productGroup.visible = prodAppear > 0.02;
 
-      if (T >= 0.4 && T < 1.4) {
-        posHa.y += bob;
-        posHb.y += bob;
-      }
+      if (productGroup.visible) {
+        // u goes 0 -> 1 across T in [2.15, 3.7]
+        const u = smoothstep((T - 2.15) / 1.55);
 
-      haMesh.position.copy(posHa);
-      haMesh.visible = hOpacity > 0.02;
-      haMat.opacity = hOpacity;
+        // Cl detaches from C_c and moves to HCl position
+        const posCl = lerpVec(pClAttached, pClFinal, u);
+        pClMesh.position.copy(posCl);
 
-      const hbFadeOut = T >= 3.0 ? 1 - smoothstep((T - 3.2) / 0.8) : hOpacity;
-      hbMesh.position.copy(posHb);
-      hbMesh.visible = hbFadeOut > 0.02;
-      hbMat.opacity = hbFadeOut;
+        // Ha moves to C_c (forming C-H), Hb moves to Cl (forming H-Cl)
+        const posHa = lerpVec(pHaStart, pHaFinal, u);
+        const posHb = lerpVec(pHbStart, pHbFinal, u);
+        pHaMesh.position.copy(posHa);
+        pHbMesh.position.copy(posHb);
 
-      // H-H bond cylinder
-      if (hhBondOpacity > 0.02) {
-        hhBond.visible = true;
-        orientCylinder(hhBond, posHa, posHb, 0.85 * hhBondOpacity);
-        hhBondMat.opacity = hhBondOpacity;
-      } else {
-        hhBond.visible = false;
-      }
+        // 1) Breaking C-Cl bond
+        const cClOpacity = 1 - smoothstep(u / 0.5);
+        if (cClOpacity > 0.02) {
+          pCClBond.visible = true;
+          orientCylinder(pCClBond, pCc, posCl, 0.82 * cClOpacity);
+          pCClBondMat.opacity = cClOpacity;
+          pCClBondMat.color.setHex(u < 0.4 ? 0xf59e0b : 0x94a3b8);
+        } else {
+          pCClBond.visible = false;
+        }
 
-      // 3. Chlorine position & C-Cl bond breaking
-      let posCl = clAttached.clone();
-      let clOpacity = 1;
-      let cClOpacity = 1;
+        // 2) Breaking H-H bond
+        const hhOpacity = 1 - smoothstep(u / 0.45);
+        if (hhOpacity > 0.02) {
+          pHHBond.visible = true;
+          orientCylinder(pHHBond, posHa, posHb, 0.72 * hhOpacity);
+          pHHBondMat.opacity = hhOpacity;
+        } else {
+          pHHBond.visible = false;
+        }
 
-      if (T >= 2.0 && T < 3.0) {
-        const u = smoothstep(T - 2.0);
-        posCl = lerpVec(clAttached, clLeaving, u);
-        // C-Cl bond stretches, glows red/amber briefly, and snaps
-        cClOpacity = 1 - smoothstep(u / 0.55);
-        cClBondMat.color.setHex(u < 0.45 ? 0xf59e0b : 0x94a3b8);
-      } else if (T >= 3.0) {
-        const u = smoothstep(T - 3.0);
-        posCl = lerpVec(clLeaving, clAway, u);
-        clOpacity = 1 - smoothstep((u - 0.2) / 0.8);
-        cClOpacity = 0;
-      } else {
-        cClBondMat.color.setHex(0x94a3b8);
-      }
+        // 3) Forming C-Ha bond
+        const cHOpacity = smoothstep((u - 0.35) / 0.55);
+        if (cHOpacity > 0.02) {
+          pCHBond.visible = true;
+          const tip = lerpVec(pCc, posHa, cHOpacity);
+          orientCylinder(pCHBond, pCc, tip, 0.78);
+          pCHBondMat.opacity = cHOpacity;
+        } else {
+          pCHBond.visible = false;
+        }
 
-      clMesh.position.copy(posCl);
-      clMesh.visible = clOpacity > 0.02;
-      clMat.opacity = clOpacity;
+        // 4) Forming Hb-Cl bond
+        const hClOpacity = smoothstep((u - 0.45) / 0.55);
+        if (hClOpacity > 0.02) {
+          pHClBond.visible = true;
+          const tip = lerpVec(posCl, posHb, hClOpacity);
+          orientCylinder(pHClBond, posCl, tip, 0.75);
+          pHClBondMat.opacity = hClOpacity;
+        } else {
+          pHClBond.visible = false;
+        }
 
-      if (cClOpacity > 0.02) {
-        cClBond.visible = true;
-        orientCylinder(cClBond, posCc, posCl, 0.9 * cClOpacity);
-        cClBondMat.opacity = cClOpacity;
-      } else {
-        cClBond.visible = false;
-      }
-
-      // 4. New C-Ha bond forming (T in [2.35, 3.0] -> stays 1 for T >= 3.0)
-      let cHOpacity = 0;
-      if (T >= 2.35 && T < 3.0) {
-        cHOpacity = smoothstep((T - 2.35) / 0.65);
-      } else if (T >= 3.0) {
-        cHOpacity = 1;
-      }
-
-      if (cHOpacity > 0.02) {
-        cHBond.visible = true;
-        const bondTip = lerpVec(posCc, posHa, cHOpacity);
-        orientCylinder(cHBond, posCc, bondTip, 0.85);
-        cHBondMat.opacity = cHOpacity;
-      } else {
-        cHBond.visible = false;
-      }
-
-      // 5. New Hb-Cl bond forming HCl (T in [2.45, 3.0], fades away with HCl in [3.2, 4.0])
-      let hClOpacity = 0;
-      if (T >= 2.45 && T < 3.0) {
-        hClOpacity = smoothstep((T - 2.45) / 0.55);
-      } else if (T >= 3.0) {
-        hClOpacity = 1 - smoothstep((T - 3.2) / 0.8);
-      }
-
-      if (hClOpacity > 0.02) {
-        hClBond.visible = true;
-        orientCylinder(hClBond, posCl, posHb, 0.8 * hClOpacity);
-        hClBondMat.opacity = hClOpacity;
-      } else {
-        hClBond.visible = false;
+        plusRight.visible = u > 0.65;
+        hclLabel.visible = u > 0.75;
       }
 
       controls.update();
@@ -770,6 +833,14 @@ export default function RosenmundReductionModel({
             Pd on BaSO₄
           </div>
         </div>
+      </div>
+
+      <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs leading-5 text-neutral-700">
+        <span className="font-bold text-amber-900">Role of BaSO₄:</span>{" "}
+        Pure Pd is too reactive and would reduce benzaldehyde further to{" "}
+        <span className="font-semibold">benzyl alcohol</span>. Golden BaSO₄
+        covers excess Pd active sites, slowing the catalyst so reduction stops at{" "}
+        <span className="font-semibold">C₆H₅CHO</span>.
       </div>
 
       <div className="mt-auto rounded-xl border-l-4 border-[#C0222E] bg-red-50/50 p-3 text-xs leading-5 text-neutral-700">
