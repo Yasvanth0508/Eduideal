@@ -84,6 +84,16 @@ export function ThreeDModelsView({
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
+  const selectModel = (slug: string | null) => {
+    setSelectedSlug(slug);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (slug) url.searchParams.set("model", slug);
+      else url.searchParams.delete("model");
+      window.history.replaceState(null, "", url.toString());
+    }
+  };
+
   // Resolves authored 3D models for this subject and chapter
   const models = useMemo(() => {
     return getChapter3DModels(subjectSlug, chapterSlug);
@@ -130,7 +140,7 @@ export function ThreeDModelsView({
           <div className="flex items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-8">
             <button
               type="button"
-              onClick={() => setSelectedSlug(null)}
+              onClick={() => selectModel(null)}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200/80 text-black text-xs font-bold transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4 text-[#C0222E]" />
@@ -255,7 +265,7 @@ export function ThreeDModelsView({
                 <button
                   key={model.slug}
                   type="button"
-                  onClick={() => setSelectedSlug(model.slug)}
+                  onClick={() => selectModel(model.slug)}
                   className="group p-5 sm:p-6 rounded-2xl bg-white border border-[#E5E5E5] hover:border-black hover:shadow-md transition-all text-left flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
                 >
                   <div>

@@ -57,13 +57,22 @@ export function LearningHubView({
     return allTopics[0]?.slug || "";
   });
   const [slideDirection, setSlideDirection] = useState<number>(1);
+  const initializedFromUrlRef = React.useRef(false);
 
-  // Synchronize active topic when navigating between chapters or when topics change
+  // Restore topic from `?topic=` on mount, or default to the first topic when switching chapters
   React.useEffect(() => {
-    if (
-      allTopics.length > 0 &&
-      (!activeTopicSlug || !allTopics.some((t) => t.slug === activeTopicSlug))
-    ) {
+    if (allTopics.length === 0) return;
+
+    if (!initializedFromUrlRef.current && typeof window !== "undefined") {
+      initializedFromUrlRef.current = true;
+      const urlTopic = new URLSearchParams(window.location.search).get("topic");
+      if (urlTopic && allTopics.some((t) => t.slug === urlTopic)) {
+        setActiveTopicSlug(urlTopic);
+        return;
+      }
+    }
+
+    if (!activeTopicSlug || !allTopics.some((t) => t.slug === activeTopicSlug)) {
       setActiveTopicSlug(allTopics[0].slug);
     }
   }, [allTopics, activeTopicSlug]);
@@ -73,6 +82,12 @@ export function LearningHubView({
     const nextIndex = allTopics.findIndex((t) => t.slug === newSlug);
     setSlideDirection(nextIndex >= currentIndex ? 1 : -1);
     setActiveTopicSlug(newSlug);
+
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("topic", newSlug);
+      window.history.replaceState(null, "", url.toString());
+    }
   };
 
   // Active topic object

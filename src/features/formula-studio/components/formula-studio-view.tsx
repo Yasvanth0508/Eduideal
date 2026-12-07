@@ -29,6 +29,16 @@ export function FormulaStudioView({
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialFormulaSlug);
   const [searchQuery, setSearchQuery] = useState("");
 
+  const selectFormula = (slug: string | null) => {
+    setSelectedSlug(slug);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (slug) url.searchParams.set("formula", slug);
+      else url.searchParams.delete("formula");
+      window.history.replaceState(null, "", url.toString());
+    }
+  };
+
   // Resolves authored formulas from the chapter formulas registry
   const formulas = useMemo(() => {
     return getChapterFormulas(subjectSlug, chapterSlug);
@@ -63,7 +73,7 @@ export function FormulaStudioView({
           <div className="flex items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-8">
             <button
               type="button"
-              onClick={() => setSelectedSlug(null)}
+              onClick={() => selectFormula(null)}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200/80 text-black text-xs font-bold transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4 text-[#C0222E]" />
@@ -168,7 +178,7 @@ export function FormulaStudioView({
                 <button
                   key={formula.slug}
                   type="button"
-                  onClick={() => setSelectedSlug(formula.slug)}
+                  onClick={() => selectFormula(formula.slug)}
                   className="group p-6 rounded-2xl bg-white border border-[#E5E5E5] hover:border-black hover:shadow-md transition-all text-left flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
                 >
                   <div>
