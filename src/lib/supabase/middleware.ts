@@ -33,6 +33,35 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
+  const pathname = request.nextUrl.pathname;
+
+  // Determine if this is a publicly accessible path
+  const isPublicRoute =
+    pathname === "/" ||
+    pathname === "/login" ||
+    pathname.startsWith("/auth") ||
+    pathname.startsWith("/api/auth");
+
+  // Fast-path: if there is no Supabase session cookie, skip the Supabase network round-trip
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-"));
+
+  if (!hasAuthCookie) {
+    if (!isPublicRoute) {
+      const redirectUrl = new URL("/login", request.url);
+      const originalPathAndQuery = `${pathname}${request.nextUrl.search}`;
+      redirectUrl.searchParams.set("next", originalPathAndQuery);
+      return NextResponse.redirect(redirectUrl);
+    }
+    return supabaseResponse;
+  }
+
+  // On /login or /api/auth, skip extra Supabase auth.getUser() round-trip in middleware
+  if (pathname === "/login" || pathname.startsWith("/api/auth")) {
+    return supabaseResponse;
+  }
+
   // Refresh auth token
   const {
     data: { user: rawUser },
@@ -43,15 +72,6 @@ export async function updateSession(request: NextRequest) {
     await supabase.auth.signOut();
     user = null;
   }
-
-  const pathname = request.nextUrl.pathname;
-
-  // Determine if this is a publicly accessible path
-  const isPublicRoute =
-    pathname === "/" ||
-    pathname === "/login" ||
-    pathname.startsWith("/auth") ||
-    pathname.startsWith("/api/auth");
 
   // Protect all non-public routes (dashboard, admin, subjects, chapters, learning hub, etc.)
   if (!user && !isPublicRoute) {

@@ -69,39 +69,37 @@ export async function listStudents({
 
   const whereClause = and(...conditions);
 
-  const [countResult] = await db
-    .select({ count: count() })
-    .from(users)
-    .where(whereClause);
+  const [[countResult], studentRows] = await Promise.all([
+    db.select({ count: count() }).from(users).where(whereClause),
+    db
+      .select({
+        id: users.id,
+        name: users.name,
+        email: users.email,
+        registerNumber: users.registerNumber,
+        isActive: users.isActive,
+        classId: users.classId,
+        createdAt: users.createdAt,
+      })
+      .from(users)
+      .where(whereClause)
+      .orderBy(asc(users.name))
+      .limit(PAGE_SIZE)
+      .offset(offset),
+  ]);
 
   const totalCount = Number(countResult?.count ?? 0);
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
-  if (totalCount === 0) {
+  if (totalCount === 0 || studentRows.length === 0) {
     return {
       rows: [],
-      totalCount: 0,
+      totalCount,
       page: currentPage,
       pageSize: PAGE_SIZE,
-      totalPages: 1,
+      totalPages,
     };
   }
-
-  const studentRows = await db
-    .select({
-      id: users.id,
-      name: users.name,
-      email: users.email,
-      registerNumber: users.registerNumber,
-      isActive: users.isActive,
-      classId: users.classId,
-      createdAt: users.createdAt,
-    })
-    .from(users)
-    .where(whereClause)
-    .orderBy(asc(users.name))
-    .limit(PAGE_SIZE)
-    .offset(offset);
 
   const studentIds = studentRows.map((s) => s.id);
 
@@ -253,28 +251,29 @@ export interface CreateFormData {
 }
 
 export async function getCreateFormData(): Promise<CreateFormData> {
-  const classRows = await db
-    .select({
-      id: classes.id,
-      className: classes.name,
-      boardName: boards.name,
-      displayOrder: classes.displayOrder,
-    })
-    .from(classes)
-    .innerJoin(boards, eq(classes.boardId, boards.id))
-    .where(and(eq(classes.isActive, true), eq(boards.isActive, true)))
-    .orderBy(asc(boards.name), asc(classes.displayOrder), asc(classes.name));
-
-  const subjectRows = await db
-    .select({
-      id: subjects.id,
-      classId: subjects.classId,
-      name: subjects.name,
-      displayOrder: subjects.displayOrder,
-    })
-    .from(subjects)
-    .where(eq(subjects.isPublished, true))
-    .orderBy(asc(subjects.displayOrder), asc(subjects.name));
+  const [classRows, subjectRows] = await Promise.all([
+    db
+      .select({
+        id: classes.id,
+        className: classes.name,
+        boardName: boards.name,
+        displayOrder: classes.displayOrder,
+      })
+      .from(classes)
+      .innerJoin(boards, eq(classes.boardId, boards.id))
+      .where(and(eq(classes.isActive, true), eq(boards.isActive, true)))
+      .orderBy(asc(boards.name), asc(classes.displayOrder), asc(classes.name)),
+    db
+      .select({
+        id: subjects.id,
+        classId: subjects.classId,
+        name: subjects.name,
+        displayOrder: subjects.displayOrder,
+      })
+      .from(subjects)
+      .where(eq(subjects.isPublished, true))
+      .orderBy(asc(subjects.displayOrder), asc(subjects.name)),
+  ]);
 
   return {
     classes: classRows.map((c) => ({

@@ -6,8 +6,10 @@ import { PageHeader } from "@/features/students/components/page-header";
 import { CreateStudentForm } from "@/features/students/components/create-student-form";
 
 export default async function NewStudentPage() {
-  const user = await requireRole("ADMIN");
-  const { classes, subjects } = await getCreateFormData();
+  const [user, { classes, subjects }] = await Promise.all([
+    requireRole("ADMIN"),
+    getCreateFormData(),
+  ]);
 
   return (
     <div className="space-y-6">

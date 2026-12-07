@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { ArrowRight, UserCheck, Eye, EyeOff } from "lucide-react";
 import { loginAction } from "@/features/auth/actions";
 
@@ -14,6 +14,14 @@ const inputClass =
 export function LoginForm({ next }: LoginFormProps) {
   const [state, formAction, isPending] = useActionState(loginAction, null);
   const [showPassword, setShowPassword] = useState(false);
+  const [clientNext, setClientNext] = useState<string | undefined>(next);
+
+  useEffect(() => {
+    if (!next && typeof window !== "undefined") {
+      const param = new URLSearchParams(window.location.search).get("next");
+      if (param) setClientNext(param);
+    }
+  }, [next]);
 
   return (
     <div className="rounded-3xl bg-white p-8 sm:p-10">
@@ -37,7 +45,7 @@ export function LoginForm({ next }: LoginFormProps) {
       )}
 
       <form action={formAction} className="space-y-5">
-        {next && <input type="hidden" name="next" value={next} />}
+        {clientNext && <input type="hidden" name="next" value={clientNext} />}
 
         <div>
           <label

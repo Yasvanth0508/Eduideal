@@ -1,7 +1,21 @@
+import { cache } from "react";
 import { db } from "@/lib/db";
 import { subjects } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { contentRegistry } from "@/content/registry";
+
+const isSubjectPublished = cache(async (subjectSlug: string): Promise<boolean> => {
+  try {
+    const [dbSubject] = await db
+      .select({ isPublished: subjects.isPublished })
+      .from(subjects)
+      .where(eq(subjects.slug, subjectSlug))
+      .limit(1);
+    return !dbSubject || Boolean(dbSubject.isPublished);
+  } catch {
+    return true;
+  }
+});
 import {
   ChapterDetail,
   ChapterWithTopics,
@@ -16,7 +30,7 @@ import {
  * Subject publication status is verified against the database catalog when available,
  * while chapters and topics are resolved strictly from the static ContentRegistry.
  */
-export async function getSubjectChapters(
+export const getSubjectChapters = cache(async function getSubjectChapters(
   subjectSlug: string
 ): Promise<ChapterDetail[]> {
   try {
@@ -25,19 +39,8 @@ export async function getSubjectChapters(
       return [];
     }
 
-    // Verify against DB subject catalog if record exists
-    try {
-      const [dbSubject] = await db
-        .select({ isPublished: subjects.isPublished })
-        .from(subjects)
-        .where(eq(subjects.slug, subjectSlug))
-        .limit(1);
-
-      if (dbSubject && !dbSubject.isPublished) {
-        return [];
-      }
-    } catch {
-      // If DB is offline/unseeded in dev/test, fallback cleanly to code registry
+    if (!(await isSubjectPublished(subjectSlug))) {
+      return [];
     }
 
     const regChapters = contentRegistry.getChaptersBySubject(regSubject.id);
@@ -55,13 +58,13 @@ export async function getSubjectChapters(
     console.error("Error fetching subject chapters:", err);
     return [];
   }
-}
+});
 
 /**
  * Fetches a chapter and all its topics in display_order.
  * Resolves curriculum structures strictly from ContentRegistry.
  */
-export async function getChapterWithTopics(
+export const getChapterWithTopics = cache(async function getChapterWithTopics(
   subjectSlug: string,
   chapterSlug: string
 ): Promise<ChapterWithTopics | null> {
@@ -76,19 +79,8 @@ export async function getChapterWithTopics(
       return null;
     }
 
-    // Verify against DB subject catalog if record exists
-    try {
-      const [dbSubject] = await db
-        .select({ isPublished: subjects.isPublished })
-        .from(subjects)
-        .where(eq(subjects.slug, subjectSlug))
-        .limit(1);
-
-      if (dbSubject && !dbSubject.isPublished) {
-        return null;
-      }
-    } catch {
-      // DB check optional in offline environments
+    if (!(await isSubjectPublished(subjectSlug))) {
+      return null;
     }
 
     const regTopics = contentRegistry.getTopicsByChapter(regChapter.id);
@@ -120,12 +112,12 @@ export async function getChapterWithTopics(
     console.error("Error fetching chapter with topics:", err);
     return null;
   }
-}
+});
 
 /**
  * Fetches a specific topic by slug within a chapter and subject.
  */
-export async function getTopicBySlug(
+export const getTopicBySlug = cache(async function getTopicBySlug(
   subjectSlug: string,
   chapterSlug: string,
   topicSlug: string
@@ -156,7 +148,7 @@ export async function getTopicBySlug(
     console.error("Error fetching topic by slug:", err);
     return null;
   }
-}
+});
 
 /**
  * Fetches the full curriculum (chapters and their published topics) for a given subject.

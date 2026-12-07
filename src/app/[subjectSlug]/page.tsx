@@ -24,10 +24,12 @@ export async function generateMetadata({
 
 export default async function DynamicSubjectPage({ params }: DynamicSubjectPageProps) {
   const { subjectSlug } = await params;
-  const user = await requireSubjectAccess(subjectSlug);
+  const [user, chapters] = await Promise.all([
+    requireSubjectAccess(subjectSlug),
+    getSubjectChapters(subjectSlug),
+  ]);
   const capitalized =
     subjectSlug.charAt(0).toUpperCase() + subjectSlug.slice(1);
-  const chapters = await getSubjectChapters(subjectSlug);
 
   return (
     <SubjectView

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getCurrentUser } from "@/server/authorization/session";
 import { Footer } from "@/components/layout/footer";
 import { LoginForm } from "./login-form";
 import { DesktopLoginView } from "./desktop-login-view";
@@ -13,29 +11,7 @@ export const metadata: Metadata = {
     "Sign in with your register number or administrator email to access personalized learning.",
 };
 
-export const dynamic = "force-dynamic";
-
-interface LoginPageProps {
-  searchParams?: Promise<{
-    next?: string;
-  }>;
-}
-
-export default async function LoginPage({ searchParams }: LoginPageProps) {
-  const user = await getCurrentUser();
-
-  if (user && user.isActive && user.branchIsActive) {
-    if (user.role === "ADMIN") {
-      redirect("/admin");
-    } else {
-      redirect("/dashboard");
-    }
-  }
-
-  const resolvedParams = searchParams ? await searchParams : {};
-  const next =
-    typeof resolvedParams.next === "string" ? resolvedParams.next : undefined;
-
+export default function LoginPage() {
   return (
     <>
       {/* Mobile view (< lg): preserved exactly as it currently is */}
@@ -44,7 +20,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <header className="bg-white">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
             <Link href="/" className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {/* eslint-disable-next-line @next/next/next-img-element */}
               <img
                 src="/assets/eduideal-logo-BUtjWTvV.png"
                 alt="EDUiDEAL Academy Logo"
@@ -65,7 +41,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         {/* Main Login Card */}
         <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-12">
           <div className="w-full">
-            <LoginForm next={next} />
+            <LoginForm />
           </div>
         </main>
 
@@ -75,7 +51,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
       {/* Laptop / Desktop view (>= lg): exact replica of reference image */}
       <div className="hidden lg:block h-screen w-full overflow-hidden">
-        <DesktopLoginView next={next} />
+        <DesktopLoginView />
       </div>
     </>
   );

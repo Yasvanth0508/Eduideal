@@ -21,36 +21,10 @@ export interface StudentHeaderProps {
 }
 
 export function StudentHeader({ user: initialUser, className = "" }: StudentHeaderProps) {
-  const [currentUser, setCurrentUser] = useState<StudentHeaderUser | null>(
-    initialUser || null
-  );
+  const currentUser = initialUser ?? null;
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // If user prop was not provided, attempt to fetch current user session
-  useEffect(() => {
-    if (initialUser) {
-      setCurrentUser(initialUser);
-      return;
-    }
-
-    let isMounted = true;
-    fetch("/api/auth/me")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (isMounted && data?.user) {
-          setCurrentUser(data.user);
-        }
-      })
-      .catch(() => {
-        // Silently ignore if unauthenticated
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [initialUser]);
 
   // Click outside to close dropdown
   useEffect(() => {

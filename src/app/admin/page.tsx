@@ -15,8 +15,10 @@ interface AdminPageProps {
 }
 
 export default async function AdminPage({ searchParams }: AdminPageProps) {
-  const user = await requireRole("ADMIN");
-  const params = await searchParams;
+  const [user, params] = await Promise.all([
+    requireRole("ADMIN"),
+    searchParams,
+  ]);
 
   const q = typeof params.q === "string" ? params.q.trim() : "";
   const rawStatus = typeof params.status === "string" ? params.status : "all";

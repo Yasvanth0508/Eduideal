@@ -20,8 +20,10 @@ interface DashboardPageProps {
 }
 
 export default async function DashboardPage({ searchParams }: DashboardPageProps) {
-  const user = await requireRole("STUDENT");
-  const params = searchParams ? await searchParams : {};
+  const [user, params] = await Promise.all([
+    requireRole("STUDENT"),
+    searchParams ? searchParams : Promise.resolve({} as { unauthorized?: string }),
+  ]);
   const isUnauthorized = params.unauthorized === "true";
 
   const assignedSubjects = await db

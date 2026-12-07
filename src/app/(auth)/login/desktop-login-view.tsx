@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useActionState, useState } from "react";
+import React, { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import { Eye, EyeOff } from "lucide-react";
@@ -29,6 +29,14 @@ interface DesktopLoginViewProps {
 export function DesktopLoginView({ next }: DesktopLoginViewProps) {
   const [state, formAction, isPending] = useActionState(loginAction, null);
   const [showPassword, setShowPassword] = useState(false);
+  const [clientNext, setClientNext] = useState<string | undefined>(next);
+
+  useEffect(() => {
+    if (!next && typeof window !== "undefined") {
+      const param = new URLSearchParams(window.location.search).get("next");
+      if (param) setClientNext(param);
+    }
+  }, [next]);
 
   const inputStyle: React.CSSProperties = {
     ...fontStyle,
@@ -147,7 +155,7 @@ export function DesktopLoginView({ next }: DesktopLoginViewProps) {
           )}
 
           <form action={formAction}>
-            {next && <input type="hidden" name="next" value={next} />}
+            {clientNext && <input type="hidden" name="next" value={clientNext} />}
 
             <label
               htmlFor="desktop-identifier"
