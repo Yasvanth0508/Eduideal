@@ -410,7 +410,7 @@ export default function MeltingPointTrendExplorerPage() {
                       const isSel =
                         selected.symbol === pt.symbol &&
                         selected.series === seriesObj.series;
-                      const r = (isSel ? 8.5 : pt.special ? 6 : 5) * pop;
+                      const r = (isSel ? 7.5 : pt.special ? 6.5 : 5) * pop;
 
                       const labelDy =
                         filter === "all" && pt.symbol === "Au"
@@ -432,8 +432,8 @@ export default function MeltingPointTrendExplorerPage() {
                             cy={cy}
                             r={r}
                             fill={pt.special ? "#d97706" : seriesObj.color}
-                            stroke="#171717"
-                            strokeWidth={isSel ? 2.5 : 1.5}
+                            stroke={isSel ? "#171717" : "#ffffff"}
+                            strokeWidth="2"
                             className="cursor-pointer outline-none"
                             tabIndex={0}
                             role="button"

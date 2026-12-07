@@ -5,6 +5,7 @@ import {
 } from "./chemistry/chemical-kinetics/formulas";
 import { solutionsFormulas } from "./chemistry/solutions/formulas";
 import { dAndFBlockElementsFormulas } from "./chemistry/d-and-f-block-elements/formulas";
+import { coordinationCompoundsFormulas } from "./chemistry/coordination-compounds/formulas";
 
 export type { FormulaItem };
 
@@ -24,6 +25,9 @@ const CHAPTER_FORMULA_REGISTRY: Record<
     "d-f-block-elements": dAndFBlockElementsFormulas,
     "unit-4-d-and-f-block-elements": dAndFBlockElementsFormulas,
     "chem-c04": dAndFBlockElementsFormulas,
+    "coordination-compounds": coordinationCompoundsFormulas,
+    "unit-5-coordination-compounds": coordinationCompoundsFormulas,
+    "chem-c05": coordinationCompoundsFormulas,
   },
 };
 

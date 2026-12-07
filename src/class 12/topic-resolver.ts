@@ -3,6 +3,7 @@ import { contentRegistry } from "@/content/registry";
 import { solutionsTopicPages } from "./chemistry/solutions";
 import { chemicalKineticsTopicPages } from "./chemistry/chemical-kinetics";
 import { dAndFBlockElementsTopicPages } from "./chemistry/d-and-f-block-elements";
+import { coordinationCompoundsTopicPages } from "./chemistry/coordination-compounds";
 import { aldehydesKetonesAcidsTopicPages } from "./chemistry/aldehydes-ketones-acids";
 
 const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.ComponentType>>> = {
@@ -17,6 +18,9 @@ const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.Compone
     "d-f-block-elements": dAndFBlockElementsTopicPages,
     "unit-4-d-and-f-block-elements": dAndFBlockElementsTopicPages,
     "chem-c04": dAndFBlockElementsTopicPages,
+    "coordination-compounds": coordinationCompoundsTopicPages,
+    "unit-5-coordination-compounds": coordinationCompoundsTopicPages,
+    "chem-c05": coordinationCompoundsTopicPages,
     "aldehydes-ketones-acids": aldehydesKetonesAcidsTopicPages,
     "aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcidsTopicPages,
     "unit-8-aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcidsTopicPages,

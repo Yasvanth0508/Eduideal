@@ -6,6 +6,7 @@ import {
 import { solutions3DModels } from "./chemistry/solutions/3d-models";
 import { chemicalKinetics3DModels } from "./chemistry/chemical-kinetics/3d-models";
 import { dAndFBlockElements3DModels } from "./chemistry/d-and-f-block-elements/3d-models";
+import { coordinationCompounds3DModels } from "./chemistry/coordination-compounds/3d-models";
 
 export type { Model3DItem };
 
@@ -27,6 +28,9 @@ const CHAPTER_3D_MODEL_REGISTRY: Record<
     "d-f-block-elements": dAndFBlockElements3DModels,
     "unit-4-d-and-f-block-elements": dAndFBlockElements3DModels,
     "chem-c04": dAndFBlockElements3DModels,
+    "coordination-compounds": coordinationCompounds3DModels,
+    "unit-5-coordination-compounds": coordinationCompounds3DModels,
+    "chem-c05": coordinationCompounds3DModels,
     "aldehydes-ketones-acids": aldehydesKetonesAcids3DModels,
     "aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcids3DModels,
     "unit-8-aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcids3DModels,
