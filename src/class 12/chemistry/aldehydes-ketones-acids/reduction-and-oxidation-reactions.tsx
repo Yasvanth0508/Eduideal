@@ -1,0 +1,136 @@
+import React from "react";
+import { Section, M, Formula } from "./topic-ui";
+
+export default function ReductionAndOxidationReactionsTopic() {
+  return (
+    <div className="w-full text-neutral-900">
+      <Section topic={7} n={1} title="Reduction to alcohols">
+        <p>
+          Aldehydes and ketones can be reduced to alcohols using catalytic
+          hydrogenation or hydride reducing agents such as{" "}
+          <M tex="\mathrm{NaBH_4}" /> and <M tex="\mathrm{LiAlH_4}" />.
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            Aldehyde: <M tex="\mathrm{RCHO} \to \mathrm{RCH_2OH}" /> (primary
+            alcohol)
+          </li>
+          <li>
+            Ketone: <M tex="\mathrm{R_2C=O} \to \mathrm{R_2CHOH}" /> (secondary
+            alcohol)
+          </li>
+        </ul>
+      </Section>
+
+      <Section topic={7} n={2} title="Reduction to hydrocarbons">
+        <p>
+          The carbonyl group can be reduced completely to a methylene group (or
+          the corresponding hydrocarbon carbon).
+        </p>
+        <p>
+          <strong>Clemmensen reduction:</strong> Uses zinc amalgam,{" "}
+          <M tex="\mathrm{Zn(Hg)}" />, and concentrated{" "}
+          <M tex="\mathrm{HCl}" />.
+        </p>
+        <Formula
+          expression={String.raw`\mathrm{R_2C=O} \xrightarrow{\mathrm{Zn(Hg)\ /\ conc.\ HCl}} \mathrm{R_2CH_2}`}
+        />
+        <p>
+          <strong>Wolff–Kishner reduction:</strong> Uses hydrazine (
+          <M tex="\mathrm{NH_2NH_2}" />) and strong base (
+          <M tex="\mathrm{KOH}" />), usually with heat in a high-boiling solvent
+          such as ethylene glycol.
+        </p>
+        <Formula
+          expression={String.raw`\mathrm{R_2C=O} \xrightarrow{\mathrm{NH_2NH_2}} \text{hydrazone} \xrightarrow{\mathrm{KOH,\ heat}} \mathrm{R_2CH_2} + \mathrm{N_2}`}
+        />
+      </Section>
+
+      <Section topic={7} n={3} title="Oxidation of aldehydes and ketones">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            Aldehydes are readily oxidised to carboxylic acids by mild oxidising
+            agents.
+          </li>
+          <li>
+            Ketones resist oxidation under mild conditions and require vigorous
+            conditions; oxidation may cleave carbon–carbon bonds to form smaller
+            carboxylic acids.
+          </li>
+        </ul>
+        <p>General reactions:</p>
+        <Formula
+          expression={String.raw`\mathrm{RCHO} + [\mathrm{O}] \to \mathrm{RCOOH}`}
+        />
+        <Formula
+          expression={String.raw`\mathrm{R\text{–}CO\text{–}R'} + [\mathrm{O}] \to \text{mixture of carboxylic acids (under vigorous oxidation)}`}
+        />
+      </Section>
+
+      <Section topic={7} n={4} title="Tollens’ test">
+        <p>
+          Tollens’ reagent is ammoniacal silver nitrate, commonly represented as{" "}
+          <M tex="[\mathrm{Ag(NH_3)_2}]^+" /> in alkaline solution.
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            Aldehydes reduce Ag(I) to metallic silver, producing a{" "}
+            <strong>silver mirror</strong>.
+          </li>
+          <li>Ketones generally do not give this test.</li>
+        </ul>
+        <Formula
+          expression={String.raw`\mathrm{RCHO} + 2[\mathrm{Ag(NH_3)_2}]^+ + 3\mathrm{OH^-} \to \mathrm{RCOO^-} + 2\mathrm{Ag} + 4\mathrm{NH_3} + 2\mathrm{H_2O}`}
+        />
+      </Section>
+
+      <Section topic={7} n={5} title="Fehling’s test">
+        <p>
+          Fehling’s solution consists of Fehling’s solution A (aqueous{" "}
+          <M tex="\mathrm{CuSO_4}" />) and Fehling’s solution B (alkaline sodium
+          potassium tartrate/Rochelle salt).
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            Aliphatic aldehydes reduce Cu(II) to brick-red{" "}
+            <M tex="\mathrm{Cu_2O}" /> precipitate.
+          </li>
+          <li>Ketones generally do not give the test.</li>
+          <li>
+            Aromatic aldehydes generally do not give Fehling’s test in the usual
+            conditions.
+          </li>
+        </ul>
+        <p>
+          The notes show the Cu(II) reagent being reduced to brick-red{" "}
+          <M tex="\mathrm{Cu_2O}" /> while the aldehyde is oxidised to a
+          carboxylate.
+        </p>
+      </Section>
+
+      <Section
+        topic={7}
+        n={6}
+        title="Oxidation of methyl ketones: haloform reaction"
+      >
+        <p>
+          Methyl ketones (compounds containing <M tex="\mathrm{RCOCH_3}" />)
+          react with halogen in alkali to give a carboxylate salt and haloform.
+          With iodine, the yellow precipitate is iodoform (
+          <M tex="\mathrm{CHI_3}" />).
+        </p>
+        <p>General reaction:</p>
+        <Formula
+          expression={String.raw`\mathrm{RCOCH_3} + 3\mathrm{I_2} + 4\mathrm{NaOH} \to \mathrm{RCOONa} + \mathrm{CHI_3} + 3\mathrm{NaI} + 3\mathrm{H_2O}`}
+        />
+        <p>
+          The notes emphasise that this reaction is shown by methyl ketones and
+          aldehydes that contain the required{" "}
+          <M tex="\mathrm{CH_3CH(OH)\text{–}}" />/oxidisable alcohol
+          relationship; the haloform test is used to identify the methyl ketone
+          group.
+        </p>
+      </Section>
+    </div>
+  );
+}
