@@ -109,11 +109,11 @@ export const spec: ReactionSpec = (() => {
   ];
   const hydroAtoms: Record<string, AtomPatch> = {
     pHr: { p: [2.85, -0.95, 0] },
-    pHu: { p: [4.6, 4.5, 0], o: 0 },
-    pHd: { p: [4.6, -4.5, 0], o: 0 },
+    pHu: { p: sh([3.3, 3.47, 0], 2.6, 0.4), o: 0.72 },
+    pHd: { p: sh([3.3, -3.47, 0], 2.6, -0.4), o: 0.72 },
   };
-  grp1.forEach(([id, p]) => (hydroAtoms[id] = { p: sh(p, 1.3, 1.0), o: 0 }));
-  grp2.forEach(([id, p]) => (hydroAtoms[id] = { p: sh(p, 1.3, -1.0), o: 0 }));
+  grp1.forEach(([id, p]) => (hydroAtoms[id] = { p: sh(p, 2.6, 0.4), o: 0.72 }));
+  grp2.forEach(([id, p]) => (hydroAtoms[id] = { p: sh(p, 2.6, -0.4), o: 0.72 }));
 
   const steps: ReactionSpec["steps"] = [
     {
