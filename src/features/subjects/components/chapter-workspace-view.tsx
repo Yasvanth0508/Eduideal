@@ -26,33 +26,43 @@ import {
   SectionTitle,
   CaptionText,
 } from "@/components/ui/typography";
+import { BrandSpinner } from "@/components/ui/loading-skeleton";
 import { CHAPTER_MODULES } from "./chapter-workspace-grid";
 import { TopicListItem } from "@/features/subjects/types";
 import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
 
-const LearningHubView = dynamic(() =>
-  import("./learning-hub-view").then((m) => m.LearningHubView)
+const LearningHubView = dynamic(
+  () => import("./learning-hub-view").then((m) => m.LearningHubView),
+  { loading: () => <BrandSpinner label="Loading Learning Hub..." /> }
 );
-const NotesNotebookView = dynamic(() =>
-  import("@/features/notes/components/notes-notebook-view").then(
-    (m) => m.NotesNotebookView
-  )
+const NotesNotebookView = dynamic(
+  () =>
+    import("@/features/notes/components/notes-notebook-view").then(
+      (m) => m.NotesNotebookView
+    ),
+  { loading: () => <BrandSpinner label="Loading Notes..." /> }
 );
-const PracticeArenaView = dynamic(() =>
-  import("@/features/practice-arena/components/practice-arena-view").then(
-    (m) => m.PracticeArenaView
-  )
+const PracticeArenaView = dynamic(
+  () =>
+    import("@/features/practice-arena/components/practice-arena-view").then(
+      (m) => m.PracticeArenaView
+    ),
+  { loading: () => <BrandSpinner label="Loading Practice Arena..." /> }
 );
-const FlashCardsView = dynamic(() =>
-  import("@/features/flash-cards/components/flash-cards-view").then(
-    (m) => m.FlashCardsView
-  )
+const FlashCardsView = dynamic(
+  () =>
+    import("@/features/flash-cards/components/flash-cards-view").then(
+      (m) => m.FlashCardsView
+    ),
+  { loading: () => <BrandSpinner label="Loading Flash Cards..." /> }
 );
-const FormulaStudioView = dynamic(() =>
-  import("@/features/formula-studio").then((m) => m.FormulaStudioView)
+const FormulaStudioView = dynamic(
+  () => import("@/features/formula-studio").then((m) => m.FormulaStudioView),
+  { loading: () => <BrandSpinner label="Loading Formula Studio..." /> }
 );
-const ThreeDModelsView = dynamic(() =>
-  import("@/features/3d-models").then((m) => m.ThreeDModelsView)
+const ThreeDModelsView = dynamic(
+  () => import("@/features/3d-models").then((m) => m.ThreeDModelsView),
+  { loading: () => <BrandSpinner label="Loading 3D Models..." /> }
 );
 
 export type ChapterProgress = ChapterProgressStats;
