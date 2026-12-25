@@ -2,10 +2,6 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
-  // The labs run in a sandbox with an opaque origin; only their public files allow CORS.
-  async headers() {
-    return [{ source: '/kinetics/:asset*', headers: [{key: 'Access-Control-Allow-Origin', value: '*'}] }];
-  },
   turbopack: {
     root: path.resolve(__dirname),
   },

@@ -3,8 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/prepare-kinetics.mjs",
-    "prebuild": "node scripts/prepare-kinetics.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -26,7 +24,6 @@
     "drizzle-orm": "^0.45.2",
     "echarts": "^6.1.0",
     "echarts-for-react": "^3.0.6",
-    "fflate": "^0.8.3",
     "katex": "^0.18.7",
     "lucide-react": "^1.47.0",
     "motion": "^13.4.0",

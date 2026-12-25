@@ -785,15 +785,15 @@ export const modelLinks: Record<
   "7.1": [
     {
       slug: "reaction-rate",
-      mode: "beaker",
-      label: "First-order concentration changes",
+      mode: "half",
+      label: "First order half-life",
     },
   ],
   "7.3": [
     {
       slug: "reaction-rate",
-      mode: "beaker",
-      label: "First-order concentration changes",
+      mode: "half",
+      label: "First order half-life",
     },
   ],
   "8.2": [{ slug: "rate-factors", mode: "temperature", label: "Temperature" }],

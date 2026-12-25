@@ -31,6 +31,8 @@ export interface Control {
   step: number;
   initial: number;
   display?: (value: number) => string;
+  /** Shows the slider only in these modes. */
+  modes?: string[];
 }
 export interface Mode {
   id: string;
@@ -56,6 +58,20 @@ export interface Lab {
 const plainButton =
   "cursor-pointer rounded-xl border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-800 transition-colors hover:border-[#C0222E]/40 hover:text-[#C0222E] disabled:cursor-default disabled:opacity-40";
 const TOUR_SECONDS = 8;
+
+/** Sets Z_AB with a subscript and e^(−x) with a superscript. */
+const typeset = (text: string) =>
+  text
+    .split(/(_[A-Za-z]+|\^\([^)]*\))/)
+    .map((part, i) =>
+      part.startsWith("_") ? (
+        <sub key={i}>{part.slice(1)}</sub>
+      ) : part.startsWith("^(") ? (
+        <sup key={i}>{part.slice(2, -1)}</sup>
+      ) : (
+        part
+      ),
+    );
 
 /** Bench top as a soft disc that fades into the page. */
 function makeBench() {
@@ -269,6 +285,9 @@ export function Stage({ lab }: { lab: Lab }) {
     if (demo) setValues((before) => ({ ...before, ...demo }));
   };
   const current = mode.steps[Math.min(step, mode.steps.length - 1)];
+  const controls = (lab.controls ?? []).filter(
+    ({ modes }) => !modes || modes.includes(modeId),
+  );
 
   const toolbar = (
     <div className="flex flex-wrap items-center gap-2.5">
@@ -358,11 +377,11 @@ export function Stage({ lab }: { lab: Lab }) {
           {current.title}
         </div>
         <p className="mt-1.5 text-xs leading-5 text-neutral-700">
-          {current.text}
+          {typeset(current.text)}
         </p>
         {current.equation && (
           <p className="mt-2 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-center text-[13px] font-semibold text-neutral-900">
-            {current.equation}
+            {typeset(current.equation)}
           </p>
         )}
         <div className="mt-3 flex items-center justify-between gap-2">
@@ -398,9 +417,9 @@ export function Stage({ lab }: { lab: Lab }) {
         </div>
       </div>
 
-      {lab.controls && (
+      {controls.length > 0 && (
         <div className="space-y-3.5 rounded-xl border border-neutral-200 bg-white p-3.5">
-          {lab.controls.map((control) => (
+          {controls.map((control) => (
             <Slider
               key={control.id}
               label={control.label}
@@ -424,9 +443,9 @@ export function Stage({ lab }: { lab: Lab }) {
               key={label}
               className="flex items-baseline justify-between gap-3 py-2"
             >
-              <dt className="text-neutral-600">{label}</dt>
+              <dt className="text-neutral-600">{typeset(label)}</dt>
               <dd className="text-right text-sm font-bold tabular-nums text-neutral-900">
-                {value}
+                {typeset(value)}
               </dd>
             </div>
           ))}
@@ -445,7 +464,7 @@ export function Stage({ lab }: { lab: Lab }) {
       </div>
       <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 text-xs leading-5 text-neutral-700">
         <span className="font-bold text-neutral-900">Remember:</span>{" "}
-        {mode.takeaway}
+        {typeset(mode.takeaway)}
       </div>
     </div>
   );
