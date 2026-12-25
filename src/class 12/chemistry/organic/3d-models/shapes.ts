@@ -228,7 +228,9 @@ export function columns(
         z + radius + 0.1,
       ]);
     } else {
-      kit.label(name, [place, 0.06, z + radius + 0.45], { tone: color });
+      // Many bars: names take turns on two rows, so they stay readable on a phone.
+      const row = items.length > 4 && i % 2 ? -0.42 : 0.06;
+      kit.label(name, [place, row, z + radius + 0.45], { tone: color });
       kit.label(value, [place, 0.55 + share * height, z + 0.2], { steps });
     }
     return gauge(kit, [place, 0.24, z], height, color, radius);

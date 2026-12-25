@@ -17,7 +17,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Oxidising Alcohols",
   badge: "7.5 · LOSING HYDROGEN",
   view: { position: [0.1, 3.1, 8.6], target: [0, 2.1, 0] },

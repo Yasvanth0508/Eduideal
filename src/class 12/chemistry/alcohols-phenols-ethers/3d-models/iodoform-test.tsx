@@ -25,7 +25,7 @@ const TUBES = [
   { name: "Propan-1-ol", x: 1, good: false },
   { name: "Pentan-3-ol", x: 3, good: false },
 ];
-const lab = processLab({
+export const lab = processLab({
   title: "The Iodoform Test",
   badge: "9.3 · CH₃CO– OR CH₃CH(OH)–",
   view: { position: [0.1, 3.1, 8.8], target: [0, 2, 0] },

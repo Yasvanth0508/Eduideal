@@ -15,7 +15,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Reducing C=O to an Alcohol",
   badge: "3.2 · ADDING HYDROGEN",
   view: { position: [0.1, 3.1, 9], target: [0, 2.2, 0] },

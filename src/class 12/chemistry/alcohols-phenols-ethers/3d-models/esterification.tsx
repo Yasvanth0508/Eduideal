@@ -21,7 +21,7 @@ import {
 const BROWN = "#B4532A";
 const corner = hexagon(at(-1.9, -0.3), 0.86);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Making Esters and Aspirin",
   badge: "6.6–6.7 · ESTERIFICATION",
   view: { position: [0.1, 3, 8.8], target: [0, 2.1, 0] },

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Boxes } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
+import { modelLinks } from "./3d-models/links";
 
 export const CHAPTER_ID = "chem-c08";
 
@@ -43,6 +44,18 @@ export function Section({
       <div className="mt-3 space-y-3 text-[15px] leading-7 text-neutral-700">
         {children}
       </div>
+      {modelLinks[`${topic}.${n}`] && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {modelLinks[`${topic}.${n}`].map(({ slug, mode, label }) => (
+            <View3DButton
+              key={slug + mode}
+              modelSlug={slug}
+              mode={mode}
+              label={`View 3D · ${label}`}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -350,19 +363,22 @@ export function MethodLabel({ children }: { children: React.ReactNode }) {
 
 export function View3DButton({
   modelSlug,
+  mode,
   label = "View 3D",
 }: {
   modelSlug: string;
+  mode?: string;
   label?: string;
 }) {
   const params = new URLSearchParams({ model: modelSlug });
+  if (mode) params.set("mode", mode);
   return (
     <div className="pt-1">
       <Link
         href={`/chemistry/aldehydes-ketones-acids/3d-models?${params.toString()}`}
-        className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+        className="inline-flex items-center gap-1.5 rounded-lg bg-[#C0222E] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
       >
-        <Boxes className="h-4 w-4 text-white" />
+        <Boxes className="h-3.5 w-3.5 text-white" />
         <span>{label}</span>
       </Link>
     </div>

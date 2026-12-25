@@ -83,8 +83,6 @@ export default function PreparationOfAldehydesAndKetonesTopic() {
         </p>
         <Formula
           expression={String.raw`\mathrm{RCOCl} + \mathrm{H_2} \xrightarrow{\mathrm{Pd/BaSO_4}} \mathrm{RCHO} + \mathrm{HCl}`}
-          modelSlug="rosenmund-reduction"
-          modelLabel="View 3D: Rosenmund Reduction"
         />
         <p>Example:</p>
         <Formula
@@ -131,8 +129,6 @@ export default function PreparationOfAldehydesAndKetonesTopic() {
         </p>
         <Formula
           expression={String.raw`\mathrm{C_6H_5CH_3} \xrightarrow{\mathrm{CrO_2Cl_2\ /\ CS_2}} \text{complex} \xrightarrow{\mathrm{H_3O^+}} \mathrm{C_6H_5CHO}`}
-          modelSlug="etard-reaction"
-          modelLabel="View 3D: Etard Reaction"
         />
         <p>
           The notes also show oxidation using chromic anhydride/acetic anhydride

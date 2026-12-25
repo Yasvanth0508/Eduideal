@@ -103,7 +103,7 @@ const add = (
       "Methanal gives 1°, any other aldehyde gives 2°, a ketone gives 3°.",
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Building Alcohols with RMgX",
   badge: "3.2 · GRIGNARD ADDITION",
   view: { position: [0.3, 3, 8.8], target: [0, 2.1, 0] },

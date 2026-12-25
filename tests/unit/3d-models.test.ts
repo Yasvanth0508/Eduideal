@@ -37,8 +37,8 @@ describe("3D Models Architecture & Resolver Contract", () => {
     assert.ok(Array.isArray(models), "Models must be an array");
     assert.ok(models.length >= 1, "Expected at least 1 authored 3D model");
 
-    const hasAldolModel = models.some((m) => m.slug === "aldol-product-3-hydroxybutanal");
-    assert.ok(hasAldolModel, "Expected aldol-product-3-hydroxybutanal model to be resolved");
+    const hasAldolModel = models.some((m) => m.slug === "aldol-condensation");
+    assert.ok(hasAldolModel, "Expected aldol-condensation model to be resolved");
   });
 
   it("should resolve models with alternative chapter slugs", () => {
@@ -119,6 +119,7 @@ describe("3D Models Architecture & Resolver Contract", () => {
     "alcohols-phenols-ethers": 23,
     "d-and-f-block-elements": 23,
     "coordination-compounds": 17,
+    "aldehydes-ketones-acids": 24,
   };
   for (const [chapter, count] of Object.entries(LINKED)) {
     it(`opens a registered model, mode and poster from every organic chapter link: ${chapter}`, async () => {
