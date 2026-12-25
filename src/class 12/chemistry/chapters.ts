@@ -80,7 +80,77 @@ export const chemistryChapters: ChapterItem[] = [
       {
         id: "chem-c01-t10",
         slug: "colligative-properties-osmotic-pressure-and-abnormal-molar-mass",
-        title: "Colligative Properties, Osmotic Pressure and Abnormal Molar Mass",
+        title:
+          "Colligative Properties, Osmotic Pressure and Abnormal Molar Mass",
+        order: 10,
+      },
+    ],
+  },
+  {
+    id: "chem-c02",
+    slug: "electrochemistry",
+    title: "Electrochemistry",
+    order: 2,
+    description: "Unit - 02: Electrochemistry",
+    topics: [
+      {
+        id: "chem-c02-t01",
+        slug: "electrolytes-and-conductance",
+        title: "Introduction, Electrolytes and Conductance",
+        order: 1,
+      },
+      {
+        id: "chem-c02-t02",
+        slug: "molar-and-equivalent-conductivity",
+        title: "Molar Conductivity, Equivalent Conductivity and Dilution",
+        order: 2,
+      },
+      {
+        id: "chem-c02-t03",
+        slug: "kohlrausch-law",
+        title: "Kohlrausch's Law and Its Applications",
+        order: 3,
+      },
+      {
+        id: "chem-c02-t04",
+        slug: "electrochemical-cells",
+        title: "Electrochemical Cells",
+        order: 4,
+      },
+      {
+        id: "chem-c02-t05",
+        slug: "electrochemical-series",
+        title: "Standard Electrode Potential and the Electrochemical Series",
+        order: 5,
+      },
+      {
+        id: "chem-c02-t06",
+        slug: "nernst-equation",
+        title: "Nernst Equation, EMF and Equilibrium Constant",
+        order: 6,
+      },
+      {
+        id: "chem-c02-t07",
+        slug: "concentration-cells",
+        title: "Concentration Cells",
+        order: 7,
+      },
+      {
+        id: "chem-c02-t08",
+        slug: "electrolysis-and-faraday-laws",
+        title: "Electrolysis, Preferential Discharge and Faraday's Laws",
+        order: 8,
+      },
+      {
+        id: "chem-c02-t09",
+        slug: "batteries-and-fuel-cells",
+        title: "Batteries and Fuel Cells",
+        order: 9,
+      },
+      {
+        id: "chem-c02-t10",
+        slug: "corrosion-and-prevention",
+        title: "Corrosion and Its Prevention",
         order: 10,
       },
     ],
@@ -143,7 +213,8 @@ export const chemistryChapters: ChapterItem[] = [
       {
         id: "chem-c03-t09",
         slug: "arrhenius-and-collision-theory",
-        title: "Arrhenius Equation, Activation Energy, Threshold Energy and Collision Theory",
+        title:
+          "Arrhenius Equation, Activation Energy, Threshold Energy and Collision Theory",
         order: 9,
       },
       {
@@ -351,13 +422,15 @@ export const chemistryChapters: ChapterItem[] = [
       {
         id: "chem-c08-t09",
         slug: "carboxylic-acids-introduction-nomenclature-structure-and-preparation",
-        title: "Carboxylic Acids: Introduction, Nomenclature, Structure and Preparation",
+        title:
+          "Carboxylic Acids: Introduction, Nomenclature, Structure and Preparation",
         order: 9,
       },
       {
         id: "chem-c08-t10",
         slug: "carboxylic-acids-physical-properties-acidity-reactions-and-uses",
-        title: "Carboxylic Acids: Physical Properties, Acidity, Reactions and Uses",
+        title:
+          "Carboxylic Acids: Physical Properties, Acidity, Reactions and Uses",
         order: 10,
       },
     ],

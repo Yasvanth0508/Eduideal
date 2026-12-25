@@ -1,3 +1,4 @@
+import { electrochemistryFormulas } from "./chemistry/electrochemistry/formulas";
 import React from "react";
 import {
   chemicalKineticsFormulas,
@@ -17,6 +18,9 @@ const CHAPTER_FORMULA_REGISTRY: Record<
   Record<string, FormulaItem[]>
 > = {
   chemistry: {
+    "electrochemistry": electrochemistryFormulas,
+    "unit-2-electrochemistry": electrochemistryFormulas,
+    "chem-c02": electrochemistryFormulas,
     "solutions": solutionsFormulas,
     "chem-c01": solutionsFormulas,
     "unit-1-solutions": solutionsFormulas,

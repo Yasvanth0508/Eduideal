@@ -213,6 +213,16 @@ function Plot({
 
 export default function Widget({ slug }: { slug: string }) {
   const item = experiments.find((entry) => entry.slug === slug)!;
+  return <Studio item={item} modes={modesFor(slug)} />;
+}
+export function Studio({
+  item,
+  modes,
+}: {
+  item: Experiment;
+  modes: ReturnType<typeof modesFor>;
+}) {
+  const slug = item.slug;
   const search = useSearchParams();
   const [tab, setTab] = useState<"formula" | "graph">(
     search.get("eq") === "graph" ? "graph" : "formula",
@@ -263,7 +273,7 @@ export default function Widget({ slug }: { slug: string }) {
   );
   const [x, ...params] = values;
   const result = item.curve(x, ...params);
-  const modes = modesFor(slug);
+
   const [selection, setSelection] = useState(0);
   const mode = modes[selection];
   const [inputs, setInputs] = useState(() => defaultsFor(mode));
@@ -407,7 +417,11 @@ export default function Widget({ slug }: { slug: string }) {
   const graphTab = (
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {[item.fields[0][0], item.y, item.fields[1][0]].map((label, i) => (
+        {[
+          item.fields[0][0],
+          item.y,
+          ...(item.fields[1] ? [item.fields[1][0]] : []),
+        ].map((label, i) => (
           <div
             key={label}
             className="rounded-2xl border border-neutral-200 bg-white p-4"
