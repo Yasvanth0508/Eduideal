@@ -212,7 +212,7 @@ export const experiments: Experiment[] = [
     y: rate,
     curve: (a, b, k, m) => a * k * b ** m,
     observe:
-      "Keep B in large excess. Use m = 1 for the hydrolysis examples and 2 for the ethanol model in the notes.",
+      "Keep B in large excess. Use m = 1 for the hydrolysis examples and 2 for the ethanol model.",
     explain: (_, b, k, m) => `Apparent K = ${fmt(k * b ** m)} s⁻¹.`,
   },
   {
@@ -332,7 +332,7 @@ export const experiments: Experiment[] = [
       observe: [
         "Illustrative gas-phase H₂ + I₂ → 2HI. The peak is the transition state.",
         "A lower barrier gives a faster route without changing the endpoints.",
-        "Higher-barrier sketch from the notes. Inhibitors can also act by other mechanisms.",
+        "Illustrative higher barrier. Inhibitors can also act by other mechanisms.",
       ][i],
       explain: (_, e, r, d, c) =>
         `Reactants ${r}, peak ${r + e}, products ${r - d}, ΔH = −${d} kJ/mol.${i ? ` Modified Eₐ = ${e + (i === 1 ? -c : c)} kJ/mol.` : ""}`,

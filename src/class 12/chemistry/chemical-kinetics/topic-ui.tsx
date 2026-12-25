@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Calculator } from "lucide-react";
+import { Calculator, Boxes } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
 
 export const CHAPTER_ID = "chem-c03";
@@ -186,3 +186,29 @@ export function FormulaStudioButton({
     </div>
   );
 }
+
+export function View3DButton({
+  modelSlug,
+  mode,
+  label = "View 3D",
+}: {
+  modelSlug: string;
+  mode?: string;
+  label?: string;
+}) {
+  const params = new URLSearchParams({ model: modelSlug });
+  if (mode) params.set("mode", mode);
+
+  return (
+    <div className="pt-1">
+      <Link
+        href={`/chemistry/chemical-kinetics/3d-models?${params.toString()}`}
+        className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+      >
+        <Boxes className="h-4 w-4 text-white" />
+        <span>{label}</span>
+      </Link>
+    </div>
+  );
+}
+

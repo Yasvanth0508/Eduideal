@@ -2,7 +2,14 @@
 
 import React, { useState, useId } from "react";
 import { useSearchParams } from "next/navigation";
-import { PageShell, Block, Slider } from "./formula-ui";
+import {
+  PageShell,
+  Block,
+  Slider,
+  FormulaCard,
+  WhatToNotice,
+  LiveBadge,
+} from "./formula-ui";
 import { experiments, fmt, type Experiment } from "./index";
 
 function Plot({
@@ -227,7 +234,7 @@ export default function Widget({ slug }: { slug: string }) {
     }
     setValues(next);
   };
-  const controls = (
+  const graphControls = (
     <div className="space-y-5">
       <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500">
         Controls
@@ -254,35 +261,175 @@ export default function Widget({ slug }: { slug: string }) {
   );
   const [x, ...params] = values;
   const result = item.curve(x, ...params);
-  const content = (
+  const [inputs, setInputs] = useState(defaults.map(String));
+  const numbers = inputs.map(Number);
+  const [a, ...rest] = numbers;
+  const valid =
+    inputs.every((v, i) => {
+      const [, low, high, step] = item.fields[i];
+      return (
+        v.trim() !== "" &&
+        Number.isFinite(numbers[i]) &&
+        numbers[i] >= low &&
+        numbers[i] <= high &&
+        (step !== 1 || Number.isInteger(numbers[i]))
+      );
+    }) &&
+    a <= limit(numbers) &&
+    (!rate || a > numbers[3]);
+  const answer = valid ? item.curve(a, ...rest) : 0;
+  const summary = item.fields
+    .map(([label], i) => `${label}: ${inputs[i]}`)
+    .join(", ");
+  const formulaControls = (
     <div className="space-y-4">
-      <section className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
+      <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500">
+        Controls
+      </h2>
+      <div>
+        <span className="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+          Solve for
+        </span>
+        <div className="grid rounded-xl bg-neutral-100 p-1">
+          <span className="rounded-lg bg-[#C0222E] px-2 py-2 text-center text-xs font-bold text-white shadow-sm">
+            {item.y}
+          </span>
+        </div>
+      </div>
+      <div className="space-y-3">
+        {item.fields.map(([label, min, max, step], i) => (
+          <label className="block" key={label}>
+            <span className="block text-xs font-semibold text-neutral-700 mb-1">
+              {label}
+            </span>
+            <input
+              type="number"
+              inputMode="decimal"
+              min={min}
+              max={max}
+              step={step === 1 ? 1 : "any"}
+              value={inputs[i]}
+              onChange={(event) =>
+                setInputs(
+                  inputs.map((v, j) => (i === j ? event.target.value : v)),
+                )
+              }
+              className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus:border-[#C0222E] focus:outline-none focus:ring-2 focus:ring-[#C0222E]/20"
+            />
+            <span className="text-xs text-neutral-500">
+              {min} – {max}
+            </span>
+          </label>
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={() => setInputs(defaults.map(String))}
+        className="w-full rounded-lg border border-neutral-200 py-2 text-sm font-semibold hover:bg-neutral-50"
+      >
+        Reset values
+      </button>
+    </div>
+  );
+  const formulaTab = (
+    <div className="space-y-5">
+      <FormulaCard
+        accent="#C0222E"
+        badge={
+          <LiveBadge
+            value={valid ? `${item.y}: ${fmt(answer)}` : "Check inputs"}
+            unit=""
+            accent={valid ? "#059669" : "#C0222E"}
+          />
+        }
+      >
         <Block tex={item.formula} />
-        {tab === "graph" ? (
-          <Plot item={item} values={values} update={update} />
+        <div className="mx-auto h-px w-24 bg-neutral-200" />
+        {valid ? (
+          <Block
+            tex={`\\mathbf{${fmt(answer).replace(/e([+-]?\d+)/, "\\times 10^{$1}")}}`}
+          />
         ) : (
-          <dl className="divide-y divide-neutral-100 text-sm">
-            {item.fields.map(([label], i) => (
-              <div className="flex justify-between py-2" key={label}>
-                <dt>{label}</dt>
-                <dd>{fmt(values[i])}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="py-2 text-sm font-semibold text-[#C0222E]">
+            Check the input ranges.
+            {rate
+              ? " The second time must be later than the first."
+              : slug === "zero-order-integrated"
+                ? " Time cannot exceed the depletion time."
+                : ""}
+          </p>
         )}
-        <output
-          aria-live="polite"
-          className="block rounded-xl bg-red-50 p-3 font-semibold text-[#C0222E]"
-        >
-          {item.y}: {fmt(result)}
-        </output>
+      </FormulaCard>
+      <div className="grid gap-5 md:grid-cols-2">
+        <section className="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">
+            Step-by-step solution
+          </h2>
+          {valid ? (
+            <ol className="list-decimal space-y-2 pl-5 text-sm leading-6 text-neutral-700">
+              <li>Substitute {summary}.</li>
+              <li>{item.explain(a, ...rest)}</li>
+              <li>
+                {item.y}: <strong>{fmt(answer)}</strong>
+              </li>
+            </ol>
+          ) : (
+            <p className="text-sm text-neutral-500">
+              Enter valid values to see the calculation.
+            </p>
+          )}
+        </section>
+        <section className="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">
+            {item.title} · Meaning
+          </h2>
+          <Block tex={item.formula} />
+          <p className="mt-2 text-sm leading-6 text-neutral-600">
+            {item.observe}
+          </p>
+        </section>
+      </div>
+      <WhatToNotice
+        items={[
+          `Use the Graph tab to explore ${item.graph}.`,
+          ...item.observe.split(/(?<=\.) /).slice(1),
+        ]}
+      />
+    </div>
+  );
+  const graphTab = (
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {[item.fields[0][0], item.y, item.fields[1][0]].map((label, i) => (
+          <div
+            key={label}
+            className="rounded-2xl border border-neutral-200 bg-white p-4"
+          >
+            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              {label}
+            </span>
+            <div
+              className="mt-1 text-2xl font-bold tabular-nums break-all"
+              style={{ color: ["#0EA5E9", "#C0222E", "#059669"][i] }}
+            >
+              {fmt([x, result, params[0]][i])}
+            </div>
+          </div>
+        ))}
+      </div>
+      <section className="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
+        <Plot item={item} values={values} update={update} />
       </section>
-      <section className="space-y-2 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 text-sm leading-6 sm:p-5">
-        <h2 className="font-semibold uppercase tracking-wider text-neutral-500">
+      <section className="rounded-2xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500">
           Observe the changes
         </h2>
-        <p className="font-medium">{item.explain(x, ...params)}</p>
-        <p>{item.observe}</p>
+        <p className="mt-2 text-sm font-medium text-neutral-800">
+          {item.explain(x, ...params)}
+        </p>
+        <p className="mt-1.5 text-xs leading-5 text-neutral-500">
+          {item.observe}
+        </p>
       </section>
     </div>
   );
@@ -292,8 +439,8 @@ export default function Widget({ slug }: { slug: string }) {
       subtitle={item.graph}
       tab={tab}
       setTab={setTab}
-      controls={controls}
-      content={content}
+      controls={tab === "formula" ? formulaControls : graphControls}
+      content={tab === "formula" ? formulaTab : graphTab}
     />
   );
 }

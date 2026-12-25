@@ -1,5 +1,13 @@
 import React from "react";
-import { Section, Table, Note, FormulaStudioButton, Formula } from "./topic-ui";
+import {
+  Section,
+  Box,
+  Table,
+  Note,
+  View3DButton,
+  FormulaStudioButton,
+  Formula,
+} from "./topic-ui";
 import { experiments } from "./formulas";
 
 // Keep the transcription separate from annotations and calculated expressions.
@@ -508,64 +516,193 @@ const checks: Record<string, string> = {
   "10.5":
     "Inhibitor is the preferred term. The higher barrier is an illustrative model, not a general mechanism of inhibition.",
 };
-function inline(text: string) {
-  return text.split(/(\*\*.*?\*\*|`[^`]+`)/).map((part, i) => {
-    if (part.startsWith("**"))
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
-    if (part.startsWith("`")) return <code key={i}>{part.slice(1, -1)}</code>;
-    return part;
-  });
-}
-function passage(body: string) {
+// Emphasise key phrases once per section, without editing the source text.
+const keyTerms: Record<string, string[]> = {
+  "1.1": ["chemical kinetics", "speed or rate"],
+  "1.2": ["rate of reaction", "change in the concentration", "per unit time"],
+  "1.3": [
+    "always positive",
+    "minus sign",
+    "decreasing",
+    "plus sign",
+    "increasing",
+  ],
+  "1.4": ["mol L⁻¹ s⁻¹"],
+  "2.1": ["Average rate of reaction", "specified interval of time"],
+  "2.2": ["Instantaneous rate of reaction", "particular instant of time"],
+  "2.3": ["slope of tangent", "C₁ > C₂", "C₂ > C₁"],
+  "2.4": ["balanced", "coefficient"],
+  "2.5": ["disappearance", "appearance"],
+  "3.1": ["breaking different bonds", "formation of bonds"],
+  "3.2": ["concentration"],
+  "3.3": ["temperature"],
+  "3.4": ["catalyst", "without being consumed"],
+  "3.5": ["surface area"],
+  "3.6": ["intensity of light"],
+  "4.1": [
+    "rate law",
+    "directly proportional",
+    "stoichiometric coefficient",
+    "rate constant",
+    "overall order of reaction",
+  ],
+  "4.2": ["rate constant", "unity", "specific reaction rate"],
+  "4.3": ["particular temperature", "does not depend", "order of reaction"],
+  "4.4": ["n = x + y"],
+  "4.5": ["sum of the exponents", "order of reaction"],
+  "4.6": ["constant of proportionality", "depends upon", "does not depend"],
+  "5.1": ["number of reacting species", "elementary reaction", "molecularity"],
+  "5.2": ["one reacting species", "two species", "three reacting species"],
+  "5.3": ["slowest step"],
+  "5.4": [
+    "first order",
+    "rate determining step",
+    "bimolecular",
+    "intermediate",
+  ],
+  "5.5": ["experimental value", "Theoretical concept", "whole number"],
+  "6.1": ["independent of the concentration", "initial concentration"],
+  "6.2": ["zero order reaction", "independent"],
+  "6.3": ["half completed"],
+  "6.4": ["substrate in excess", "photochemical reaction"],
+  "7.1": ["first order reaction", "only one reactant"],
+  "7.2": ["initial and final concentrations"],
+  "7.3": ["rearranged form"],
+  "7.4": ["t½ = 0.693/K"],
+  "7.5": ["radioactive decay"],
+  "8.1": ["order of reaction remains one", "pseudo first order reactions"],
+  "8.2": ["temperature dependent", "10°C", "doubles"],
+  "9.1": [
+    "Arrhenius constant",
+    "frequency factor",
+    "energy of activation",
+    "gas constant",
+    "absolute temperature",
+  ],
+  "9.2": ["highly unstable", "high energy"],
+  "9.3": ["most probable kinetic energy", "activation energy", "peak"],
+  "9.4": ["Activation energy", "threshold point"],
+  "9.5": ["Threshold energy", "effective collision"],
+  "9.6": ["temperature T₁", "temperature T₂"],
+  "9.7": ["hard spheres", "suitable kinetic energy"],
+  "9.8": ["threshold energy", "repulsion", "attraction"],
+  "9.9": ["collision factor", "probability (steric) factor"],
+  "10.1": ["catalyst", "never interferes"],
+  "10.2": ["non-spontaneous reaction", "spontaneous reaction"],
+  "10.3": ["Step 1", "Step 2", "Overall"],
+  "10.4": ["Positive catalysts", "decrease the activation energy"],
+  "10.5": ["Negative catalysts", "increase the activation energy"],
+};
+
+function passage(body: string, id: string) {
+  const pending = new Set(keyTerms[id]);
+  function inline(text: string) {
+    const fragments: React.ReactNode[] = [];
+    for (const part of text.split(/(\*\*.*?\*\*|`[^`]+`)/)) {
+      if (part.startsWith("**")) {
+        fragments.push(
+          <strong key={fragments.length}>{part.slice(2, -2)}</strong>,
+        );
+        continue;
+      }
+      let rest = part;
+      while (rest) {
+        const term = Array.from(pending)
+          .filter((word) => rest.includes(word))
+          .sort((a, b) => rest.indexOf(a) - rest.indexOf(b))[0];
+        if (!term) {
+          fragments.push(rest);
+          break;
+        }
+        const start = rest.indexOf(term);
+        fragments.push(
+          rest.slice(0, start),
+          <strong key={fragments.length}>{term}</strong>,
+        );
+        pending.delete(term);
+        rest = rest.slice(start + term.length);
+      }
+    }
+    return fragments;
+  }
   return body
     .trim()
     .split(/\n\n+/)
     .map((block, i) => {
       const lines = block.split("\n");
       if (block.startsWith("|")) {
-        const cells = lines.map((row) =>
-          row
-            .split("|")
-            .slice(1, -1)
-            .map((cell) => cell.trim()),
-        );
-        return <Table key={i} head={cells[0]} rows={cells.slice(2)} />;
+        const cells = lines
+          .filter((_, index) => index !== 1)
+          .map((row) =>
+            row
+              .split("|")
+              .slice(1, -1)
+              .map((cell) => inline(cell.trim())),
+          );
+        return <Table key={i} head={cells[0]} rows={cells.slice(1)} />;
       }
-      return (
-        <div className="space-y-2 [overflow-wrap:anywhere]" key={i}>
-          {lines.map((line, j) => {
-            const text = line.trim().replace(/^[- >]+/, "");
-            const diagram = /^\[(Graph|Diagram):/.test(text);
-            return (
-              <p
-                key={j}
-                className={
-                  diagram
-                    ? "rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-sm"
-                    : line.startsWith("  ")
-                      ? "pl-5"
-                      : ""
-                }
+      const heading = lines[0].match(/^\*\*(.+)\*\*$/)?.[1];
+      if (heading) lines.shift();
+      const clean = (line: string) =>
+        line
+          .replace(/\s*\*\*\[check:.*?\]\*\*/g, "")
+          .replace("Rate of disappearance of C", "Rate of appearance of C")
+          .trim()
+          .replace(/^(?:- |\d+\. )/, "");
+      const groups: { line: string; children: string[] }[] = [];
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        if (line.startsWith("  ") && groups.length)
+          groups[groups.length - 1].children.push(line);
+        else groups.push({ line, children: [] });
+      }
+      const ordered = /^\d+\. /.test(lines[0] ?? "");
+      const content = groups.map(({ line, children }, j) => {
+        const Nested = children[0]?.trim().match(/^\d+\. /) ? "ol" : "ul";
+        const text = clean(line);
+        const value = inline(text);
+        if (groups.length === 1 && !ordered && !children.length)
+          return text.startsWith("★") || text.startsWith("**Note:") ? (
+            <Note key={j}>{value}</Note>
+          ) : (
+            <p key={j}>{value}</p>
+          );
+        return (
+          <li key={j}>
+            {value}
+            {children.length > 0 && (
+              <Nested
+                className={`${Nested === "ol" ? "list-decimal" : "list-disc"} mt-1.5 space-y-1 pl-5`}
               >
-                {inline(text)}
-              </p>
-            );
-          })}
-        </div>
+                {children.map((child, k) => (
+                  <li key={k}>{inline(clean(child))}</li>
+                ))}
+              </Nested>
+            )}
+          </li>
+        );
+      });
+      const list = ordered ? (
+        <ol className="list-decimal space-y-1 pl-5">{content}</ol>
+      ) : groups.length > 1 || groups[0]?.children.length ? (
+        <ul className="list-disc space-y-1.5 pl-5">{content}</ul>
+      ) : (
+        content
+      );
+      return heading ? (
+        <Box key={i} title={heading} tone="muted">
+          {list}
+        </Box>
+      ) : (
+        <React.Fragment key={i}>{list}</React.Fragment>
       );
     });
 }
 export function topic(number: number) {
-  const [heading, ...sections] = chapters[number].trim().split(/^#### /m);
+  const [, ...sections] = chapters[number].trim().split(/^#### /m);
   return function KineticsTopic() {
     return (
-      <article>
-        <p className="mb-4 text-sm font-medium text-neutral-600">
-          {heading.replace("## ", "").trim()}
-        </p>
-        {number === 1 && (
-          <Note>{passage(chapters[0].split("\n").slice(1).join("\n"))}</Note>
-        )}
+      <article className="w-full text-neutral-900 [overflow-wrap:anywhere]">
         {sections.map((section) => {
           const [header, ...lines] = section.split("\n");
           const [id, ...title] = header.split(" ");
@@ -579,7 +716,28 @@ export function topic(number: number) {
               n={Number(id.split(".")[1])}
               title={title.join(" ")}
             >
-              {passage(lines.join("\n"))}
+              {passage(
+                lines
+                  .filter(
+                    (line) =>
+                      !/^\s*-?\s*\[(Graph|Diagram):/.test(line) &&
+                      !/^\*\*Graph \d+:/.test(line),
+                  )
+                  .join("\n"),
+                id,
+              )}
+              {id === "9.2" && (
+                <View3DButton
+                  modelSlug="energy-profile"
+                  label="View 3D · Reaction pathway"
+                />
+              )}
+              {id === "9.3" && (
+                <View3DButton
+                  modelSlug="kinetic-energy"
+                  label="View 3D · Molecular motion"
+                />
+              )}
               {checks[id] && (
                 <Note>
                   <strong>Accuracy note: </strong>
@@ -588,39 +746,19 @@ export function topic(number: number) {
               )}
               {links.map((item) => (
                 <div key={item.slug} className="space-y-2">
-                  <Formula expression={item.formula} />
-                  <div className="flex flex-wrap gap-2">
-                    <FormulaStudioButton
-                      formulaSlug={item.slug}
-                      label={`Formula Studio · ${item.title}`}
-                    />
+                  <Formula expression={item.formula} formulaSlug={item.slug} />
+                  {lines.some((line) => /\[(Graph|Diagram):/.test(line)) && (
                     <FormulaStudioButton
                       formulaSlug={item.slug}
                       eq="graph"
                       label={`View graph · ${item.graph}`}
                     />
-                  </div>
+                  )}
                 </div>
               ))}
             </Section>
           );
         })}
-        {number === 10 && (
-          <details className="border-t border-neutral-200 py-4 text-sm">
-            <summary className="cursor-pointer font-semibold">
-              {chapters[11].trim().split("\n")[0].slice(3)}
-            </summary>
-            {passage(chapters[11].trim().split("\n").slice(1).join("\n"))}
-          </details>
-        )}
-        <a
-          className="text-sm text-[#C0222E] underline"
-          href="https://ncert.nic.in/textbook/pdf/lech103.pdf"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Reference: NCERT Chemistry XII · Unit 3
-        </a>
       </article>
     );
   };
