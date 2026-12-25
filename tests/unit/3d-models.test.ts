@@ -50,4 +50,14 @@ describe("3D Models Architecture & Resolver Contract", () => {
       assert.ok(m.component, `Model missing component: ${m.slug}`);
     }
   });
+
+  it("should open a registered model from every Electrochemistry lesson link", async () => {
+    const { modelLinks } = await import(
+      "../../src/class 12/chemistry/electrochemistry/lesson.js"
+    );
+    const slugs = getChapter3DModels("chemistry", "electrochemistry").map((m) => m.slug);
+    const linked = new Set(Object.values(modelLinks).map((link) => link.slug));
+    assert.equal(slugs.length, 14);
+    assert.deepEqual([...linked].sort(), [...slugs].sort());
+  });
 });

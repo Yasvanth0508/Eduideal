@@ -4,6 +4,7 @@ import {
   Model3DItem,
 } from "./chemistry/aldehydes-ketones-acids/3d-models";
 import { solutions3DModels } from "./chemistry/solutions/3d-models";
+import { electrochemistry3DModels } from "./chemistry/electrochemistry/3d-models";
 import { chemicalKinetics3DModels } from "./chemistry/chemical-kinetics/3d-models";
 import { dAndFBlockElements3DModels } from "./chemistry/d-and-f-block-elements/3d-models";
 import { coordinationCompounds3DModels } from "./chemistry/coordination-compounds/3d-models";
@@ -21,6 +22,9 @@ const CHAPTER_3D_MODEL_REGISTRY: Record<
     "solutions": solutions3DModels,
     "chem-c01": solutions3DModels,
     "unit-1-solutions": solutions3DModels,
+    "electrochemistry": electrochemistry3DModels,
+    "chem-c02": electrochemistry3DModels,
+    "unit-2-electrochemistry": electrochemistry3DModels,
     "chemical-kinetics": chemicalKinetics3DModels,
     "chem-c03": chemicalKinetics3DModels,
     "unit-3-chemical-kinetics": chemicalKinetics3DModels,

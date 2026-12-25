@@ -5,6 +5,7 @@ import {
   Table,
   Note,
   FormulaStudioButton,
+  View3DButton,
   Formula,
 } from "./topic-ui";
 import { experiments } from "./formulas";
@@ -255,6 +256,59 @@ function passage(body: string, id: string) {
       );
     });
 }
+/** 3D model opened from each lesson section. */
+export const modelLinks: Record<
+  string,
+  { slug: string; label: string; mode?: string }
+> = {
+  "1.3": { slug: "electrolytes", label: "Strong electrolyte", mode: "strong" },
+  "1.4": { slug: "electrolytes", label: "Weak electrolyte", mode: "weak" },
+  "1.7": { slug: "conductivity-cell", label: "Conductivity cell" },
+  "1.9": { slug: "conductivity-cell", label: "Cell constant" },
+  "2.4": { slug: "dilution", label: "What dilution does", mode: "strong" },
+  "2.5": {
+    slug: "dilution",
+    label: "Weak electrolyte on dilution",
+    mode: "weak",
+  },
+  "4.2": { slug: "daniell-cell", label: "Daniell cell at work" },
+  "4.3": { slug: "daniell-cell", label: "Salt bridge in action" },
+  "4.6": {
+    slug: "hydrogen-electrode",
+    label: "Standard hydrogen electrode",
+    mode: "she",
+  },
+  "5.2": { slug: "hydrogen-electrode", label: "Measuring zinc", mode: "zinc" },
+  "5.3": {
+    slug: "hydrogen-electrode",
+    label: "Measuring copper",
+    mode: "copper",
+  },
+  "5.4": { slug: "series-towers", label: "Electrochemical series towers" },
+  "5.6": {
+    slug: "metal-displacement",
+    label: "Metal displacement",
+    mode: "zinc",
+  },
+  "7.2": { slug: "concentration-cell", label: "Zinc concentration cell" },
+  "8.1": { slug: "molten-nacl", label: "Electrolytic cell" },
+  "8.3": { slug: "molten-nacl", label: "Electrolysis of molten NaCl" },
+  "8.4": { slug: "copper-electrolysis", label: "Electrolysis of CuSO₄" },
+  "8.5": { slug: "copper-electrolysis", label: "Faraday’s first law" },
+  "9.2": { slug: "dry-cell", label: "Inside a dry cell" },
+  "9.4": {
+    slug: "lead-storage",
+    label: "Lead storage battery",
+    mode: "discharge",
+  },
+  "9.6": { slug: "fuel-cell", label: "Hydrogen–oxygen fuel cell" },
+  "10.2": {
+    slug: "rusting",
+    label: "Rusting under a water drop",
+    mode: "bare",
+  },
+  "10.4": { slug: "rusting", label: "Galvanised iron", mode: "zinc" },
+};
 export function topic(number: number) {
   const [, ...sections] = chapters[number].trim().split(/^#### /m);
   return function ElectrochemistryTopic() {
@@ -274,6 +328,13 @@ export function topic(number: number) {
               title={title.join(" ")}
             >
               {passage(lines.join("\n"), id)}
+              {modelLinks[id] && (
+                <View3DButton
+                  modelSlug={modelLinks[id].slug}
+                  mode={modelLinks[id].mode}
+                  label={`View 3D · ${modelLinks[id].label}`}
+                />
+              )}
               {checks[id] && (
                 <Note>
                   <strong>Accuracy note: </strong>
