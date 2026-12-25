@@ -1,27 +1,35 @@
 import dynamic from "next/dynamic";
-import React from "react";
+import type { ComponentType } from "react";
 
-export const chemicalKineticsTopicPages: Record<string, React.ComponentType> = {
-  "rate-of-reaction": dynamic(() => import("./rate-of-reaction")),
-  "rate-law-order-molecularity-rate-constant": dynamic(
-    () => import("./rate-law-order-molecularity-rate-constant")
+export const chemicalKineticsTopicPages: Record<string, ComponentType> = {
+  "introduction-and-rate-of-reaction": dynamic(() =>
+    import("./lesson").then((m) => m.topic(1)),
   ),
-  "finding-order-and-rate-law-from-data": dynamic(
-    () => import("./finding-order-and-rate-law-from-data")
+  "average-and-instantaneous-rate": dynamic(() =>
+    import("./lesson").then((m) => m.topic(2)),
   ),
-  "integrated-rate-equations-and-half-life": dynamic(
-    () => import("./integrated-rate-equations-and-half-life")
+  "factors-influencing-rate-of-reaction": dynamic(() =>
+    import("./lesson").then((m) => m.topic(3)),
   ),
-  "first-order-numericals": dynamic(() => import("./first-order-numericals")),
-  "pseudo-first-order-reactions": dynamic(
-    () => import("./pseudo-first-order-reactions")
+  "rate-law-rate-constant-and-order": dynamic(() =>
+    import("./lesson").then((m) => m.topic(4)),
   ),
-  "temperature-dependence-arrhenius-equation-activation-energy": dynamic(
-    () =>
-      import("./temperature-dependence-arrhenius-equation-activation-energy")
+  "molecularity-of-reaction": dynamic(() =>
+    import("./lesson").then((m) => m.topic(5)),
   ),
-  "arrhenius-numericals": dynamic(() => import("./arrhenius-numericals")),
-  "collision-theory-and-catalysis": dynamic(
-    () => import("./collision-theory-and-catalysis")
+  "zero-order-reaction": dynamic(() =>
+    import("./lesson").then((m) => m.topic(6)),
+  ),
+  "first-order-reaction": dynamic(() =>
+    import("./lesson").then((m) => m.topic(7)),
+  ),
+  "pseudo-first-order-and-temperature": dynamic(() =>
+    import("./lesson").then((m) => m.topic(8)),
+  ),
+  "arrhenius-and-collision-theory": dynamic(() =>
+    import("./lesson").then((m) => m.topic(9)),
+  ),
+  "effect-of-catalyst": dynamic(() =>
+    import("./lesson").then((m) => m.topic(10)),
   ),
 };

@@ -38,8 +38,8 @@ export function useSmooth(target: number, speed = 14) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       cur.current = target;
-      setValue(target);
-      return;
+      const frame = requestAnimationFrame(() => setValue(target));
+      return () => cancelAnimationFrame(frame);
     }
     const tick = (now: number) => {
       const dtSec = Math.min((now - (last.current || now)) / 1000, 0.05);
@@ -102,6 +102,7 @@ export function Slider({
       </div>
       <input
         type="range"
+        aria-label={typeof label === "string" ? label : undefined}
         min={min}
         max={max}
         step={step}

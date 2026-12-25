@@ -1,20 +1,9 @@
 import React from "react";
+import Link from "next/link";
+import { Calculator } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
 
 export const CHAPTER_ID = "chem-c03";
-
-/* Reusable unit strings (LaTeX) */
-export const U = {
-  rate: String.raw`\mathrm{mol\,L^{-1}\,s^{-1}}`,
-  rateMin: String.raw`\mathrm{mol\,L^{-1}\,min^{-1}}`,
-  conc: String.raw`\mathrm{mol\,L^{-1}}`,
-  s1: String.raw`\mathrm{s^{-1}}`,
-  min1: String.raw`\mathrm{min^{-1}}`,
-  secondOrder: String.raw`\mathrm{L\,mol^{-1}\,s^{-1}}`,
-  jmol: String.raw`\mathrm{J\,mol^{-1}}`,
-  kjmol: String.raw`\mathrm{kJ\,mol^{-1}}`,
-  R: String.raw`8.314\ \mathrm{J\,K^{-1}\,mol^{-1}}`,
-};
 
 export function Section({
   topic,
@@ -46,7 +35,6 @@ export function Section({
   );
 }
 
-/* Inline math */
 export function M({ tex }: { tex: string }) {
   return (
     <span className="mx-0.5 inline-block align-middle leading-none [&_.katex-display]:!m-0 [&_.katex-display]:!inline-block">
@@ -55,16 +43,44 @@ export function M({ tex }: { tex: string }) {
   );
 }
 
-/* Standalone block formula (centred) */
-export function Formula({ expression }: { expression: string }) {
+export function Formula({
+  expression,
+  formulaSlug,
+  eq,
+  studioLabel = "Formula Studio",
+}: {
+  expression: string;
+  formulaSlug?: string;
+  eq?: string;
+  studioLabel?: string;
+}) {
+  if (!formulaSlug) {
+    return (
+      <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-center [&_.katex-display]:!my-0">
+        <MathFormula expression={expression} display />
+      </div>
+    );
+  }
+
+  const params = new URLSearchParams({ formula: formulaSlug });
+  if (eq) params.set("eq", eq);
+
   return (
-    <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-center [&_.katex-display]:!my-0">
-      <MathFormula expression={expression} display />
+    <div className="flex flex-col gap-2.5 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 flex-1 overflow-x-auto text-center [&_.katex-display]:!my-0">
+        <MathFormula expression={expression} display />
+      </div>
+      <Link
+        href={`/chemistry/chemical-kinetics/formula-studio?${params.toString()}`}
+        className="inline-flex shrink-0 self-end sm:self-center items-center gap-1.5 rounded-lg bg-[#C0222E] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+      >
+        <Calculator className="h-3.5 w-3.5 text-white" />
+        <span>{studioLabel}</span>
+      </Link>
     </div>
   );
 }
 
-/* Compact, left-aligned multi-line working */
 export function Solution({ expression }: { expression: string }) {
   return (
     <div className="overflow-x-auto rounded-md bg-neutral-50 px-3 py-2 [&_.katex-display]:!my-0 [&_.katex-display>.katex]:!text-left">
@@ -108,7 +124,9 @@ export function Table({
               {row.map((cell, c) => (
                 <td
                   key={c}
-                  className={`px-4 py-2 ${c === 0 ? "font-medium text-neutral-900" : ""}`}
+                  className={`px-4 py-2 ${
+                    c === 0 ? "font-medium text-neutral-900" : ""
+                  }`}
                 >
                   {cell}
                 </td>
@@ -121,7 +139,6 @@ export function Table({
   );
 }
 
-/* Plain content card */
 export function Box({
   title,
   children,
@@ -137,41 +154,35 @@ export function Box({
         tone === "muted" ? "bg-neutral-50" : "bg-white"
       }`}
     >
-      {title && <h3 className="mb-1.5 font-semibold text-neutral-900">{title}</h3>}
+      {title && (
+        <h3 className="mb-1.5 font-semibold text-neutral-900">{title}</h3>
+      )}
       {children}
     </div>
   );
 }
 
-/* Worked example: title, problem, optional extra, one solution block */
-export function Example({
-  title,
-  problem,
-  solution,
-  extra,
-  note,
-  wide = false,
+export function FormulaStudioButton({
+  formulaSlug,
+  eq,
+  label = "Open in Formula Studio",
 }: {
-  title: string;
-  problem: React.ReactNode;
-  solution: string;
-  extra?: React.ReactNode;
-  note?: React.ReactNode;
-  wide?: boolean;
+  formulaSlug: string;
+  eq?: string;
+  label?: string;
 }) {
+  const params = new URLSearchParams({ formula: formulaSlug });
+  if (eq) params.set("eq", eq);
+
   return (
-    <div
-      className={`flex flex-col rounded-lg border border-neutral-200 bg-white p-4 text-sm leading-6 ${
-        wide ? "lg:col-span-2" : ""
-      }`}
-    >
-      <h3 className="font-semibold text-neutral-900">{title}</h3>
-      <div className="mt-1 text-neutral-700">{problem}</div>
-      {extra && <div className="mt-2">{extra}</div>}
-      <div className="mt-3">
-        <Solution expression={solution} />
-      </div>
-      {note && <p className="mt-2 text-neutral-600">{note}</p>}
+    <div className="pt-1">
+      <Link
+        href={`/chemistry/chemical-kinetics/formula-studio?${params.toString()}`}
+        className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
+      >
+        <Calculator className="h-4 w-4 text-white" />
+        <span>{label}</span>
+      </Link>
     </div>
   );
 }

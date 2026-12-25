@@ -1,7 +1,17 @@
+import { chemistryChapters } from "@/class 12/chemistry/chapters";
 import { db } from "@/lib/db";
 import { questions, questionResults, subjects } from "@/lib/db/schema";
 import { eq, and, asc, inArray, or } from "drizzle-orm";
 import { ClientQuestion, ClientQuestionResult, DBQuestionOption } from "./types";
+
+// Keep legacy question records intact but exclude retired topic slugs from this syllabus.
+function currentKineticsTopics(subject: string, chapter: string) {
+  if (subject.trim().toLowerCase() !== "chemistry" || chapter.trim().toLowerCase() !== "chemical-kinetics") {
+    return undefined;
+  }
+  const syllabus = chemistryChapters.find(item => item.slug === "chemical-kinetics");
+  return inArray(questions.topicId, syllabus?.topics.map(topic => topic.slug) ?? []);
+}
 
 /**
  * Evaluates whether a student's answer matches the target answer stored in the database.
@@ -63,6 +73,9 @@ export async function getTopicQuestionsFromDB(
     eq(questions.chapterId, chapterSlug.toLowerCase().trim()),
     eq(questions.isActive, true),
   ];
+
+  const currentTopics = currentKineticsTopics(subjectSlug, chapterSlug);
+  if (currentTopics) conditions.push(currentTopics);
 
   if (topicSlug) {
     conditions.push(
@@ -222,7 +235,8 @@ export async function getChapterProgressStats(
       and(
         eq(questions.subjectId, sub.id),
         eq(questions.chapterId, chapterSlug.toLowerCase().trim()),
-        eq(questions.isActive, true)
+        eq(questions.isActive, true),
+        currentKineticsTopics(subjectSlug, chapterSlug)
       )
     );
 
