@@ -306,7 +306,7 @@ contentRegistry.registerTopicAlias(
   "chemistry",
   "chemical-kinetics",
   "pseudo-first-order-reactionstemperature-dependence-arrhenius-equation-and-activation-energy",
-  "chem-c03-t06"
+  "chem-c03-t08"
 );
 contentRegistry.registerChapterAlias(
   "chemistry",

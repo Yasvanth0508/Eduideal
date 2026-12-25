@@ -1,9 +1,5 @@
 import React from "react";
 import {
-  chemicalKineticsFlashCardPages,
-  ChemicalKineticsFlashCardsHub,
-} from "./chemistry/chemical-kinetics/flash-cards";
-import {
   dAndFBlockElementsFlashCardPages,
   DAndFBlockElementsFlashCardsHub,
 } from "./chemistry/d-and-f-block-elements/flash-cards";
@@ -17,7 +13,6 @@ const CHAPTER_FLASH_CARD_REGISTRY: Record<
   Record<string, React.ComponentType>
 > = {
   chemistry: {
-    "chemical-kinetics": ChemicalKineticsFlashCardsHub,
     "d-and-f-block-elements": DAndFBlockElementsFlashCardsHub,
     "d-f-block-elements": DAndFBlockElementsFlashCardsHub,
     "unit-4-d-and-f-block-elements": DAndFBlockElementsFlashCardsHub,
@@ -58,9 +53,6 @@ export function getFlashCardPageComponent(
   const top = topicSlug.toLowerCase().trim();
 
   if (sub === "chemistry") {
-    if (ch === "chemical-kinetics" || ch === "chem-c03" || ch === "unit-3-chemical-kinetics") {
-      return chemicalKineticsFlashCardPages[top] || null;
-    }
     if (
       ch === "d-and-f-block-elements" ||
       ch === "d-f-block-elements" ||

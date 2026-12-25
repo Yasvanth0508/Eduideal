@@ -28,9 +28,9 @@ describe("3D Models Architecture & Resolver Contract", () => {
     assert.ok(idModels.length >= 1);
   });
 
-  it("should return empty array for Chemical Kinetics (no 3D models)", () => {
+  it("maps the two Chemical Kinetics labs to their lesson sections", () => {
     const kineticsModels = getChapter3DModels("chemistry", "chemical-kinetics");
-    assert.deepEqual(kineticsModels, []);
+    assert.deepEqual(kineticsModels.map(model => [model.slug, model.category?.slice(0,3)]), [["energy-profile", "9.2"], ["kinetic-energy", "9.3"]]);
   });
 
   it("should return empty array for unauthored chapters or subjects", () => {

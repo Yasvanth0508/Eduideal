@@ -16,9 +16,9 @@ describe("Flash Cards Architecture & Flow Contract", () => {
     assert.equal(typeof FlashCardsView, "function");
   });
 
-  it("should resolve the chapter-level flash card component for Chemical Kinetics", () => {
+  it("does not expose retired Chemical Kinetics cards", () => {
     const ChapterHub = getChapterFlashCardsComponent("chemistry", "chemical-kinetics");
-    assert.ok(ChapterHub !== null, "Chemical kinetics chapter flash cards hub must exist");
+    assert.equal(ChapterHub, null);
   });
 
   it("should resolve the chapter-level flash card component for Aldehydes, Ketones and Carboxylic Acids", () => {
@@ -40,14 +40,14 @@ describe("Flash Cards Architecture & Flow Contract", () => {
     assert.equal(unknownSubject, null);
   });
 
-  it("should resolve the flash card component for Chemical Kinetics rate-of-reaction", () => {
+  it("does not expose retired rate-of-reaction cards", () => {
     const Component = getFlashCardPageComponent(
       "chemistry",
       "chemical-kinetics",
       "rate-of-reaction"
     );
 
-    assert.ok(Component !== null, "Rate of reaction flash card component must exist");
+    assert.equal(Component, null);
   });
 
   it("should resolve the flash card component for Aldehydes & Ketones topics", () => {
