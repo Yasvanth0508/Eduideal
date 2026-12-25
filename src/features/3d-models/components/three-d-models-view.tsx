@@ -102,6 +102,7 @@ export function ThreeDModelsView({
     setSelectedSlug(slug);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
+      url.searchParams.delete("mode");
       if (slug) url.searchParams.set("model", slug);
       else url.searchParams.delete("model");
       window.history.replaceState(null, "", url.toString());

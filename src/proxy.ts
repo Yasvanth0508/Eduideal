@@ -14,6 +14,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - images, videos, models (static assets)
      */
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2|ttf|glb|gltf|mp4|webm)$).*)",
+    "/((?!kinetics/|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2|ttf|glb|gltf|mp4|webm)$).*)",
   ],
 };

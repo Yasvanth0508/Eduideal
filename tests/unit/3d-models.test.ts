@@ -28,9 +28,17 @@ describe("3D Models Architecture & Resolver Contract", () => {
     assert.ok(idModels.length >= 1);
   });
 
-  it("maps the two Chemical Kinetics labs to their lesson sections", () => {
-    const kineticsModels = getChapter3DModels("chemistry", "chemical-kinetics");
-    assert.deepEqual(kineticsModels.map(model => [model.slug, model.category?.slice(0,3)]), [["energy-profile", "9.2"], ["kinetic-energy", "9.3"]]);
+  it("maps both existing and six uploaded Chemical Kinetics labs", async () => {
+    const { modelLinks } = await import("../../src/class 12/chemistry/chemical-kinetics/lesson.js");
+    const models = getChapter3DModels("chemistry", "chemical-kinetics");
+    const linked = new Set(Object.values(modelLinks).flat().map(link => link.slug));
+    assert.equal(models.length, 8);
+    assert.deepEqual(models.map(model => model.slug).sort(), [...linked].sort());
+    assert.equal(modelLinks["9.2"][0].slug, "energy-profile");
+    assert.equal(modelLinks["9.3"][0].slug, "kinetic-energy");
+    assert.equal(modelLinks["9.4"][0].mode, "activation");
+    assert.equal(modelLinks["9.5"][0].mode, "threshold");
+    assert.equal(modelLinks["10.5"][0].mode, "neg");
   });
 
   it("should return empty array for unauthored chapters or subjects", () => {
