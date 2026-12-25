@@ -219,7 +219,6 @@ const lab: Lab = {
     };
 
     const net = vector(kit, INK.velocity, 0.06);
-    net([0, 0, 0], [0, 0, 0], false);
     const shiftTag = timing
       ? undefined
       : kit.label("", [0, 0.92, 0.4], { tone: INK.velocity });

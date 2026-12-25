@@ -77,6 +77,7 @@ export function vector(
     group,
   );
   const way = new THREE.Vector3();
+  group.visible = false;
   return (from: V3, to: V3, visible = true) => {
     way.set(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
     const length = way.length();
@@ -399,4 +400,145 @@ export function flames(kit: Kit, at: V3, count = 3, gap = 0.5) {
       const flicker = 1 + 0.14 * Math.sin(t * 13 + i * 2.1);
       group.scale.set(0.5 + heat * 0.6, Math.max(0.01, heat * flicker), 1);
     });
+}
+
+/** Bar that grows up for positive values and down for negative ones. */
+export function signed(
+  kit: Kit,
+  [x, y, z]: V3,
+  reach: number,
+  {
+    radius = 0.2,
+    up = INK.positive,
+    down = INK.negative,
+    parent,
+  }: {
+    radius?: number;
+    up?: string;
+    down?: string;
+    parent?: THREE.Object3D;
+  } = {},
+) {
+  const material = kit.material(up, { roughness: 0.4 });
+  const bar = kit.cylinder(radius, 1, material, [x, y, z], parent);
+  kit.cylinder(radius + 0.12, 0.05, kit.metal("#94A3B8"), [x, y, z], parent);
+  return (value: number) => {
+    const size = clamp(value, -1, 1) * reach;
+    material.color.set(size < 0 ? down : up);
+    bar.scale.y = Math.max(0.01, Math.abs(size));
+    bar.position.y = y + size / 2;
+  };
+}
+
+/** Ball with its sign. Zero hides it. */
+export function charge(
+  kit: Kit,
+  radius = 0.3,
+  parent?: THREE.Object3D,
+): {
+  group: THREE.Group;
+  set: (sign: number) => void;
+} {
+  const group = kit.group([0, 0, 0], parent);
+  const plus = kit.ion("+", INK.positive, radius, group);
+  const minus = kit.ion("−", INK.negative, radius, group);
+  minus.visible = false;
+  return {
+    group,
+    set: (sign) => {
+      plus.visible = sign > 0;
+      minus.visible = sign < 0;
+    },
+  };
+}
+
+type Flat = [x: number, y: number];
+/** Follows a plane field from a start point until `stop` says so. */
+export function fieldLine(
+  field: (x: number, y: number) => Flat,
+  start: Flat,
+  stop: (x: number, y: number) => boolean,
+  step = 0.05,
+  most = 600,
+): V3[] {
+  const points: V3[] = [[start[0], start[1], 0]];
+  let [x, y] = start;
+  for (let i = 0; i < most; i++) {
+    const [ax, ay] = field(x, y);
+    const a = Math.hypot(ax, ay) || 1;
+    const mx = x + (ax / a) * step * 0.5;
+    const my = y + (ay / a) * step * 0.5;
+    const [bx, by] = field(mx, my);
+    const b = Math.hypot(bx, by) || 1;
+    x += (bx / b) * step;
+    y += (by / b) * step;
+    points.push([x, y, 0]);
+    if (stop(x, y)) break;
+  }
+  return points;
+}
+
+/** Field line as a thin tube with arrowheads along it. */
+export function lineOfForce(
+  kit: Kit,
+  points: V3[],
+  color = INK.field,
+  {
+    radius = 0.025,
+    heads = [0.5],
+    parent,
+  }: { radius?: number; heads?: number[]; parent?: THREE.Object3D } = {},
+) {
+  // Every fifth point is enough for a smooth curve.
+  const kept = points.filter((_, i) => i % 5 === 0 || i === points.length - 1);
+  const curve = new THREE.CatmullRomCurve3(
+    kept.map((point) => new THREE.Vector3(...point)),
+  );
+  const group = kit.group([0, 0, 0], parent);
+  const material = kit.material(color, { roughness: 0.4 });
+  kit.mesh(
+    new THREE.TubeGeometry(curve, Math.max(24, kept.length * 3), radius, 6),
+    material,
+    [0, 0, 0],
+    group,
+  );
+  for (const at of heads) {
+    const place = curve.getPointAt(at);
+    const way = curve.getTangentAt(at);
+    const head = kit.mesh(
+      new THREE.ConeGeometry(radius * 3.4, radius * 9, 12),
+      material,
+      place.toArray() as V3,
+      group,
+    );
+    head.quaternion.setFromUnitVectors(UP, way);
+  }
+  return group;
+}
+
+/** Closed or open curve through plane points. */
+export function outline(
+  kit: Kit,
+  points: V3[],
+  color: string,
+  radius = 0.025,
+  closed = false,
+  parent?: THREE.Object3D,
+) {
+  const curve = new THREE.CatmullRomCurve3(
+    points.map((point) => new THREE.Vector3(...point)),
+    closed,
+  );
+  return kit.mesh(
+    new THREE.TubeGeometry(
+      curve,
+      Math.max(48, points.length * 3),
+      radius,
+      6,
+      closed,
+    ),
+    kit.material(color, { roughness: 0.4 }),
+    [0, 0, 0],
+    parent,
+  );
 }
