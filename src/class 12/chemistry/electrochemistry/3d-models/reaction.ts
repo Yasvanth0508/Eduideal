@@ -352,7 +352,7 @@ export function processLab({
       const glows = (plan.glow ?? []).map(([name, shown]) => {
         const light = kit.mesh(
           new THREE.SphereGeometry((plan.atoms[name].r ?? 0.3) + 0.17, 20, 14),
-          kit.material("#FFC21A", { opacity: 0.45 }),
+          kit.material("#FFC21A", { opacity: 0.45, side: THREE.BackSide }),
           [0, 0, 0],
           scene,
         );

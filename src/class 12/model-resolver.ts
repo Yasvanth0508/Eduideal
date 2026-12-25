@@ -5,6 +5,7 @@ import {
 } from "./chemistry/aldehydes-ketones-acids/3d-models";
 import { solutions3DModels } from "./chemistry/solutions/3d-models";
 import { halo3DModels } from "./chemistry/haloalkanes-haloarenes/3d-models";
+import { alcohols3DModels } from "./chemistry/alcohols-phenols-ethers/3d-models";
 import { amines3DModels } from "./chemistry/amines/3d-models";
 import { biomolecules3DModels } from "./chemistry/biomolecules/3d-models";
 import { electrochemistry3DModels } from "./chemistry/electrochemistry/3d-models";
@@ -30,6 +31,11 @@ const CHAPTER_3D_MODEL_REGISTRY: Record<
     "unit-6-haloalkanes-haloarenes": halo3DModels,
     "unit-6-haloalkanes-and-haloarenes": halo3DModels,
     "chem-c06": halo3DModels,
+    "alcohols-phenols-ethers": alcohols3DModels,
+    "alcohols-phenols-and-ethers": alcohols3DModels,
+    "unit-7-alcohols-phenols-ethers": alcohols3DModels,
+    "unit-7-alcohols-phenols-and-ethers": alcohols3DModels,
+    "chem-c07": alcohols3DModels,
     "amines": amines3DModels,
     "chem-c09": amines3DModels,
     "unit-9-amines": amines3DModels,

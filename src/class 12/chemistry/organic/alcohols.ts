@@ -1,5 +1,6 @@
 import { makeTopic } from "./lesson";
 import { alcoholsExperiments } from "./formulas";
+import { modelLinks } from "../alcohols-phenols-ethers/3d-models/links";
 
 const sections = `
 #### 1.1 Classification by number of –OH groups
@@ -546,4 +547,5 @@ export const topic = makeTopic(
   "alcohols-phenols-ethers",
   sections,
   alcoholsExperiments,
+  modelLinks,
 );

@@ -108,6 +108,7 @@ describe("3D Models Architecture & Resolver Contract", () => {
   // Chapters whose lesson links live beside their models, with the expected model count.
   const LINKED: Record<string, number> = {
     "haloalkanes-haloarenes": 19,
+    "alcohols-phenols-ethers": 23,
   };
   for (const [chapter, count] of Object.entries(LINKED)) {
     it(`opens a registered model, mode and poster from every organic chapter link: ${chapter}`, async () => {
