@@ -6,7 +6,7 @@ import { smooth, wrap, type V3 } from "../../electrochemistry/3d-models/kit";
 import { bond, grow } from "../../biomolecules/3d-models/mol";
 import type { Kit } from "../../electrochemistry/3d-models/kit";
 import type * as THREE from "three";
-import { DIRS, LIG, M } from "../../inorganic/3d-models/complex";
+import { DIRS, M } from "../../inorganic/3d-models/complex";
 import {
   ATOM,
   NEW,
@@ -113,10 +113,9 @@ const lab = processLab({
           mesh.rotation.z = tilt;
           return mesh;
         };
-        const filled = [1, -1].map((side) => {
+        [1, -1].forEach((side) => {
           const mesh = lobe("#B58BE8", 0.7, -side * 0.75);
           mesh.position.set(-1.12, y + side * 0.72, 0);
-          return mesh;
         });
         const empty = [1, -1].map((side) => lobe("#D9C8F2", 0.5, side * 0.6));
         const sigma = [0, 1].map(() => kit.ion("", "#FACC15", 0.12));

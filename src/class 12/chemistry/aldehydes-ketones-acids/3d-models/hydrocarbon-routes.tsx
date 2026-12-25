@@ -5,7 +5,6 @@ import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
   at,
-  ATOM,
   GOLD,
   L,
   METAL,

@@ -32,7 +32,7 @@ describe("Formula Studio Architecture & Resolution Contract", () => {
   });
 
   it("should return an empty array for unauthored chapters or subjects without throwing", () => {
-    const unauthoredChapter = getChapterFormulas("chemistry", "solutions");
+    const unauthoredChapter = getChapterFormulas("chemistry", "polymers");
     assert.deepEqual(unauthoredChapter, []);
 
     const unknownSubject = getChapterFormulas("physics", "chemical-kinetics");

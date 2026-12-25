@@ -4,7 +4,6 @@ import React from "react";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, wrap } from "../../electrochemistry/3d-models/kit";
-import { bond } from "../../biomolecules/3d-models/mol";
 import { waterShell } from "../../inorganic/3d-models/orbitals";
 import {
   a,

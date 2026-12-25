@@ -7,7 +7,7 @@ import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";
 import type { Kit } from "../../electrochemistry/3d-models/kit";
 import { boxes } from "../../inorganic/3d-models/orbitals";
-import { DIRS, LIG } from "../../inorganic/3d-models/complex";
+import { DIRS } from "../../inorganic/3d-models/complex";
 import { processLab, reaction } from "../../organic/3d-models/shapes";
 
 const none = { atoms: {}, links: [] };

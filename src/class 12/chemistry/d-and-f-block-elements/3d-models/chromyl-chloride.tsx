@@ -3,7 +3,7 @@
 import React from "react";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
-import { noise, smooth, wrap } from "../../electrochemistry/3d-models/kit";
+import { noise, smooth } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
 import { shade } from "../../inorganic/3d-models/orbitals";
 import {

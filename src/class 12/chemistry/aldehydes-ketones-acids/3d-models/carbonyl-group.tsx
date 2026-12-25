@@ -9,7 +9,6 @@ import {
   a,
   at,
   ATOM,
-  GOLD,
   HUE,
   L,
   mixed,
