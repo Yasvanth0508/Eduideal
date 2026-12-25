@@ -524,7 +524,7 @@ export function ChapterWorkspaceView({
                     {
                       "phase": "Predict reactions",
                       "time": "Days 5\u20136",
-                      "desc": "Read topics 7\u201310. Draw a decision tree for the Hinsberg test and a reaction map for aniline and diazonium salts. Save both in Notes.",
+                      "desc": "Read topics 7\u201310 and step through each reaction in 3D Models. Draw a decision tree for the Hinsberg test and a reaction map for aniline and diazonium salts. Save both in Notes.",
                       "status": "Notes"
                     },
                     {

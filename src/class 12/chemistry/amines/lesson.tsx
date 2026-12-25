@@ -6,6 +6,7 @@ import {
   Note,
   FormulaStudioButton,
   Formula,
+  View3DButton,
 } from "../electrochemistry/topic-ui";
 import { experiments } from "./formulas";
 
@@ -529,6 +530,199 @@ function passage(body: string) {
       );
     });
 }
+export const modelLinks: Record<
+  string,
+  { slug: string; mode: string; label: string }[]
+> = {
+  "1.1": [{ slug: "amine-types", mode: "types", label: "Shape of an amine" }],
+  "1.2": [
+    { slug: "amine-types", mode: "types", label: "1°, 2° and 3° amines" },
+  ],
+  "1.3": [
+    { slug: "amine-types", mode: "types", label: "From ammonia to 3° amine" },
+  ],
+  "3.1": [
+    {
+      slug: "nitro-reduction",
+      mode: "palladium",
+      label: "Reduction on palladium",
+    },
+    { slug: "nitro-reduction", mode: "iron", label: "Fe and HCl cycle" },
+  ],
+  "3.2": [{ slug: "carbon-count", mode: "nitrile", label: "Nitrile to amine" }],
+  "3.3": [{ slug: "carbon-count", mode: "amide", label: "Amide to amine" }],
+  "3.4": [
+    { slug: "ammonolysis", mode: "steps", label: "The four steps" },
+    { slug: "ammonolysis", mode: "excess", label: "Excess ammonia" },
+  ],
+  "3.5": [
+    {
+      slug: "hofmann-bromamide",
+      mode: "ethanamide",
+      label: "Hofmann bromamide reaction",
+    },
+  ],
+  "3.6": [
+    { slug: "gabriel-synthesis", mode: "gabriel", label: "Gabriel synthesis" },
+  ],
+  "3.7": [
+    {
+      slug: "carbon-count",
+      mode: "isocyanide",
+      label: "Isocyanide to 2° amine",
+    },
+  ],
+  "4.2": [
+    { slug: "hydrogen-bonding", mode: "water", label: "Amines in water" },
+  ],
+  "4.3": [
+    {
+      slug: "hydrogen-bonding",
+      mode: "boiling",
+      label: "Hydrogen bonds and boiling points",
+    },
+  ],
+  "4.4": [
+    { slug: "hydrogen-bonding", mode: "water", label: "Amines in water" },
+  ],
+  "5.1": [{ slug: "basic-nature", mode: "salt", label: "Salt formation" }],
+  "5.2": [
+    { slug: "basic-nature", mode: "salt", label: "Getting the amine back" },
+  ],
+  "5.3": [
+    { slug: "basic-nature", mode: "separate", label: "Separating funnel" },
+  ],
+  "5.4": [
+    { slug: "basic-strength", mode: "methyl", label: "Compare basic strength" },
+  ],
+  "5.5": [
+    { slug: "aniline-resonance", mode: "proton", label: "Aniline and ammonia" },
+  ],
+  "6.1": [{ slug: "basic-strength", mode: "gas", label: "Gas phase order" }],
+  "6.2": [
+    {
+      slug: "basic-strength",
+      mode: "solvation",
+      label: "Solvation of ammonium ions",
+    },
+  ],
+  "6.3": [
+    {
+      slug: "basic-strength",
+      mode: "solvation",
+      label: "Crowding around nitrogen",
+    },
+  ],
+  "6.4": [{ slug: "basic-strength", mode: "methyl", label: "Methylamines" }],
+  "6.5": [{ slug: "basic-strength", mode: "ethyl", label: "Ethylamines" }],
+  "6.6": [
+    {
+      slug: "aniline-resonance",
+      mode: "resonance",
+      label: "Lone pair in the ring",
+    },
+    { slug: "aniline-resonance", mode: "proton", label: "Aniline and ammonia" },
+  ],
+  "7.1": [{ slug: "ammonolysis", mode: "steps", label: "Alkylation steps" }],
+  "7.2": [{ slug: "ammonolysis", mode: "steps", label: "Quaternary salt" }],
+  "7.3": [
+    { slug: "acylation", mode: "ethanoyl", label: "Acylation" },
+    {
+      slug: "acylation",
+      mode: "tertiary",
+      label: "Why 3° amines do not react",
+    },
+  ],
+  "7.4": [{ slug: "acylation", mode: "benzoyl", label: "Benzoylation" }],
+  "8.1": [
+    { slug: "carbylamine-test", mode: "primary", label: "1° amine" },
+    { slug: "carbylamine-test", mode: "secondary", label: "2° amine" },
+  ],
+  "8.2": [
+    { slug: "nitrous-acid", mode: "alkyl", label: "Aliphatic amine" },
+    { slug: "nitrous-acid", mode: "aryl", label: "Aromatic amine" },
+  ],
+  "8.3": [
+    { slug: "hinsberg-test", mode: "primary", label: "1° amine" },
+    { slug: "hinsberg-test", mode: "secondary", label: "2° amine" },
+    { slug: "hinsberg-test", mode: "tertiary", label: "3° amine" },
+  ],
+  "9.1": [
+    {
+      slug: "aniline-resonance",
+      mode: "resonance",
+      label: "Electron-rich ortho and para",
+    },
+  ],
+  "9.2": [
+    { slug: "aniline-bromination", mode: "direct", label: "Bromine water" },
+  ],
+  "9.3": [
+    {
+      slug: "aniline-bromination",
+      mode: "protected",
+      label: "Protection of –NH₂",
+    },
+  ],
+  "9.4": [
+    { slug: "aniline-nitration", mode: "direct", label: "Direct nitration" },
+    { slug: "aniline-nitration", mode: "protected", label: "Protected route" },
+  ],
+  "9.5": [{ slug: "sulphonation", mode: "zwitterion", label: "Zwitter ion" }],
+  "9.6": [
+    { slug: "sulphonation", mode: "zwitterion", label: "Sulphonation steps" },
+  ],
+  "9.7": [
+    {
+      slug: "aniline-nitration",
+      mode: "direct",
+      label: "Ortho–para and meta directing",
+    },
+  ],
+  "10.1": [
+    { slug: "nitrous-acid", mode: "aryl", label: "Making a diazonium salt" },
+  ],
+  "10.2": [
+    { slug: "nitrous-acid", mode: "alkyl", label: "Alkyl: breaks down" },
+    { slug: "nitrous-acid", mode: "aryl", label: "Aryl: stable when cold" },
+  ],
+  "10.3": [{ slug: "nitrous-acid", mode: "aryl", label: "Diazotisation" }],
+  "10.4": [
+    {
+      slug: "diazonium-reactions",
+      mode: "hydroxy",
+      label: "Reaction with warm water",
+    },
+  ],
+  "10.5": [
+    {
+      slug: "diazonium-reactions",
+      mode: "chloro",
+      label: "Sandmeyer reaction",
+    },
+    { slug: "diazonium-reactions", mode: "iodo", label: "Replacement by –I" },
+    {
+      slug: "diazonium-reactions",
+      mode: "fluoro",
+      label: "Balz–Schiemann reaction",
+    },
+    { slug: "diazonium-reactions", mode: "hydro", label: "Replacement by –H" },
+    {
+      slug: "diazonium-reactions",
+      mode: "hydroxy",
+      label: "Replacement by –OH",
+    },
+    {
+      slug: "diazonium-reactions",
+      mode: "nitro",
+      label: "Replacement by –NO₂",
+    },
+  ],
+  "10.6": [
+    { slug: "azo-coupling", mode: "phenol", label: "Orange dye" },
+    { slug: "azo-coupling", mode: "aniline", label: "Yellow dye" },
+  ],
+};
 export function topic(number: number) {
   const [, ...sections] = chapters[number].trim().split(/^#### /m);
   return function AminesTopic() {
@@ -564,6 +758,15 @@ export function topic(number: number) {
                   ]}
                 />
               )}
+              {modelLinks[id]?.map((link) => (
+                <View3DButton
+                  key={`${link.slug}-${link.mode}`}
+                  chapterSlug="amines"
+                  modelSlug={link.slug}
+                  mode={link.mode}
+                  label={`View 3D · ${link.label}`}
+                />
+              ))}
               {links.map((item) => (
                 <div key={item.slug} className="space-y-2">
                   <Formula

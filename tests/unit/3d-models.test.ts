@@ -1,7 +1,23 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { ThreeDModelsView } from "../../src/features/3d-models/index.js";
+
+/** Every mode named in a lesson link must be written in that model's file. */
+function assertModesExist(
+  chapter: string,
+  links: Record<string, { slug: string; mode?: string }[]>,
+) {
+  for (const { slug, mode } of Object.values(links).flat()) {
+    if (!mode) continue;
+    const source = readFileSync(
+      `src/class 12/chemistry/${chapter}/3d-models/${slug}.tsx`,
+      "utf8",
+    );
+    assert.ok(source.includes(`"${mode}"`), `${slug} has no mode ${mode}`);
+  }
+}
 
 describe("3D Models Architecture & Resolver Contract", () => {
   it("should export ThreeDModelsView as a React function component", () => {
@@ -28,7 +44,7 @@ describe("3D Models Architecture & Resolver Contract", () => {
     assert.ok(idModels.length >= 1);
   });
 
-  it("maps both existing and six uploaded Chemical Kinetics labs", async () => {
+  it("maps all eight Chemical Kinetics models", async () => {
     const { modelLinks } = await import("../../src/class 12/chemistry/chemical-kinetics/lesson.js");
     const models = getChapter3DModels("chemistry", "chemical-kinetics");
     const linked = new Set(Object.values(modelLinks).flat().map(link => link.slug));
@@ -39,6 +55,16 @@ describe("3D Models Architecture & Resolver Contract", () => {
     assert.equal(modelLinks["9.4"][0].mode, "activation");
     assert.equal(modelLinks["9.5"][0].mode, "threshold");
     assert.equal(modelLinks["10.5"][0].mode, "neg");
+    assertModesExist("chemical-kinetics", modelLinks);
+  });
+
+  it("should open a registered model and mode from every Amines lesson link", async () => {
+    const { modelLinks } = await import("../../src/class 12/chemistry/amines/lesson.js");
+    const slugs = getChapter3DModels("chemistry", "amines").map((m) => m.slug);
+    const linked = new Set(Object.values(modelLinks).flat().map((link) => link.slug));
+    assert.equal(slugs.length, 19);
+    assert.deepEqual([...linked].sort(), [...slugs].sort());
+    assertModesExist("amines", modelLinks);
   });
 
   it("should return empty array for unauthored chapters or subjects", () => {
