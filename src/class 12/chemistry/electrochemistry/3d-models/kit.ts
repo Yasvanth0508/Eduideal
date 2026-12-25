@@ -651,7 +651,7 @@ export class Kit {
     const anchor = this.group(at, parent);
     const el = document.createElement("div");
     el.className =
-      "absolute left-0 top-0 whitespace-nowrap rounded-md border border-neutral-200 bg-white/95 px-2 py-0.5 text-[11px] font-semibold leading-4 text-neutral-800 shadow-sm";
+      "absolute left-0 top-0 whitespace-nowrap rounded-md border border-neutral-200 bg-white/95 px-2 py-0.5 text-xs font-semibold leading-4 text-neutral-800 shadow-sm";
     if (options.tone) {
       el.style.borderLeft = `3px solid ${options.tone}`;
     }

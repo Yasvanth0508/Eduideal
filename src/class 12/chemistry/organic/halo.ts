@@ -1,5 +1,6 @@
 import { makeTopic } from "./lesson";
 import { haloExperiments } from "./formulas";
+import { modelLinks } from "../haloalkanes-haloarenes/3d-models/links";
 
 const sections = `
 #### 1.1 Definition
@@ -371,4 +372,5 @@ export const topic = makeTopic(
   "haloalkanes-haloarenes",
   sections,
   haloExperiments,
+  modelLinks,
 );

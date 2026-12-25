@@ -290,6 +290,8 @@ export interface Process<Name extends string = string> {
   legend: [string, string][];
   takeaway: string;
   view?: View;
+  /** Nothing reacts here, so the progress slider is hidden. */
+  still?: boolean;
   rings?: Ring[];
   /** Lone pairs: atom, direction, visibility in each frame. */
   pairs?: [NoInfer<Name>, [number, number], string][];
@@ -315,7 +317,13 @@ export function processLab({
 }: Omit<Lab, "modes" | "build"> & { modes: Process[] }): Lab {
   return {
     ...lab,
-    controls: [GO, ...controls],
+    controls: [
+      {
+        ...GO,
+        modes: modes.filter(({ still }) => !still).map(({ id }) => id),
+      },
+      ...controls,
+    ],
     modes: modes.map(({ id, label, steps, legend, takeaway, view, final }) => ({
       id,
       label,

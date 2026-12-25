@@ -5,6 +5,7 @@ import {
   Table,
   Formula,
   FormulaStudioButton,
+  View3DButton,
 } from "../electrochemistry/topic-ui";
 
 function inline(text: string) {
@@ -89,6 +90,7 @@ export function makeTopic(
   chapterSlug: string,
   copy: string,
   experiments: Experiment[],
+  models: Record<string, { slug: string; mode?: string; label: string }[]> = {},
 ) {
   const sections = copy
     .split(/^#### /m)
@@ -113,6 +115,19 @@ export function makeTopic(
               title={title}
             >
               {passage(body)}
+              {models[id] && (
+                <div className="flex flex-wrap gap-x-2">
+                  {models[id].map((link) => (
+                    <View3DButton
+                      key={`${link.slug}-${link.mode}`}
+                      chapterSlug={chapterSlug}
+                      modelSlug={link.slug}
+                      mode={link.mode}
+                      label={`View 3D · ${link.label}`}
+                    />
+                  ))}
+                </div>
+              )}
               {experiments
                 .filter((item) => item.sections.includes(id))
                 .map((item) => (

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { ThreeDModelsView } from "../../src/features/3d-models/index.js";
 
@@ -104,4 +104,29 @@ describe("3D Models Architecture & Resolver Contract", () => {
     assert.equal(slugs.length, 14);
     assert.deepEqual([...linked].sort(), [...slugs].sort());
   });
+
+  // Chapters whose lesson links live beside their models, with the expected model count.
+  const LINKED: Record<string, number> = {
+    "haloalkanes-haloarenes": 19,
+  };
+  for (const [chapter, count] of Object.entries(LINKED)) {
+    it(`opens a registered model, mode and poster from every organic chapter link: ${chapter}`, async () => {
+      const { modelLinks } = await import(
+        `../../src/class 12/chemistry/${chapter}/3d-models/links.js`
+      );
+      const models = getChapter3DModels("chemistry", chapter);
+      const links = Object.values(
+        modelLinks as Record<string, { slug: string; mode?: string }[]>,
+      ).flat();
+      assert.equal(models.length, count);
+      assert.deepEqual(
+        [...new Set(links.map(({ slug }) => slug))].sort(),
+        models.map(({ slug }) => slug).sort(),
+      );
+      for (const { poster } of models) {
+        assert.ok(existsSync(`public${poster}`), `missing ${poster}`);
+      }
+      assertModesExist(chapter, modelLinks);
+    });
+  }
 });
