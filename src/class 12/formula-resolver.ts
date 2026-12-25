@@ -9,6 +9,7 @@ import {
 import { solutionsFormulas } from "./chemistry/solutions/formulas";
 import { dAndFBlockElementsFormulas } from "./chemistry/d-and-f-block-elements/formulas";
 import { coordinationCompoundsFormulas } from "./chemistry/coordination-compounds/formulas";
+import { physicsChapter1Formulas } from "./physics/electric-charges-and-fields/formulas";
 
 export type { FormulaItem };
 
@@ -40,6 +41,11 @@ const CHAPTER_FORMULA_REGISTRY: Record<
     "coordination-compounds": coordinationCompoundsFormulas,
     "unit-5-coordination-compounds": coordinationCompoundsFormulas,
     "chem-c05": coordinationCompoundsFormulas,
+  },
+  physics: {
+    "electric-charges-and-fields": physicsChapter1Formulas,
+    "unit-1-electric-charges-and-fields": physicsChapter1Formulas,
+    "phy-c01": physicsChapter1Formulas,
   },
 };
 

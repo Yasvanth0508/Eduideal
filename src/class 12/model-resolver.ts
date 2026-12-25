@@ -1,4 +1,3 @@
-import React from "react";
 import {
   aldehydesKetonesAcids3DModels,
   Model3DItem,
@@ -10,6 +9,7 @@ import { electrochemistry3DModels } from "./chemistry/electrochemistry/3d-models
 import { chemicalKinetics3DModels } from "./chemistry/chemical-kinetics/3d-models";
 import { dAndFBlockElements3DModels } from "./chemistry/d-and-f-block-elements/3d-models";
 import { coordinationCompounds3DModels } from "./chemistry/coordination-compounds/3d-models";
+import { electricChargesAndFields3DModels } from "./physics/electric-charges-and-fields/3d-models";
 
 export type { Model3DItem };
 
@@ -48,6 +48,11 @@ const CHAPTER_3D_MODEL_REGISTRY: Record<
     "unit-8-aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcids3DModels,
     "unit-8-aldehydes-ketones-acids": aldehydesKetonesAcids3DModels,
     "chem-c08": aldehydesKetonesAcids3DModels,
+  },
+  physics: {
+    "electric-charges-and-fields": electricChargesAndFields3DModels,
+    "unit-1-electric-charges-and-fields": electricChargesAndFields3DModels,
+    "phy-c01": electricChargesAndFields3DModels,
   },
 };
 

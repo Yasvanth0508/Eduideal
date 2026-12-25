@@ -8,6 +8,7 @@ import { chemicalKineticsTopicPages } from "./chemistry/chemical-kinetics";
 import { dAndFBlockElementsTopicPages } from "./chemistry/d-and-f-block-elements";
 import { coordinationCompoundsTopicPages } from "./chemistry/coordination-compounds";
 import { aldehydesKetonesAcidsTopicPages } from "./chemistry/aldehydes-ketones-acids";
+import { electricChargesAndFieldsTopicPages } from "./physics/electric-charges-and-fields";
 
 const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.ComponentType>>> = {
   chemistry: {
@@ -38,6 +39,11 @@ const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.Compone
     "unit-8-aldehydes-ketones-and-carboxylic-acids": aldehydesKetonesAcidsTopicPages,
     "unit-8-aldehydes-ketones-acids": aldehydesKetonesAcidsTopicPages,
     "chem-c08": aldehydesKetonesAcidsTopicPages,
+  },
+  physics: {
+    "electric-charges-and-fields": electricChargesAndFieldsTopicPages,
+    "unit-1-electric-charges-and-fields": electricChargesAndFieldsTopicPages,
+    "phy-c01": electricChargesAndFieldsTopicPages,
   },
 };
 
