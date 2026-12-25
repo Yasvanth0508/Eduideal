@@ -80,7 +80,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'magnetism-and-matter', 'magnetic-materials', 'Which substance is diamagnetic?', 'Water', 'Aluminium', 'Nickel', 'Sodium', 'A'),
     (18, 'magnetism-and-matter', 'magnetic-materials', 'The susceptibility of a paramagnetic substance', 'is negative', 'does not depend on temperature', 'falls when it is heated', 'is larger than that of iron', 'C'),
     (19, 'magnetism-and-matter', 'hysteresis-curve', 'What is the value of B that remains when H is reduced to zero?', 'Coercivity', 'Retentivity', 'Susceptibility', 'Permeability', 'B'),
-    (20, 'magnetism-and-matter', 'hysteresis-curve', 'Which property makes steel suitable for permanent magnets?', 'Low coercivity', 'Low retentivity', 'Small loop area', 'High coercivity', 'D')
+    (20, 'magnetism-and-matter', 'hysteresis-curve', 'Which property makes steel suitable for permanent magnets?', 'Low coercivity', 'Low retentivity', 'Small loop area', 'High coercivity', 'D'),
+    (1, 'electromagnetic-induction', 'magnetic-flux-and-induction', 'The flux through a plane area is zero when the angle between the area vector and the field is', '0°', '45°', '90°', '180°', 'C'),
+    (2, 'electromagnetic-induction', 'magnetic-flux-and-induction', 'Which of these is the SI unit of magnetic flux?', 'Tesla', 'Weber', 'Henry', 'Gauss', 'B'),
+    (3, 'electromagnetic-induction', 'faradays-first-law', 'A magnet is held at rest inside a coil that is joined to a galvanometer. The galvanometer shows', 'a steady deflection', 'no deflection', 'a growing deflection', 'a deflection that changes sides', 'B'),
+    (4, 'electromagnetic-induction', 'faradays-first-law', 'The induced emf in a coil lasts', 'for ever', 'as long as the flux is large', 'as long as the flux is changing', 'only when the coil is made of iron', 'C'),
+    (5, 'electromagnetic-induction', 'faradays-second-law', 'The flux through each turn of a coil of 100 turns changes by 0.002 Wb in 0.1 s. The size of the average emf is', '0.02 V', '0.2 V', '2 V', '20 V', 'C'),
+    (6, 'electromagnetic-induction', 'faradays-second-law', 'The minus sign in Faraday''s law shows that the induced emf', 'is always negative', 'opposes the change in flux', 'is very small', 'does not depend on time', 'B'),
+    (7, 'electromagnetic-induction', 'methods-of-inducing-emf', 'A wire of length 0.5 m moves at 4 m/s at right angles to a field of 0.2 T. The emf across it is', '0.4 V', '0.1 V', '4 V', '1.6 V', 'A'),
+    (8, 'electromagnetic-induction', 'methods-of-inducing-emf', 'Which action does NOT induce an emf in a coil in a uniform field?', 'Turning the coil about its diameter', 'Squeezing the coil to a smaller area', 'Moving the coil along the field without turning it', 'Changing the strength of the field', 'C'),
+    (9, 'electromagnetic-induction', 'lenzs-law', 'The N-pole of a magnet moves towards a coil. Seen from the magnet, the induced current is', 'clockwise', 'anticlockwise', 'zero', 'clockwise and then anticlockwise', 'B'),
+    (10, 'electromagnetic-induction', 'lenzs-law', 'Lenz''s law is a consequence of the conservation of', 'charge', 'mass', 'momentum', 'energy', 'D'),
+    (11, 'electromagnetic-induction', 'self-induction', 'The current in a coil of 0.2 H changes at 10 A/s. The size of the back emf is', '2 V', '0.02 V', '50 V', '20 V', 'A'),
+    (12, 'electromagnetic-induction', 'self-induction', 'What is the dimension of self inductance?', '[ML²T⁻²A⁻¹]', '[ML²T⁻²A⁻²]', '[ML²T⁻³A⁻²]', '[MT⁻²A⁻¹]', 'B'),
+    (13, 'electromagnetic-induction', 'self-induction-of-a-solenoid', 'The number of turns of a solenoid is doubled, with the same length and area. Its self inductance becomes', 'half', 'the same', 'double', 'four times', 'D'),
+    (14, 'electromagnetic-induction', 'self-induction-of-a-solenoid', 'The self inductance of a long solenoid does NOT depend on', 'its length', 'the current in it', 'its area', 'the material of its core', 'B'),
+    (15, 'electromagnetic-induction', 'mutual-induction', 'The secondary coil has no induced emf when the current in the primary coil is', 'growing', 'falling', 'steady', 'changing its direction', 'C'),
+    (16, 'electromagnetic-induction', 'mutual-induction', 'The mutual inductance of two coils is 0.5 H. The primary current changes at 4 A/s. The size of the emf in the secondary coil is', '2 V', '8 V', '0.125 V', '4.5 V', 'A'),
+    (17, 'electromagnetic-induction', 'two-coaxial-coils', 'In the formula M = μ₀N₁N₂A/l for two coaxial solenoids, A is the area of', 'the outer coil', 'the inner coil', 'both coils together', 'the gap between the coils', 'B'),
+    (18, 'electromagnetic-induction', 'two-coaxial-coils', 'Both coaxial solenoids get twice as many turns. The mutual inductance becomes', 'half', 'double', 'four times', 'eight times', 'C'),
+    (19, 'electromagnetic-induction', 'rotating-rod-and-coil', 'A rod of length l turns about one end with angular velocity ω at right angles to a field B. The emf across it is', 'Bl²ω', 'Bl²ω/2', 'Blω/2', '2Bl²ω', 'B'),
+    (20, 'electromagnetic-induction', 'rotating-rod-and-coil', 'The emf of a rotating coil is largest when', 'the flux through it is largest', 'the plane of the coil is perpendicular to B', 'the plane of the coil is parallel to B', 'the coil stops', 'C')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,

@@ -93,4 +93,21 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "electromagnetic-induction": plan(
+    [
+      "Flux and Faraday",
+      "Read topics 1–3. Push the magnet into the coil in 3D Models and say when the galvanometer moves.",
+      "Learning Hub",
+    ],
+    [
+      "Direction and motion",
+      "Study topics 4–5. Find the direction of the current with Lenz's law, then check Blv in Formula Studio.",
+      "Formula Studio",
+    ],
+    [
+      "Coils and generators",
+      "Use topics 6–10. Derive L, M and the emf of a rotating coil in Notes without looking.",
+      "Notes",
+    ],
+  ),
 };

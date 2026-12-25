@@ -98,7 +98,7 @@ function Plot({
             <g key={p} fill="#525252">
               <path d={`M86 ${Y(y)}H574 M${X(x)} 45V310`} stroke="#e5e5e5" />
               <text x="78" y={Y(y) + 4} textAnchor="end">
-                {fmt(Math.abs(y) < span * 1e-9 ? 0 : y, 3)}
+                {fmt(Math.abs(y) < span * 1e-5 ? 0 : y, 3)}
               </text>
               <text x={X(x)} y="333" textAnchor="middle">
                 {fmt(x, 4)}

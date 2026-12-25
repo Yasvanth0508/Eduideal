@@ -16,6 +16,8 @@ const lessons: Record<string, Lesson> = {
     import("./moving-charges-and-magnetism/lesson").then((m) => m.topic(n)),
   "magnetism-and-matter": (n) =>
     import("./magnetism-and-matter/lesson").then((m) => m.topic(n)),
+  "electromagnetic-induction": (n) =>
+    import("./electromagnetic-induction/lesson").then((m) => m.topic(n)),
 };
 
 /** Topic pages of every chapter, by chapter slug and by chapter id. */

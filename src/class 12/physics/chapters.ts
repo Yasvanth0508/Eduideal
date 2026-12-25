@@ -160,6 +160,30 @@ export const physicsChapters: ChapterItem[] = [
     ],
     ["hysteresis-curve", "B-H Curve and Hysteresis"],
   ]),
+  chapter(6, "electromagnetic-induction", "Electromagnetic Induction", [
+    [
+      "magnetic-flux-and-induction",
+      "Magnetic Flux and Electromagnetic Induction",
+    ],
+    ["faradays-first-law", "Faraday's First Law of Electromagnetic Induction"],
+    [
+      "faradays-second-law",
+      "Faraday's Second Law of Electromagnetic Induction",
+    ],
+    ["methods-of-inducing-emf", "Methods of Inducing EMF"],
+    ["lenzs-law", "Lenz's Law and Direction of Induced Current"],
+    ["self-induction", "Self Induction and Coefficient of Self Induction"],
+    ["self-induction-of-a-solenoid", "Self Induction of a Long Solenoid"],
+    [
+      "mutual-induction",
+      "Mutual Induction and Coefficient of Mutual Induction",
+    ],
+    ["two-coaxial-coils", "Mutual Induction of Two Long Coaxial Coils"],
+    [
+      "rotating-rod-and-coil",
+      "EMF across a Rotating Rod and EMF by Changing Orientation",
+    ],
+  ]),
   // more chapters
 ];
 

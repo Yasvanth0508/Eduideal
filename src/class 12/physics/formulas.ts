@@ -3,6 +3,7 @@ import { currentElectricityFormulas } from "./current-electricity/formulas";
 import { potentialFormulas } from "./electrostatic-potential-and-capacitance/formulas";
 import { movingChargesFormulas } from "./moving-charges-and-magnetism/formulas";
 import { magnetismFormulas } from "./magnetism-and-matter/formulas";
+import { inductionFormulas } from "./electromagnetic-induction/formulas";
 
 /** Calculators of every chapter, by chapter slug and by chapter id. */
 export const physicsFormulas: Record<string, FormulaItem[]> = {
@@ -14,4 +15,6 @@ export const physicsFormulas: Record<string, FormulaItem[]> = {
   "phys-c04": movingChargesFormulas,
   "magnetism-and-matter": magnetismFormulas,
   "phys-c05": magnetismFormulas,
+  "electromagnetic-induction": inductionFormulas,
+  "phys-c06": inductionFormulas,
 };

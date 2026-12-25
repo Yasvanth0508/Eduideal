@@ -3,6 +3,7 @@ import { currentElectricity3DModels } from "./current-electricity/3d-models";
 import { potential3DModels } from "./electrostatic-potential-and-capacitance/3d-models";
 import { movingCharges3DModels } from "./moving-charges-and-magnetism/3d-models";
 import { magnetism3DModels } from "./magnetism-and-matter/3d-models";
+import { induction3DModels } from "./electromagnetic-induction/3d-models";
 
 /** 3D models of every chapter, by chapter slug and by chapter id. */
 export const physics3DModels: Record<string, Model3DItem[]> = {
@@ -14,4 +15,6 @@ export const physics3DModels: Record<string, Model3DItem[]> = {
   "phys-c04": movingCharges3DModels,
   "magnetism-and-matter": magnetism3DModels,
   "phys-c05": magnetism3DModels,
+  "electromagnetic-induction": induction3DModels,
+  "phys-c06": induction3DModels,
 };
