@@ -34,12 +34,13 @@ export function spinArrow(
   up: boolean,
   parent?: THREE.Object3D,
   size = 1,
+  color = up ? UP : DOWN,
 ) {
   const holder = kit.group([0, 0, 0], parent);
   const body = kit.group([0, 0, 0], holder);
   body.scale.setScalar(size);
   if (!up) body.rotation.z = Math.PI;
-  const paint = kit.material(up ? UP : DOWN, { roughness: 0.4 });
+  const paint = kit.material(color, { roughness: 0.4 });
   kit.cylinder(0.042, 0.3, paint, [0, -0.07, 0], body);
   kit.mesh(new THREE.ConeGeometry(0.11, 0.19, 14), paint, [0, 0.16, 0], body);
   return holder;
@@ -91,6 +92,7 @@ export const hund = (electrons: number, count = 5): [number, boolean][] =>
 
 export interface Spin {
   up: boolean;
+  color?: string;
   /** One place per key frame, 0 when it has left. */
   at: (V3 | 0)[];
 }
@@ -101,7 +103,9 @@ export function spins(
   size = 1,
   parent?: THREE.Object3D,
 ) {
-  const arrows = list.map(({ up }) => spinArrow(kit, up, parent, size));
+  const arrows = list.map(({ up, color }) =>
+    spinArrow(kit, up, parent, size, color),
+  );
   return (u: number) => {
     const i = Math.max(0, Math.floor(u + 1e-6));
     const f = smooth(u - i, 0.05, 0.95);
@@ -212,7 +216,7 @@ export function signed(
 ) {
   const wide = (items.length - 1) * gap;
   kit.box([wide + gap + 0.5, 0.05, 0.7], kit.material("#475569"), [x, zero, 0]);
-  kit.label("0 V", [x - wide / 2 - gap / 2 - 0.1, zero + 0.24, 0.3]);
+  kit.label("0 V", [x - wide / 2 - gap / 2 - 0.1, zero + 0.55, 0.3]);
   const bars = items.map(({ name, value, size, color }, i) => {
     const place = x - wide / 2 + i * gap;
     const way = Math.sign(size) || 1;

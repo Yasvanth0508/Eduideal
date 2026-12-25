@@ -118,6 +118,7 @@ describe("3D Models Architecture & Resolver Contract", () => {
     "haloalkanes-haloarenes": 19,
     "alcohols-phenols-ethers": 23,
     "d-and-f-block-elements": 23,
+    "coordination-compounds": 17,
   };
   for (const [chapter, count] of Object.entries(LINKED)) {
     it(`opens a registered model, mode and poster from every organic chapter link: ${chapter}`, async () => {
