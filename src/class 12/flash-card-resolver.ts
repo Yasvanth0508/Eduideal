@@ -2,6 +2,7 @@ import { halo, alcohols } from "./chemistry/organic/flashcards";
 import { flashCardGroups as electrochemistry } from "./chemistry/electrochemistry/flashcards";
 import { flashCardGroups as amines } from "./chemistry/amines/flashcards";
 import { flashCardGroups as biomolecules } from "./chemistry/biomolecules/flashcards";
+import { physicsFlashCards } from "./physics/flashcards";
 import dynamic from "next/dynamic";
 import type { FlashCardGroup } from "@/components/flash-cards";
 import { flashCardGroups as solutions } from "./chemistry/solutions/flash-cards/solutions-flash-data";
@@ -80,6 +81,15 @@ const revisions = new Map([
   ["chem-c03", kineticsDeck],
   ["unit-3-chemical-kinetics", kineticsDeck],
 ]);
+const physicsRevisions = new Map(
+  physicsFlashCards.flatMap(({ slug, id, title, groups }) => {
+    const deck = revisionDeck(title, groups);
+    return [
+      [slug, deck],
+      [id, deck],
+    ] as const;
+  }),
+);
 
 const CHAPTER_FLASH_CARD_REGISTRY: Record<
   string,
@@ -111,6 +121,7 @@ export function getChapterFlashCardsComponent(
   const sub = subjectSlug.toLowerCase().trim();
   const ch = chapterSlug.toLowerCase().trim();
 
+  if (sub === "physics") return physicsRevisions.get(ch)?.Hub ?? null;
   if (sub === "chemistry" && revisions.has(ch)) return revisions.get(ch)!.Hub;
   return CHAPTER_FLASH_CARD_REGISTRY[sub]?.[ch] || null;
 }
@@ -128,6 +139,8 @@ export function getFlashCardPageComponent(
   const ch = chapterSlug.toLowerCase().trim();
   const top = topicSlug.toLowerCase().trim();
 
+  if (sub === "physics")
+    return physicsRevisions.get(ch)?.pages.get(top) ?? null;
   if (sub === "chemistry") {
     const revision = revisions.get(ch);
     if (revision) return revision.pages.get(top) ?? null;

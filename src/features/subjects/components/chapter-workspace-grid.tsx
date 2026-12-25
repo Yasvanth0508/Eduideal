@@ -58,7 +58,7 @@ export const CHAPTER_MODULES: ChapterModuleDefinition[] = [
     id: "3d-models",
     slug: "3d-models",
     title: "3D Models",
-    description: "Explore hands-on 3D molecular simulations and crystal structures.",
+    description: "Explore hands-on 3D models and step-by-step simulations.",
     icon: Boxes,
     color: {
       cardBg: "bg-gradient-to-br from-purple-50 to-white",

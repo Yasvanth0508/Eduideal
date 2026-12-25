@@ -585,6 +585,12 @@ export function modesFor(slug: string) {
   );
 }
 export type Mode = ReturnType<typeof modesFor>[number];
+/** A value as a student types it. Powers of ten are written like 1.6e-19. */
+export function typed(value: number) {
+  const n = Number(value.toPrecision(12));
+  const plain = n === 0 || (Math.abs(n) >= 1e-4 && Math.abs(n) < 1e6);
+  return plain ? String(n) : n.toExponential().replace("e+", "e");
+}
 export function defaultsFor(mode: Mode) {
   const values: Values = Object.fromEntries(
     mode.fields.map((v) => [v.name, v.initial]),
@@ -592,7 +598,7 @@ export function defaultsFor(mode: Mode) {
   const first = mode.fields[0];
   values[first.name] = first.compute!(values);
   return Object.fromEntries(
-    Object.entries(values).map(([key, n]) => [key, String(n)]),
+    Object.entries(values).map(([key, n]) => [key, typed(n)]),
   );
 }
 function invalid(field: Variable, n: number) {

@@ -12,7 +12,7 @@ import {
 } from "./formula-ui";
 import { experiments, fmt, type Experiment } from "./index";
 
-import { defaultsFor, modesFor, solve } from "./solver";
+import { defaultsFor, modesFor, solve, typed } from "./solver";
 
 function Plot({
   item,
@@ -37,8 +37,10 @@ function Plot({
   const bottom = Math.min(...ys);
   const ceiling = Math.max(...ys);
   const span = ceiling - bottom || 1;
-  const X = (x: number) => 86 + (488 * (x - left)) / (right - left);
-  const Y = (y: number) => 310 - (265 * (y - bottom)) / span;
+  // Rounded, so the server and the browser draw the same path.
+  const pixel = (v: number) => Number(v.toFixed(2));
+  const X = (x: number) => pixel(86 + (488 * (x - left)) / (right - left));
+  const Y = (y: number) => pixel(310 - (265 * (y - bottom)) / span);
   const line = (fn: (x: number) => number) =>
     samples.map((x) => `${X(x)},${Y(fn(x))}`).join(" ");
   const rate = item.slug === "average-rate" || item.slug === "product-rate";
@@ -96,10 +98,10 @@ function Plot({
             <g key={p} fill="#525252">
               <path d={`M86 ${Y(y)}H574 M${X(x)} 45V310`} stroke="#e5e5e5" />
               <text x="78" y={Y(y) + 4} textAnchor="end">
-                {Number(y.toPrecision(3))}
+                {fmt(y, 3)}
               </text>
               <text x={X(x)} y="333" textAnchor="middle">
-                {fmt(x)}
+                {fmt(x, 4)}
               </text>
             </g>
           );
@@ -259,6 +261,7 @@ export function Studio({
             max={i === 0 ? limit(values) : max}
             step={step}
             value={values[i]}
+            display={fmt(values[i])}
             onChange={(v) => update(i, v)}
           />
         </div>
@@ -280,12 +283,15 @@ export function Studio({
   const { answer, error } = solve(mode, inputs);
   const valid = !error;
   const summary = mode.inputs
-    .map(({ name, label }) => `${label}: ${inputs[name]}`)
+    .map(({ name, label }) => {
+      const value = Number(inputs[name]);
+      return `${label}: ${value ? fmt(value) : inputs[name]}`;
+    })
     .join(", ");
   function selectTarget(index: number) {
     const next = modes[index];
     const carried = { ...inputs };
-    if (valid) carried[mode.target.name] = String(answer);
+    if (valid) carried[mode.target.name] = typed(answer);
     const values = defaultsFor(next);
     for (const field of next.inputs) {
       if (carried[field.name] !== undefined)
@@ -335,6 +341,11 @@ export function Studio({
             />
           </label>
         ))}
+        {mode.inputs.some(({ name }) => /e/i.test(inputs[name])) && (
+          <p className="text-xs leading-5 text-neutral-500">
+            Type powers of ten with e: 1.6e-19 means 1.6 × 10⁻¹⁹.
+          </p>
+        )}
       </div>
       <button
         type="button"
@@ -363,7 +374,7 @@ export function Studio({
         <div className="mx-auto h-px w-24 bg-neutral-200" />
         {valid ? (
           <Block
-            tex={`\\mathbf{${fmt(answer).replace(/e([+-]?\d+)/, "\\times 10^{$1}")}}`}
+            tex={`\\mathbf{${fmt(answer)}}`}
           />
         ) : (
           <p className="py-2 text-sm font-semibold text-[#C0222E]">{error}</p>
@@ -426,7 +437,7 @@ export function Studio({
             key={label}
             className="rounded-2xl border border-neutral-200 bg-white p-4"
           >
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+            <span className="text-xs font-semibold text-neutral-500">
               {label}
             </span>
             <div

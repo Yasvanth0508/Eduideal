@@ -1,3 +1,4 @@
+import { physics3DModels } from "./physics/models";
 import React from "react";
 import {
   aldehydesKetonesAcids3DModels,
@@ -61,6 +62,7 @@ const CHAPTER_3D_MODEL_REGISTRY: Record<
     "unit-8-aldehydes-ketones-acids": aldehydesKetonesAcids3DModels,
     "chem-c08": aldehydesKetonesAcids3DModels,
   },
+  physics: physics3DModels,
 };
 
 /**

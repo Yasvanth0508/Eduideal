@@ -15,7 +15,7 @@ export function Section({
   chapterId?: string;
   topic: number;
   n: number;
-  title: string;
+  title: React.ReactNode;
   children: React.ReactNode;
 }) {
   const id = `${chapterId}-t${String(topic).padStart(2, "0")}-s${String(n).padStart(2, "0")}`;
@@ -46,12 +46,14 @@ export function M({ tex }: { tex: string }) {
 }
 
 export function Formula({
+  subjectSlug = "chemistry",
   chapterSlug = "electrochemistry",
   expression,
   formulaSlug,
   eq,
   studioLabel = "Formula Studio",
 }: {
+  subjectSlug?: string;
   chapterSlug?: string;
   expression: string;
   formulaSlug?: string;
@@ -75,7 +77,7 @@ export function Formula({
         <MathFormula expression={expression} display />
       </div>
       <Link
-        href={`/chemistry/${chapterSlug}/formula-studio?${params.toString()}`}
+        href={`/${subjectSlug}/${chapterSlug}/formula-studio?${params.toString()}`}
         className="inline-flex shrink-0 self-end sm:self-center items-center gap-1.5 rounded-lg bg-[#C0222E] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
       >
         <Calculator className="h-3.5 w-3.5 text-white" />
@@ -167,11 +169,13 @@ export function Box({
 }
 
 export function FormulaStudioButton({
+  subjectSlug = "chemistry",
   chapterSlug = "electrochemistry",
   formulaSlug,
   eq,
   label = "Open in Formula Studio",
 }: {
+  subjectSlug?: string;
   chapterSlug?: string;
   formulaSlug: string;
   eq?: string;
@@ -183,7 +187,7 @@ export function FormulaStudioButton({
   return (
     <div className="pt-1">
       <Link
-        href={`/chemistry/${chapterSlug}/formula-studio?${params.toString()}`}
+        href={`/${subjectSlug}/${chapterSlug}/formula-studio?${params.toString()}`}
         className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
       >
         <Calculator className="h-4 w-4 text-white" />
@@ -194,11 +198,13 @@ export function FormulaStudioButton({
 }
 
 export function View3DButton({
+  subjectSlug = "chemistry",
   chapterSlug = "electrochemistry",
   modelSlug,
   mode,
   label = "View 3D",
 }: {
+  subjectSlug?: string;
   chapterSlug?: string;
   modelSlug: string;
   mode?: string;
@@ -210,7 +216,7 @@ export function View3DButton({
   return (
     <div className="pt-1">
       <Link
-        href={`/chemistry/${chapterSlug}/3d-models?${params.toString()}`}
+        href={`/${subjectSlug}/${chapterSlug}/3d-models?${params.toString()}`}
         className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
       >
         <Boxes className="h-4 w-4 text-white" />

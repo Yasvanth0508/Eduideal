@@ -2,6 +2,7 @@ import { haloFormulas, alcoholsFormulas } from "./chemistry/organic/formulas";
 import { electrochemistryFormulas } from "./chemistry/electrochemistry/formulas";
 import { aminesFormulas } from "./chemistry/amines/formulas";
 import { biomoleculesFormulas } from "./chemistry/biomolecules/formulas";
+import { physicsFormulas } from "./physics/formulas";
 import React from "react";
 import {
   chemicalKineticsFormulas,
@@ -52,6 +53,7 @@ const CHAPTER_FORMULA_REGISTRY: Record<
     "unit-5-coordination-compounds": coordinationCompoundsFormulas,
     "chem-c05": coordinationCompoundsFormulas,
   },
+  physics: physicsFormulas,
 };
 
 /**

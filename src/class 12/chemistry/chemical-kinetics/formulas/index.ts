@@ -32,8 +32,18 @@ export interface Experiment {
   explain: (...v: number[]) => string;
   start?: number;
   limit?: (...params: number[]) => number;
+  /** Only a graph shape: the lesson shows no formula for it. */
+  sketch?: boolean;
 }
-export const fmt = (v: number) => Number(v.toPrecision(5)).toString();
+const powers = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+/** Five significant figures, with very large and very small values as a × 10ⁿ. */
+export function fmt(v: number, digits = 5): string {
+  const [a, n] = v.toExponential(digits - 1).split("e").map(Number);
+  if (!Number.isFinite(v) || v === 0 || (n > -5 && n < 6))
+    return Number(v.toPrecision(digits)).toString();
+  const power = String(Math.abs(n)).replace(/\d/g, (d) => powers[Number(d)]);
+  return `${a}×10${n < 0 ? "⁻" : ""}${power}`;
+}
 const R = 0.008314462618; // kJ mol⁻¹ K⁻¹
 const raw = String.raw;
 const time: Field = ["Time (s)", 0, 100, 1, 25];

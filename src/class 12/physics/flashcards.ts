@@ -1,0 +1,9 @@
+import type { FlashCardGroup } from "@/components/flash-cards";
+import { flashCards as currentElectricity } from "./current-electricity/flashcards";
+
+export const physicsFlashCards: {
+  slug: string;
+  id: string;
+  title: string;
+  groups: FlashCardGroup[];
+}[] = [currentElectricity];

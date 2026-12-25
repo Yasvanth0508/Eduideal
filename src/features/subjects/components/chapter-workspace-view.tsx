@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/typography";
 import { BrandSpinner } from "@/components/ui/loading-skeleton";
 import { CHAPTER_MODULES } from "./chapter-workspace-grid";
+import { physicsStudyPlans } from "@/class 12/physics/study-plans";
 import { TopicListItem } from "@/features/subjects/types";
 import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
 
@@ -563,7 +564,11 @@ export function ChapterWorkspaceView({
                 </div>
 
                 <div className="space-y-3">
-                  {((subjectSlug === "chemistry" ? organicStudyPlans[chapterSlug] : undefined) ??
+                  {((subjectSlug === "chemistry"
+                    ? organicStudyPlans[chapterSlug]
+                    : subjectSlug === "physics"
+                      ? physicsStudyPlans[chapterSlug]
+                      : undefined) ??
                   (subjectSlug === "chemistry" && chapterSlug === "amines" ? [
                     {
                       "phase": "Classify and name",
