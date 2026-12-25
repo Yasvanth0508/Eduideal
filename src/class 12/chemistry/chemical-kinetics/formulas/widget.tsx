@@ -12,6 +12,8 @@ import {
 } from "./formula-ui";
 import { experiments, fmt, type Experiment } from "./index";
 
+import { defaultsFor, modesFor, solve } from "./solver";
+
 function Plot({
   item,
   values,
@@ -261,26 +263,27 @@ export default function Widget({ slug }: { slug: string }) {
   );
   const [x, ...params] = values;
   const result = item.curve(x, ...params);
-  const [inputs, setInputs] = useState(defaults.map(String));
-  const numbers = inputs.map(Number);
-  const [a, ...rest] = numbers;
-  const valid =
-    inputs.every((v, i) => {
-      const [, low, high, step] = item.fields[i];
-      return (
-        v.trim() !== "" &&
-        Number.isFinite(numbers[i]) &&
-        numbers[i] >= low &&
-        numbers[i] <= high &&
-        (step !== 1 || Number.isInteger(numbers[i]))
-      );
-    }) &&
-    a <= limit(numbers) &&
-    (!rate || a > numbers[3]);
-  const answer = valid ? item.curve(a, ...rest) : 0;
-  const summary = item.fields
-    .map(([label], i) => `${label}: ${inputs[i]}`)
+  const modes = modesFor(slug);
+  const [selection, setSelection] = useState(0);
+  const mode = modes[selection];
+  const [inputs, setInputs] = useState(() => defaultsFor(mode));
+  const { answer, error } = solve(mode, inputs);
+  const valid = !error;
+  const summary = mode.inputs
+    .map(({ name, label }) => `${label}: ${inputs[name]}`)
     .join(", ");
+  function selectTarget(index: number) {
+    const next = modes[index];
+    const carried = { ...inputs };
+    if (valid) carried[mode.target.name] = String(answer);
+    const values = defaultsFor(next);
+    for (const field of next.inputs) {
+      if (carried[field.name] !== undefined)
+        values[field.name] = carried[field.name];
+    }
+    setInputs(values);
+    setSelection(index);
+  }
   const formulaControls = (
     <div className="space-y-4">
       <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500">
@@ -290,41 +293,42 @@ export default function Widget({ slug }: { slug: string }) {
         <span className="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
           Solve for
         </span>
-        <div className="grid rounded-xl bg-neutral-100 p-1">
-          <span className="rounded-lg bg-[#C0222E] px-2 py-2 text-center text-xs font-bold text-white shadow-sm">
-            {item.y}
-          </span>
+        <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-neutral-100 p-1">
+          {modes.map(({ target }, index) => (
+            <button
+              type="button"
+              key={target.name}
+              aria-pressed={index === selection}
+              onClick={() => selectTarget(index)}
+              className={`rounded-lg px-2 py-2 text-xs font-bold transition-colors ${selection === index ? "bg-[#C0222E] text-white shadow-sm" : "text-neutral-700 hover:bg-white/70"}`}
+            >
+              {target.label}
+            </button>
+          ))}
         </div>
       </div>
       <div className="space-y-3">
-        {item.fields.map(([label, min, max, step], i) => (
-          <label className="block" key={label}>
+        {mode.inputs.map(({ name, label }) => (
+          <label className="block" key={name}>
             <span className="block text-xs font-semibold text-neutral-700 mb-1">
               {label}
             </span>
             <input
-              type="number"
-              inputMode="decimal"
-              min={min}
-              max={max}
-              step={step === 1 ? 1 : "any"}
-              value={inputs[i]}
+              type="text"
+              autoComplete="off"
+              spellCheck={false}
+              value={inputs[name]}
               onChange={(event) =>
-                setInputs(
-                  inputs.map((v, j) => (i === j ? event.target.value : v)),
-                )
+                setInputs({ ...inputs, [name]: event.target.value })
               }
               className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus:border-[#C0222E] focus:outline-none focus:ring-2 focus:ring-[#C0222E]/20"
             />
-            <span className="text-xs text-neutral-500">
-              {min} – {max}
-            </span>
           </label>
         ))}
       </div>
       <button
         type="button"
-        onClick={() => setInputs(defaults.map(String))}
+        onClick={() => setInputs(defaultsFor(mode))}
         className="w-full rounded-lg border border-neutral-200 py-2 text-sm font-semibold hover:bg-neutral-50"
       >
         Reset values
@@ -337,27 +341,22 @@ export default function Widget({ slug }: { slug: string }) {
         accent="#C0222E"
         badge={
           <LiveBadge
-            value={valid ? `${item.y}: ${fmt(answer)}` : "Check inputs"}
+            value={
+              valid ? `${mode.target.label}: ${fmt(answer)}` : "Check inputs"
+            }
             unit=""
             accent={valid ? "#059669" : "#C0222E"}
           />
         }
       >
-        <Block tex={item.formula} />
+        <Block tex={mode.target.equation!} />
         <div className="mx-auto h-px w-24 bg-neutral-200" />
         {valid ? (
           <Block
             tex={`\\mathbf{${fmt(answer).replace(/e([+-]?\d+)/, "\\times 10^{$1}")}}`}
           />
         ) : (
-          <p className="py-2 text-sm font-semibold text-[#C0222E]">
-            Check the input ranges.
-            {rate
-              ? " The second time must be later than the first."
-              : slug === "zero-order-integrated"
-                ? " Time cannot exceed the depletion time."
-                : ""}
-          </p>
+          <p className="py-2 text-sm font-semibold text-[#C0222E]">{error}</p>
         )}
       </FormulaCard>
       <div className="grid gap-5 md:grid-cols-2">
@@ -368,9 +367,9 @@ export default function Widget({ slug }: { slug: string }) {
           {valid ? (
             <ol className="list-decimal space-y-2 pl-5 text-sm leading-6 text-neutral-700">
               <li>Substitute {summary}.</li>
-              <li>{item.explain(a, ...rest)}</li>
+              <li>Evaluate the expression for {mode.target.label}.</li>
               <li>
-                {item.y}: <strong>{fmt(answer)}</strong>
+                {mode.target.label}: <strong>{fmt(answer)}</strong>
               </li>
             </ol>
           ) : (
@@ -383,7 +382,7 @@ export default function Widget({ slug }: { slug: string }) {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">
             {item.title} · Meaning
           </h2>
-          <Block tex={item.formula} />
+          <Block tex={mode.target.equation!} />
           <p className="mt-2 text-sm leading-6 text-neutral-600">
             {item.observe}
           </p>
@@ -391,6 +390,14 @@ export default function Widget({ slug }: { slug: string }) {
       </div>
       <WhatToNotice
         items={[
+          ...([
+            "arrhenius",
+            "two-temperature",
+            "distribution",
+            "collision",
+          ].includes(slug)
+            ? ["R = 0.008314462618 kJ mol⁻¹ K⁻¹. Enter temperatures in kelvin."]
+            : []),
           `Use the Graph tab to explore ${item.graph}.`,
           ...item.observe.split(/(?<=\.) /).slice(1),
         ]}
