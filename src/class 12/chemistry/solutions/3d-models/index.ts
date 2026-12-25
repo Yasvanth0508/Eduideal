@@ -11,6 +11,7 @@ const d = (
 export const solutions3DModels: Model3DItem[] = [
   {
     slug: "homogeneous-hetrogeneous",
+    poster: "/3d-posters/solutions/homogeneous-hetrogeneous.webp",
     title: "Homogeneous & Heterogeneous Mixtures",
     formula: "1 Phase vs 2 Phases",
     category: "Introduction to Solutions",
@@ -20,6 +21,7 @@ export const solutions3DModels: Model3DItem[] = [
   },
   {
     slug: "types-of-solutions",
+    poster: "/3d-posters/solutions/types-of-solutions.webp",
     title: "Types of Solutions",
     formula: "Solid · Liquid · Gaseous",
     category: "Types of Solutions",
@@ -29,6 +31,7 @@ export const solutions3DModels: Model3DItem[] = [
   },
   {
     slug: "dissolution",
+    poster: "/3d-posters/solutions/dissolution.webp",
     title: "Dissolution Explorer",
     formula: "Solute + Solvent → Solution",
     category: "Solubility",
@@ -38,6 +41,7 @@ export const solutions3DModels: Model3DItem[] = [
   },
   {
     slug: "saturated-unsaturated",
+    poster: "/3d-posters/solutions/saturated-unsaturated.webp",
     title: "Saturated vs Unsaturated Solution",
     formula: "Capacity Limit",
     category: "Solubility",
@@ -47,6 +51,7 @@ export const solutions3DModels: Model3DItem[] = [
   },
   {
     slug: "crystallization",
+    poster: "/3d-posters/solutions/crystallization.webp",
     title: "Crystallization Laboratory",
     formula: "Cooling · Evaporation",
     category: "Solubility",
@@ -56,6 +61,7 @@ export const solutions3DModels: Model3DItem[] = [
   },
   {
     slug: "carbonated-beverage",
+    poster: "/3d-posters/solutions/carbonated-beverage.webp",
     title: "Carbonated Beverage (Henry's Law)",
     formula: "p = Kₕ · x",
     category: "Solubility of Gases",
@@ -65,6 +71,7 @@ export const solutions3DModels: Model3DItem[] = [
   },
   {
     slug: "scuba-divers",
+    poster: "/3d-posters/solutions/scuba-divers.webp",
     title: "Scuba Divers & Bends (Henry's Law)",
     formula: "P ↑ ⇒ Solubility ↑",
     category: "Solubility of Gases",
@@ -74,6 +81,7 @@ export const solutions3DModels: Model3DItem[] = [
   },
   {
     slug: "mountain-climbing-anoxia",
+    poster: "/3d-posters/solutions/mountain-climbing-anoxia.webp",
     title: "Mountain Climbing — Anoxia (Henry's Law)",
     formula: "p_O₂ ↓ ⇒ [O₂] ↓",
     category: "Solubility of Gases",
@@ -83,6 +91,7 @@ export const solutions3DModels: Model3DItem[] = [
   },
   {
     slug: "osmosis-reverse-osmosis",
+    poster: "/3d-posters/solutions/osmosis-reverse-osmosis.webp",
     title: "Osmosis & Reverse Osmosis",
     formula: "SPM · P > π",
     category: "Colligative Properties",

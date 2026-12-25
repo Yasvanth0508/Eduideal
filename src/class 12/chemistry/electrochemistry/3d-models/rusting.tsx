@@ -136,7 +136,8 @@ const lab: Lab = {
   build(kit, mode) {
     const bare = mode === "bare";
     // The front face is the cut, so the pit and electrons can be seen.
-    const iron = kit.metal("#6B7685", 0.5);
+    kit.shadow(0, -0.85, 8.6, 3.4);
+    const iron = kit.metal("#7C8796", 0.5);
     const pitShape = (depth: number) => {
       const shape = new THREE.Shape();
       shape.moveTo(-3.1, 0);
@@ -161,12 +162,11 @@ const lab: Lab = {
 
     // Half drop, sliced by the same plane.
     const water = kit.mesh(
-      new THREE.SphereGeometry(1.75, 64, 32, Math.PI, Math.PI, 0, Math.PI / 2),
+      new THREE.SphereGeometry(1.75, 32, 14, Math.PI, Math.PI, 0, Math.PI / 2),
       kit.material("#6DBBF2", {
         opacity: 0.34,
         roughness: 0.04,
         side: THREE.DoubleSide,
-        envMapIntensity: 1.7,
       }),
       [0, TOP, 0],
     );
@@ -175,21 +175,32 @@ const lab: Lab = {
     const face = new THREE.Shape();
     face.absellipse(0, 0, 1.96, 1.26, 0, Math.PI, false, 0);
     const slice = kit.mesh(
-      new THREE.ShapeGeometry(face, 48),
+      new THREE.ShapeGeometry(face, 28),
       kit.material("#8CCBF6", { opacity: 0.22 }),
       [0, TOP, -0.005],
     );
     slice.renderOrder = 2;
 
-    // Water also fills the pit. The surrounding iron hides the rest of this block.
-    if (bare) {
-      const pool = kit.box(
-        [1.5, 0.56, 1.64],
-        kit.material("#6DBBF2", { opacity: 0.42, roughness: 0.05 }),
-        [0, TOP - 0.285, -0.86],
-      );
-      pool.renderOrder = 1;
-    }
+    // Water also fills the pit, cut to the same curve.
+    const poolShape = (depth: number) => {
+      const shape = new THREE.Shape();
+      shape.moveTo(-0.75, TOP);
+      for (let i = 0; i <= 18; i++) {
+        const x = -0.75 + (i / 18) * 1.5;
+        shape.lineTo(
+          x,
+          TOP - depth * Math.cos((x / 0.75) * (Math.PI / 2)) ** 1.5,
+        );
+      }
+      shape.closePath();
+      return new THREE.ShapeGeometry(shape, 1);
+    };
+    const pool = kit.mesh(
+      poolShape(0.001),
+      kit.material("#5FB2EE", { opacity: 0.55 }),
+      [0, 0, -0.01],
+    );
+    pool.visible = bare;
 
     // Zinc coat on both sides of the scratch.
     const coats = bare
@@ -203,7 +214,7 @@ const lab: Lab = {
         );
 
     // Rust grows outside the pit, towards the edge of the drop.
-    const flakes = 170;
+    const flakes = 110;
     const rust = new THREE.InstancedMesh(
       new THREE.DodecahedronGeometry(0.12),
       kit.material("#ffffff", { roughness: 0.95 }),
@@ -214,9 +225,9 @@ const lab: Lab = {
     );
     for (let i = 0; i < flakes; i++)
       rust.setColorAt(i, shades[i % shades.length]);
-    rust.castShadow = true;
     rust.frustumCulled = false;
     rust.visible = bare;
+    rust.userData.lift = 1;
     kit.root.add(rust);
 
     const metalName = bare ? "Fe" : "Zn";
@@ -236,7 +247,7 @@ const lab: Lab = {
     const oxygen = kit.group();
     const red = kit.material(COLORS.oxygen, { clearcoat: 0.6 });
     [-0.1, 0.1].forEach((x) =>
-      kit.mesh(new THREE.SphereGeometry(0.14, 24, 18), red, [x, 0, 0], oxygen),
+      kit.mesh(new THREE.SphereGeometry(0.14, 16, 12), red, [x, 0, 0], oxygen),
     );
     kit.text("O₂", 0.3, "#ffffff", [0, 0, 0], oxygen).plane.position.z = 0.16;
     const protons = Array.from({ length: 4 }, () =>
@@ -296,6 +307,8 @@ const lab: Lab = {
         if (Math.abs(depth - shownDepth) > 0.012) {
           plate.geometry.dispose();
           plate.geometry = pitShape(depth);
+          pool.geometry.dispose();
+          pool.geometry = poolShape(depth);
           shownDepth = depth;
         }
         for (let i = 0; i < flakes; i++) {
@@ -318,6 +331,7 @@ const lab: Lab = {
       } else {
         coats.forEach((coat, i) => {
           const thin = i === 0 ? 1 - 0.6 * age : 1 - 0.12 * age;
+          coat.userData.lift = 0.9;
           coat.scale.y = thin;
           coat.position.y = TOP + 0.1 * thin;
         });
@@ -398,6 +412,6 @@ const lab: Lab = {
   },
 };
 
-export default function Rusting({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function Rusting() {
+  return <Stage lab={lab} />;
 }

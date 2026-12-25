@@ -7,6 +7,8 @@ export interface Model3DItem {
   formula?: string;
   category?: string;
   description?: string;
+  /** Small still picture for the gallery, so browsing loads no 3D code. */
+  poster?: string;
   component: React.ComponentType<{ preview?: boolean }>;
 }
 
@@ -17,6 +19,7 @@ const d = (
 export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "rosenmund-reduction",
+    poster: "/3d-posters/aldehydes-ketones-acids/rosenmund-reduction.webp",
     title: "Rosenmund Reduction",
     formula: "RCOCl + H₂ → RCHO + HCl",
     category: "Preparation of Aldehydes",
@@ -26,6 +29,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   },
   {
     slug: "etard-reaction",
+    poster: "/3d-posters/aldehydes-ketones-acids/etard-reaction.webp",
     title: "Etard Reaction",
     formula: "C₆H₅CH₃ → C₆H₅CHO",
     category: "Preparation of Aldehydes",

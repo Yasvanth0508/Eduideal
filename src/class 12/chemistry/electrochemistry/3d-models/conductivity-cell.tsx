@@ -95,7 +95,6 @@ const lab: Lab = {
       opacity: 0.16,
       roughness: 0.05,
       side: THREE.DoubleSide,
-      envMapIntensity: 1.5,
     });
     const tank = kit.box([5.6, 2.8, 2.7], glass, [0, 1.4, 0]);
     tank.renderOrder = 4;
@@ -104,6 +103,7 @@ const lab: Lab = {
       new THREE.LineBasicMaterial({ color: "#94A3B8" }),
     );
     edges.position.y = 1.4;
+    kit.shadow(0, 0, 8.4, 4.6);
     kit.root.add(edges);
     const liquid = kit.box(
       [5.5, 2.4, 2.6],
@@ -214,6 +214,6 @@ const lab: Lab = {
   },
 };
 
-export default function ConductivityCell({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function ConductivityCell() {
+  return <Stage lab={lab} />;
 }

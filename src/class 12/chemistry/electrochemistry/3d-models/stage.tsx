@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { LiteRenderer } from "@/lib/three-lite";
 import { SolutionsModelShell } from "../../solutions/3d-models/model-ui";
 import { Slider } from "../../chemical-kinetics/formulas/formula-ui";
 import { Kit, type Frame, type V3 } from "./kit";
@@ -56,136 +56,32 @@ export interface Lab {
 const plainButton =
   "cursor-pointer rounded-xl border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-800 transition-colors hover:border-[#C0222E]/40 hover:text-[#C0222E] disabled:cursor-default disabled:opacity-40";
 const TOUR_SECONDS = 8;
-const MAX_ATTEMPTS = 4;
 
-/** Lighting, reflections and bench shared by the viewer and the gallery stills. */
-function furnish(renderer: THREE.WebGLRenderer) {
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  const scene = new THREE.Scene();
-  const generator = new THREE.PMREMGenerator(renderer);
-  const room = new RoomEnvironment();
-  const environment = generator.fromScene(room, 0.04);
-  room.dispose();
-  scene.environment = environment.texture;
-  scene.environmentIntensity = 0.75;
-  const sun = new THREE.DirectionalLight("#ffffff", 1.9);
-  sun.position.set(4, 9, 6);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.radius = 5;
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.03;
-  Object.assign(sun.shadow.camera, {
-    left: -7,
-    right: 7,
-    top: 7,
-    bottom: -7,
-    far: 30,
-  });
-  scene.add(sun);
+/** Bench top as a soft disc that fades into the page. */
+function makeBench() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const context = canvas.getContext("2d")!;
+  const fade = context.createRadialGradient(64, 64, 10, 64, 64, 64);
+  fade.addColorStop(0, "rgba(232,237,243,1)");
+  fade.addColorStop(0.6, "rgba(237,242,247,0.85)");
+  fade.addColorStop(1, "rgba(241,245,249,0)");
+  context.fillStyle = fade;
+  context.fillRect(0, 0, 128, 128);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
   const bench = new THREE.Mesh(
-    new THREE.CircleGeometry(7, 96),
-    new THREE.MeshStandardMaterial({ color: "#EEF2F6", roughness: 0.95 }),
+    new THREE.PlaneGeometry(16, 13),
+    new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }),
   );
   bench.rotation.x = -Math.PI / 2;
   bench.position.y = -0.015;
-  bench.receiveShadow = true;
-  scene.add(bench);
-  return {
-    scene,
-    dispose() {
-      bench.geometry.dispose();
-      bench.material.dispose();
-      sun.dispose();
-      environment.dispose();
-      generator.dispose();
-    },
-  };
+  bench.renderOrder = -2;
+  bench.userData.lift = -40;
+  return bench;
 }
 
-const STILL = { width: 640, height: 400 };
-let studio:
-  | { renderer: THREE.WebGLRenderer; set: ReturnType<typeof furnish> }
-  | undefined;
-let closing: ReturnType<typeof setTimeout> | undefined;
-let queue: Promise<unknown> = Promise.resolve();
-
-/** Draws one gallery still. Every card shares a single graphics context. */
-function drawStill(lab: Lab, canvas: HTMLCanvasElement) {
-  clearTimeout(closing);
-  if (!studio) {
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(STILL.width, STILL.height, false);
-    studio = { renderer, set: furnish(renderer) };
-  }
-  const { renderer, set } = studio;
-  const mode = lab.modes[0];
-  const view = mode.view ?? lab.view;
-  const camera = new THREE.PerspectiveCamera(
-    34,
-    STILL.width / STILL.height,
-    0.1,
-    80,
-  );
-  camera.position.set(...view.position);
-  camera.lookAt(...view.target);
-  camera.updateMatrixWorld();
-  const kit = new Kit(document.createElement("div"), true);
-  const draw = lab.build(kit, mode.id);
-  const last = mode.steps.length - 1;
-  const v: Values = Object.fromEntries(
-    (lab.controls ?? []).map((control) => [control.id, control.initial]),
-  );
-  // Let deposits, colours and particles settle into a typical moment.
-  for (let i = 1; i <= 60; i++) draw({ t: i * 0.05, dt: 0.05, v, step: last });
-  set.scene.add(kit.root);
-  kit.sync(camera, STILL.width, STILL.height, last, false);
-  renderer.render(set.scene, camera);
-  canvas.width = STILL.width;
-  canvas.height = STILL.height;
-  canvas.getContext("2d")?.drawImage(renderer.domElement, 0, 0);
-  kit.dispose();
-  closing = setTimeout(() => {
-    set.dispose();
-    renderer.dispose();
-    renderer.forceContextLoss();
-    studio = undefined;
-  }, 4000);
-}
-
-function Still({ lab }: { lab: Lab }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    let wanted = true;
-    // One per frame keeps the page responsive while the gallery fills.
-    queue = queue
-      .then(() => new Promise(requestAnimationFrame))
-      .then(() => {
-        if (wanted && canvasRef.current) drawStill(lab, canvasRef.current);
-      })
-      .catch(() => undefined);
-    return () => {
-      wanted = false;
-    };
-  }, [lab]);
-  return (
-    <div className="h-full w-full bg-white">
-      <canvas
-        ref={canvasRef}
-        role="img"
-        aria-label={lab.title}
-        className="h-full w-full object-cover"
-      />
-    </div>
-  );
-}
-
-export function Stage({ lab, preview }: { lab: Lab; preview?: boolean }) {
-  return preview ? <Still lab={lab} /> : <Viewer lab={lab} />;
-}
-
-function Viewer({ lab }: { lab: Lab }) {
+export function Stage({ lab }: { lab: Lab }) {
   const search = useSearchParams();
   const [modeId, setModeId] = useState(() => {
     const wanted = search.get("mode");
@@ -202,9 +98,6 @@ function Viewer({ lab }: { lab: Lab }) {
   const [labels, setLabels] = useState(true);
   const [tour, setTour] = useState(false);
   const [run, setRun] = useState(0);
-  const [error, setError] = useState(false);
-  /** Counts rebuilds after the browser drops the graphics context. */
-  const [attempt, setAttempt] = useState(0);
 
   const mountRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<{ reset: () => void } | null>(null);
@@ -230,40 +123,26 @@ function Viewer({ lab }: { lab: Lab }) {
   useEffect(() => {
     const host = mountRef.current;
     if (!host) return;
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      const retry = setTimeout(
-        () =>
-          attempt < MAX_ATTEMPTS ? setAttempt(attempt + 1) : setError(true),
-        1500,
-      );
-      return () => clearTimeout(retry);
-    }
-    let rebuild: ReturnType<typeof setTimeout> | undefined;
-    const onLost = () => {
-      if (attempt < MAX_ATTEMPTS) {
-        rebuild = setTimeout(() => setAttempt(attempt + 1), 1500);
-      } else {
-        setError(true);
-      }
-    };
-    renderer.domElement.addEventListener("webglcontextlost", onLost);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    renderer.shadowMap.enabled = true;
-    renderer.domElement.style.cssText =
-      "position:absolute;inset:0;width:100%;height:100%";
+    const renderer = new LiteRenderer();
+    renderer.setPixelRatio(window.devicePixelRatio);
+    Object.assign(renderer.domElement.style, {
+      position: "absolute",
+      inset: "0",
+    });
     host.style.position = "relative";
     host.append(renderer.domElement);
     const layer = document.createElement("div");
     layer.className = "pointer-events-none absolute inset-0 overflow-hidden";
     host.append(layer);
 
-    const set = furnish(renderer);
-    const { scene } = set;
+    const scene = new THREE.Scene();
+    const bench = makeBench();
+    scene.add(bench);
+
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80);
     const orbit = new OrbitControls(camera, renderer.domElement);
+    // Swipe up or down scrolls the page. Swipe sideways turns the model.
+    renderer.domElement.style.touchAction = "pan-y";
     orbit.enableDamping = true;
     orbit.enablePan = false;
     orbit.minDistance = 3;
@@ -328,14 +207,14 @@ function Viewer({ lab }: { lab: Lab }) {
     let eased: Values = { ...live.current.values };
 
     renderer.setAnimationLoop((now) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      if (!visible || !renderer.due(now)) return;
+      const dt = Math.min(0.06, (now - last) / 1000);
       last = now;
-      if (!visible) return;
       const state = live.current;
       const key = `${state.modeId}:${state.run}`;
       if (key !== builtFor) {
         kit?.dispose();
-        kit = new Kit(layer, false);
+        kit = new Kit(layer);
         draw = lab.build(kit, state.modeId);
         scene.add(kit.root);
         if (builtFor) aim(currentView(), false);
@@ -368,21 +247,20 @@ function Viewer({ lab }: { lab: Lab }) {
     });
 
     return () => {
-      clearTimeout(rebuild);
-      renderer.domElement.removeEventListener("webglcontextlost", onLost);
       renderer.setAnimationLoop(null);
       visibility.disconnect();
       resize.disconnect();
       orbit.dispose();
       kit?.dispose();
-      set.dispose();
+      bench.geometry.dispose();
+      bench.material.map?.dispose();
+      bench.material.dispose();
       renderer.dispose();
-      renderer.forceContextLoss();
       renderer.domElement.remove();
       layer.remove();
       viewRef.current = null;
     };
-  }, [lab, attempt]);
+  }, [lab]);
 
   const go = (index: number, steps = mode.steps) => {
     setTour(false);
@@ -579,32 +457,6 @@ function Viewer({ lab }: { lab: Lab }) {
       mountRef={mountRef}
       toolbarLeft={toolbar}
       sidePanel={panel}
-      canvasOverlay={
-        error ? (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white p-6 text-center">
-            <p className="text-sm font-bold text-neutral-900">
-              The browser stopped its 3D graphics
-            </p>
-            <p className="max-w-sm text-xs leading-5 text-neutral-600">
-              This usually happens when the computer runs low on memory. Save
-              your work, close other tabs, then close every browser window and
-              open it again. If it still fails, check that graphics (hardware)
-              acceleration is on in the browser settings.
-            </p>
-            <button
-              type="button"
-              className={plainButton}
-              onClick={() => {
-                setError(false);
-                setAttempt(0);
-                setRun(run + 1);
-              }}
-            >
-              Try again
-            </button>
-          </div>
-        ) : undefined
-      }
     />
   );
 }

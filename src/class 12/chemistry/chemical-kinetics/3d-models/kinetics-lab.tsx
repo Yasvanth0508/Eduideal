@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { LiteRenderer } from "@/lib/three-lite";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   SolutionsModelShell,
@@ -204,9 +205,9 @@ function Lab({ gas, preview = false }: Props & { gas: boolean }) {
   useEffect(() => {
     const host = mount.current;
     if (!host) return;
-    let renderer: THREE.WebGLRenderer;
+    let renderer: LiteRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = new LiteRenderer({ antialias: true, alpha: true });
     } catch {
       const frame = requestAnimationFrame(() => setError(true));
       return () => cancelAnimationFrame(frame);

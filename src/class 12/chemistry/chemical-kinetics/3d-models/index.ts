@@ -5,6 +5,7 @@ export type { Model3DItem };
 export const chemicalKinetics3DModels: Model3DItem[] = [
   {
     slug: "energy-profile",
+    poster: "/3d-posters/chemical-kinetics/energy-profile.webp",
     title: "Reaction pathway",
     category: "9.2 · Energy profile",
     formula: "H₂ + I₂ → 2HI",
@@ -14,6 +15,7 @@ export const chemicalKinetics3DModels: Model3DItem[] = [
   },
   {
     slug: "kinetic-energy",
+    poster: "/3d-posters/chemical-kinetics/kinetic-energy.webp",
     title: "Molecular motion",
     category: "9.3 · Kinetic energy distribution",
     formula: "T and T + 10 K",

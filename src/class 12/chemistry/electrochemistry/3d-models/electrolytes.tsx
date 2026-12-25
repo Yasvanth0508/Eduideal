@@ -170,6 +170,7 @@ const lab: Lab = {
       kit.material("#273142", { roughness: 0.42 }),
       [3.2, 0.4, 0],
     );
+    kit.shadow(3.2, 0, 3, 1.7);
     kit.text("AC ~", 0.95, "#ffffff", [3.2, 0.4, 0.43]);
     const electrons = [3, 6, 6].map((n) => kit.electrons(n));
 
@@ -193,13 +194,13 @@ const lab: Lab = {
         const molecule = kit.group();
         const grey = kit.material("#CBD5E1", { clearcoat: 0.5 });
         kit.mesh(
-          new THREE.SphereGeometry(0.25, 28, 20),
+          new THREE.SphereGeometry(0.25, 16, 12),
           grey,
           [0, 0, 0],
           molecule,
         );
         kit.mesh(
-          new THREE.SphereGeometry(0.15, 24, 18),
+          new THREE.SphereGeometry(0.15, 16, 12),
           grey,
           [0.3, 0.05, 0],
           molecule,
@@ -286,6 +287,6 @@ const lab: Lab = {
   },
 };
 
-export default function Electrolytes({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function Electrolytes() {
+  return <Stage lab={lab} />;
 }

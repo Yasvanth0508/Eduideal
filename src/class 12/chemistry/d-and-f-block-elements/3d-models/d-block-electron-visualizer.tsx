@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { LiteRenderer } from "@/lib/three-lite";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Pause, Play } from "lucide-react";
 import {
@@ -224,7 +225,7 @@ export default function DBlockElectronVisualizer({
     const width = container.clientWidth || 640;
     const height = container.clientHeight || 520;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new LiteRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;

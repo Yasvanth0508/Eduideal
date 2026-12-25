@@ -11,6 +11,7 @@ const d = (
 export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "d-block-electron-visualizer",
+    poster: "/3d-posters/d-and-f-block-elements/d-block-electron-visualizer.webp",
     title: "d-Block Elements (3d Series)",
     formula: "(n−1)d¹⁻¹⁰ ns¹⁻²",
     category: "Electronic Configuration",
@@ -20,6 +21,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   },
   {
     slug: "f-block-electron-visualizer",
+    poster: "/3d-posters/d-and-f-block-elements/f-block-electron-visualizer.webp",
     title: "f-Block Elements (Lanthanoids & Actinoids)",
     formula: "(n−2)f¹⁻¹⁴ (n−1)d⁰⁻¹ ns²",
     category: "Electronic Configuration",

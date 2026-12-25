@@ -146,10 +146,9 @@ const lab: Lab = {
       opacity: 0.3,
       roughness: 0.04,
       side: THREE.DoubleSide,
-      envMapIntensity: 1.7,
     });
     const jacket = kit.mesh(
-      new THREE.CylinderGeometry(0.46, 0.52, 2.35, 48, 1, true),
+      new THREE.CylinderGeometry(0.46, 0.52, 2.35, 28, 1, true),
       glass,
       [x, 1.95, 0],
     );
@@ -162,7 +161,7 @@ const lab: Lab = {
     dome.scale.y = 0.55;
     dome.renderOrder = 5;
     const arm = kit.mesh(
-      new THREE.CylinderGeometry(0.13, 0.13, 1, 28, 1, true),
+      new THREE.CylinderGeometry(0.13, 0.13, 1, 18, 1, true),
       glass,
       [x + 0.92, 2.75, 0],
     );
@@ -184,13 +183,13 @@ const lab: Lab = {
       const pair = kit.group();
       const pink = kit.material("#F3B6C6", { clearcoat: 0.6 });
       kit.mesh(
-        new THREE.SphereGeometry(0.13, 24, 18),
+        new THREE.SphereGeometry(0.13, 16, 12),
         pink,
         [-0.09, 0, 0],
         pair,
       );
       kit.mesh(
-        new THREE.SphereGeometry(0.13, 24, 18),
+        new THREE.SphereGeometry(0.13, 16, 12),
         pink,
         [0.09, 0, 0],
         pair,
@@ -258,7 +257,7 @@ const lab: Lab = {
         [0.75, 0.75, 0],
       ]);
       kit.mesh(
-        new THREE.TubeGeometry(bridge, 90, 0.17, 24, false),
+        new THREE.TubeGeometry(bridge, 36, 0.17, 12, false),
         kit.material("#F3E3B3", { opacity: 0.5, roughness: 0.08 }),
       ).renderOrder = 5;
       const meter = kit.meter([0, 4.4, 0]);
@@ -370,6 +369,6 @@ const lab: Lab = {
   },
 };
 
-export default function HydrogenElectrode({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function HydrogenElectrode() {
+  return <Stage lab={lab} />;
 }

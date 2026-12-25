@@ -99,7 +99,7 @@ const lab: Lab = {
       ].map(([r, y]) => new THREE.Vector2(r, y));
       // Lathe angles start at +z and turn towards +x, so the gap faces the viewer.
       kit.mesh(
-        new THREE.LatheGeometry(outline, 72, OPEN, TAU - OPEN),
+        new THREE.LatheGeometry(outline, 34, OPEN, TAU - OPEN),
         material,
         [0, 0, 0],
         parent,
@@ -123,6 +123,7 @@ const lab: Lab = {
     const solid = (kitRef: Kit, color: string, options = {}) =>
       kitRef.material(color, { side: THREE.DoubleSide, ...options });
 
+    kit.shadow(0, 0, 4, 4);
     const can = kit.group();
     shell(
       can,
@@ -270,6 +271,6 @@ const lab: Lab = {
   },
 };
 
-export default function DryCell({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function DryCell() {
+  return <Stage lab={lab} />;
 }

@@ -115,7 +115,6 @@ const lab: Lab = {
       opacity: 0.17,
       roughness: 0.05,
       side: THREE.DoubleSide,
-      envMapIntensity: 1.5,
     });
     const tank = kit.box([4.8, 2.7, 2.1], glass, [0, 1.36, 0]);
     tank.renderOrder = 4;
@@ -124,6 +123,7 @@ const lab: Lab = {
       new THREE.LineBasicMaterial({ color: "#94A3B8" }),
     );
     edges.position.y = 1.36;
+    kit.shadow(0, 0, 7, 4);
     kit.root.add(edges);
     const acidMaterial = kit.material("#E3B23C", {
       opacity: 0.34,
@@ -156,7 +156,7 @@ const lab: Lab = {
     plate(1.45, "#4A2C20", 0.05);
 
     // White sulphate crystals on the inner faces.
-    const total = 90;
+    const total = 60;
     const crystals = [-1, 1].map((side) => {
       const mesh = new THREE.InstancedMesh(
         new THREE.OctahedronGeometry(0.085),
@@ -309,6 +309,6 @@ const lab: Lab = {
   },
 };
 
-export default function LeadStorage({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function LeadStorage() {
+  return <Stage lab={lab} />;
 }

@@ -107,7 +107,6 @@ const lab: Lab = {
       opacity: 0.16,
       roughness: 0.05,
       side: THREE.DoubleSide,
-      envMapIntensity: 1.5,
     });
     const tank = kit.box([3, 4, 1.7], glass, [0, 2, 0]);
     tank.renderOrder = 4;
@@ -116,6 +115,7 @@ const lab: Lab = {
       new THREE.LineBasicMaterial({ color: "#94A3B8" }),
     );
     outline.position.y = 2;
+    kit.shadow(0, 0, 4.8, 3.2);
     kit.root.add(outline);
     const water = kit.box(
       [2.9, 1, 1.6],
@@ -207,9 +207,9 @@ const lab: Lab = {
       const group = kit.group();
       if (strong) return group;
       const grey = kit.material("#CBD5E1", { clearcoat: 0.5 });
-      kit.mesh(new THREE.SphereGeometry(0.17, 24, 18), grey, [0, 0, 0], group);
+      kit.mesh(new THREE.SphereGeometry(0.17, 16, 12), grey, [0, 0, 0], group);
       kit.mesh(
-        new THREE.SphereGeometry(0.11, 20, 16),
+        new THREE.SphereGeometry(0.11, 16, 12),
         grey,
         [0.21, 0.04, 0],
         group,
@@ -252,6 +252,6 @@ const lab: Lab = {
   },
 };
 
-export default function Dilution({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function Dilution() {
+  return <Stage lab={lab} />;
 }

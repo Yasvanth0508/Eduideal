@@ -69,16 +69,15 @@ const lab: Lab = {
         Math.sin(angle) * radius,
       );
     });
-    const heat = kit.material("#7F1D1D", {
-      emissive: "#FF5A1F",
-      emissiveIntensity: 2,
-    });
+    const heat = new THREE.MeshBasicMaterial({ color: "#FF6A2B" });
+    const ember = new THREE.Color("#E5481A");
+    const flame = new THREE.Color("#FF8A3D");
     kit.mesh(
       new THREE.TubeGeometry(
         new THREE.CatmullRomCurve3(coilPoints),
-        260,
+        150,
         0.045,
-        8,
+        6,
         false,
       ),
       heat,
@@ -86,13 +85,8 @@ const lab: Lab = {
     const pot = kit.beaker([0, 0.48, 0], 1.8, 2.1, "#FF8A2B", 1.55);
     pot.liquid.setColor(new THREE.Color("#FF8A2B"), 0.46);
 
-    const cathode = kit.cylinder(
-      0.17,
-      2.7,
-      kit.metal("#8A939E", 0.35),
-      [-1, 2.15, 0],
-    );
-    const anode = kit.cylinder(
+    kit.cylinder(0.17, 2.7, kit.metal("#8A939E", 0.35), [-1, 2.15, 0]);
+    kit.cylinder(
       0.2,
       2.7,
       kit.material(COLORS.graphite, { roughness: 0.65 }),
@@ -121,7 +115,7 @@ const lab: Lab = {
 
     // Molten sodium pool held around the cathode.
     const sodium = kit.mesh(
-      new THREE.TorusGeometry(0.34, 0.12, 18, 48),
+      new THREE.TorusGeometry(0.34, 0.12, 10, 32),
       kit.metal("#DCE2EA", 0.12),
       [-1, 2.06, 0],
     );
@@ -136,7 +130,7 @@ const lab: Lab = {
     const green = kit.material("#C7DE6A", { clearcoat: 0.6 });
     [-0.12, 0.12].forEach((x) =>
       kit.mesh(
-        new THREE.SphereGeometry(0.18, 24, 18),
+        new THREE.SphereGeometry(0.18, 16, 12),
         green,
         [x, 0, 0],
         chlorine,
@@ -194,13 +188,12 @@ const lab: Lab = {
 
     return ({ t, dt, step }) => {
       const on = step >= 1;
-      heat.emissiveIntensity = 1.9 + Math.sin(t * 2) * 0.35;
+      heat.color.copy(ember).lerp(flame, 0.5 + 0.5 * Math.sin(t * 2));
       const plating = step === 2 || step === 4;
       const gassing = step === 3 || step === 4;
       collected = Math.min(1, collected + (plating ? dt / 14 : 0));
       sodium.visible = collected > 0.02;
       sodium.scale.setScalar(0.35 + 0.65 * collected);
-      cathode.castShadow = anode.castShadow = true;
       kit.travel(flow[0], toCathode, t * 0.13, on);
       kit.travel(flow[1], fromAnode, t * 0.13, on);
 
@@ -247,6 +240,6 @@ const lab: Lab = {
   },
 };
 
-export default function MoltenNaCl({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function MoltenNaCl() {
+  return <Stage lab={lab} />;
 }

@@ -84,7 +84,6 @@ const lab: Lab = {
       opacity: 0.16,
       roughness: 0.05,
       side: THREE.DoubleSide,
-      envMapIntensity: 1.5,
     });
     const housing = kit.box([5, 2.9, 1.7], glass, [0, 1.5, 0]);
     housing.renderOrder = 4;
@@ -93,6 +92,7 @@ const lab: Lab = {
       new THREE.LineBasicMaterial({ color: "#94A3B8" }),
     );
     edges.position.y = 1.5;
+    kit.shadow(0, 0, 7.4, 3.8);
     kit.root.add(edges);
     kit.box([5.2, 0.1, 1.9], kit.material("#334155"), [0, 0.05, 0]);
     const channels: [number, string][] = [
@@ -114,7 +114,7 @@ const lab: Lab = {
 
     // Porous slabs: a dark block with open pores on the visible faces.
     [-1.12, 1.12].forEach((x, side) => {
-      kit.box([0.46, 2.8, 1.6], kit.material("#4B525C", { roughness: 0.92 }), [
+      kit.box([0.32, 2.8, 1.6], kit.material("#4B525C", { roughness: 0.92 }), [
         x,
         1.5,
         0,
@@ -123,10 +123,10 @@ const lab: Lab = {
       const pores = new THREE.InstancedMesh(
         new THREE.CircleGeometry(0.045, 14),
         kit.material("#15181C", { roughness: 1 }),
-        46,
+        32,
       );
       const matrix = new THREE.Matrix4();
-      for (let i = 0; i < 46; i++) {
+      for (let i = 0; i < 32; i++) {
         const scale = 0.6 + noise(i, side + 3) * 0.9;
         matrix.makeScale(scale, scale, 1);
         matrix.setPosition(
@@ -158,7 +158,7 @@ const lab: Lab = {
       const material = kit.material(color, { clearcoat: 0.6 });
       [-0.09, 0.09].forEach((x) =>
         kit.mesh(
-          new THREE.SphereGeometry(0.13, 24, 18),
+          new THREE.SphereGeometry(0.13, 16, 12),
           material,
           [x, 0, 0],
           group,
@@ -253,6 +253,6 @@ const lab: Lab = {
   },
 };
 
-export default function FuelCell({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function FuelCell() {
+  return <Stage lab={lab} />;
 }

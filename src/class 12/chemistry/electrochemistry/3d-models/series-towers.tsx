@@ -196,6 +196,6 @@ const lab: Lab = {
   },
 };
 
-export default function SeriesTowers({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function SeriesTowers() {
+  return <Stage lab={lab} />;
 }

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AlertTriangle, X } from "lucide-react";
 import * as THREE from "three";
+import { LiteRenderer } from "@/lib/three-lite";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   SolutionsModelShell,
@@ -280,7 +281,7 @@ export default function SaturatedUnsaturatedModel({
     const w = el.clientWidth || 640;
     const h = el.clientHeight || 420;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    const renderer = new LiteRenderer({ antialias: true, alpha: false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;

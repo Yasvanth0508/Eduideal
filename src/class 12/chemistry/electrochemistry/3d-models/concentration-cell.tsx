@@ -128,7 +128,7 @@ const lab: Lab = {
       [1.05, 0.75, 0],
     ]);
     kit.mesh(
-      new THREE.TubeGeometry(bridge, 90, 0.2, 24, false),
+      new THREE.TubeGeometry(bridge, 36, 0.2, 12, false),
       kit.material("#F3E3B3", { opacity: 0.45, roughness: 0.08 }),
     ).renderOrder = 5;
     const meter = kit.meter([0, 4.35, 0]);
@@ -232,6 +232,6 @@ const lab: Lab = {
   },
 };
 
-export default function ConcentrationCell({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function ConcentrationCell() {
+  return <Stage lab={lab} />;
 }

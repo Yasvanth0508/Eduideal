@@ -6,6 +6,7 @@ export type { Model3DItem };
 export const electrochemistry3DModels: Model3DItem[] = [
   {
     slug: "electrolytes",
+    poster: "/3d-posters/electrochemistry/electrolytes.webp",
     title: "Strong, Weak and Non-Electrolytes",
     category: "Conductance",
     formula: "Ions carry the current",
@@ -15,6 +16,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "conductivity-cell",
+    poster: "/3d-posters/electrochemistry/conductivity-cell.webp",
     title: "Conductivity Cell",
     category: "Conductance",
     formula: "κ = G × l / A",
@@ -24,6 +26,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "dilution",
+    poster: "/3d-posters/electrochemistry/dilution.webp",
     title: "What Dilution Does",
     category: "Conductance",
     formula: "κ falls · Λₘ rises",
@@ -33,6 +36,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "daniell-cell",
+    poster: "/3d-posters/electrochemistry/daniell-cell.webp",
     title: "The Daniell Cell at Work",
     category: "Electrochemical Cells",
     formula: "Zn + Cu²⁺ → Zn²⁺ + Cu",
@@ -42,6 +46,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "hydrogen-electrode",
+    poster: "/3d-posters/electrochemistry/hydrogen-electrode.webp",
     title: "Standard Hydrogen Electrode",
     category: "Electrochemical Cells",
     formula: "E°(H⁺/H₂) = 0 V",
@@ -51,6 +56,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "series-towers",
+    poster: "/3d-posters/electrochemistry/series-towers.webp",
     title: "Electrochemical Series Towers",
     category: "Electrode Potentials",
     formula: "E°cell = E°cathode − E°anode",
@@ -60,6 +66,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "metal-displacement",
+    poster: "/3d-posters/electrochemistry/metal-displacement.webp",
     title: "Metal Displacement",
     category: "Electrode Potentials",
     formula: "Zn + CuSO₄ → ZnSO₄ + Cu",
@@ -69,6 +76,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "concentration-cell",
+    poster: "/3d-posters/electrochemistry/concentration-cell.webp",
     title: "Zinc Concentration Cell",
     category: "Concentration Cells",
     formula: "E = 0.0295 log(C₂/C₁)",
@@ -78,6 +86,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "molten-nacl",
+    poster: "/3d-posters/electrochemistry/molten-nacl.webp",
     title: "Electrolysis of Molten NaCl",
     category: "Electrolysis",
     formula: "2NaCl → 2Na + Cl₂",
@@ -87,6 +96,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "copper-electrolysis",
+    poster: "/3d-posters/electrochemistry/copper-electrolysis.webp",
     title: "Electrolysis of Aqueous CuSO₄",
     category: "Electrolysis",
     formula: "w = 63.5 Q / 2F",
@@ -96,6 +106,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "dry-cell",
+    poster: "/3d-posters/electrochemistry/dry-cell.webp",
     title: "Inside a Dry Cell",
     category: "Batteries",
     formula: "Zn | NH₄Cl, ZnCl₂ | MnO₂ | C",
@@ -105,6 +116,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "lead-storage",
+    poster: "/3d-posters/electrochemistry/lead-storage.webp",
     title: "Lead Storage Battery",
     category: "Batteries",
     formula: "Pb + PbO₂ + 2H₂SO₄ ⇌ 2PbSO₄ + 2H₂O",
@@ -114,6 +126,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "fuel-cell",
+    poster: "/3d-posters/electrochemistry/fuel-cell.webp",
     title: "Hydrogen–Oxygen Fuel Cell",
     category: "Batteries",
     formula: "2H₂ + O₂ → 2H₂O",
@@ -123,6 +136,7 @@ export const electrochemistry3DModels: Model3DItem[] = [
   },
   {
     slug: "rusting",
+    poster: "/3d-posters/electrochemistry/rusting.webp",
     title: "Rusting and Zinc Protection",
     category: "Corrosion",
     formula: "Fe₂O₃ · xH₂O",

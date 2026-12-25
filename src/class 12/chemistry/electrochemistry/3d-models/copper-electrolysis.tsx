@@ -120,14 +120,14 @@ const lab: Lab = {
     // Copper coat: a smooth sleeve plus fine grains.
     const copper = kit.material("#C56A3D", { roughness: 0.5, metalness: 0.45 });
     const sleeve = kit.cylinder(0.205, 1.55, copper, [-1.05, 1.25, 0]);
-    const grainCount = 110;
+    const grainCount = 70;
     const grains = new THREE.InstancedMesh(
       new THREE.IcosahedronGeometry(0.065, 1),
       copper,
       grainCount,
     );
-    grains.castShadow = true;
     grains.frustumCulled = false;
+    grains.userData.lift = 0.25;
     kit.root.add(grains);
 
     const copperIons = [0, 1].map(() =>
@@ -140,7 +140,7 @@ const lab: Lab = {
     const oxygen = kit.group();
     const red = kit.material(COLORS.oxygen, { clearcoat: 0.6 });
     [-0.11, 0.11].forEach((x) =>
-      kit.mesh(new THREE.SphereGeometry(0.16, 24, 18), red, [x, 0, 0], oxygen),
+      kit.mesh(new THREE.SphereGeometry(0.16, 16, 12), red, [x, 0, 0], oxygen),
     );
     kit.text("O₂", 0.34, "#ffffff", [0, 0, 0], oxygen).plane.position.z = 0.18;
     const bubbles = kit.bubbles(8, "#FFFFFF", 0.075);
@@ -201,6 +201,7 @@ const lab: Lab = {
         0.46 - 0.22 * share,
       );
       sleeve.visible = share > 0.003;
+      sleeve.userData.lift = 0.3;
       const thick = 1 + 0.75 * share;
       sleeve.scale.set(thick, 1, thick);
       for (let i = 0; i < grainCount; i++) {
@@ -263,6 +264,6 @@ const lab: Lab = {
   },
 };
 
-export default function CopperElectrolysis({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function CopperElectrolysis() {
+  return <Stage lab={lab} />;
 }

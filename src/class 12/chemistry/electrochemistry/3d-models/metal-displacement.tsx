@@ -189,7 +189,7 @@ const lab: Lab = {
     ).rotation.z = Math.PI / 2;
 
     // Deposit: rounded grains for copper, needles for silver.
-    const grains = 150;
+    const grains = 100;
     const needles = mode === "silver";
     let coat: THREE.InstancedMesh | undefined;
     const seeds = Array.from({ length: grains }, (_, i) => {
@@ -215,7 +215,7 @@ const lab: Lab = {
     if (couple) {
       coat = new THREE.InstancedMesh(
         needles
-          ? new THREE.ConeGeometry(0.035, 0.42, 7).translate(0, 0.2, 0)
+          ? new THREE.ConeGeometry(0.035, 0.42, 4).translate(0, 0.2, 0)
           : new THREE.IcosahedronGeometry(0.1, 1),
         needles
           ? kit.metal(couple.depositColor, 0.18)
@@ -225,7 +225,6 @@ const lab: Lab = {
             }),
         grains,
       );
-      coat.castShadow = true;
       coat.frustumCulled = false;
       kit.root.add(coat);
     }
@@ -351,6 +350,6 @@ const lab: Lab = {
   },
 };
 
-export default function MetalDisplacement({ preview }: { preview?: boolean }) {
-  return <Stage lab={lab} preview={preview} />;
+export default function MetalDisplacement() {
+  return <Stage lab={lab} />;
 }

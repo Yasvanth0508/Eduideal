@@ -58,6 +58,16 @@ export const scientific = (value: number) => {
 export const noise = (i: number, salt = 0) =>
   wrap(Math.sin(i * 127.1 + salt * 311.7 + 1.3) * 43758.5453);
 
+type Finish = "matte" | "satin" | "gloss" | "metal" | "glass";
+/** Brightness at the light, middle and edge, then highlight strength and size. */
+const FINISHES: Record<Finish, [number, number, number, number, number]> = {
+  matte: [252, 226, 150, 0, 1],
+  satin: [255, 232, 146, 0.2, 34],
+  gloss: [255, 236, 140, 0.85, 26],
+  metal: [255, 226, 140, 0.7, 34],
+  glass: [255, 246, 196, 0.8, 30],
+};
+
 /** Builders for the apparatus shared by the Electrochemistry models. */
 export class Kit {
   readonly root = new THREE.Group();
@@ -66,27 +76,125 @@ export class Kit {
   private textures: THREE.Texture[] = [];
   private textCache = new Map<string, THREE.Texture>();
 
-  constructor(
-    private layer: HTMLElement,
-    readonly preview: boolean,
-  ) {}
+  private finishes = new Map<Finish, THREE.Texture>();
 
+  constructor(private layer: HTMLElement) {}
+
+  /**
+   * Pre-shaded material. The light is painted into one tiny picture, so there
+   * are no lamps, shadow maps or reflections to calculate.
+   */
   material(
     color: string,
-    options: THREE.MeshPhysicalMaterialParameters = {},
-  ): THREE.MeshPhysicalMaterial {
-    const clear = options.opacity !== undefined && options.opacity < 1;
-    return new THREE.MeshPhysicalMaterial({
+    options: {
+      opacity?: number;
+      roughness?: number;
+      metalness?: number;
+      clearcoat?: number;
+      side?: THREE.Side;
+    } = {},
+  ) {
+    const {
+      opacity = 1,
+      roughness = 0.45,
+      metalness = 0,
+      clearcoat = 0,
+    } = options;
+    const finish: Finish =
+      metalness > 0.3
+        ? "metal"
+        : opacity < 1
+          ? "glass"
+          : clearcoat || roughness < 0.36
+            ? "gloss"
+            : roughness > 0.75
+              ? "matte"
+              : "satin";
+    const material = new THREE.MeshMatcapMaterial({
       color,
-      roughness: 0.45,
-      transparent: clear,
-      depthWrite: !clear,
-      ...options,
+      matcap: this.finish(finish),
+      opacity,
+      transparent: opacity < 1,
+      depthWrite: opacity === 1,
+      side: options.side ?? THREE.FrontSide,
     });
+    material.userData.metal = finish === "metal";
+    return material;
+  }
+
+  private finish(name: Finish) {
+    let texture = this.finishes.get(name);
+    if (!texture) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 128;
+      const context = canvas.getContext("2d")!;
+      const [bright, middle, dark, shine, spread] = FINISHES[name];
+      const grey = (v: number) => `rgb(${v},${v},${Math.min(255, v + 3)})`;
+      context.fillStyle = grey(dark);
+      context.fillRect(0, 0, 128, 128);
+      const body = context.createRadialGradient(80, 40, 6, 64, 64, 66);
+      body.addColorStop(0, grey(bright));
+      body.addColorStop(0.55, grey(middle));
+      body.addColorStop(1, grey(dark));
+      context.fillStyle = body;
+      context.fillRect(0, 0, 128, 128);
+      if (name === "metal") {
+        // A soft horizon line is what makes a surface read as metal.
+        const band = context.createLinearGradient(0, 0, 0, 128);
+        band.addColorStop(0, "rgba(255,255,255,0.3)");
+        band.addColorStop(0.42, "rgba(255,255,255,0.05)");
+        band.addColorStop(0.56, "rgba(20,28,40,0.16)");
+        band.addColorStop(0.78, "rgba(255,255,255,0.14)");
+        band.addColorStop(1, "rgba(20,28,40,0.12)");
+        context.fillStyle = band;
+        context.fillRect(0, 0, 128, 128);
+      }
+      const spot = context.createRadialGradient(82, 34, 0, 82, 34, spread);
+      spot.addColorStop(0, `rgba(255,255,255,${shine})`);
+      spot.addColorStop(1, "rgba(255,255,255,0)");
+      context.fillStyle = spot;
+      context.fillRect(0, 0, 128, 128);
+      texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      this.textures.push(texture);
+      this.finishes.set(name, texture);
+    }
+    return texture;
   }
 
   metal(color: string, roughness = 0.34) {
     return this.material(color, { metalness: 0.85, roughness });
+  }
+
+  /** Soft contact shadow painted under an object. */
+  shadow(x: number, z: number, width: number, depth: number) {
+    let texture = this.textCache.get("shadow");
+    if (!texture) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 64;
+      const context = canvas.getContext("2d")!;
+      const fade = context.createRadialGradient(32, 32, 6, 32, 32, 32);
+      fade.addColorStop(0, "rgba(51,65,85,0.34)");
+      fade.addColorStop(0.55, "rgba(51,65,85,0.16)");
+      fade.addColorStop(1, "rgba(51,65,85,0)");
+      context.fillStyle = fade;
+      context.fillRect(0, 0, 64, 64);
+      texture = new THREE.CanvasTexture(canvas);
+      this.textures.push(texture);
+      this.textCache.set("shadow", texture);
+    }
+    const plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, depth),
+      new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+      }),
+    );
+    plane.rotation.x = -Math.PI / 2;
+    plane.position.set(x, 0.004, z);
+    plane.userData.lift = -20;
+    this.root.add(plane);
   }
 
   mesh(
@@ -97,9 +205,6 @@ export class Kit {
   ) {
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(...at);
-    const solid = !material.transparent;
-    mesh.castShadow = solid;
-    mesh.receiveShadow = solid;
     parent.add(mesh);
     return mesh;
   }
@@ -117,7 +222,7 @@ export class Kit {
     top = radius,
   ) {
     return this.mesh(
-      new THREE.CylinderGeometry(top, radius, height, 48),
+      new THREE.CylinderGeometry(top, radius, height, 26),
       material,
       at,
       parent,
@@ -136,23 +241,22 @@ export class Kit {
     const cached = this.textCache.get(key);
     if (cached) return cached;
     const canvas = document.createElement("canvas");
-    canvas.width = 256;
-    canvas.height = 128;
+    canvas.width = 128;
+    canvas.height = 64;
     const context = canvas.getContext("2d")!;
-    let size = 92;
+    let size = 46;
     const font = () => `700 ${size}px "Segoe UI", Inter, Arial, sans-serif`;
     context.font = font();
-    while (context.measureText(text).width > 236 && size > 30) {
-      size -= 4;
+    while (context.measureText(text).width > 118 && size > 15) {
+      size -= 2;
       context.font = font();
     }
     context.textAlign = "center";
     context.textBaseline = "middle";
     context.fillStyle = color;
-    context.fillText(text, 128, 68);
+    context.fillText(text, 64, 34);
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 4;
     this.textures.push(texture);
     this.textCache.set(key, texture);
     return texture;
@@ -192,11 +296,10 @@ export class Kit {
   ) {
     const group = this.group([0, 0, 0], parent);
     this.mesh(
-      new THREE.SphereGeometry(radius, 32, 24),
+      new THREE.SphereGeometry(radius, 20, 14),
       this.material(color, {
         roughness: 0.3,
         clearcoat: 0.6,
-        clearcoatRoughness: 0.25,
       }),
       [0, 0, 0],
       group,
@@ -210,9 +313,6 @@ export class Kit {
 
   electron(parent?: THREE.Object3D) {
     const group = this.ion("−", COLORS.electron, 0.1, parent, "#713f12");
-    const ball = group.children[0] as THREE.Mesh;
-    (ball.material as THREE.MeshPhysicalMaterial).emissive.set("#F59E0B");
-    (ball.material as THREE.MeshPhysicalMaterial).emissiveIntensity = 0.45;
     return group;
   }
 
@@ -247,7 +347,7 @@ export class Kit {
     }
     curve.add(new THREE.LineCurve3(start, corners[corners.length - 1]));
     this.mesh(
-      new THREE.TubeGeometry(curve, points.length * 28, radius, 12, false),
+      new THREE.TubeGeometry(curve, points.length * 12, radius, 7, false),
       this.material(color, { roughness: 0.5 }),
     );
     return curve;
@@ -273,6 +373,7 @@ export class Kit {
 
   beaker(at: V3, radius: number, height: number, color: string, level: number) {
     const group = this.group(at);
+    this.shadow(at[0], at[2], radius * 2.9, radius * 2.9);
     const profile = [
       [0.001, 0],
       [radius - 0.08, 0],
@@ -281,19 +382,18 @@ export class Kit {
       [radius + 0.07, height],
     ].map(([x, y]) => new THREE.Vector2(x, y));
     const glass = this.mesh(
-      new THREE.LatheGeometry(profile, 72),
+      new THREE.LatheGeometry(profile, 40),
       this.material("#DCEBF7", {
         opacity: 0.2,
         roughness: 0.05,
         side: THREE.DoubleSide,
-        envMapIntensity: 1.6,
       }),
       [0, 0, 0],
       group,
     );
     glass.renderOrder = 4;
     const rim = this.mesh(
-      new THREE.TorusGeometry(radius + 0.06, 0.022, 10, 72),
+      new THREE.TorusGeometry(radius + 0.06, 0.022, 5, 48),
       this.material("#B7CCDD", { opacity: 0.75, roughness: 0.1 }),
       [0, height, 0],
       group,
@@ -315,13 +415,13 @@ export class Kit {
       roughness: 0.06,
     });
     const column = this.mesh(
-      new THREE.CylinderGeometry(radius, radius, 1, 64, 1, true),
+      new THREE.CylinderGeometry(radius, radius, 1, 36, 1, true),
       body,
       [0, 0, 0],
       parent,
     );
     const surface = this.mesh(
-      new THREE.CircleGeometry(radius, 64),
+      new THREE.CircleGeometry(radius, 40),
       skin,
       [0, 0, 0],
       parent,
@@ -351,9 +451,8 @@ export class Kit {
       opacity: 0.62,
       roughness: 0.05,
       clearcoat: 1,
-      envMapIntensity: 1.8,
     });
-    const geometry = new THREE.SphereGeometry(radius, 18, 14);
+    const geometry = new THREE.SphereGeometry(radius, 10, 8);
     const items = Array.from({ length: count }, () => {
       const bubble = this.mesh(geometry, material);
       bubble.renderOrder = 5;
@@ -390,23 +489,21 @@ export class Kit {
   bulb(at: V3) {
     const group = this.group(at);
     const glass = this.mesh(
-      new THREE.SphereGeometry(0.34, 32, 24),
+      new THREE.SphereGeometry(0.34, 20, 14),
       this.material("#FFF7D6", {
         opacity: 0.38,
         roughness: 0.04,
-        envMapIntensity: 1.8,
       }),
       [0, 0.42, 0],
       group,
     );
     glass.renderOrder = 4;
     this.cylinder(0.17, 0.26, this.metal("#94A3B8"), [0, 0.02, 0], group, 0.19);
-    const filament = this.material("#7C5A1E", {
-      emissive: "#FFB020",
-      emissiveIntensity: 0,
-    });
+    const filament = new THREE.MeshBasicMaterial({ color: "#7C5A1E" });
+    const cold = new THREE.Color("#7C5A1E");
+    const hot = new THREE.Color("#FFB520");
     const coil = this.mesh(
-      new THREE.TorusGeometry(0.1, 0.022, 10, 32),
+      new THREE.TorusGeometry(0.1, 0.022, 6, 20),
       filament,
       [0, 0.42, 0],
       group,
@@ -436,7 +533,7 @@ export class Kit {
     return {
       group,
       set(value: number) {
-        filament.emissiveIntensity = value * 5;
+        filament.color.copy(cold).lerp(hot, Math.min(1, value * 1.5));
         glow.material.opacity = value;
         glow.scale.setScalar(0.8 + 1.7 * value);
         coil.scale.setScalar(1 + value * 0.1);
@@ -528,7 +625,7 @@ export class Kit {
       group,
     );
     this.mesh(
-      new THREE.ConeGeometry(radius * 2.7, head, 28),
+      new THREE.ConeGeometry(radius * 2.7, head, 16),
       material,
       [0, length - head / 2, 0],
       group,
@@ -550,7 +647,6 @@ export class Kit {
       parent?: THREE.Object3D;
     } = {},
   ) {
-    if (this.preview) return;
     const parent = options.parent ?? this.root;
     const anchor = this.group(at, parent);
     const el = document.createElement("div");
