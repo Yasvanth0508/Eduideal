@@ -524,7 +524,7 @@ $$\boxed{C = \frac{\varepsilon_0 A}{d - (t_1+t_2+t_3) + \dfrac{t_1}{K_1} + \dfra
 #### (1) Capacitors in Series
 > When the **negative plate** of one capacitor is connected to the **positive plate** of the second, and the negative plate of the second to the positive plate of the third, and so on, the capacitors are said to be **in series**.
 
-- Consider three capacitors $C_1$, $C_2$ and $C_3$ all connected in series between two points A and B. From the figure:
+- Consider three capacitors $C_1$, $C_2$ and $C_3$ all connected in series between two points A and B. The voltages across them add up:
 
 $$V = V_1 + V_2 + V_3 \qquad \text{..... (1)}$$
 
@@ -558,7 +558,7 @@ $$\boxed{\frac{1}{C_s} = \frac{1}{C_1} + \frac{1}{C_2} + \frac{1}{C_3}}$$
 #### (2) Capacitors in Parallel
 > When the **positive plates** of all capacitors are connected to one common point and the **negative plates** to another common point, the capacitors are said to be **in parallel**.
 
-- From the figure:
+- The battery supplies the sum of the three charges:
 
 $$q = q_1 + q_2 + q_3 \qquad \text{..... (1)}$$
 

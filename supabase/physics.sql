@@ -40,7 +40,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'electrostatic-potential-and-capacitance', 'dielectrics-and-polarisation', 'Which molecule is non-polar?', 'H₂O', 'HCl', 'CO₂', 'NH₃', 'C'),
     (18, 'electrostatic-potential-and-capacitance', 'dielectrics-and-polarisation', 'The electric susceptibility of a dielectric is 4. What is its dielectric constant?', '4', '5', '3', '0.25', 'B'),
     (19, 'electrostatic-potential-and-capacitance', 'potential-and-capacitance-problems', 'An 8 pF air capacitor gets half the gap and a filling of K = 6. The new value is', '96 pF', '24 pF', '48 pF', '16 pF', 'A'),
-    (20, 'electrostatic-potential-and-capacitance', 'potential-and-capacitance-problems', 'A capacitor is charged and then disconnected. A slab of K = 5 fills the gap. Its voltage', 'stays the same', 'becomes 5 times', 'becomes 25 times', 'becomes one fifth', 'D')
+    (20, 'electrostatic-potential-and-capacitance', 'potential-and-capacitance-problems', 'A capacitor is charged and then disconnected. A slab of K = 5 fills the gap. Its voltage', 'stays the same', 'becomes 5 times', 'becomes 25 times', 'becomes one fifth', 'D'),
+    (1, 'moving-charges-and-magnetism', 'oersted-and-sources-of-field', 'What did Oersted discover?', 'A current produces a magnetic field', 'A magnet attracts iron', 'Like poles repel', 'A moving magnet produces a current', 'A'),
+    (2, 'moving-charges-and-magnetism', 'oersted-and-sources-of-field', 'A wire above a compass carries current from south to north. The north pole of the needle turns towards the', 'east', 'west', 'north', 'south', 'B'),
+    (3, 'moving-charges-and-magnetism', 'magnet-and-magnetic-field', 'How many gauss make one tesla?', '10²', '10³', '10⁴', '10⁶', 'C'),
+    (4, 'moving-charges-and-magnetism', 'magnet-and-magnetic-field', 'What is the dimension of the magnetic field?', '[MLT⁻²A⁻¹]', '[MT⁻¹A⁻¹]', '[ML²T⁻²A⁻¹]', '[MT⁻²A⁻¹]', 'D'),
+    (5, 'moving-charges-and-magnetism', 'biot-savart-law', 'In which direction from a current element is its field zero?', 'Along the element', 'At 90° to the element', 'At 45° to the element', 'At 60° to the element', 'A'),
+    (6, 'moving-charges-and-magnetism', 'biot-savart-law', 'The distance from a current element is doubled. Its field becomes', 'half', 'one fourth', 'double', 'one eighth', 'B'),
+    (7, 'moving-charges-and-magnetism', 'field-of-a-straight-conductor', 'What is the field 10 cm from a long wire with a current of 5 A?', '10⁻⁵ T', '5 × 10⁻⁵ T', '10⁻⁶ T', '2 × 10⁻⁷ T', 'A'),
+    (8, 'moving-charges-and-magnetism', 'field-of-a-straight-conductor', 'What is the shape of the field lines around a straight wire?', 'Straight lines along the wire', 'Radial lines', 'Concentric circles', 'Ellipses along the wire', 'C'),
+    (9, 'moving-charges-and-magnetism', 'field-of-a-current-loop', 'The radius of a loop is doubled with the same current. The field at its centre becomes', 'double', 'four times', 'one fourth', 'half', 'D'),
+    (10, 'moving-charges-and-magnetism', 'field-of-a-current-loop', 'Where on the axis of a loop is the field largest?', 'At one radius from the centre', 'At the centre', 'Very far away', 'It is the same everywhere', 'B'),
+    (11, 'moving-charges-and-magnetism', 'amperes-circuital-law', 'What is the field inside a long hollow cylinder that carries current on its surface?', 'Zero', 'μ₀I/2πR', 'μ₀I/2πr', 'μ₀I', 'A'),
+    (12, 'moving-charges-and-magnetism', 'amperes-circuital-law', 'Inside a solid cylinder with uniform current the field grows as', '1/r', 'r²', '1/r²', 'r', 'D'),
+    (13, 'moving-charges-and-magnetism', 'solenoid-and-toroid', 'A solenoid has 1000 turns per metre and carries 1 A. What is the field inside?', '4π × 10⁻⁷ T', '10⁻³ T', '4π × 10⁻⁴ T', '2π × 10⁻⁴ T', 'C'),
+    (14, 'moving-charges-and-magnetism', 'solenoid-and-toroid', 'What is the field in the empty space at the middle of a toroid?', 'μ₀ni', 'Zero', 'μ₀ni/2', '2μ₀ni', 'B'),
+    (15, 'moving-charges-and-magnetism', 'moving-charge-in-a-magnetic-field', 'A charge moves along the magnetic field. The force on it is', 'qvB', 'qvB/2', 'zero', '2qvB', 'C'),
+    (16, 'moving-charges-and-magnetism', 'moving-charge-in-a-magnetic-field', 'The speed of a charge in a uniform field is doubled. Its time period', 'stays the same', 'doubles', 'becomes half', 'becomes four times', 'A'),
+    (17, 'moving-charges-and-magnetism', 'force-on-current-conductors', 'Two parallel wires carry currents in the same direction. They', 'repel each other', 'turn at right angles', 'do not act on each other', 'attract each other', 'D'),
+    (18, 'moving-charges-and-magnetism', 'force-on-current-conductors', 'A wire of 0.5 m carries 4 A at right angles to a field of 0.2 T. What is the force?', '0.1 N', '0.4 N', '1.6 N', '4 N', 'B'),
+    (19, 'moving-charges-and-magnetism', 'torque-and-galvanometer', 'How is a galvanometer changed into an ammeter?', 'With a small resistance in series', 'With a large resistance in parallel', 'With a small resistance in parallel', 'With a large resistance in series', 'C'),
+    (20, 'moving-charges-and-magnetism', 'torque-and-galvanometer', 'Why does a galvanometer use a radial field?', 'The torque does not depend on the position of the coil', 'The coil becomes lighter', 'The current becomes larger', 'The spring is not needed', 'A')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,

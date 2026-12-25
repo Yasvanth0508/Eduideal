@@ -59,4 +59,21 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "moving-charges-and-magnetism": plan(
+    [
+      "Find the field",
+      "Read topics 1–5. Practise the right hand rules on the 3D wire, loop and coil until you can predict every arrow.",
+      "Learning Hub",
+    ],
+    [
+      "Use Ampère's law",
+      "Study topics 6–8. Compare the hollow and the solid cylinder in Formula Studio, then change the angle of a charge until its path becomes a helix.",
+      "Formula Studio",
+    ],
+    [
+      "Forces and meters",
+      "Use topics 9–10. Design an ammeter and a voltmeter from one galvanometer in Notes and check your values in Formula Studio.",
+      "Notes",
+    ],
+  ),
 };

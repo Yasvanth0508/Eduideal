@@ -106,6 +106,33 @@ export const physicsChapters: ChapterItem[] = [
     ],
     ["wheatstone-bridge", "Wheatstone Bridge and Numerical Problems"],
   ]),
+  chapter(4, "moving-charges-and-magnetism", "Moving Charges and Magnetism", [
+    [
+      "oersted-and-sources-of-field",
+      "Oersted's Experiment and Sources of Magnetic Field",
+    ],
+    ["magnet-and-magnetic-field", "Magnet and Magnetic Field"],
+    ["biot-savart-law", "Biot-Savart's Law"],
+    [
+      "field-of-a-straight-conductor",
+      "Magnetic Field of a Straight Current Carrying Conductor",
+    ],
+    [
+      "field-of-a-current-loop",
+      "Magnetic Field at the Centre and along the Axis of a Current Loop",
+    ],
+    ["amperes-circuital-law", "Ampère's Circuital Law and Its Applications"],
+    ["solenoid-and-toroid", "Solenoid and Toroid"],
+    [
+      "moving-charge-in-a-magnetic-field",
+      "Force and Motion of a Charged Particle in a Magnetic Field",
+    ],
+    ["force-on-current-conductors", "Force on Current Carrying Conductors"],
+    [
+      "torque-and-galvanometer",
+      "Torque on a Current Loop, Magnetic Dipole and Galvanometer",
+    ],
+  ]),
   // more chapters
 ];
 

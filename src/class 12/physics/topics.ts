@@ -12,6 +12,8 @@ const lessons: Record<string, Lesson> = {
     import("./electrostatic-potential-and-capacitance/lesson").then((m) =>
       m.topic(n),
     ),
+  "moving-charges-and-magnetism": (n) =>
+    import("./moving-charges-and-magnetism/lesson").then((m) => m.topic(n)),
 };
 
 /** Topic pages of every chapter, by chapter slug and by chapter id. */
