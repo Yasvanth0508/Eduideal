@@ -240,7 +240,7 @@ export function plot(
     group,
     place,
     /** Curve that is redrawn only when `key` changes. */
-    curve(color: string, radius = 0.045) {
+    curve(color: string, radius = 0.045, points = 60) {
       const mesh = kit.mesh(
         new THREE.BufferGeometry(),
         kit.material(color, { roughness: 0.4 }),
@@ -260,20 +260,20 @@ export function plot(
         const name = `${key}|${to.toFixed(2)}|${from}`;
         if (name === drawn) return;
         drawn = name;
-        const points: THREE.Vector3[] = [];
-        for (let i = 0; i <= 60; i++) {
-          const x = from + ((to - from) * i) / 60;
+        const line: THREE.Vector3[] = [];
+        for (let i = 0; i <= points; i++) {
+          const x = from + ((to - from) * i) / points;
           const y = f(x);
           // A line that leaves the board stops at its edge.
           if (y < y0 - 1e-6 || y > y1 + 1e-6) continue;
-          points.push(new THREE.Vector3(...place(x, y)));
+          line.push(new THREE.Vector3(...place(x, y)));
         }
-        mesh.visible = points.length > 2 && to - from > (x1 - x0) / 80;
+        mesh.visible = line.length > 2 && to - from > (x1 - x0) / 80;
         if (!mesh.visible) return;
         mesh.geometry.dispose();
         mesh.geometry = new THREE.TubeGeometry(
-          new THREE.CatmullRomCurve3(points),
-          64,
+          new THREE.CatmullRomCurve3(line),
+          Math.round(points * 1.8),
           radius,
           7,
           false,
