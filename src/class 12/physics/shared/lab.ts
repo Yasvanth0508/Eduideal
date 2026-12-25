@@ -542,3 +542,18 @@ export function outline(
     parent,
   );
 }
+
+/** Circle in the floor plane that turns the way a right hand curls round +y. */
+export class Circle extends THREE.Curve<THREE.Vector3> {
+  constructor(readonly radius: number) {
+    super();
+  }
+  getPoint(u: number, target = new THREE.Vector3()) {
+    const angle = u * Math.PI * 2;
+    return target.set(
+      Math.cos(angle) * this.radius,
+      0,
+      -Math.sin(angle) * this.radius,
+    );
+  }
+}

@@ -45,9 +45,11 @@ export function compass(kit: Kit, at: V3, size = 0.8, parent?: THREE.Object3D) {
       needle,
     );
     half.rotation.z = (-side * Math.PI) / 2;
-    half.userData.lift = 0.25;
+    half.userData.lift = 1.8;
   }
-  kit.ion("", INK.dark, size * 0.09, needle).position.y = 0.02;
+  const pin = kit.ion("", INK.dark, size * 0.09, needle);
+  pin.position.y = 0.02;
+  pin.children[0].userData.lift = 1.9;
   return {
     group,
     set: (degrees: number) => {
