@@ -1,4 +1,5 @@
 import { electrochemistryFormulas } from "./chemistry/electrochemistry/formulas";
+import { biomoleculesFormulas } from "./chemistry/biomolecules/formulas";
 import React from "react";
 import {
   chemicalKineticsFormulas,
@@ -19,8 +20,11 @@ const CHAPTER_FORMULA_REGISTRY: Record<
 > = {
   chemistry: {
     "electrochemistry": electrochemistryFormulas,
+    "biomolecules": biomoleculesFormulas,
     "unit-2-electrochemistry": electrochemistryFormulas,
+    "unit-10-biomolecules": biomoleculesFormulas,
     "chem-c02": electrochemistryFormulas,
+    "chem-c10": biomoleculesFormulas,
     "solutions": solutionsFormulas,
     "chem-c01": solutionsFormulas,
     "unit-1-solutions": solutionsFormulas,

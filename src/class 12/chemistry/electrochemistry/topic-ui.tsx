@@ -6,17 +6,19 @@ import { MathFormula } from "@/components/ui/math-formula";
 export const CHAPTER_ID = "chem-c02";
 
 export function Section({
+  chapterId = CHAPTER_ID,
   topic,
   n,
   title,
   children,
 }: {
+  chapterId?: string;
   topic: number;
   n: number;
   title: string;
   children: React.ReactNode;
 }) {
-  const id = `${CHAPTER_ID}-t${String(topic).padStart(2, "0")}-s${String(n).padStart(2, "0")}`;
+  const id = `${chapterId}-t${String(topic).padStart(2, "0")}-s${String(n).padStart(2, "0")}`;
   return (
     <section
       id={id}
@@ -44,11 +46,13 @@ export function M({ tex }: { tex: string }) {
 }
 
 export function Formula({
+  chapterSlug = "electrochemistry",
   expression,
   formulaSlug,
   eq,
   studioLabel = "Formula Studio",
 }: {
+  chapterSlug?: string;
   expression: string;
   formulaSlug?: string;
   eq?: string;
@@ -71,7 +75,7 @@ export function Formula({
         <MathFormula expression={expression} display />
       </div>
       <Link
-        href={`/chemistry/electrochemistry/formula-studio?${params.toString()}`}
+        href={`/chemistry/${chapterSlug}/formula-studio?${params.toString()}`}
         className="inline-flex shrink-0 self-end sm:self-center items-center gap-1.5 rounded-lg bg-[#C0222E] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
       >
         <Calculator className="h-3.5 w-3.5 text-white" />
@@ -163,10 +167,12 @@ export function Box({
 }
 
 export function FormulaStudioButton({
+  chapterSlug = "electrochemistry",
   formulaSlug,
   eq,
   label = "Open in Formula Studio",
 }: {
+  chapterSlug?: string;
   formulaSlug: string;
   eq?: string;
   label?: string;
@@ -177,7 +183,7 @@ export function FormulaStudioButton({
   return (
     <div className="pt-1">
       <Link
-        href={`/chemistry/electrochemistry/formula-studio?${params.toString()}`}
+        href={`/chemistry/${chapterSlug}/formula-studio?${params.toString()}`}
         className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
       >
         <Calculator className="h-4 w-4 text-white" />

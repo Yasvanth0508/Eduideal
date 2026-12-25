@@ -435,6 +435,75 @@ export const chemistryChapters: ChapterItem[] = [
       },
     ],
   },
+  {
+    id: "chem-c10",
+    slug: "biomolecules",
+    title: "Biomolecules",
+    order: 10,
+    description: "Unit - 10: Biomolecules",
+    topics: [
+      {
+        id: "chem-c10-t01",
+        slug: "carbohydrate-classification",
+        title: "Carbohydrates: Definition and Classification",
+        order: 1,
+      },
+      {
+        id: "chem-c10-t02",
+        slug: "glucose-and-fructose",
+        title: "Glucose and Fructose",
+        order: 2,
+      },
+      {
+        id: "chem-c10-t03",
+        slug: "disaccharides",
+        title: "Disaccharides",
+        order: 3,
+      },
+      {
+        id: "chem-c10-t04",
+        slug: "polysaccharides",
+        title: "Polysaccharides and Importance of Carbohydrates",
+        order: 4,
+      },
+      {
+        id: "chem-c10-t05",
+        slug: "amino-acids",
+        title: "Amino Acids",
+        order: 5,
+      },
+      {
+        id: "chem-c10-t06",
+        slug: "peptides-and-proteins",
+        title: "Peptides and Classification of Proteins",
+        order: 6,
+      },
+      {
+        id: "chem-c10-t07",
+        slug: "protein-structure-and-enzymes",
+        title: "Structure of Proteins, Denaturation and Enzymes",
+        order: 7,
+      },
+      {
+        id: "chem-c10-t08",
+        slug: "vitamins",
+        title: "Vitamins",
+        order: 8,
+      },
+      {
+        id: "chem-c10-t09",
+        slug: "nucleic-acids",
+        title: "Nucleic Acids",
+        order: 9,
+      },
+      {
+        id: "chem-c10-t10",
+        slug: "hormones-and-intext-solutions",
+        title: "Hormones and Intext Question Solutions",
+        order: 10,
+      },
+    ],
+  },
 ];
 
 export default chemistryChapters;

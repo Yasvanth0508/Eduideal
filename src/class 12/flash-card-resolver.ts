@@ -1,4 +1,5 @@
 import { flashCardGroups as electrochemistry } from "./chemistry/electrochemistry/flashcards";
+import { flashCardGroups as biomolecules } from "./chemistry/biomolecules/flashcards";
 import dynamic from "next/dynamic";
 import type { FlashCardGroup } from "@/components/flash-cards";
 import { flashCardGroups as solutions } from "./chemistry/solutions/flash-cards/solutions-flash-data";
@@ -46,10 +47,14 @@ function revisionDeck(parentTitle: string, groups: FlashCardGroup[]) {
 const solutionDeck = revisionDeck("Solutions", solutions);
 const kineticsDeck = revisionDeck("Chemical Kinetics", kinetics);
 const electroDeck = revisionDeck("Electrochemistry", electrochemistry);
+const bioDeck = revisionDeck("Biomolecules", biomolecules);
 const revisions = new Map([
   ["electrochemistry", electroDeck],
+  ["biomolecules", bioDeck],
   ["unit-2-electrochemistry", electroDeck],
+  ["unit-10-biomolecules", bioDeck],
   ["chem-c02", electroDeck],
+  ["chem-c10", bioDeck],
   ["solutions", solutionDeck],
   ["chem-c01", solutionDeck],
   ["unit-1-solutions", solutionDeck],
