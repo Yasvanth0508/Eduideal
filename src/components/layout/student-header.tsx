@@ -95,8 +95,8 @@ export function StudentHeader({ user: initialUser, className = "" }: StudentHead
                   aria-expanded={isDropdownOpen}
                   aria-haspopup="true"
                 >
-                  {/* Student Name on Left */}
-                  <span className="font-bold text-sm sm:text-base text-black max-w-[150px] sm:max-w-[200px] truncate">
+                  {/* Student Name on Left (hidden on mobile) */}
+                  <span className="hidden sm:inline font-bold text-sm sm:text-base text-black max-w-[150px] sm:max-w-[200px] truncate">
                     {currentUser.name}
                   </span>
 

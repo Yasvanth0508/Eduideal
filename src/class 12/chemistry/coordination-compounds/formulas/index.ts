@@ -25,6 +25,35 @@ export const coordinationCompoundsFormulas: FormulaItem[] = [
     category: "Stability of Complexes",
     component: d(() => import("./stepwise-stability-constant")),
   },
+  {
+    slug: "octahedral-cfse",
+    title: "Octahedral Crystal Field Stabilization Energy",
+    description:
+      "Calculate octahedral CFSE from d-electron count, spin state, and splitting energy.",
+    formula: String.raw`\mathrm{CFSE}_{o} = [-0.4n(t_{2g}) + 0.6n(e_g)]\Delta_o`,
+    category: "Crystal Field Theory",
+    component: d(() => import("./octahedral-cfse")),
+  },
+  {
+    slug: "tetrahedral-cfse",
+    title: "Tetrahedral Crystal Field Stabilization Energy",
+    description:
+      "Calculate tetrahedral CFSE from d-electron count and tetrahedral splitting energy.",
+    formula: String.raw`\mathrm{CFSE}_{t} = [0.4n(t_2) - 0.6n(e)]\Delta_t`,
+    category: "Crystal Field Theory",
+    component: d(() => import("./tetrahedral-cfse")),
+  },
+  {
+    slug: "spin-only-magnetic-moment",
+    title: "Spin-Only Magnetic Moment",
+    description:
+      "Calculate spin-only magnetic moment from the number of unpaired electrons.",
+    formula: String.raw`\mu = \sqrt{n(n+2)}\ \mathrm{BM}`,
+    category: "Magnetic Properties",
+    component: d(
+      () => import("../../d-and-f-block-elements/formulas/spin-only-magnetic-moment")
+    ),
+  },
 ];
 
 export default coordinationCompoundsFormulas;

@@ -332,7 +332,10 @@ export default function ValenceBondTheory() {
               unpaired electrons.
             </p>
             <div className="mt-2">
-              <Formula expression="μ = √(n(n+2)) BM" />
+              <Formula
+                expression={String.raw`\mu = \sqrt{n(n+2)}\ \mathrm{BM}`}
+                formulaSlug="spin-only-magnetic-moment"
+              />
             </div>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>If μ = 0, n = 0, and the complex is diamagnetic.</li>

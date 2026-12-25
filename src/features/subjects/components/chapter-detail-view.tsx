@@ -1,15 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Target } from "lucide-react";
 import { getChapterWithTopics } from "../queries";
 import { Footer } from "@/components/layout/footer";
-import { StudentHeader, StudentHeaderUser } from "@/components/layout/student-header";
 import {
-  PageTitle,
-  SectionTitle,
-  BodyParagraph,
-  CaptionText,
-} from "@/components/ui/typography";
+  StudentHeader,
+  StudentHeaderUser,
+} from "@/components/layout/student-header";
 import { ChapterWorkspaceGrid } from "./chapter-workspace-grid";
 
 interface ChapterDetailViewProps {
@@ -29,67 +26,110 @@ export async function ChapterDetailView({
     notFound();
   }
 
+  const topicCount = chapterData.topics?.length ?? 0;
+
   return (
-    <div className="min-h-screen bg-white text-black antialiased font-sans flex flex-col justify-between selection:bg-[#C0222E] selection:text-white">
-      {/* Student Header */}
+    <div className="min-h-screen bg-[#FAFAFA] text-black antialiased font-sans flex flex-col justify-between selection:bg-[#C0222E] selection:text-white">
       <StudentHeader user={user} />
 
-      {/* Chapter Overview Hero */}
-      <section className="bg-white border-b border-[#E5E5E5]">
-        <div className="w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-          {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 type-metadata font-medium text-[#555555] mb-4">
-            <Link href="/dashboard" className="hover:text-black transition-colors">
-              Dashboard
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <Link
-              href={`/${subjectSlug}`}
-              className="hover:text-black transition-colors capitalize"
-            >
-              {chapterData.subjectName}
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-black font-semibold">{chapterData.name}</span>
-          </nav>
+      {/* Attractive Hero Banner */}
+      <section className="relative overflow-hidden bg-white border-b border-neutral-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-8">
+            <div className="min-w-0 flex-1 space-y-4">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+                <Link
+                  href={`/${subjectSlug}`}
+                  className="inline-flex items-center gap-1.5 font-medium text-neutral-500 hover:text-black transition-colors capitalize"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>{chapterData.subjectName}</span>
+                </Link>
+                <span className="text-neutral-300">/</span>
+                <span className="font-semibold text-neutral-800 tabular-nums">
+                  Unit {String(chapterData.displayOrder).padStart(2, "0")}
+                </span>
+                {topicCount > 0 && (
+                  <>
+                    <span className="text-neutral-300">·</span>
+                    <span className="text-xs font-medium text-neutral-500 tabular-nums">
+                      {topicCount} {topicCount === 1 ? "Topic" : "Topics"}
+                    </span>
+                  </>
+                )}
+              </div>
 
-          <div className="space-y-3 w-full">
-            {/* Page Title: 32px desktop / 28px mobile, 700 */}
-            <PageTitle>
-              {chapterData.name}
-            </PageTitle>
+              <div>
+                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900">
+                  {chapterData.name}
+                </h1>
+                <p className="mt-2 text-sm sm:text-base text-neutral-600 leading-relaxed max-w-2xl">
+                  {chapterData.description ||
+                    "Master chapter concepts with interactive lessons, 3D simulations, formula studio, and exam practice."}
+                </p>
+              </div>
 
-            {/* Body: 17px desktop / 16px mobile, 1.7 line height */}
-            <BodyParagraph className="text-[#555555] leading-relaxed">
-              {chapterData.description ||
-                "Learn chapter concepts step by step with interactive lessons, formula solvers, and practice questions."}
-            </BodyParagraph>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  href={`/${subjectSlug}/${chapterSlug}/learning-hub`}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#a61c27] transition-colors"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Open Learning Hub</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href={`/${subjectSlug}/${chapterSlug}/practice-arena`}
+                  className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-semibold text-neutral-800 hover:border-neutral-300 hover:bg-neutral-50 transition-colors"
+                >
+                  <Target className="w-4 h-4 text-[#C0222E]" />
+                  <span>Practice Arena</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Prominent Mascot */}
+            <div className="relative flex shrink-0 items-center justify-center self-center sm:self-auto">
+              <div
+                className="absolute h-44 w-44 rounded-full pointer-events-none blur-2xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(192,34,46,0.14) 0%, rgba(192,34,46,0.03) 65%, transparent 80%)",
+                }}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/hero-mascot.png"
+                alt="Learnova Mascot"
+                className="relative z-10 w-36 h-36 sm:w-44 sm:h-44 object-contain select-none transition-transform duration-300 hover:scale-[1.03]"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Chapter Workspaces (8 Modules in 4x2 Grid) */}
-      <section className="py-8 sm:py-12 flex-1 bg-[#FAFAFA]">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 sm:mb-8">
-            <SectionTitle className="mb-1.5">
+      {/* Chapter Workspaces */}
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div className="flex items-baseline justify-between mb-5">
+          <div>
+            <h2 className="text-lg font-bold tracking-tight text-neutral-900">
               Chapter Workspaces
-            </SectionTitle>
-            <CaptionText className="text-[#555555]">
-              Explore structured learning modules: core theory, interactive 3D simulations, formula studio, notes, and exam practice.
-            </CaptionText>
+            </h2>
+            <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">
+              Choose a tool to study, visualize, or test yourself on{" "}
+              {chapterData.name}.
+            </p>
           </div>
-
-          <ChapterWorkspaceGrid
-            subjectSlug={subjectSlug}
-            chapterSlug={chapterSlug}
-            chapterName={chapterData.name}
-            subjectName={chapterData.subjectName}
-          />
         </div>
-      </section>
 
-      {/* Academy Footer */}
+        <ChapterWorkspaceGrid
+          subjectSlug={subjectSlug}
+          chapterSlug={chapterSlug}
+          chapterName={chapterData.name}
+          subjectName={chapterData.subjectName}
+        />
+      </main>
+
       <Footer className="border-t border-[#E5E5E5] bg-white" />
     </div>
   );

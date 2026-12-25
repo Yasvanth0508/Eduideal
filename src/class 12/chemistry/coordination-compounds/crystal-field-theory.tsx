@@ -75,6 +75,7 @@ export default function CrystalFieldTheory() {
             <div className="mt-2">
               <Formula
                 expression={String.raw`\mathrm{CFSE}_{o} = [-4n(t_{2g}) + 6n(e_g)]\,Dq = [-0.4n(t_{2g}) + 0.6n(e_g)]\,\Delta_o`}
+                formulaSlug="octahedral-cfse"
               />
             </div>
           </li>
@@ -142,6 +143,7 @@ export default function CrystalFieldTheory() {
             <div className="mt-2">
               <Formula
                 expression={String.raw`\mathrm{CFSE}_{t} = [4n(t_2) - 6n(e)]\,Dq = [0.4n(t_2) - 0.6n(e)]\,\Delta_t`}
+                formulaSlug="tetrahedral-cfse"
               />
             </div>
           </li>

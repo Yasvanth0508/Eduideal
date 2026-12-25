@@ -207,13 +207,11 @@ export interface ChapterWorkspaceGridProps {
 export function ChapterWorkspaceGrid({
   subjectSlug,
   chapterSlug,
-  chapterName,
-  subjectName,
   className = "",
 }: ChapterWorkspaceGridProps) {
   return (
     <div
-      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 ${className}`}
+      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ${className}`}
       data-testid="chapter-workspace-grid"
     >
       {CHAPTER_MODULES.map((module) => {
@@ -225,55 +223,27 @@ export function ChapterWorkspaceGrid({
           <Link
             key={module.id}
             href={targetHref}
-            style={{
-              background: color.inlineBg,
-              borderColor: color.inlineBorder,
-            }}
-            className={`group relative p-5 sm:p-6 rounded-2xl border ${color.hoverBorder} ${color.hoverShadow} shadow-xs transition-all duration-200 flex flex-col justify-between cursor-pointer min-h-[160px] select-none`}
+            className="group relative flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-xs hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-md transition-all duration-200 cursor-pointer select-none"
           >
             <div>
-              {/* Header: Icon on Left + Title Next to It */}
-              <div className="flex items-center gap-3.5 mb-2.5">
+              <div className="flex items-start justify-between gap-3 mb-4">
                 <div
-                  style={{
-                    backgroundColor: color.inlineIconBg,
-                  }}
-                  className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105"
+                  style={{ backgroundColor: color.inlineIconBg }}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-xs transition-transform duration-200 group-hover:scale-105"
                 >
-                  <IconComponent
-                    className="w-5 h-5 stroke-[2.2]"
-                    style={{ color: "#ffffff", stroke: "#ffffff" }}
-                  />
+                  <IconComponent className="w-5 h-5 stroke-[2]" />
                 </div>
 
-                <h3
-                  style={{
-                    color: color.inlineText,
-                  }}
-                  className="font-extrabold text-base sm:text-lg leading-tight transition-colors"
-                >
-                  {module.title}
-                </h3>
+                <ArrowRight className="w-4 h-4 text-neutral-300 group-hover:text-neutral-700 group-hover:translate-x-0.5 transition-all mt-1" />
               </div>
 
-              {/* 1-2 Line Concise Description */}
-              <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed mb-4">
+              <h3 className="text-base font-bold text-neutral-900 group-hover:text-[#C0222E] transition-colors">
+                {module.title}
+              </h3>
+
+              <p className="mt-1.5 text-[13px] text-neutral-500 line-clamp-2 leading-relaxed">
                 {module.description}
               </p>
-            </div>
-
-            {/* Bottom Action Row */}
-            <div className="pt-3 border-t border-black/5 flex items-center justify-between mt-auto">
-              <span className="text-[11px] font-semibold text-neutral-500 group-hover:text-black transition-colors">
-                Explore Module
-              </span>
-              <span
-                style={{ color: color.inlineIconBg }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold group-hover:translate-x-1 transition-transform"
-              >
-                <span>Open</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
             </div>
           </Link>
         );
