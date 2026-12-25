@@ -16,9 +16,10 @@ describe("Flash Cards Architecture & Flow Contract", () => {
     assert.equal(typeof FlashCardsView, "function");
   });
 
-  it("does not expose retired Chemical Kinetics cards", () => {
+  it("resolves both revision hubs", () => {
     const ChapterHub = getChapterFlashCardsComponent("chemistry", "chemical-kinetics");
-    assert.equal(ChapterHub, null);
+    assert.ok(ChapterHub);
+    assert.ok(getChapterFlashCardsComponent("chemistry", "solutions"));
   });
 
   it("should resolve the chapter-level flash card component for Aldehydes, Ketones and Carboxylic Acids", () => {
@@ -33,7 +34,7 @@ describe("Flash Cards Architecture & Flow Contract", () => {
   });
 
   it("should return null for unauthored chapter flash card components", () => {
-    const unauthoredChapter = getChapterFlashCardsComponent("chemistry", "solutions");
+    const unauthoredChapter = getChapterFlashCardsComponent("chemistry", "coordination-compounds");
     assert.equal(unauthoredChapter, null);
 
     const unknownSubject = getChapterFlashCardsComponent("physics", "chemical-kinetics");
