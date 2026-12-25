@@ -15,7 +15,15 @@ function assertModesExist(
       `src/class 12/chemistry/${chapter}/3d-models/${slug}.tsx`,
       "utf8",
     );
-    assert.ok(source.includes(`"${mode}"`), `${slug} has no mode ${mode}`);
+    // Some models reuse the experiments of another file.
+    const shared = [...source.matchAll(/from "(\.\.?\/[^"]*3d-models\/[\w-]+)"/g)]
+      .map(([, path]) => `src/class 12/chemistry/${chapter}/3d-models/${path}.tsx`)
+      .filter((path) => existsSync(path))
+      .map((path) => readFileSync(path, "utf8"));
+    assert.ok(
+      [source, ...shared].some((text) => text.includes(`"${mode}"`)),
+      `${slug} has no mode ${mode}`,
+    );
   }
 }
 
@@ -68,7 +76,7 @@ describe("3D Models Architecture & Resolver Contract", () => {
   });
 
   it("should return empty array for unauthored chapters or subjects", () => {
-    const unauthoredChapter = getChapter3DModels("chemistry", "solutions");
+    const unauthoredChapter = getChapter3DModels("chemistry", "polymers");
     assert.deepEqual(unauthoredChapter, []);
 
     const unknownSubject = getChapter3DModels("physics", "aldehydes-ketones-acids");
