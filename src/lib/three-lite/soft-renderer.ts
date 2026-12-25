@@ -408,6 +408,8 @@ export class SoftRenderer {
     const [x1, y1] = this.project(
       middle.clone().addScaledVector(across, width),
     );
+    // Animated bonds can collapse to zero scale during a reaction.
+    if (![x0, y0, x1, y1].every(Number.isFinite)) return;
     const outline = convex(all.map((p) => this.project(p)));
     const clear = look.alpha < 1;
     const depth = clear ? nearest : -middle.z;
@@ -461,6 +463,7 @@ export class SoftRenderer {
     }
     if (nearest < this.near || points.length < 3) return;
     const outline = convex(points);
+    if (outline.length < 3 || outline.some(([x, y]) => !Number.isFinite(x) || !Number.isFinite(y))) return;
     let left = Infinity;
     let right = -Infinity;
     for (const [x] of outline) {
