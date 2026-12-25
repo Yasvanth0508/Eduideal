@@ -154,6 +154,7 @@ export default function StandardElectrodePotentialAndRedoxBehaviourTopic() {
         </ul>
         <Formula
           expression={String.raw`\Delta_r H = \Delta_{\text{sub}}H + \mathrm{I.E.} + \Delta_{\text{hyd}}H`}
+          formulaSlug="electrode-potential-cycle"
         />
         <ul className="list-disc space-y-1.5 pl-5">
           <li>

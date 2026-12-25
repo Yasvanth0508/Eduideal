@@ -9,6 +9,15 @@ const d = (fn: () => Promise<{ default: React.ComponentType }>) =>
 
 export const dAndFBlockElementsFormulas: FormulaItem[] = [
   {
+    slug: "electrode-potential-cycle",
+    title: "Standard Electrode Potential Cycle",
+    description:
+      "Explore the atomisation, ionisation, and hydration enthalpy contributions to the metal-ion formation cycle.",
+    formula: String.raw`\Delta_r H = \Delta_{\text{sub}}H + \mathrm{IE} + \Delta_{\text{hyd}}H`,
+    category: "Electrode Potential & Redox",
+    component: d(() => import("./electrode-potential-cycle")),
+  },
+  {
     slug: "melting-point-trend-explorer",
     title: "Transition Metals Property Explorer",
     description:
