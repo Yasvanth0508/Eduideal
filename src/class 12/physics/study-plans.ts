@@ -76,4 +76,21 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "magnetism-and-matter": plan(
+    [
+      "Know your magnet",
+      "Read topics 1–3. Cut the magnet in 3D Models and draw its field lines with arrows from memory.",
+      "Learning Hub",
+    ],
+    [
+      "Dipoles and the Earth",
+      "Study topics 4–7. Compare the axial and the equatorial field in Formula Studio, then find the dip for two places.",
+      "Formula Studio",
+    ],
+    [
+      "Materials and hysteresis",
+      "Use topics 8–10. Make a table of dia-, para- and ferromagnetic substances in Notes and label a B–H loop.",
+      "Notes",
+    ],
+  ),
 };

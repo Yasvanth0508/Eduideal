@@ -2,6 +2,7 @@ import type { FormulaItem } from "../chemistry/chemical-kinetics/formulas";
 import { currentElectricityFormulas } from "./current-electricity/formulas";
 import { potentialFormulas } from "./electrostatic-potential-and-capacitance/formulas";
 import { movingChargesFormulas } from "./moving-charges-and-magnetism/formulas";
+import { magnetismFormulas } from "./magnetism-and-matter/formulas";
 
 /** Calculators of every chapter, by chapter slug and by chapter id. */
 export const physicsFormulas: Record<string, FormulaItem[]> = {
@@ -11,4 +12,6 @@ export const physicsFormulas: Record<string, FormulaItem[]> = {
   "phys-c02": potentialFormulas,
   "moving-charges-and-magnetism": movingChargesFormulas,
   "phys-c04": movingChargesFormulas,
+  "magnetism-and-matter": magnetismFormulas,
+  "phys-c05": magnetismFormulas,
 };

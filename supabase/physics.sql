@@ -60,7 +60,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'moving-charges-and-magnetism', 'force-on-current-conductors', 'Two parallel wires carry currents in the same direction. They', 'repel each other', 'turn at right angles', 'do not act on each other', 'attract each other', 'D'),
     (18, 'moving-charges-and-magnetism', 'force-on-current-conductors', 'A wire of 0.5 m carries 4 A at right angles to a field of 0.2 T. What is the force?', '0.1 N', '0.4 N', '1.6 N', '4 N', 'B'),
     (19, 'moving-charges-and-magnetism', 'torque-and-galvanometer', 'How is a galvanometer changed into an ammeter?', 'With a small resistance in series', 'With a large resistance in parallel', 'With a small resistance in parallel', 'With a large resistance in series', 'C'),
-    (20, 'moving-charges-and-magnetism', 'torque-and-galvanometer', 'Why does a galvanometer use a radial field?', 'The torque does not depend on the position of the coil', 'The coil becomes lighter', 'The current becomes larger', 'The spring is not needed', 'A')
+    (20, 'moving-charges-and-magnetism', 'torque-and-galvanometer', 'Why does a galvanometer use a radial field?', 'The torque does not depend on the position of the coil', 'The coil becomes lighter', 'The current becomes larger', 'The spring is not needed', 'A'),
+    (1, 'magnetism-and-matter', 'magnets-and-bar-magnet', 'A bar magnet is cut into two equal parts across its length. The dipole moment of each part is', 'half', 'the same', 'double', 'one fourth', 'A'),
+    (2, 'magnetism-and-matter', 'magnets-and-bar-magnet', 'Which is the surer test of magnetism?', 'Attraction', 'Colour', 'Repulsion', 'Weight', 'C'),
+    (3, 'magnetism-and-matter', 'magnetic-dipole-and-coulombs-law', 'What is the direction of the magnetic dipole moment?', 'From N to S', 'From S to N', 'Perpendicular to the magnet', 'It has no direction', 'B'),
+    (4, 'magnetism-and-matter', 'magnetic-dipole-and-coulombs-law', 'The distance between two poles is doubled. The force becomes', 'half', 'double', 'one eighth', 'one fourth', 'D'),
+    (5, 'magnetism-and-matter', 'lines-of-force-and-field-intensity', 'Inside a bar magnet the field lines run', 'from S to N', 'from N to S', 'across the magnet', 'in no direction, there is no field', 'A'),
+    (6, 'magnetism-and-matter', 'lines-of-force-and-field-intensity', 'Why can two field lines never cross?', 'They repel like charges', 'The field would be zero there', 'The field would have two directions at one point', 'They are always parallel', 'C'),
+    (7, 'magnetism-and-matter', 'field-of-a-magnetic-dipole', 'At the same distance from a short magnet the ratio of axial to equatorial field is', '1 : 2', '2 : 1', '1 : 1', '4 : 1', 'B'),
+    (8, 'magnetism-and-matter', 'field-of-a-magnetic-dipole', 'How does the field of a short magnet change with distance r?', 'As 1/r', 'As 1/r²', 'As r', 'As 1/r³', 'D'),
+    (9, 'magnetism-and-matter', 'dipole-in-a-magnetic-field', 'At which angle is a magnet in stable equilibrium in a uniform field?', '0°', '45°', '90°', '180°', 'A'),
+    (10, 'magnetism-and-matter', 'dipole-in-a-magnetic-field', 'What is the torque on a magnet of moment 2 A m² at 30° in a field of 0.5 T?', '1 N m', '0.25 N m', '0.5 N m', '0.87 N m', 'C'),
+    (11, 'magnetism-and-matter', 'gausss-law-in-magnetism', 'What is the net magnetic flux through any closed surface?', 'μ₀m', 'Zero', 'μ₀I', 'm/μ₀', 'B'),
+    (12, 'magnetism-and-matter', 'gausss-law-in-magnetism', 'Gauss''s law in magnetism shows that', 'currents have no field', 'all magnets are weak', 'field lines start at the north pole', 'single magnetic poles do not exist', 'D'),
+    (13, 'magnetism-and-matter', 'earths-magnetism', 'What is the angle of dip at a magnetic pole of the earth?', '90°', '0°', '45°', '11°', 'A'),
+    (14, 'magnetism-and-matter', 'earths-magnetism', 'At a place the vertical and horizontal parts of the field are equal. The dip is', '0°', '30°', '45°', '90°', 'C'),
+    (15, 'magnetism-and-matter', 'terms-in-magnetism', 'A solenoid has 500 turns per metre and carries 2 A. What is H?', '250 A/m', '1000 A/m', '4 A/m', '500 A/m', 'B'),
+    (16, 'magnetism-and-matter', 'terms-in-magnetism', 'The susceptibility of a material is 0.00002. Its relative permeability is', '0.00002', '0.99998', '2', '1.00002', 'D'),
+    (17, 'magnetism-and-matter', 'magnetic-materials', 'Which substance is diamagnetic?', 'Water', 'Aluminium', 'Nickel', 'Sodium', 'A'),
+    (18, 'magnetism-and-matter', 'magnetic-materials', 'The susceptibility of a paramagnetic substance', 'is negative', 'does not depend on temperature', 'falls when it is heated', 'is larger than that of iron', 'C'),
+    (19, 'magnetism-and-matter', 'hysteresis-curve', 'What is the value of B that remains when H is reduced to zero?', 'Coercivity', 'Retentivity', 'Susceptibility', 'Permeability', 'B'),
+    (20, 'magnetism-and-matter', 'hysteresis-curve', 'Which property makes steel suitable for permanent magnets?', 'Low coercivity', 'Low retentivity', 'Small loop area', 'High coercivity', 'D')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,

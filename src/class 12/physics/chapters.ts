@@ -133,6 +133,33 @@ export const physicsChapters: ChapterItem[] = [
       "Torque on a Current Loop, Magnetic Dipole and Galvanometer",
     ],
   ]),
+  chapter(5, "magnetism-and-matter", "Magnetism and Matter", [
+    ["magnets-and-bar-magnet", "Magnets and Properties of a Bar Magnet"],
+    [
+      "magnetic-dipole-and-coulombs-law",
+      "Magnetic Dipole, Dipole Moment and Coulomb's Law",
+    ],
+    [
+      "lines-of-force-and-field-intensity",
+      "Magnetic Field, Lines of Force and Field Intensity",
+    ],
+    [
+      "field-of-a-magnetic-dipole",
+      "Magnetic Field of a Dipole on Axial and Equatorial Lines",
+    ],
+    [
+      "dipole-in-a-magnetic-field",
+      "Torque and Potential Energy of a Dipole in a Uniform Field",
+    ],
+    ["gausss-law-in-magnetism", "Gauss's Law in Magnetism"],
+    ["earths-magnetism", "Earth's Magnetism and Magnetic Elements"],
+    ["terms-in-magnetism", "Some Important Terms in Magnetism"],
+    [
+      "magnetic-materials",
+      "Paramagnetic, Diamagnetic and Ferromagnetic Substances",
+    ],
+    ["hysteresis-curve", "B-H Curve and Hysteresis"],
+  ]),
   // more chapters
 ];
 
