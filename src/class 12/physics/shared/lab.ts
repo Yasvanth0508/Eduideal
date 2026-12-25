@@ -545,7 +545,7 @@ export function outline(
 
 /** Circle in the floor plane that turns the way a right hand curls round +y. */
 export class Circle extends THREE.Curve<THREE.Vector3> {
-  constructor(readonly radius: number) {
+  constructor(public radius: number) {
     super();
   }
   getPoint(u: number, target = new THREE.Vector3()) {

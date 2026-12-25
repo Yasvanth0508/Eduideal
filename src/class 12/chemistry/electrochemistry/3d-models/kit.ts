@@ -709,7 +709,10 @@ export class Kit {
     const point = new THREE.Vector3();
     for (const entry of this.labels) {
       const { el, anchor, line, steps } = entry;
-      let shown = showLabels && (!steps || steps.includes(step));
+      let shown =
+        showLabels &&
+        el.textContent !== "" &&
+        (!steps || steps.includes(step));
       for (
         let node: THREE.Object3D | null = anchor;
         node && shown;

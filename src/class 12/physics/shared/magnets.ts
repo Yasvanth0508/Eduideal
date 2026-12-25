@@ -4,12 +4,16 @@ import { INK, rod, type Kit, type V3 } from "./lab";
 export const POLE = { N: "#D9363E", S: "#2F6FE0" };
 const UP = new THREE.Vector3(0, 1, 0);
 
-/** Bar magnet along x with its north pole on the right. */
+/**
+ * Bar magnet along x with its north pole on the right. The letters are painted
+ * on the front and the back; `tilt` turns them on a magnet that stands upright.
+ */
 export function barMagnet(
   kit: Kit,
   at: V3,
   [length, height, depth]: V3 = [2, 0.6, 0.6],
   parent?: THREE.Object3D,
+  tilt = 0,
 ) {
   const group = kit.group(at, parent);
   for (const [side, name] of [
@@ -23,7 +27,12 @@ export function barMagnet(
       [x, 0, 0],
       group,
     );
-    kit.text(name, height * 1.5, "#ffffff", [x, 0, depth / 2 + 0.03], group);
+    for (const face of [1, -1]) {
+      const { plane } = kit.text(name, height * 1.5, "#ffffff", [0, 0, 0]);
+      group.add(plane);
+      plane.position.set(x, 0, face * (depth / 2 + 0.02));
+      plane.rotation.set(0, face > 0 ? 0 : Math.PI, face * tilt);
+    }
   }
   return group;
 }
@@ -276,4 +285,50 @@ export function fieldRing(
   };
   turn(1);
   return { group, turn, material };
+}
+
+/** Globe with a few land patches. Its axis is y, so tilt the group. */
+export function globe(
+  kit: Kit,
+  at: V3,
+  radius: number,
+  parent?: THREE.Object3D,
+  opacity = 1,
+) {
+  const group = kit.group(at, parent);
+  kit.mesh(
+    new THREE.SphereGeometry(radius, 40, 28),
+    kit.material("#4F9BD9", { opacity }),
+    [0, 0, 0],
+    group,
+  );
+  const land = kit.material("#5FAE6E", { opacity });
+  for (const [longitude, latitude, wide, tall] of [
+    [10, 5, 0.34, 0.48],
+    [35, 48, 0.55, 0.26],
+    [95, 38, 0.5, 0.3],
+    [135, -25, 0.26, 0.2],
+    [-100, 45, 0.42, 0.32],
+    [-62, -12, 0.26, 0.42],
+  ]) {
+    const a = (longitude * Math.PI) / 180;
+    const b = (latitude * Math.PI) / 180;
+    const way = new THREE.Vector3(
+      Math.cos(b) * Math.sin(a),
+      Math.sin(b),
+      Math.cos(b) * Math.cos(a),
+    );
+    const patch = kit.mesh(
+      new THREE.SphereGeometry(1, 18, 12),
+      land,
+      way
+        .clone()
+        .multiplyScalar(radius * 0.965)
+        .toArray() as V3,
+      group,
+    );
+    patch.scale.set(radius * wide, radius * tall, radius * 0.07);
+    patch.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), way);
+  }
+  return group;
 }
