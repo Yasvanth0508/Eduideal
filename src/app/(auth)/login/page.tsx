@@ -39,8 +39,14 @@ export default function LoginPage() {
         </header>
 
         {/* Main Login Card */}
-        <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-12">
+        <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-8">
           <div className="w-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/mascots/02-login-page.png?v=2"
+              alt="Learnova Login Mascot"
+              className="mx-auto mb-4 h-24 w-24 object-contain select-none"
+            />
             <LoginForm />
           </div>
         </main>

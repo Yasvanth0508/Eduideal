@@ -223,28 +223,22 @@ export function ChapterWorkspaceGrid({
           <Link
             key={module.id}
             href={targetHref}
-            className="group relative flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-xs hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-md transition-all duration-200 cursor-pointer select-none"
+            className="group flex items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3.5 hover:border-neutral-300 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-pointer select-none"
           >
-            <div>
-              <div className="flex items-start justify-between gap-3 mb-4">
-                <div
-                  style={{ backgroundColor: color.inlineIconBg }}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-xs transition-transform duration-200 group-hover:scale-105"
-                >
-                  <IconComponent className="w-5 h-5 stroke-[2]" />
-                </div>
-
-                <ArrowRight className="w-4 h-4 text-neutral-300 group-hover:text-neutral-700 group-hover:translate-x-0.5 transition-all mt-1" />
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div
+                style={{ backgroundColor: color.inlineIconBg }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs transition-transform duration-200 group-hover:scale-105"
+              >
+                <IconComponent className="w-5 h-5 stroke-[2]" />
               </div>
 
-              <h3 className="text-base font-bold text-neutral-900 group-hover:text-[#C0222E] transition-colors">
+              <h3 className="text-[15px] font-semibold text-neutral-900 group-hover:text-[#C0222E] transition-colors truncate">
                 {module.title}
               </h3>
-
-              <p className="mt-1.5 text-[13px] text-neutral-500 line-clamp-2 leading-relaxed">
-                {module.description}
-              </p>
             </div>
+
+            <ArrowRight className="w-4 h-4 shrink-0 text-neutral-300 group-hover:text-neutral-700 group-hover:translate-x-0.5 transition-all" />
           </Link>
         );
       })}

@@ -320,7 +320,7 @@ export default function Home() {
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/hero-mascot.png"
+                src="/assets/mascots/01-home-dashboard.png"
                 alt="Learnova Mascot"
                 className="relative z-10 w-full max-w-[300px] sm:max-w-[350px] lg:max-w-[390px] h-auto object-contain select-none transition-transform duration-300 hover:scale-[1.02]"
                 style={{

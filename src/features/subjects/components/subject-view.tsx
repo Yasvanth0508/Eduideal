@@ -64,9 +64,19 @@ export function SubjectView({
     <div className="min-h-screen bg-white text-black antialiased font-sans flex flex-col justify-between selection:bg-[#C0222E] selection:text-white">
       <StudentHeader user={user} />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-center lg:gap-10">
-          <div className="min-w-0">
+      <main className="flex-1 w-full px-4 sm:px-10 lg:px-20 py-8 sm:py-12 flex items-center">
+        <div className="w-full flex flex-col lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-center lg:gap-12">
+          {/* Mascot (left on desktop, below list on mobile) */}
+          <div className="order-2 lg:order-1 mt-8 flex items-center justify-center lg:justify-start lg:mt-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/mascots/05-subject-page.png?v=2"
+              alt="Learnova Mascot"
+              className="w-64 h-auto lg:w-[340px] object-contain lg:object-left select-none"
+            />
+          </div>
+
+          <div className="order-1 lg:order-2 min-w-0">
             {/* Minimal Breadcrumb Header */}
             <div className="flex items-center justify-between gap-4 mb-5">
               <div className="flex items-center gap-2.5 text-sm">
@@ -183,16 +193,6 @@ export function SubjectView({
             ))}
           </div>
         )}
-          </div>
-
-          {/* Mascot (centered below list on mobile, right column on desktop) */}
-          <div className="mt-8 flex items-center justify-center lg:mt-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/hero-mascot.png"
-              alt="Learnova Mascot"
-              className="w-44 h-44 lg:w-60 lg:h-60 object-contain select-none"
-            />
           </div>
         </div>
       </main>

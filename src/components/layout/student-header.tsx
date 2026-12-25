@@ -106,74 +106,71 @@ export function StudentHeader({ user: initialUser, className = "" }: StudentHead
                   </div>
                 </button>
 
-                {/* Dropdown Menu (Slightly more compact & refined size) */}
+                {/* Dropdown Menu */}
                 {isDropdownOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-white border border-neutral-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-4 sm:p-5 z-50 animate-in fade-in zoom-in-95 duration-150">
-                    {/* Top Profile Header: Red Avatar + Student Name + Email */}
-                    <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-full bg-[#C0222E] flex items-center justify-center text-white shrink-0 shadow-xs">
-                        <User className="w-5 h-5 text-white stroke-[2.2]" />
+                  <div className="absolute right-0 top-full mt-2 w-72 rounded-xl bg-white border border-neutral-200 shadow-lg overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
+                    {/* Top Profile Header */}
+                    <div className="flex items-center gap-3 p-4">
+                      <div className="w-10 h-10 rounded-full bg-[#C0222E] flex items-center justify-center text-white text-xs font-bold tracking-wide shrink-0">
+                        {currentUser.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")
+                          .slice(0, 2)
+                          .toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="font-bold text-base text-black truncate leading-tight">
+                        <div className="text-sm font-semibold text-neutral-900 truncate leading-tight">
                           {currentUser.name}
                         </div>
-                        <div className="text-[11px] text-neutral-500 truncate mt-0.5">
+                        <div className="text-xs text-neutral-500 truncate mt-0.5">
                           {currentUser.email || "student@eduideal.com"}
                         </div>
                       </div>
                     </div>
 
-                    {/* Divider Line */}
-                    <div className="my-3 border-t border-neutral-200" />
-
-                    {/* Information Rows */}
-                    <div className="space-y-2 text-xs sm:text-[13px]">
-                      {/* Row 1: Reg. No. */}
-                      <div>
-                        <span className="font-bold text-black">Reg. No. : </span>
-                        <span className="text-black font-normal">
+                    {/* Student Details */}
+                    <div className="border-y border-neutral-100 px-4 py-2.5 space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between gap-4 py-0.5">
+                        <span className="text-neutral-500">Reg. No.</span>
+                        <span className="font-medium text-neutral-900 tabular-nums">
                           {currentUser.registerNumber || "—"}
                         </span>
                       </div>
-
-                      {/* Row 2: Class */}
-                      <div>
-                        <span className="font-bold text-black">Class : </span>
-                        <span className="text-black font-normal">
+                      <div className="flex items-center justify-between gap-4 py-0.5">
+                        <span className="text-neutral-500">Class</span>
+                        <span className="font-medium text-neutral-900">
                           {classBoardDisplay}
                         </span>
                       </div>
-
-                      {/* Row 3: Branch */}
-                      <div>
-                        <span className="font-bold text-black">Branch : </span>
-                        <span className="text-black font-normal">
+                      <div className="flex items-center justify-between gap-4 py-0.5">
+                        <span className="text-neutral-500">Branch</span>
+                        <span className="font-medium text-neutral-900">
                           {currentUser.branchName || "Main"}
                         </span>
                       </div>
-
-                      {/* Row 4: Admin */}
-                      <div>
-                        <span className="font-bold text-black">Admin : </span>
-                        <span className="text-black font-normal">
+                      <div className="flex items-center justify-between gap-4 py-0.5">
+                        <span className="text-neutral-500">Admin</span>
+                        <span className="font-medium text-neutral-900">
                           {currentUser.adminName || "Admin"}
                         </span>
                       </div>
                     </div>
 
-                    {/* Solid Red Log out Button */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsDropdownOpen(false);
-                        setIsLogoutModalOpen(true);
-                      }}
-                      className="w-full mt-4 py-2.5 px-3 rounded-xl bg-[#C0222E] hover:bg-[#A01A24] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-98"
-                    >
-                      <LogOut className="w-3.5 h-3.5 text-white stroke-[2.5]" />
-                      <span>Log out</span>
-                    </button>
+                    {/* Log out Action */}
+                    <div className="p-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsDropdownOpen(false);
+                          setIsLogoutModalOpen(true);
+                        }}
+                        className="w-full h-9 flex items-center justify-center gap-2 rounded-lg bg-[#C0222E] hover:bg-[#a61c27] text-xs font-semibold text-white transition-colors cursor-pointer"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Log out</span>
+                      </button>
+                    </div>
                   </div>
                 )}
               </>
