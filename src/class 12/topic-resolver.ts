@@ -1,3 +1,6 @@
+import { electrochemistryTopicPages } from "./chemistry/electrochemistry";
+import { aminesTopicPages } from "./chemistry/amines";
+import { biomoleculesTopicPages } from "./chemistry/biomolecules";
 import React from "react";
 import { contentRegistry } from "@/content/registry";
 import { solutionsTopicPages } from "./chemistry/solutions";
@@ -8,6 +11,15 @@ import { aldehydesKetonesAcidsTopicPages } from "./chemistry/aldehydes-ketones-a
 
 const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.ComponentType>>> = {
   chemistry: {
+    "electrochemistry": electrochemistryTopicPages,
+    "amines": aminesTopicPages,
+    "biomolecules": biomoleculesTopicPages,
+    "unit-2-electrochemistry": electrochemistryTopicPages,
+    "unit-9-amines": aminesTopicPages,
+    "unit-10-biomolecules": biomoleculesTopicPages,
+    "chem-c02": electrochemistryTopicPages,
+    "chem-c09": aminesTopicPages,
+    "chem-c10": biomoleculesTopicPages,
     "solutions": solutionsTopicPages,
     "chem-c01": solutionsTopicPages,
     "unit-1-solutions": solutionsTopicPages,

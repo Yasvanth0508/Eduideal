@@ -698,6 +698,153 @@ function passage(body: string, id: string) {
       );
     });
 }
+export const modelLinks: Record<
+  string,
+  { slug: string; mode?: string; label: string }[]
+> = {
+  "1.2": [
+    {
+      slug: "reaction-rate",
+      mode: "beaker",
+      label: "Reactant and product concentrations",
+    },
+  ],
+  "1.3": [
+    {
+      slug: "reaction-rate",
+      mode: "beaker",
+      label: "Reactant and product concentrations",
+    },
+  ],
+  "1.4": [
+    {
+      slug: "reaction-rate",
+      mode: "beaker",
+      label: "Reactant and product concentrations",
+    },
+  ],
+  "2.1": [
+    {
+      slug: "reaction-rate",
+      mode: "beaker",
+      label: "Reactant and product concentrations",
+    },
+  ],
+  "2.3": [
+    {
+      slug: "reaction-rate",
+      mode: "beaker",
+      label: "Reactant and product concentrations",
+    },
+  ],
+  "2.5": [
+    {
+      slug: "reaction-rate",
+      mode: "beaker",
+      label: "Reactant and product concentrations",
+    },
+  ],
+  "3.1": [
+    { slug: "rate-factors", mode: "nature", label: "Nature of reactants" },
+  ],
+  "3.2": [
+    { slug: "rate-factors", mode: "concentration", label: "Concentration" },
+  ],
+  "3.3": [{ slug: "rate-factors", mode: "temperature", label: "Temperature" }],
+  "3.4": [{ slug: "rate-factors", mode: "catalyst", label: "Catalyst" }],
+  "3.5": [{ slug: "rate-factors", mode: "surface", label: "Surface area" }],
+  "3.6": [{ slug: "rate-factors", mode: "radiation", label: "Radiation" }],
+  "5.1": [{ slug: "molecularity", mode: "intro", label: "Molecularity" }],
+  "5.5": [{ slug: "molecularity", mode: "intro", label: "Molecularity" }],
+  "5.2": [
+    { slug: "molecularity", mode: "uni", label: "Unimolecular" },
+    { slug: "molecularity", mode: "bi", label: "Bimolecular" },
+    { slug: "molecularity", mode: "ter", label: "Trimolecular" },
+  ],
+  "5.3": [
+    {
+      slug: "molecularity",
+      mode: "mech",
+      label: "Rate-determining step in peroxide decomposition",
+    },
+  ],
+  "5.4": [
+    {
+      slug: "molecularity",
+      mode: "mech",
+      label: "Rate-determining step in peroxide decomposition",
+    },
+  ],
+  "10.3": [
+    {
+      slug: "molecularity",
+      mode: "mech",
+      label: "Rate-determining step in peroxide decomposition",
+    },
+  ],
+  "7.1": [
+    {
+      slug: "reaction-rate",
+      mode: "half",
+      label: "First order half-life",
+    },
+  ],
+  "7.3": [
+    {
+      slug: "reaction-rate",
+      mode: "half",
+      label: "First order half-life",
+    },
+  ],
+  "8.2": [{ slug: "rate-factors", mode: "temperature", label: "Temperature" }],
+  "9.2": [
+    { slug: "energy-profile", label: "Reaction pathway" },
+    {
+      slug: "activation-threshold",
+      mode: "profile",
+      label: "Energy profile diagram",
+    },
+  ],
+  "9.3": [{ slug: "kinetic-energy", label: "Molecular motion" }],
+  "9.4": [
+    {
+      slug: "activation-threshold",
+      mode: "activation",
+      label: "Activation energy",
+    },
+  ],
+  "9.5": [
+    {
+      slug: "activation-threshold",
+      mode: "threshold",
+      label: "Threshold energy",
+    },
+  ],
+  "9.7": [
+    { slug: "collision-theory", mode: "intro", label: "Collision theory" },
+  ],
+  "9.8": [
+    { slug: "collision-theory", mode: "energy", label: "Energy barrier" },
+    {
+      slug: "collision-theory",
+      mode: "orientation",
+      label: "Orientation barrier",
+    },
+  ],
+  "9.9": [
+    {
+      slug: "collision-theory",
+      mode: "frequency",
+      label: "Collision frequency",
+    },
+  ],
+  "10.1": [{ slug: "catalysts", mode: "intro", label: "Catalysts" }],
+  "10.2": [
+    { slug: "catalysts", mode: "compare", label: "Compare energy profiles" },
+  ],
+  "10.4": [{ slug: "catalysts", mode: "pos", label: "Positive catalyst" }],
+  "10.5": [{ slug: "catalysts", mode: "neg", label: "Negative catalyst" }],
+};
 export function topic(number: number) {
   const [, ...sections] = chapters[number].trim().split(/^#### /m);
   return function KineticsTopic() {
@@ -726,18 +873,14 @@ export function topic(number: number) {
                   .join("\n"),
                 id,
               )}
-              {id === "9.2" && (
+              {modelLinks[id]?.map((link) => (
                 <View3DButton
-                  modelSlug="energy-profile"
-                  label="View 3D · Reaction pathway"
+                  key={`${link.slug}-${link.mode}`}
+                  modelSlug={link.slug}
+                  mode={link.mode}
+                  label={`View 3D · ${link.label}`}
                 />
-              )}
-              {id === "9.3" && (
-                <View3DButton
-                  modelSlug="kinetic-energy"
-                  label="View 3D · Molecular motion"
-                />
-              )}
+              ))}
               {checks[id] && (
                 <Note>
                   <strong>Accuracy note: </strong>

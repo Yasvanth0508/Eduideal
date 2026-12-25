@@ -1,7 +1,14 @@
 // Formula inputs are independent of the plotting window and its sliders.
-type Domain = "real" | "positive" | "nonnegative" | "probability";
+type Domain =
+  | "real"
+  | "positive"
+  | "nonnegative"
+  | "probability"
+  | "integer"
+  | "percent"
+  | "fraction";
 type Values = Record<string, number>;
-type Variable = {
+export type Variable = {
   name: string;
   label: string;
   initial: number;
@@ -11,7 +18,7 @@ type Variable = {
 };
 const R = 0.008314462618; // kJ mol⁻¹ K⁻¹
 const tex = String.raw;
-function field(
+export function field(
   name: string,
   label: string,
   initial: number,
@@ -591,6 +598,12 @@ export function defaultsFor(mode: Mode) {
 function invalid(field: Variable, n: number) {
   if (!Number.isFinite(n))
     return "No unique finite result. Check divisors, logarithms and input magnitudes.";
+  if (field.domain === "integer" && (!Number.isInteger(n) || n <= 0))
+    return `${field.label} must be a positive integer.`;
+  if (field.domain === "percent" && (n < 0 || n > 100))
+    return "Efficiency must be between 0 and 100%.";
+  if (field.domain === "fraction" && (n < 0 || n > 1))
+    return "The fraction must be between 0 and 1.";
   if (field.domain === "positive" && n <= 0)
     return `${field.label} must be greater than zero.`;
   if (field.domain === "nonnegative" && n < 0)

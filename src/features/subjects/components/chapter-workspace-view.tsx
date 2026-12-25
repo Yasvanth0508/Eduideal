@@ -508,7 +508,32 @@ export function ChapterWorkspaceView({
                 </div>
 
                 <div className="space-y-3">
-                  {[
+                  {(subjectSlug === "chemistry" && chapterSlug === "amines" ? [
+                    {
+                      "phase": "Classify and name",
+                      "time": "Days 1\u20132",
+                      "desc": "Use topics 1\u20133 to identify the groups attached to nitrogen. Make a carbon-count table for reduction and Hofmann degradation.",
+                      "status": "Learning Hub"
+                    },
+                    {
+                      "phase": "Compare bases",
+                      "time": "Days 3\u20134",
+                      "desc": "Read topics 4\u20136. Use Formula Studio to compare base constants, then explain why the aqueous methylamine and ethylamine orders differ.",
+                      "status": "Formula Studio"
+                    },
+                    {
+                      "phase": "Predict reactions",
+                      "time": "Days 5\u20136",
+                      "desc": "Read topics 7\u201310 and step through each reaction in 3D Models. Draw a decision tree for the Hinsberg test and a reaction map for aniline and diazonium salts. Save both in Notes.",
+                      "status": "Notes"
+                    },
+                    {
+                      "phase": "Review and test",
+                      "time": "Day 7",
+                      "desc": "Recall each named reaction from Flash Cards. Answer the chapter questions, check Progress and revisit the topics you missed.",
+                      "status": "Practice Arena"
+                    }
+                  ] : [
                     {
                       phase: "Phase 1: Conceptual Foundations",
                       time: "Recommended: Days 1–2",
@@ -533,7 +558,7 @@ export function ChapterWorkspaceView({
                       desc: "Rapid revision using Flash Cards deck and review saved notebook takeaways before chapter assessment.",
                       status: "Pending Publication",
                     },
-                  ].map((step, idx) => (
+                  ]).map((step, idx) => (
                     <div
                       key={step.phase}
                       className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-4"

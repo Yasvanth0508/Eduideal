@@ -19,9 +19,11 @@ import type { ThreeDModelsViewProps } from "../types";
 function ModelCardPreview({
   component: Component,
   title,
+  poster,
 }: {
   component: React.ComponentType<{ preview?: boolean }>;
   title: string;
+  poster?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -49,7 +51,19 @@ function ModelCardPreview({
       className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800/80 mb-4 group-hover:border-slate-700 transition-colors shadow-2xs"
     >
       <div className="absolute inset-0 pointer-events-none select-none">
-        {isVisible ? (
+        {poster ? (
+          // Already a small, optimised file, so it skips the image service.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={poster}
+            alt={title}
+            width={480}
+            height={300}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full bg-white object-cover"
+          />
+        ) : isVisible ? (
           <Component preview />
         ) : (
           <div className="h-full w-full flex items-center justify-center bg-slate-900/40 text-[11px] font-medium text-slate-500">
@@ -88,6 +102,7 @@ export function ThreeDModelsView({
     setSelectedSlug(slug);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
+      url.searchParams.delete("mode");
       if (slug) url.searchParams.set("model", slug);
       else url.searchParams.delete("model");
       window.history.replaceState(null, "", url.toString());
@@ -271,7 +286,7 @@ export function ThreeDModelsView({
                   <div>
                     {/* Visual 3D Preview (like Flash Cards preview) */}
                     <ModelCardPreview
-                      component={model.component}
+                      component={model.component} poster={model.poster}
                       title={model.title}
                     />
 

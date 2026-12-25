@@ -1,3 +1,10 @@
+import { flashCardGroups as electrochemistry } from "./chemistry/electrochemistry/flashcards";
+import { flashCardGroups as amines } from "./chemistry/amines/flashcards";
+import { flashCardGroups as biomolecules } from "./chemistry/biomolecules/flashcards";
+import dynamic from "next/dynamic";
+import type { FlashCardGroup } from "@/components/flash-cards";
+import { flashCardGroups as solutions } from "./chemistry/solutions/flash-cards/solutions-flash-data";
+import { flashCardGroups as kinetics } from "./chemistry/chemical-kinetics/flash-cards/flash-card-groups";
 import React from "react";
 import {
   dAndFBlockElementsFlashCardPages,
@@ -7,6 +14,59 @@ import {
   aldehydesKetonesAcidsFlashCardPages,
   AldehydesKetonesAcidsFlashCardsHub,
 } from "./chemistry/aldehydes-ketones-acids/flash-cards";
+
+function revisionDeck(parentTitle: string, groups: FlashCardGroup[]) {
+  const Hub = dynamic(() =>
+    import("@/components/flash-cards").then(({ FlashCardHub }) => {
+      return function ChapterHub() {
+        return React.createElement(FlashCardHub, {
+          title: "Flash Cards",
+          parentTitle,
+          groups,
+        });
+      };
+    }),
+  );
+  const pages = new Map(
+    groups.map(({ slug }) => [
+      slug,
+      dynamic(() =>
+        import("@/components/flash-cards").then(({ FlashCardGroupPage }) => {
+          return function TopicCards() {
+            return React.createElement(FlashCardGroupPage, {
+              slug,
+              groups,
+              parentTitle,
+            });
+          };
+        }),
+      ),
+    ]),
+  );
+  return { Hub, pages };
+}
+const solutionDeck = revisionDeck("Solutions", solutions);
+const kineticsDeck = revisionDeck("Chemical Kinetics", kinetics);
+const electroDeck = revisionDeck("Electrochemistry", electrochemistry);
+const aminesDeck = revisionDeck("Amines", amines);
+const bioDeck = revisionDeck("Biomolecules", biomolecules);
+const revisions = new Map([
+  ["electrochemistry", electroDeck],
+  ["amines", aminesDeck],
+  ["biomolecules", bioDeck],
+  ["unit-2-electrochemistry", electroDeck],
+  ["unit-9-amines", aminesDeck],
+  ["unit-10-biomolecules", bioDeck],
+  ["chem-c02", electroDeck],
+  ["chem-c09", aminesDeck],
+  ["chem-c10", bioDeck],
+  ["solutions", solutionDeck],
+  ["chem-c01", solutionDeck],
+  ["unit-1-solutions", solutionDeck],
+  ["chemical-kinetics", kineticsDeck],
+  ["chem-c03", kineticsDeck],
+  ["unit-3-chemical-kinetics", kineticsDeck],
+]);
 
 const CHAPTER_FLASH_CARD_REGISTRY: Record<
   string,
@@ -18,8 +78,10 @@ const CHAPTER_FLASH_CARD_REGISTRY: Record<
     "unit-4-d-and-f-block-elements": DAndFBlockElementsFlashCardsHub,
     "chem-c04": DAndFBlockElementsFlashCardsHub,
     "aldehydes-ketones-acids": AldehydesKetonesAcidsFlashCardsHub,
-    "aldehydes-ketones-and-carboxylic-acids": AldehydesKetonesAcidsFlashCardsHub,
-    "unit-8-aldehydes-ketones-and-carboxylic-acids": AldehydesKetonesAcidsFlashCardsHub,
+    "aldehydes-ketones-and-carboxylic-acids":
+      AldehydesKetonesAcidsFlashCardsHub,
+    "unit-8-aldehydes-ketones-and-carboxylic-acids":
+      AldehydesKetonesAcidsFlashCardsHub,
     "unit-8-aldehydes-ketones-acids": AldehydesKetonesAcidsFlashCardsHub,
     "chem-c08": AldehydesKetonesAcidsFlashCardsHub,
   },
@@ -31,11 +93,12 @@ const CHAPTER_FLASH_CARD_REGISTRY: Record<
  */
 export function getChapterFlashCardsComponent(
   subjectSlug: string,
-  chapterSlug: string
+  chapterSlug: string,
 ): React.ComponentType | null {
   const sub = subjectSlug.toLowerCase().trim();
   const ch = chapterSlug.toLowerCase().trim();
 
+  if (sub === "chemistry" && revisions.has(ch)) return revisions.get(ch)!.Hub;
   return CHAPTER_FLASH_CARD_REGISTRY[sub]?.[ch] || null;
 }
 
@@ -46,13 +109,15 @@ export function getChapterFlashCardsComponent(
 export function getFlashCardPageComponent(
   subjectSlug: string,
   chapterSlug: string,
-  topicSlug: string
+  topicSlug: string,
 ): React.ComponentType | null {
   const sub = subjectSlug.toLowerCase().trim();
   const ch = chapterSlug.toLowerCase().trim();
   const top = topicSlug.toLowerCase().trim();
 
   if (sub === "chemistry") {
+    const revision = revisions.get(ch);
+    if (revision) return revision.pages.get(top) ?? null;
     if (
       ch === "d-and-f-block-elements" ||
       ch === "d-f-block-elements" ||
