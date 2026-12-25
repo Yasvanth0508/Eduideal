@@ -527,7 +527,7 @@ export class SoftRenderer {
       } else {
         const curve = v.path as unknown as THREE.Curve<THREE.Vector3>;
         path = curve.getSpacedPoints(
-          Math.min(120, Math.max(20, Math.round(v.tubularSegments * 0.6))),
+          Math.min(420, Math.max(20, Math.round(v.tubularSegments * 0.6))),
         );
       }
       this.paths.set(geometry, path);

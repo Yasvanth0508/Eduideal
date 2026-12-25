@@ -16,6 +16,8 @@ interface LabelEntry {
   anchor: THREE.Object3D;
   line?: THREE.Object3D;
   steps?: number[];
+  /** Measured width, so a label near the edge can stay in the picture. */
+  width?: number;
 }
 
 export const COLORS = {
@@ -668,7 +670,14 @@ export class Kit {
       );
       parent.add(line);
     }
-    this.labels.push({ el, anchor, line, steps: options.steps });
+    const entry: LabelEntry = { el, anchor, line, steps: options.steps };
+    this.labels.push(entry);
+    /** Changes the text, for values that move with a slider. */
+    return (next: string) => {
+      if (el.textContent === next) return;
+      el.textContent = next;
+      entry.width = undefined;
+    };
   }
 
   /** Runs after the scene update: faces text to the viewer and places labels. */
@@ -698,7 +707,8 @@ export class Kit {
         .multiply(camera.quaternion);
     }
     const point = new THREE.Vector3();
-    for (const { el, anchor, line, steps } of this.labels) {
+    for (const entry of this.labels) {
+      const { el, anchor, line, steps } = entry;
       let shown = showLabels && (!steps || steps.includes(step));
       for (
         let node: THREE.Object3D | null = anchor;
@@ -711,8 +721,13 @@ export class Kit {
       if (shown) {
         anchor.getWorldPosition(point).project(camera);
         shown = point.z < 1;
-        const x = ((point.x + 1) / 2) * width;
+        let x = ((point.x + 1) / 2) * width;
         const y = ((1 - point.y) / 2) * height;
+        el.style.display = "";
+        entry.width ??= el.offsetWidth;
+        const half = entry.width / 2 + 3;
+        if (x > 0 && x < width && width > entry.width)
+          x = Math.min(width - half, Math.max(half, x));
         el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
       }
       el.style.display = shown ? "" : "none";

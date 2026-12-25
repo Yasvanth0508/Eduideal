@@ -107,9 +107,10 @@ export function Stage({ lab }: { lab: Lab }) {
   });
   const mode = lab.modes.find(({ id }) => id === modeId)!;
   const [step, setStep] = useState(0);
-  const [values, setValues] = useState<Values>(() =>
-    Object.fromEntries((lab.controls ?? []).map((c) => [c.id, c.initial])),
-  );
+  const [values, setValues] = useState<Values>(() => ({
+    ...Object.fromEntries((lab.controls ?? []).map((c) => [c.id, c.initial])),
+    ...mode.steps[0].set,
+  }));
   const [playing, setPlaying] = useState(true);
   const [labels, setLabels] = useState(true);
   const [tour, setTour] = useState(false);
@@ -224,7 +225,7 @@ export function Stage({ lab }: { lab: Lab }) {
 
     renderer.setAnimationLoop((now) => {
       if (!visible || !renderer.due(now)) return;
-      const dt = Math.min(0.06, (now - last) / 1000);
+      const dt = Math.max(0, Math.min(0.06, (now - last) / 1000));
       last = now;
       const state = live.current;
       const key = `${state.modeId}:${state.run}`;
