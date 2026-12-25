@@ -8,6 +8,10 @@ type Lesson = (topic: number) => Promise<ComponentType>;
 const lessons: Record<string, Lesson> = {
   "current-electricity": (n) =>
     import("./current-electricity/lesson").then((m) => m.topic(n)),
+  "electrostatic-potential-and-capacitance": (n) =>
+    import("./electrostatic-potential-and-capacitance/lesson").then((m) =>
+      m.topic(n),
+    ),
 };
 
 /** Topic pages of every chapter, by chapter slug and by chapter id. */

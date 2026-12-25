@@ -42,4 +42,21 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "electrostatic-potential-and-capacitance": plan(
+    [
+      "Feel the potential",
+      "Read topics 1–3. Walk around a charge and a dipole in 3D Models and note where the potential is zero.",
+      "Learning Hub",
+    ],
+    [
+      "Surfaces and energy",
+      "Study topics 4–6. Compare the two charged spheres in Formula Studio and turn a dipole from 0° to 180°.",
+      "Formula Studio",
+    ],
+    [
+      "Capacitors and dielectrics",
+      "Use topics 7–10. Make a table in Notes: what happens to Q, V, E and U when a slab goes in, with and without the battery.",
+      "Notes",
+    ],
+  ),
 };

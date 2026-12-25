@@ -41,6 +41,41 @@ function chapter(
 }
 
 export const physicsChapters: ChapterItem[] = [
+  chapter(
+    2,
+    "electrostatic-potential-and-capacitance",
+    "Electrostatic Potential and Capacitance",
+    [
+      ["electric-potential", "Electric Potential and Potential Difference"],
+      ["potential-of-a-dipole", "Electric Potential due to an Electric Dipole"],
+      [
+        "field-and-potential",
+        "System of Charges and the Relation between Field and Potential",
+      ],
+      [
+        "spheres-and-equipotential-surfaces",
+        "Potential due to Spheres and Equipotential Surfaces",
+      ],
+      ["electric-potential-energy", "Electric Potential Energy"],
+      [
+        "capacitance-and-parallel-plates",
+        "Capacitance of a Conductor and Parallel Plate Capacitor",
+      ],
+      [
+        "dielectric-slab-and-combinations",
+        "Capacitor with a Dielectric Slab and Combination of Capacitors",
+      ],
+      [
+        "capacitor-energy-and-charge-sharing",
+        "Energy of a Capacitor, Conductors and Redistribution of Charge",
+      ],
+      [
+        "dielectrics-and-polarisation",
+        "Dielectrics, Polarisation and Dielectric Strength",
+      ],
+      ["potential-and-capacitance-problems", "Numerical Problems"],
+    ],
+  ),
   chapter(3, "current-electricity", "Current Electricity", [
     ["electric-current", "Electric Current and Number of Electrons"],
     ["ohms-law-and-resistance", "Ohm's Law and Resistance"],

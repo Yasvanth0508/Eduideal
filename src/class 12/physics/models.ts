@@ -1,8 +1,11 @@
 import type { Model3DItem } from "../chemistry/aldehydes-ketones-acids/3d-models";
 import { currentElectricity3DModels } from "./current-electricity/3d-models";
+import { potential3DModels } from "./electrostatic-potential-and-capacitance/3d-models";
 
 /** 3D models of every chapter, by chapter slug and by chapter id. */
 export const physics3DModels: Record<string, Model3DItem[]> = {
   "current-electricity": currentElectricity3DModels,
   "phys-c03": currentElectricity3DModels,
+  "electrostatic-potential-and-capacitance": potential3DModels,
+  "phys-c02": potential3DModels,
 };

@@ -20,7 +20,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'current-electricity', 'electric-power-and-energy', 'A 60 W and a 100 W bulb of the same voltage are joined in series. Which glows brighter?', 'The 60 W bulb', 'The 100 W bulb', 'Both glow equally', 'Neither can glow', 'A'),
     (18, 'current-electricity', 'electric-power-and-energy', 'A 500 W heater runs for 4 hours. How many units of electricity does it use?', '0.5', '20', '1.25', '2', 'D'),
     (19, 'current-electricity', 'wheatstone-bridge', 'In a balanced bridge P = 10 Ω, Q = 20 Ω and R = 15 Ω. What is S?', '7.5 Ω', '25 Ω', '30 Ω', '45 Ω', 'C'),
-    (20, 'current-electricity', 'wheatstone-bridge', 'Which meter shows that a Wheatstone bridge is balanced?', 'An ammeter reading 1 A', 'A galvanometer reading zero', 'A voltmeter reading the emf', 'A wattmeter reading zero', 'B')
+    (20, 'current-electricity', 'wheatstone-bridge', 'Which meter shows that a Wheatstone bridge is balanced?', 'An ammeter reading 1 A', 'A galvanometer reading zero', 'A voltmeter reading the emf', 'A wattmeter reading zero', 'B'),
+    (1, 'electrostatic-potential-and-capacitance', 'electric-potential', 'How much work brings 2 µC from infinity to a point at 50 V?', '25 J', '100 µJ', '25 µJ', '100 J', 'B'),
+    (2, 'electrostatic-potential-and-capacitance', 'electric-potential', 'The distance from a point charge is doubled. The potential becomes', 'half', 'one fourth', 'double', 'four times', 'A'),
+    (3, 'electrostatic-potential-and-capacitance', 'potential-of-a-dipole', 'What is the potential at any point on the equatorial line of a dipole?', 'kp/r²', 'kp/r³', 'Zero', '2kp/r²', 'C'),
+    (4, 'electrostatic-potential-and-capacitance', 'potential-of-a-dipole', 'How does the potential of a short dipole on its axis change with distance r?', 'As 1/r', 'As 1/r³', 'As r', 'As 1/r²', 'D'),
+    (5, 'electrostatic-potential-and-capacitance', 'field-and-potential', 'The potential is the same everywhere in a region. The electric field there is', 'zero', 'infinite', 'uniform and not zero', 'equal to V', 'A'),
+    (6, 'electrostatic-potential-and-capacitance', 'field-and-potential', 'In which direction does the electric field point?', 'Towards higher potential', 'Along an equipotential surface', 'Towards the fastest fall of potential', 'Always towards a positive charge', 'C'),
+    (7, 'electrostatic-potential-and-capacitance', 'spheres-and-equipotential-surfaces', 'What is the potential at the centre of a charged conducting sphere?', 'Zero', 'Equal to the surface potential', '1.5 times the surface potential', 'Infinite', 'B'),
+    (8, 'electrostatic-potential-and-capacitance', 'spheres-and-equipotential-surfaces', 'How much work moves a charge along an equipotential surface?', 'qV', 'qE', 'kq²/r', 'Zero', 'D'),
+    (9, 'electrostatic-potential-and-capacitance', 'electric-potential-energy', 'A dipole in a uniform field has its lowest energy at', '90°', '180°', '0°', '45°', 'C'),
+    (10, 'electrostatic-potential-and-capacitance', 'electric-potential-energy', 'What is the sign of the potential energy of a proton and an electron?', 'Positive', 'Negative', 'Zero', 'It depends on the path', 'B'),
+    (11, 'electrostatic-potential-and-capacitance', 'capacitance-and-parallel-plates', 'The distance between the plates of a capacitor is halved. Its capacitance', 'doubles', 'becomes half', 'stays the same', 'becomes four times', 'A'),
+    (12, 'electrostatic-potential-and-capacitance', 'capacitance-and-parallel-plates', 'What is the capacitance of an isolated sphere of radius R?', 'kR', 'R/4πε₀', 'ε₀R²', '4πε₀R', 'D'),
+    (13, 'electrostatic-potential-and-capacitance', 'dielectric-slab-and-combinations', 'Three 6 µF capacitors are joined in series. What is the total?', '18 µF', '2 µF', '6 µF', '0.5 µF', 'B'),
+    (14, 'electrostatic-potential-and-capacitance', 'dielectric-slab-and-combinations', 'What is the same for all capacitors in series?', 'Voltage', 'Energy', 'Charge', 'Capacitance', 'C'),
+    (15, 'electrostatic-potential-and-capacitance', 'capacitor-energy-and-charge-sharing', 'The voltage across a capacitor is doubled. Its stored energy becomes', '2 times', 'half', 'the same', '4 times', 'D'),
+    (16, 'electrostatic-potential-and-capacitance', 'capacitor-energy-and-charge-sharing', 'Where does the extra charge of a conductor stay?', 'On its surface', 'At its centre', 'Spread through its volume', 'In its cavity', 'A'),
+    (17, 'electrostatic-potential-and-capacitance', 'dielectrics-and-polarisation', 'Which molecule is non-polar?', 'H₂O', 'HCl', 'CO₂', 'NH₃', 'C'),
+    (18, 'electrostatic-potential-and-capacitance', 'dielectrics-and-polarisation', 'The electric susceptibility of a dielectric is 4. What is its dielectric constant?', '4', '5', '3', '0.25', 'B'),
+    (19, 'electrostatic-potential-and-capacitance', 'potential-and-capacitance-problems', 'An 8 pF air capacitor gets half the gap and a filling of K = 6. The new value is', '96 pF', '24 pF', '48 pF', '16 pF', 'A'),
+    (20, 'electrostatic-potential-and-capacitance', 'potential-and-capacitance-problems', 'A capacitor is charged and then disconnected. A slab of K = 5 fills the gap. Its voltage', 'stays the same', 'becomes 5 times', 'becomes 25 times', 'becomes one fifth', 'D')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,
