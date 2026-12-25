@@ -219,8 +219,18 @@ export function columns(
 ) {
   const set = items.map(({ name, value, color, share }, i) => {
     const place = x + (i - (items.length - 1) / 2) * gap;
-    kit.label(name, [place, 0.06, z + radius + 0.45], { tone: color });
-    kit.label(value, [place, 0.55 + share * height, z + 0.2], { steps });
+    // Close bars carry plain text, so names never overlap on a phone.
+    if (gap < 1) {
+      kit.text(name, gap * 0.95, color, [place, 0.06, z + radius + 0.45]);
+      kit.text(value, gap * 0.95, "#334155", [
+        place,
+        0.52 + share * height,
+        z + radius + 0.1,
+      ]);
+    } else {
+      kit.label(name, [place, 0.06, z + radius + 0.45], { tone: color });
+      kit.label(value, [place, 0.55 + share * height, z + 0.2], { steps });
+    }
     return gauge(kit, [place, 0.24, z], height, color, radius);
   });
   return (grown = 1) => items.forEach(({ share }, i) => set[i](share * grown));
