@@ -31,6 +31,61 @@ import { CHAPTER_MODULES } from "./chapter-workspace-grid";
 import { TopicListItem } from "@/features/subjects/types";
 import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
 
+const organicStudyPlans: Record<string, { phase: string; time: string; desc: string; status: string }[]> = {
+  "haloalkanes-haloarenes": [
+    {
+      phase: "Recognise C–X bonds",
+      time: "Days 1–2",
+      desc: "Read topics 1–3. Classify six halides, name them and compare their bond lengths. Sketch the products of adding HBr to propene with and without peroxide.",
+      status: "Learning Hub"
+    },
+    {
+      phase: "Compare substitution rates",
+      time: "Days 3–4",
+      desc: "Review topics 4–6. Double the nucleophile concentration in the SN2 calculator. Explain why it does not appear in the SN1 rate law.",
+      status: "Formula Studio"
+    },
+    {
+      phase: "Choose a reaction pathway",
+      time: "Days 5–6",
+      desc: "Use topics 7–10 to contrast substitution with elimination and Wurtz with Fittig coupling. Record why CFCs and DDT harm the environment.",
+      status: "Notes"
+    },
+    {
+      phase: "Review and test",
+      time: "Day 7",
+      desc: "Recall the reaction conditions from Flash Cards, try the chapter questions and use Progress to identify topics to revisit.",
+      status: "Practice Arena"
+    }
+  ],
+  "alcohols-phenols-ethers": [
+    {
+      phase: "Identify the oxygen group",
+      time: "Days 1–2",
+      desc: "Use topics 1–3 to classify and name alcohols, phenols and ethers. Draw two routes from propene to different alcohols.",
+      status: "Learning Hub"
+    },
+    {
+      phase: "Compare acidity",
+      time: "Days 3–4",
+      desc: "Study topics 4–6. Convert the acid constants of phenol and ethanol to pKₐ values and explain the difference using their conjugate bases.",
+      status: "Formula Studio"
+    },
+    {
+      phase: "Predict products and tests",
+      time: "Days 5–6",
+      desc: "Read topics 7–10. Compare Lucas and iodoform observations, distinguish Kolbe and Reimer–Tiemann products, then choose reactants for Williamson synthesis.",
+      status: "Notes"
+    },
+    {
+      phase: "Review and test",
+      time: "Day 7",
+      desc: "Recall the reaction conditions from Flash Cards, try the chapter questions and use Progress to identify topics to revisit.",
+      status: "Practice Arena"
+    }
+  ]
+};
+
 const LearningHubView = dynamic(
   () => import("./learning-hub-view").then((m) => m.LearningHubView),
   { loading: () => <BrandSpinner label="Loading Learning Hub..." /> }
@@ -508,7 +563,8 @@ export function ChapterWorkspaceView({
                 </div>
 
                 <div className="space-y-3">
-                  {(subjectSlug === "chemistry" && chapterSlug === "amines" ? [
+                  {((subjectSlug === "chemistry" ? organicStudyPlans[chapterSlug] : undefined) ??
+                  (subjectSlug === "chemistry" && chapterSlug === "amines" ? [
                     {
                       "phase": "Classify and name",
                       "time": "Days 1\u20132",
@@ -558,7 +614,7 @@ export function ChapterWorkspaceView({
                       desc: "Rapid revision using Flash Cards deck and review saved notebook takeaways before chapter assessment.",
                       status: "Pending Publication",
                     },
-                  ]).map((step, idx) => (
+                  ])).map((step, idx) => (
                     <div
                       key={step.phase}
                       className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-4"

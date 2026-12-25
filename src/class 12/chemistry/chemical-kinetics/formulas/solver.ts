@@ -601,7 +601,7 @@ function invalid(field: Variable, n: number) {
   if (field.domain === "integer" && (!Number.isInteger(n) || n <= 0))
     return `${field.label} must be a positive integer.`;
   if (field.domain === "percent" && (n < 0 || n > 100))
-    return "Efficiency must be between 0 and 100%.";
+    return `${field.label} must be between 0 and 100%.`;
   if (field.domain === "fraction" && (n < 0 || n > 1))
     return "The fraction must be between 0 and 1.";
   if (field.domain === "positive" && n <= 0)

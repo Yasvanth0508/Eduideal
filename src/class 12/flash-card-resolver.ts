@@ -1,3 +1,4 @@
+import { halo, alcohols } from "./chemistry/organic/flashcards";
 import { flashCardGroups as electrochemistry } from "./chemistry/electrochemistry/flashcards";
 import { flashCardGroups as amines } from "./chemistry/amines/flashcards";
 import { flashCardGroups as biomolecules } from "./chemistry/biomolecules/flashcards";
@@ -48,10 +49,22 @@ function revisionDeck(parentTitle: string, groups: FlashCardGroup[]) {
 const solutionDeck = revisionDeck("Solutions", solutions);
 const kineticsDeck = revisionDeck("Chemical Kinetics", kinetics);
 const electroDeck = revisionDeck("Electrochemistry", electrochemistry);
+const haloDeck = revisionDeck("Haloalkanes and Haloarenes", halo);
+const alcoholsDeck = revisionDeck("Alcohols, Phenols and Ethers", alcohols);
 const aminesDeck = revisionDeck("Amines", amines);
 const bioDeck = revisionDeck("Biomolecules", biomolecules);
 const revisions = new Map([
   ["electrochemistry", electroDeck],
+  ["haloalkanes-haloarenes", haloDeck],
+  ["haloalkanes-and-haloarenes", haloDeck],
+  ["unit-6-haloalkanes-haloarenes", haloDeck],
+  ["unit-6-haloalkanes-and-haloarenes", haloDeck],
+  ["chem-c06", haloDeck],
+  ["alcohols-phenols-ethers", alcoholsDeck],
+  ["alcohols-phenols-and-ethers", alcoholsDeck],
+  ["unit-7-alcohols-phenols-ethers", alcoholsDeck],
+  ["unit-7-alcohols-phenols-and-ethers", alcoholsDeck],
+  ["chem-c07", alcoholsDeck],
   ["amines", aminesDeck],
   ["biomolecules", bioDeck],
   ["unit-2-electrochemistry", electroDeck],

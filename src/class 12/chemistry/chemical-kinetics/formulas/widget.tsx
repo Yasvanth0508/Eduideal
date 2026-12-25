@@ -237,7 +237,7 @@ export function Studio({
     const [, lo, hi, step] = item.fields[index];
     next[index] = Math.min(
       hi,
-      Math.max(lo, Number((Math.round(value / step) * step).toFixed(6))),
+      Math.max(lo, Number((Math.round(value / step) * step).toPrecision(12))),
     );
     next[0] = Math.min(next[0], limit(next));
     if (rate) {

@@ -1,3 +1,4 @@
+import { haloFormulas, alcoholsFormulas } from "./chemistry/organic/formulas";
 import { electrochemistryFormulas } from "./chemistry/electrochemistry/formulas";
 import { aminesFormulas } from "./chemistry/amines/formulas";
 import { biomoleculesFormulas } from "./chemistry/biomolecules/formulas";
@@ -21,6 +22,16 @@ const CHAPTER_FORMULA_REGISTRY: Record<
 > = {
   chemistry: {
     "electrochemistry": electrochemistryFormulas,
+    "haloalkanes-haloarenes": haloFormulas,
+    "haloalkanes-and-haloarenes": haloFormulas,
+    "unit-6-haloalkanes-haloarenes": haloFormulas,
+    "unit-6-haloalkanes-and-haloarenes": haloFormulas,
+    "chem-c06": haloFormulas,
+    "alcohols-phenols-ethers": alcoholsFormulas,
+    "alcohols-phenols-and-ethers": alcoholsFormulas,
+    "unit-7-alcohols-phenols-ethers": alcoholsFormulas,
+    "unit-7-alcohols-phenols-and-ethers": alcoholsFormulas,
+    "chem-c07": alcoholsFormulas,
     "amines": aminesFormulas,
     "biomolecules": biomoleculesFormulas,
     "unit-2-electrochemistry": electrochemistryFormulas,

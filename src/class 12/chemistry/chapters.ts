@@ -365,6 +365,144 @@ export const chemistryChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "chem-c06",
+    slug: "haloalkanes-haloarenes",
+    title: "Haloalkanes and Haloarenes",
+    order: 6,
+    description: "Unit - 06: Haloalkanes and Haloarenes",
+    topics: [
+      {
+        id: "chem-c06-t01",
+        slug: "classification-and-nomenclature",
+        title: "Introduction, Classification and Nomenclature",
+        order: 1
+      },
+      {
+        id: "chem-c06-t02",
+        slug: "carbon-halogen-bond",
+        title: "Nature of the C–X Bond",
+        order: 2
+      },
+      {
+        id: "chem-c06-t03",
+        slug: "preparation-of-haloalkanes",
+        title: "Preparation of Haloalkanes",
+        order: 3
+      },
+      {
+        id: "chem-c06-t04",
+        slug: "preparation-of-haloarenes",
+        title: "Preparation of Haloarenes",
+        order: 4
+      },
+      {
+        id: "chem-c06-t05",
+        slug: "properties-of-halides",
+        title: "Physical Properties",
+        order: 5
+      },
+      {
+        id: "chem-c06-t06",
+        slug: "nucleophilic-substitution",
+        title: "Nucleophilic Substitution Reactions",
+        order: 6
+      },
+      {
+        id: "chem-c06-t07",
+        slug: "elimination-reactions",
+        title: "Elimination Reactions",
+        order: 7
+      },
+      {
+        id: "chem-c06-t08",
+        slug: "haloalkanes-with-metals",
+        title: "Reactions of Haloalkanes with Metals",
+        order: 8
+      },
+      {
+        id: "chem-c06-t09",
+        slug: "reactions-of-haloarenes",
+        title: "Reactions of Haloarenes",
+        order: 9
+      },
+      {
+        id: "chem-c06-t10",
+        slug: "polyhalogen-compounds",
+        title: "Polyhalogen Compounds",
+        order: 10
+      }
+    ]
+  },
+  {
+    id: "chem-c07",
+    slug: "alcohols-phenols-ethers",
+    title: "Alcohols, Phenols and Ethers",
+    order: 7,
+    description: "Unit - 07: Alcohols, Phenols and Ethers",
+    topics: [
+      {
+        id: "chem-c07-t01",
+        slug: "classification-of-alcohols-phenols-ethers",
+        title: "Introduction and Classification",
+        order: 1
+      },
+      {
+        id: "chem-c07-t02",
+        slug: "nomenclature-and-structure",
+        title: "Nomenclature and Structure of Functional Groups",
+        order: 2
+      },
+      {
+        id: "chem-c07-t03",
+        slug: "preparation-of-alcohols",
+        title: "Preparation of Alcohols",
+        order: 3
+      },
+      {
+        id: "chem-c07-t04",
+        slug: "preparation-of-phenols",
+        title: "Preparation of Phenols",
+        order: 4
+      },
+      {
+        id: "chem-c07-t05",
+        slug: "physical-properties-of-alcohols-phenols",
+        title: "Physical Properties of Alcohols and Phenols",
+        order: 5
+      },
+      {
+        id: "chem-c07-t06",
+        slug: "acidity-and-oh-cleavage",
+        title: "Acidic Nature and Reactions Involving O–H Cleavage",
+        order: 6
+      },
+      {
+        id: "chem-c07-t07",
+        slug: "co-cleavage-of-alcohols",
+        title: "Reactions Involving C–O Cleavage of Alcohols",
+        order: 7
+      },
+      {
+        id: "chem-c07-t08",
+        slug: "reactions-of-phenols",
+        title: "Reactions of Phenols",
+        order: 8
+      },
+      {
+        id: "chem-c07-t09",
+        slug: "commercial-alcohols-and-tests",
+        title: "Commercially Important Alcohols and Identification Tests",
+        order: 9
+      },
+      {
+        id: "chem-c07-t10",
+        slug: "ethers",
+        title: "Ethers: Preparation, Properties and Reactions",
+        order: 10
+      }
+    ]
+  },
+  {
     id: "chem-c08",
     slug: "aldehydes-ketones-acids",
     title: "Aldehydes, Ketones and Carboxylic Acids",
