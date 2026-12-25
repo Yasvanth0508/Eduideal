@@ -58,22 +58,143 @@ const plainButton =
 const TOUR_SECONDS = 8;
 const MAX_ATTEMPTS = 4;
 
-export function Stage({
-  lab,
-  preview = false,
-}: {
-  lab: Lab;
-  preview?: boolean;
-}) {
+/** Lighting, reflections and bench shared by the viewer and the gallery stills. */
+function furnish(renderer: THREE.WebGLRenderer) {
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  const generator = new THREE.PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  const environment = generator.fromScene(room, 0.04);
+  room.dispose();
+  scene.environment = environment.texture;
+  scene.environmentIntensity = 0.75;
+  const sun = new THREE.DirectionalLight("#ffffff", 1.9);
+  sun.position.set(4, 9, 6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.radius = 5;
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, {
+    left: -7,
+    right: 7,
+    top: 7,
+    bottom: -7,
+    far: 30,
+  });
+  scene.add(sun);
+  const bench = new THREE.Mesh(
+    new THREE.CircleGeometry(7, 96),
+    new THREE.MeshStandardMaterial({ color: "#EEF2F6", roughness: 0.95 }),
+  );
+  bench.rotation.x = -Math.PI / 2;
+  bench.position.y = -0.015;
+  bench.receiveShadow = true;
+  scene.add(bench);
+  return {
+    scene,
+    dispose() {
+      bench.geometry.dispose();
+      bench.material.dispose();
+      sun.dispose();
+      environment.dispose();
+      generator.dispose();
+    },
+  };
+}
+
+const STILL = { width: 640, height: 400 };
+let studio:
+  | { renderer: THREE.WebGLRenderer; set: ReturnType<typeof furnish> }
+  | undefined;
+let closing: ReturnType<typeof setTimeout> | undefined;
+let queue: Promise<unknown> = Promise.resolve();
+
+/** Draws one gallery still. Every card shares a single graphics context. */
+function drawStill(lab: Lab, canvas: HTMLCanvasElement) {
+  clearTimeout(closing);
+  if (!studio) {
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(STILL.width, STILL.height, false);
+    studio = { renderer, set: furnish(renderer) };
+  }
+  const { renderer, set } = studio;
+  const mode = lab.modes[0];
+  const view = mode.view ?? lab.view;
+  const camera = new THREE.PerspectiveCamera(
+    34,
+    STILL.width / STILL.height,
+    0.1,
+    80,
+  );
+  camera.position.set(...view.position);
+  camera.lookAt(...view.target);
+  camera.updateMatrixWorld();
+  const kit = new Kit(document.createElement("div"), true);
+  const draw = lab.build(kit, mode.id);
+  const last = mode.steps.length - 1;
+  const v: Values = Object.fromEntries(
+    (lab.controls ?? []).map((control) => [control.id, control.initial]),
+  );
+  // Let deposits, colours and particles settle into a typical moment.
+  for (let i = 1; i <= 60; i++) draw({ t: i * 0.05, dt: 0.05, v, step: last });
+  set.scene.add(kit.root);
+  kit.sync(camera, STILL.width, STILL.height, last, false);
+  renderer.render(set.scene, camera);
+  canvas.width = STILL.width;
+  canvas.height = STILL.height;
+  canvas.getContext("2d")?.drawImage(renderer.domElement, 0, 0);
+  kit.dispose();
+  closing = setTimeout(() => {
+    set.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    studio = undefined;
+  }, 4000);
+}
+
+function Still({ lab }: { lab: Lab }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    let wanted = true;
+    // One per frame keeps the page responsive while the gallery fills.
+    queue = queue
+      .then(() => new Promise(requestAnimationFrame))
+      .then(() => {
+        if (wanted && canvasRef.current) drawStill(lab, canvasRef.current);
+      })
+      .catch(() => undefined);
+    return () => {
+      wanted = false;
+    };
+  }, [lab]);
+  return (
+    <div className="h-full w-full bg-white">
+      <canvas
+        ref={canvasRef}
+        role="img"
+        aria-label={lab.title}
+        className="h-full w-full object-cover"
+      />
+    </div>
+  );
+}
+
+export function Stage({ lab, preview }: { lab: Lab; preview?: boolean }) {
+  return preview ? <Still lab={lab} /> : <Viewer lab={lab} />;
+}
+
+function Viewer({ lab }: { lab: Lab }) {
   const search = useSearchParams();
   const [modeId, setModeId] = useState(() => {
-    const wanted = preview ? null : search.get("mode");
+    const wanted = search.get("mode");
     return lab.modes.some(({ id }) => id === wanted)
       ? wanted!
       : lab.modes[0].id;
   });
   const mode = lab.modes.find(({ id }) => id === modeId)!;
-  const [step, setStep] = useState(preview ? mode.steps.length - 1 : 0);
+  const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>(() =>
     Object.fromEntries((lab.controls ?? []).map((c) => [c.id, c.initial])),
   );
@@ -129,10 +250,8 @@ export function Stage({
       }
     };
     renderer.domElement.addEventListener("webglcontextlost", onLost);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, preview ? 1 : 2));
-    renderer.toneMapping = THREE.NeutralToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.shadowMap.enabled = !preview;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.shadowMap.enabled = true;
     renderer.domElement.style.cssText =
       "position:absolute;inset:0;width:100%;height:100%";
     host.style.position = "relative";
@@ -141,40 +260,10 @@ export function Stage({
     layer.className = "pointer-events-none absolute inset-0 overflow-hidden";
     host.append(layer);
 
-    const scene = new THREE.Scene();
-    const generator = new THREE.PMREMGenerator(renderer);
-    const room = new RoomEnvironment();
-    const environment = generator.fromScene(room, 0.04);
-    room.dispose();
-    scene.environment = environment.texture;
-    scene.environmentIntensity = 0.75;
-    const sun = new THREE.DirectionalLight("#ffffff", 1.9);
-    sun.position.set(4, 9, 6);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    sun.shadow.radius = 5;
-    sun.shadow.bias = -0.0004;
-    sun.shadow.normalBias = 0.03;
-    Object.assign(sun.shadow.camera, {
-      left: -7,
-      right: 7,
-      top: 7,
-      bottom: -7,
-      far: 30,
-    });
-    scene.add(sun);
-    const bench = new THREE.Mesh(
-      new THREE.CircleGeometry(7, 96),
-      new THREE.MeshStandardMaterial({ color: "#EEF2F6", roughness: 0.95 }),
-    );
-    bench.rotation.x = -Math.PI / 2;
-    bench.position.y = -0.015;
-    bench.receiveShadow = true;
-    scene.add(bench);
-
+    const set = furnish(renderer);
+    const { scene } = set;
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80);
     const orbit = new OrbitControls(camera, renderer.domElement);
-    orbit.enabled = !preview;
     orbit.enableDamping = true;
     orbit.enablePan = false;
     orbit.minDistance = 3;
@@ -211,7 +300,7 @@ export function Stage({
     const currentView = () => {
       const { modeId: id, step: index } = live.current;
       const { steps } = lab.modes.find((entry) => entry.id === id)!;
-      return (preview ? undefined : steps[index]?.view) ?? fullView();
+      return steps[index]?.view ?? fullView();
     };
     const fit = () => {
       width = Math.max(1, host.clientWidth);
@@ -246,7 +335,7 @@ export function Stage({
       const key = `${state.modeId}:${state.run}`;
       if (key !== builtFor) {
         kit?.dispose();
-        kit = new Kit(layer, preview);
+        kit = new Kit(layer, false);
         draw = lab.build(kit, state.modeId);
         scene.add(kit.root);
         if (builtFor) aim(currentView(), false);
@@ -271,14 +360,6 @@ export function Stage({
         orbit.target.lerp(goalTarget, glide);
         if (camera.position.distanceTo(goalPosition) < 0.01) gliding = false;
       }
-      if (preview) {
-        const sway = Math.sin(now / 2600) * 0.22;
-        camera.position
-          .copy(goalPosition)
-          .sub(goalTarget)
-          .applyAxisAngle(new THREE.Vector3(0, 1, 0), sway)
-          .add(goalTarget);
-      }
       orbit.update();
       draw({ t: time, dt: tick, v: eased, step: state.step });
       camera.updateMatrixWorld();
@@ -294,18 +375,14 @@ export function Stage({
       resize.disconnect();
       orbit.dispose();
       kit?.dispose();
-      bench.geometry.dispose();
-      bench.material.dispose();
-      sun.dispose();
-      environment.dispose();
-      generator.dispose();
+      set.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
       layer.remove();
       viewRef.current = null;
     };
-  }, [lab, preview, attempt]);
+  }, [lab, attempt]);
 
   const go = (index: number, steps = mode.steps) => {
     setTour(false);
@@ -499,15 +576,33 @@ export function Stage({
     <SolutionsModelShell
       title={lab.title}
       badge={lab.badge}
-      preview={preview}
       mountRef={mountRef}
       toolbarLeft={toolbar}
       sidePanel={panel}
       canvasOverlay={
         error ? (
-          <p className="absolute inset-x-6 top-6 text-sm font-semibold text-[#C0222E]">
-            3D view unavailable. Turn on hardware acceleration in your browser.
-          </p>
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white p-6 text-center">
+            <p className="text-sm font-bold text-neutral-900">
+              The browser stopped its 3D graphics
+            </p>
+            <p className="max-w-sm text-xs leading-5 text-neutral-600">
+              This usually happens when the computer runs low on memory. Save
+              your work, close other tabs, then close every browser window and
+              open it again. If it still fails, check that graphics (hardware)
+              acceleration is on in the browser settings.
+            </p>
+            <button
+              type="button"
+              className={plainButton}
+              onClick={() => {
+                setError(false);
+                setAttempt(0);
+                setRun(run + 1);
+              }}
+            >
+              Try again
+            </button>
+          </div>
         ) : undefined
       }
     />
