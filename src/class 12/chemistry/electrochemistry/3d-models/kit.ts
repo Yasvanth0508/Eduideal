@@ -679,10 +679,23 @@ export class Kit {
     step: number,
     showLabels: boolean,
   ) {
+    // Turn each text towards the camera itself, so it stays centred on its ball
+    // even near the edge of the picture.
     const parentTurn = new THREE.Quaternion();
+    const swing = new THREE.Quaternion();
+    const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(
+      camera.quaternion,
+    );
+    const toCamera = new THREE.Vector3();
     for (const board of this.billboards) {
       board.parent!.getWorldQuaternion(parentTurn);
-      board.quaternion.copy(parentTurn.invert()).multiply(camera.quaternion);
+      board.getWorldPosition(toCamera);
+      toCamera.subVectors(camera.position, toCamera).normalize();
+      swing.setFromUnitVectors(forward, toCamera);
+      board.quaternion
+        .copy(parentTurn.invert())
+        .multiply(swing)
+        .multiply(camera.quaternion);
     }
     const point = new THREE.Vector3();
     for (const { el, anchor, line, steps } of this.labels) {

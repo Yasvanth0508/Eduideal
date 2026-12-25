@@ -194,10 +194,12 @@ export function FormulaStudioButton({
 }
 
 export function View3DButton({
+  chapterSlug = "electrochemistry",
   modelSlug,
   mode,
   label = "View 3D",
 }: {
+  chapterSlug?: string;
   modelSlug: string;
   mode?: string;
   label?: string;
@@ -208,7 +210,7 @@ export function View3DButton({
   return (
     <div className="pt-1">
       <Link
-        href={`/chemistry/electrochemistry/3d-models?${params.toString()}`}
+        href={`/chemistry/${chapterSlug}/3d-models?${params.toString()}`}
         className="inline-flex items-center gap-2 rounded-lg bg-[#C0222E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61c27]"
       >
         <Boxes className="h-4 w-4 text-white" />

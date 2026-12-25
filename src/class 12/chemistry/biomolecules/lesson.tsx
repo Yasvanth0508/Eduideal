@@ -5,6 +5,7 @@ import {
   Table,
   Note,
   FormulaStudioButton,
+  View3DButton,
   Formula,
 } from "../electrochemistry/topic-ui";
 import { experiments } from "./formulas";
@@ -808,6 +809,80 @@ function passage(body: string) {
       );
     });
 }
+/** 3D model opened from each lesson section. */
+export const modelLinks: Record<
+  string,
+  { slug: string; label: string; mode?: string }
+> = {
+  "2.4": {
+    slug: "glucose-chain",
+    label: "Evidence for the straight chain",
+    mode: "glucose",
+  },
+  "2.7": { slug: "glucose-chain", label: "Five OH groups", mode: "glucose" },
+  "2.9": {
+    slug: "glucose-chain",
+    label: "Fischer structure of glucose",
+    mode: "glucose",
+  },
+  "2.11": {
+    slug: "ring-closure",
+    label: "Glucose closes into a ring",
+    mode: "alpha",
+  },
+  "2.12": { slug: "ring-closure", label: "α and β anomers", mode: "beta" },
+  "2.15": {
+    slug: "glucose-chain",
+    label: "Fischer structure of fructose",
+    mode: "fructose",
+  },
+  "2.16": { slug: "ring-closure", label: "Fructose ring", mode: "fructose" },
+  "3.3": { slug: "disaccharides", label: "Sucrose linkage", mode: "sucrose" },
+  "3.4": { slug: "disaccharides", label: "Maltose", mode: "maltose" },
+  "3.5": { slug: "disaccharides", label: "Lactose", mode: "lactose" },
+  "4.2": {
+    slug: "polysaccharides",
+    label: "Amylose and amylopectin",
+    mode: "amylose",
+  },
+  "4.3": { slug: "polysaccharides", label: "Cellulose", mode: "cellulose" },
+  "4.4": { slug: "polysaccharides", label: "Glycogen", mode: "glycogen" },
+  "5.6": { slug: "zwitterion", label: "Zwitter ion and pH" },
+  "5.8": {
+    slug: "mirror-images",
+    label: "Mirror-image amino acids",
+    mode: "alanine",
+  },
+  "6.1": {
+    slug: "peptide-bond",
+    label: "Making a peptide bond",
+    mode: "gly-ala",
+  },
+  "7.1": {
+    slug: "protein-levels",
+    label: "From sequence to protein",
+    mode: "levels",
+  },
+  "7.2": { slug: "protein-levels", label: "β-Pleated sheet", mode: "sheet" },
+  "7.5": { slug: "denaturation", label: "Boiling an egg" },
+  "7.6": { slug: "enzyme-action", label: "How an enzyme works", mode: "fits" },
+  "8.2": { slug: "vitamins", label: "Fat-soluble or water-soluble" },
+  "9.4": {
+    slug: "nucleotide-builder",
+    label: "Building a nucleotide",
+    mode: "dna",
+  },
+  "9.5": { slug: "dna-helix", label: "DNA double helix", mode: "helix" },
+  "9.6": { slug: "protein-synthesis", label: "Three kinds of RNA at work" },
+  "9.8": { slug: "dna-helix", label: "DNA copies itself", mode: "copy" },
+  "10.5": { slug: "zwitterion", label: "Zwitter ion and pH" },
+  "10.6": { slug: "denaturation", label: "Boiling an egg" },
+  "10.8": {
+    slug: "nucleotide-builder",
+    label: "Parts of a nucleotide",
+    mode: "dna",
+  },
+};
 export function topic(number: number) {
   const [, ...sections] = chapters[number].trim().split(/^#### /m);
   return function BiomoleculesTopic() {
@@ -833,6 +908,14 @@ export function topic(number: number) {
                 <SugarProjection fructose={id === "2.15"} />
               )}
               {id === "2.13" && <Anomers />}
+              {modelLinks[id] && (
+                <View3DButton
+                  chapterSlug="biomolecules"
+                  modelSlug={modelLinks[id].slug}
+                  mode={modelLinks[id].mode}
+                  label={`View 3D · ${modelLinks[id].label}`}
+                />
+              )}
               {links.map((item) => (
                 <div key={item.slug} className="space-y-2">
                   <Formula
