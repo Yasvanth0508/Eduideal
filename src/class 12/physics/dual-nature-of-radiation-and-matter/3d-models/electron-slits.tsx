@@ -34,7 +34,7 @@ function places(speed: number, balls: boolean) {
 const lab: Lab = {
   title: "Particle or Wave? Ask the Electron",
   badge: "Matter waves",
-  night: true,
+  night: "neon",
   view: { position: [-5, 4.4, 8.6], target: [0.1, 1.85, 0] },
   controls: [
     {
@@ -130,13 +130,13 @@ const lab: Lab = {
     const WALL = 0;
     const SCREEN = 2.9;
     const Y = 1.75;
-    const gun = kit.cylinder(0.28, 1, kit.metal("#64748B"), [-3.3, Y, 0]);
+    const gun = kit.cylinder(0.28, 1, kit.metal("#7A6BB0"), [-3.3, Y, 0]);
     gun.rotation.z = Math.PI / 2;
     const mouth = kit.cylinder(0.33, 0.14, kit.metal("#CBD5E1"), [-2.78, Y, 0]);
     mouth.rotation.z = Math.PI / 2;
-    kit.cylinder(0.07, 1.5, kit.material("#475569"), [-3.3, 0.75, 0]);
+    kit.cylinder(0.07, 1.5, kit.material("#5B4A8A"), [-3.3, 0.75, 0]);
     kit.label(balls ? "Ball thrower" : "Electron gun", [-3.2, 2.45, 0]);
-    const stone = kit.material("#5B6B85");
+    const stone = kit.material("#6A5AA0");
     for (const [z, wide] of [
       [-1.125, 0.95],
       [0, 0.7],
@@ -146,7 +146,7 @@ const lab: Lab = {
     for (const y of [0.4, 3.1])
       kit.box([0.1, 0.3, 3.2], stone, [WALL, y, 0]).userData.lift = -0.3;
     kit.label("Two slits", [WALL, 3.6, 0]);
-    kit.box([0.08, 2.7, 3.6], kit.material("#16233F"), [
+    kit.box([0.08, 2.7, 3.6], kit.material("#1B0F33"), [
       SCREEN + 0.06,
       Y,
       0,

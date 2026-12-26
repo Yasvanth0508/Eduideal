@@ -18,7 +18,7 @@ const cut = (x: number) => clamp(1 - Math.abs(x) / 0.42);
 const lab: Lab = {
   title: "Light Makes a Current",
   badge: "Light energy → electric energy",
-  night: true,
+  night: "neon",
   view: { position: [1.4, 3.7, 9.6], target: [0, 2, 0] },
   controls: [
     {
@@ -83,7 +83,7 @@ const lab: Lab = {
       size: 0.32,
       spot: 0.3,
     });
-    kit.cylinder(0.06, 1.1, kit.metal("#64748B"), [-3.6, 0.55, 0.6]);
+    kit.cylinder(0.06, 1.1, kit.metal("#7A6BB0"), [-3.6, 0.55, 0.6]);
     kit.label("Lamp", [-3.5, 1.95, 0.6]);
     const COUNT = 9;
     const waves = photons(kit, COUNT, { size: 0.5 });
@@ -142,7 +142,7 @@ const lab: Lab = {
       body,
     );
     const legs = [-0.12, 0.12].map((x) =>
-      kit.cylinder(0.09, 0.72, kit.material("#1E293B"), [x, 0.36, 0], body),
+      kit.cylinder(0.09, 0.72, kit.material("#33285A"), [x, 0.36, 0], body),
     );
     let last = -2;
     let walk = 0;

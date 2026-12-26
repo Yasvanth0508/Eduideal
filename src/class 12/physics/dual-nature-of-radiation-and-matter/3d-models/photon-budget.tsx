@@ -18,7 +18,7 @@ const TALL = 0.55;
 const lab: Lab = {
   title: "Where Does the Photon's Energy Go?",
   badge: "hν = φ₀ + Kₘₐₓ",
-  night: true,
+  night: "neon",
   view: { position: [0.7, 3.4, 9.8], target: [0.1, 2, 0] },
   controls: [
     {
@@ -87,7 +87,7 @@ const lab: Lab = {
       legend: [
         ["#D0A6FF", "Energy of the photon"],
         ["#FF6B6B", "Work function"],
-        [INK.good, "Kinetic energy"],
+        ["#3EE787", "Kinetic energy"],
       ],
       takeaway: "Photon energy = work function + maximum kinetic energy.",
     },
@@ -116,7 +116,7 @@ const lab: Lab = {
       ],
       legend: [
         ["#FF6B6B", "Work function"],
-        [INK.good, "Kinetic energy"],
+        ["#3EE787", "Kinetic energy"],
         [INK.electron, "Electron"],
       ],
       takeaway:
@@ -156,17 +156,17 @@ const lab: Lab = {
     };
     const photon = tower(1.35);
     const fee = tower(2.65, kit.material("#FF6B6B"));
-    const rest = tower(2.65, kit.material(INK.good));
+    const rest = tower(2.65, kit.material("#3EE787"));
     const missing = tower(
       2.65,
       kit.material("#FF6B6B", { opacity: 0.25 }),
       0.66,
     );
-    kit.box([2.9, 0.08, 1.1], kit.metal("#64748B"), [2, BASE - 0.05, 0]);
+    kit.box([2.9, 0.08, 1.1], kit.metal("#7A6BB0"), [2, BASE - 0.05, 0]);
     const names = [
       { x: 1.35, tone: "#D0A6FF" },
       { x: 3.4, tone: "#FF6B6B" },
-      { x: 3.4, tone: INK.good },
+      { x: 3.4, tone: "#3EE787" },
     ].map(({ x, tone }) => {
       const group = kit.group([x, 0, 0.35]);
       return {

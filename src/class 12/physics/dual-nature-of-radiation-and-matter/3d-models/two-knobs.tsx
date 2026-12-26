@@ -19,7 +19,7 @@ const state = (v: Record<string, number>, mode: string) => ({
 const lab: Lab = {
   title: "Two Knobs: Intensity and Frequency",
   badge: "How many? How fast?",
-  night: true,
+  night: "neon",
   view: { position: [0.6, 3.1, 10.2], target: [0.1, 2.15, 0] },
   controls: [
     {
@@ -122,8 +122,8 @@ const lab: Lab = {
       length: 2.6,
       radius: 0.8,
     });
-    kit.cylinder(0.3, 1.1, kit.material("#334155"), [-2.15, 0.62, 0]);
-    kit.box([1.7, 0.12, 0.9], kit.material("#475569"), [-2.15, 0.08, 0]);
+    kit.cylinder(0.3, 1.1, kit.material("#43356E"), [-2.15, 0.62, 0]);
+    kit.box([1.7, 0.12, 0.9], kit.material("#5B4A8A"), [-2.15, 0.08, 0]);
     kit.label("C", [-3.45, 1.05, 0.5]);
     kit.label("A", [-0.85, 1.05, 0.5]);
     const chart = plot(
@@ -135,7 +135,7 @@ const lab: Lab = {
       [-2.6, 5],
       [0, 10],
     );
-    const tones = [INK.good, INK.velocity, INK.current];
+    const tones = ["#16A34A", INK.velocity, INK.current];
     const live = chart.curve("#0EA5E9", 0.06);
     [0, 1, 2].forEach((i) => {
       const share = mode === "intensity" ? LIGHT[i] : 1;

@@ -15,7 +15,7 @@ const B = { phi: 2.14, tone: "#C0222E" };
 const lab: Lab = {
   title: "Parallel Lines of Two Metals",
   badge: "Slope = h/e",
-  night: true,
+  night: "neon",
   view: { position: [0.7, 2.9, 9.2], target: [0.1, 2.1, 0] },
   controls: [
     {

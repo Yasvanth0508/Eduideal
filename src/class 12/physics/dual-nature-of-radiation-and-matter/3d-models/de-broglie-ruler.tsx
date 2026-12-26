@@ -30,7 +30,7 @@ const electron = (v: number) => (H / (9.11e-31 * v * 1e6)) * 1e9;
 const lab: Lab = {
   title: "The Wavelength of Matter",
   badge: "λ = h/p",
-  night: true,
+  night: "neon",
   view: { position: [0.6, 3.3, 9.4], target: [0, 2, 0] },
   controls: [
     {

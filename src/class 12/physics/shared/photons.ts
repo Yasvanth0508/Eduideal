@@ -211,7 +211,7 @@ export function lamp(
   kit.cylinder(
     size * 0.8,
     size * 1.9,
-    kit.metal("#64748B"),
+    kit.metal("#6F5FB0"),
     [0, -size * 1.2, 0],
     group,
     size,
@@ -262,7 +262,7 @@ export function lamp(
       ends.setXYZ(i, near.x, near.y, near.z);
     }
   }
-  const off = new THREE.Color("#334155");
+  const off = new THREE.Color("#3A2C66");
   return (nu: number, strength = 1) => {
     const color = lightColor(nu);
     face.color.copy(off).lerp(color, clamp(strength * 1.6));

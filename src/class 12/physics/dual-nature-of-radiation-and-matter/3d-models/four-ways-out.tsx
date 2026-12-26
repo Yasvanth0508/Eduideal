@@ -30,7 +30,7 @@ const PHI = 2.75;
 const lab: Lab = {
   title: "Four Ways Out of a Metal",
   badge: "Energy in → electron out",
-  night: true,
+  night: "neon",
   view: { position: [1.6, 3.6, 9], target: [0, 2, 0] },
   controls: [
     {
@@ -169,7 +169,7 @@ const lab: Lab = {
       ],
       legend: [
         [INK.electron, "Electron"],
-        [INK.field, "Pull on the electrons"],
+        ["#3CDDF2", "Pull on the electrons"],
       ],
       takeaway: "Field emission: a very strong electric field pulls them out.",
     },
@@ -201,7 +201,7 @@ const lab: Lab = {
     kit.shadow(0, 0, 6, 3.4);
     const block = metalBlock(kit, [0, 1.45, 0], [3.6, 1.05, 1.7]);
     for (const x of [-1.6, 1.6])
-      kit.box([0.22, 0.92, 1.3], kit.material("#475569"), [x, 0.46, 0]);
+      kit.box([0.22, 0.92, 1.3], kit.material("#5B4A8A"), [x, 0.46, 0]);
     kit.label("Metal", [2.35, 1.45, 0.5]);
     /** Way of a free electron: up from the surface and a little aside. */
     const away = (i: number, s: number, height: number): V3 => [
@@ -265,7 +265,7 @@ const lab: Lab = {
       kit.label("Positive plate", [2.5, 4.1, 0.4]);
       const arrows = [-1.35, -0.45, 0.45, 1.35].map((x) => ({
         x,
-        draw: vector(kit, INK.field, 0.035),
+        draw: vector(kit, "#3CDDF2", 0.035),
       }));
       const free = kit.electrons(14);
       return ({ t, v }) => {
@@ -291,7 +291,7 @@ const lab: Lab = {
     const barrel = kit.cylinder(
       0.24,
       1.1,
-      kit.metal("#64748B"),
+      kit.metal("#7A6BB0"),
       [0, 0, 0],
       gun,
     );
@@ -308,7 +308,7 @@ const lab: Lab = {
     const start: V3 = [-2.25, 3.6, 0];
     const COUNT = 4;
     const primary = Array.from({ length: COUNT }, () =>
-      kit.ion("−", "#7FD4FF", 0.13, undefined, "#0F172A"),
+      kit.ion("−", "#7FD4FF", 0.13, undefined, "#1B0F33"),
     );
     const free = kit.electrons(COUNT * 4);
     return ({ t, v }) => {

@@ -18,7 +18,7 @@ import { string } from "../../shared/waves";
 const lab: Lab = {
   title: "What Kind of Particle Is a Photon?",
   badge: "p = h/λ, m₀ = 0, no charge",
-  night: true,
+  night: "neon",
   view: { position: [0.9, 3.3, 9.4], target: [0, 2, 0] },
   controls: [
     {
@@ -124,7 +124,7 @@ const lab: Lab = {
         },
         {
           title: "Without the block",
-          text: "In vacuum all photons have the same speed, whatever their energy is.",
+          text: "Now a green photon and a violet photon race in vacuum. The violet one has more energy, but both arrive together. In vacuum all photons have the same speed.",
           equation: "c = 3 × 10⁸ m/s",
           set: { m: 1 },
         },
@@ -134,7 +134,10 @@ const lab: Lab = {
           set: { m: 2.4 },
         },
       ],
-      legend: [["#3EE787", "Photon"]],
+      legend: [
+        ["#3EE787", "Green photon"],
+        ["#C79BFF", "Violet photon"],
+      ],
       takeaway:
         "In vacuum all photons travel with the speed c. In a medium they are slower.",
     },
@@ -192,7 +195,7 @@ const lab: Lab = {
       });
       const Y = 2.1;
       const gun = (z: number, tone: string) => {
-        const body = kit.cylinder(0.2, 0.8, kit.metal("#64748B"), [
+        const body = kit.cylinder(0.2, 0.8, kit.metal("#7A6BB0"), [
           -3.35,
           Y,
           z,
@@ -205,7 +208,7 @@ const lab: Lab = {
       gun(-0.42, "#3EE787");
       kit.box(
         [0.1, 3.3, 1.8],
-        kit.material("#334155", { opacity: 0.7 }),
+        kit.material("#43356E", { opacity: 0.7 }),
         [3.4, 2.1, 0],
       );
       const spots = [
@@ -258,15 +261,17 @@ const lab: Lab = {
       );
       block.userData.silhouette = true;
       block.userData.lift = 0.8;
-      kit.label("Vacuum", [-3.1, 3.65, 0]);
+      kit.label("Vacuum", [0, 3.65, 0]);
       const word = kit.group([0, 0.52, 0.6]);
       const name = kit.label("", [0, 0, 0], { parent: word });
       const waves = [
         string(kit, "#3EE787", 0.045),
         string(kit, "#3EE787", 0.045),
       ];
-      for (const wave of waves)
-        wave.mesh.material = new THREE.MeshBasicMaterial({ color: "#3EE787" });
+      const [green, violet] = ["#3EE787", "#C79BFF"].map(
+        (color) => new THREE.MeshBasicMaterial({ color }),
+      );
+      for (const wave of waves) wave.mesh.material = green;
       const track = (x: number, m: number) =>
         // Travel time from the start to the place x.
         x < -LONG / 2
@@ -274,11 +279,43 @@ const lab: Lab = {
           : x < LONG / 2
             ? 3.6 - LONG / 2 + (x + LONG / 2) * m
             : 3.6 - LONG / 2 + LONG * m + x - LONG / 2;
-      const flag = kit.label("", [3.1, 2.3, 0]);
-      return ({ t, v }) => {
+      const flag = kit.label("", [2.7, 2.2, 0], { tone: "#3EE787" });
+      // Two tracks between a start and a finish line.
+      const rail = new THREE.MeshBasicMaterial({
+        color: "#C9A6FF",
+        transparent: true,
+        opacity: 0.55,
+      });
+      for (const y of [1.35, 3.05])
+        kit.box([7.2, 0.02, 0.02], rail, [0, y, 0]).userData.lift = -0.8;
+      const gate = new THREE.MeshBasicMaterial({ color: "#FFB3E6" });
+      for (const x of [-3.6, 3.6])
+        kit.box([0.04, 2.7, 0.04], gate, [x, 2.2, 0]).userData.lift = -0.7;
+      const arrived = [3.05, 1.35].map((y) =>
+        kit.halo("#FFFFFF", 1, [3.6, y, 0.05]),
+      );
+      let clock = 0;
+      let shown = -1;
+      kit.label("Start", [-3.6, 0.55, 0]);
+      kit.label("Finish", [3.6, 0.55, 0]);
+      return ({ dt, v, step }) => {
         block.visible = v.m > 1.02;
         name(v.m > 1.02 ? `Block, μ = ${num(v.m, 2)}` : "");
-        const now = (t * 1.5) % 10;
+        const free = v.m < 1.02;
+        waves[1].mesh.material = free ? violet : green;
+        const [first, last] = [track(3.6, 1), track(3.6, v.m)];
+        // Every step starts a new race.
+        if (step !== shown || clock > last + 3.4) {
+          shown = step;
+          clock = 0;
+        }
+        clock += dt * 1.5;
+        const now = clock;
+        arrived.forEach((light, k) => {
+          const since = now - (k ? last : first);
+          light.visible = since > 0;
+          light.scale.setScalar(0.7 + 0.8 * Math.max(0, 1 - since));
+        });
         waves.forEach((wave, k) => {
           const m = k ? v.m : 1;
           const y = k ? 1.35 : 3.05;
@@ -291,13 +328,22 @@ const lab: Lab = {
             const size = Math.sin((late / 1.3) * Math.PI) * 0.3;
             points.push([
               x,
-              y + Math.sin((late / 1.3) * Math.PI * 10) * size,
+              y +
+                Math.sin((late / 1.3) * Math.PI * (k && free ? 18 : 10)) * size,
               0,
             ]);
           }
           wave.draw(points);
         });
-        flag(now > 7.6 && v.m > 1.02 ? "The lower one is late" : "");
+        flag(
+          now < first
+            ? ""
+            : free
+              ? "Both arrive together"
+              : now < last + 1.3
+                ? "The lower one is late"
+                : "",
+        );
       };
     }
 
@@ -318,15 +364,15 @@ const lab: Lab = {
     const [lx] = chart.place(1, 0);
     const wall = kit.box(
       [0.03, 2.15, 0.05],
-      kit.material("#0E9AA7"),
+      kit.material("#3CDDF2"),
       [lx, 1.075, 0],
       chart.group,
     );
     wall.userData.lift = 0.1;
-    kit.label("c", [lx, 2.42, 0.1], { parent: chart.group, tone: "#0E9AA7" });
+    kit.label("c", [lx, 2.42, 0.1], { parent: chart.group, tone: "#3CDDF2" });
     const dot = chart.dot(INK.electron, 0.13);
     const LANE = 0.7;
-    kit.box([7.2, 0.05, 1.3], kit.material("#334155"), [0, 0.12, 0.4]);
+    kit.box([7.2, 0.05, 1.3], kit.material("#43356E"), [0, 0.12, 0.4]);
     const ball = kit.ion("−", INK.electron, 0.16, undefined, "#713f12");
     const ray = photons(kit, 1, { size: 0.8 });
     const word = kit.group();

@@ -29,7 +29,7 @@ const legend: [string, string][] = [
 const lab: Lab = {
   title: "What Changes and What Stays?",
   badge: "I ∝ intensity",
-  night: true,
+  night: "neon",
   view: { position: [0.6, 3.3, 10], target: [0.1, 2.05, 0] },
   controls: [
     {

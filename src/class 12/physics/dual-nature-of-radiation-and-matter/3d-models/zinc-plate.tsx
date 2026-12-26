@@ -28,7 +28,7 @@ const legend: [string, string][] = [
 const lab: Lab = {
   title: "The Zinc Plate of Hallwachs",
   badge: "Zinc + ultraviolet light, 1888",
-  night: true,
+  night: "neon",
   view: { position: [1.2, 3.9, 9.6], target: [0, 2.2, 0] },
   controls: [
     {
@@ -119,7 +119,7 @@ const lab: Lab = {
     kit.shadow(0, 0, 5.4, 3.4);
     const TOP = 3.02;
     // Electroscope
-    kit.box([2, 0.14, 1], kit.material("#7A5230"), [0, 0.12, 0]);
+    kit.box([2, 0.14, 1], kit.material("#5B4A8A"), [0, 0.12, 0]);
     const jar = kit.box(
       [1.7, 1.75, 0.8],
       kit.material("#9CC9F0", { opacity: 0.16 }),

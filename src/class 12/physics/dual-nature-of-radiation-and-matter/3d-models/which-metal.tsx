@@ -28,7 +28,7 @@ const METALS = [
 const lab: Lab = {
   title: "Which Metal Answers?",
   badge: "ν₀ = φ₀/h",
-  night: true,
+  night: "neon",
   view: { position: [0.8, 4.2, 9.4], target: [0, 2.05, 0] },
   controls: [
     {
@@ -130,8 +130,8 @@ const lab: Lab = {
     const TOP = 1.02;
     const stations = METALS.map(({ name, phi, x, color }) => {
       kit.box([1.75, 0.2, 1.4], kit.metal(color), [x, TOP - 0.1, 0]);
-      kit.cylinder(0.1, 0.8, kit.material("#475569"), [x, 0.42, 0]);
-      kit.cylinder(0.5, 0.08, kit.material("#334155"), [x, 0.05, 0]);
+      kit.cylinder(0.1, 0.8, kit.material("#5B4A8A"), [x, 0.42, 0]);
+      kit.cylinder(0.5, 0.08, kit.material("#43356E"), [x, 0.05, 0]);
       kit.label(name, [x, 0.5, 0.75]);
       const from: V3 = [x - 0.35, 3.75, 0];
       const word = kit.group([x + 0.6, 2.75, 0.2]);
@@ -155,7 +155,7 @@ const lab: Lab = {
           })),
           { size: 0.52 },
         ),
-        write: kit.label("", [0, 0, 0], { parent: word, tone: INK.good }),
+        write: kit.label("", [0, 0, 0], { parent: word, tone: "#3EE787" }),
       };
     });
     let phase = 0;

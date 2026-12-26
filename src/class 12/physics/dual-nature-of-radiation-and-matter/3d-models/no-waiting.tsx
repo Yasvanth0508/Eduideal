@@ -18,7 +18,7 @@ import { string } from "../../shared/waves";
 const lab: Lab = {
   title: "Who Is Faster, Wave or Photon?",
   badge: "No time lag: about 10⁻⁹ s",
-  night: true,
+  night: "neon",
   view: { position: [0.6, 3.4, 9.6], target: [0, 2.05, 0] },
   controls: [
     {
@@ -75,7 +75,7 @@ const lab: Lab = {
       kit.box([3, 0.5, 1.5], kit.metal("#8FA3BF"), [x, TOP - 0.25, 0]);
     kit.box(
       [0.04, 3.6, 1.6],
-      kit.material("#64748B", { opacity: 0.4 }),
+      kit.material("#7A6BB0", { opacity: 0.4 }),
       [0, 2.05, 0],
     );
     kit.label("Wave picture", [-2.5, 4.35, 0], { tone: "#3CDDF2" });
@@ -111,7 +111,7 @@ const lab: Lab = {
       kit.ion("−", INK.electron, 0.15, undefined, "#713f12"),
     );
     const clock = kit.label("", [-2, 0.42, 0.9]);
-    kit.label("Electron leaves at once", [2.1, 0.42, 0.9], { tone: INK.good });
+    kit.label("Electron leaves at once", [2.1, 0.42, 0.9], { tone: "#3EE787" });
     let store = 0;
     let phase = 0;
     let hours = 0;

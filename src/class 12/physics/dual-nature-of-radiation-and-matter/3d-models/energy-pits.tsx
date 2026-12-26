@@ -21,7 +21,7 @@ const PITS = [
 const lab: Lab = {
   title: "How Deep Is the Pit?",
   badge: "φ₀ = minimum energy to escape",
-  night: true,
+  night: "neon",
   view: { position: [0.8, 4.4, 9.4], target: [0, 2.2, 0] },
   controls: [
     {
@@ -73,7 +73,7 @@ const lab: Lab = {
       legend: [
         [INK.electron, "Electron"],
         ["#FF8A8A", "Work function"],
-        [INK.good, "Energy given"],
+        ["#3EE787", "Energy given"],
       ],
       takeaway:
         "The work function is the smallest energy that frees an electron. It is different for each metal.",
@@ -105,9 +105,9 @@ const lab: Lab = {
         0.03,
       )([x - 0.82, GROUND, 0.3], [x - 0.82, GROUND - depth, 0.3]);
       const ball = kit.ion("−", INK.electron, 0.2, undefined, "#713f12");
-      const given = vector(kit, INK.good, 0.045);
+      const given = vector(kit, "#3EE787", 0.045);
       const word = kit.group([x + 0.75, GROUND + 0.45, 0]);
-      const write = kit.label("", [0, 0, 0], { parent: word, tone: INK.good });
+      const write = kit.label("", [0, 0, 0], { parent: word, tone: "#3EE787" });
       return { x, phi, depth, ball, given, write, start: i * 0.13 };
     });
     kit.label("Outside: free", [-3.5, GROUND + 0.35, 0]);

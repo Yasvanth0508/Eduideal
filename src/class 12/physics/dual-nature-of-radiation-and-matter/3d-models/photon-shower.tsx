@@ -16,7 +16,7 @@ const rate = (power: number, nu: number) =>
 const lab: Lab = {
   title: "A Shower of Photons",
   badge: "E = hν",
-  night: true,
+  night: "neon",
   view: { position: [1.2, 3.5, 9.4], target: [0, 2.05, 0] },
   controls: [
     {
@@ -106,7 +106,7 @@ const lab: Lab = {
         size: 0.36,
         spot: 0.62,
       });
-      kit.box([0.1, 1.45, 1.45], kit.material("#475569"), [3.15, y, 0]);
+      kit.box([0.1, 1.45, 1.45], kit.material("#5B4A8A"), [3.15, y, 0]);
       const COUNT = 26;
       const waves = photons(kit, COUNT, { size: 0.6 });
       const word = kit.group([3.05, y + 0.92, 0]);

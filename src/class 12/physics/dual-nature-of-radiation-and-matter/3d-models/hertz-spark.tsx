@@ -19,7 +19,7 @@ const power = (v: Record<string, number>) => (v.u / 100) * (1 - v.g);
 const lab: Lab = {
   title: "Hertz and the Stronger Spark",
   badge: "Discovered in 1887",
-  night: true,
+  night: "neon",
   view: { position: [0.9, 3.4, 9.2], target: [0, 1.9, 0] },
   controls: [
     {
@@ -91,7 +91,7 @@ const lab: Lab = {
     const Y = 1.9;
     // Transmitter
     const LEFT = -2.7;
-    kit.box([1.5, 0.5, 0.9], kit.material("#334155"), [LEFT, 0.28, 0]);
+    kit.box([1.5, 0.5, 0.9], kit.material("#43356E"), [LEFT, 0.28, 0]);
     for (const side of [-1, 1]) {
       kit.cylinder(0.05, 1.35, kit.metal("#94A3B8"), [
         LEFT + side * 0.55,
@@ -124,7 +124,7 @@ const lab: Lab = {
     gap.forEach((place) => {
       kit.ion("", "#E5A56B", 0.095).position.set(...place);
     });
-    kit.cylinder(0.05, 1, kit.material("#64748B"), [RIGHT, 0.5, 0]);
+    kit.cylinder(0.05, 1, kit.material("#7A6BB0"), [RIGHT, 0.5, 0]);
     kit.label("Detector loop", [RIGHT + 0.15, 3.05, 0]);
     // Lamp
     const from: V3 = [-0.35, 3.75, 0.9];

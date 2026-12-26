@@ -30,7 +30,7 @@ const legend: [string, string][] = [
 const lab: Lab = {
   title: "The Photoelectric Tube",
   badge: "eV₀ = Kₘₐₓ",
-  night: true,
+  night: "neon",
   view: { position: [0.9, 3.7, 10.9], target: [0, 2.5, 0] },
   controls: [
     {
@@ -229,7 +229,7 @@ const lab: Lab = {
       ],
       wire,
     );
-    kit.box([1.05, 0.4, 0.5], kit.material("#475569"), [0, LINE, 0]);
+    kit.box([1.05, 0.4, 0.5], kit.material("#5B4A8A"), [0, LINE, 0]);
     const lever = kit.group([0, LINE + 0.21, 0.05]);
     kit.box([0.62, 0.07, 0.12], kit.metal("#E2E8F0"), [0, 0.05, 0.1], lever);
     kit.ion("", INK.positive, 0.08, lever).position.set(0.3, 0.12, 0.1);
