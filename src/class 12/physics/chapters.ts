@@ -250,6 +250,27 @@ export const physicsChapters: ChapterItem[] = [
     ],
   ),
   // more chapters
+  chapter(14, "semiconductor-electronics", "Semiconductor Electronics", [
+    [
+      "metals-semiconductors-insulators",
+      "Metals, Semiconductors and Insulators",
+    ],
+    ["energy-bands", "Energy Bands"],
+    [
+      "classification-by-energy-bands",
+      "Classification on the Basis of Energy Bands",
+    ],
+    ["intrinsic-semiconductors", "Intrinsic Semiconductors"],
+    [
+      "doping-and-fermi-level",
+      "Extrinsic Semiconductors, Doping and Fermi Level",
+    ],
+    ["p-type-and-n-type", "P-type and N-type Semiconductors"],
+    ["p-n-junction", "P-N Junction Diode: Formation and Depletion Region"],
+    ["biasing-of-a-diode", "Biasing of P-N Junction Diode"],
+    ["v-i-characteristics", "V-I Characteristics of P-N Junction Diode"],
+    ["rectifiers", "Rectifiers: Half Wave and Full Wave"],
+  ]),
 ];
 
 export default physicsChapters;

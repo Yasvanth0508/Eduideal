@@ -161,4 +161,21 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "semiconductor-electronics": plan(
+    [
+      "Bands and pure crystals",
+      "Read topics 1–4. Explain with energy bands why silver, silicon and rubber behave so differently.",
+      "Learning Hub",
+    ],
+    [
+      "Doping and the junction",
+      "Study topics 5–8. Find the electrons and holes of a doped crystal in Formula Studio, then compare both biasings.",
+      "Formula Studio",
+    ],
+    [
+      "Diode at work",
+      "Use topics 9–10. Draw the V-I characteristic and both rectifier circuits in Notes without looking.",
+      "Notes",
+    ],
+  ),
 };

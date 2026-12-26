@@ -160,7 +160,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'ray-optics-and-optical-instruments', 'dispersion-and-prism', 'Which colour is deviated most by a prism?', 'Red', 'Yellow', 'Violet', 'Green', 'C'),
     (18, 'ray-optics-and-optical-instruments', 'dispersion-and-prism', 'In the position of minimum deviation of a prism', 'i₁ = i₂ and r₁ = r₂', 'i₁ = 90°', 'r₁ = 0', 'i₁ = r₁', 'A'),
     (19, 'ray-optics-and-optical-instruments', 'optical-instruments', 'A magnifying glass has a focal length of 5 cm. Its magnifying power for an image at 25 cm is', '5', '6', '20', '125', 'B'),
-    (20, 'ray-optics-and-optical-instruments', 'optical-instruments', 'A telescope has f₀ = 100 cm and fₑ = 5 cm. In normal adjustment its length and magnifying power are', '95 cm and 20', '105 cm and 500', '100 cm and 5', '105 cm and 20', 'D')
+    (20, 'ray-optics-and-optical-instruments', 'optical-instruments', 'A telescope has f₀ = 100 cm and fₑ = 5 cm. In normal adjustment its length and magnifying power are', '95 cm and 20', '105 cm and 500', '100 cm and 5', '105 cm and 20', 'D'),
+    (1, 'semiconductor-electronics', 'metals-semiconductors-insulators', 'Which solids have a resistivity between that of metals and insulators?', 'Superconductors', 'Semiconductors', 'Plastics', 'Alloys', 'B'),
+    (2, 'semiconductor-electronics', 'metals-semiconductors-insulators', 'The resistivity of a material is 0.5 Ω m. Its conductivity is', '0.5 S/m', '5 S/m', '2 S/m', '0.25 S/m', 'C'),
+    (3, 'semiconductor-electronics', 'energy-bands', 'The energy band that contains the free electrons is the', 'conduction band', 'valence band', 'forbidden gap', 'acceptor level', 'A'),
+    (4, 'semiconductor-electronics', 'energy-bands', 'The energy gap is the difference between', 'E_V and the Fermi level', 'two levels of the valence band', 'E_C and infinity', 'E_C and E_V', 'D'),
+    (5, 'semiconductor-electronics', 'classification-by-energy-bands', 'In a metal the valence band and the conduction band', 'are 5 eV apart', 'overlap', 'are both empty', 'are 1.1 eV apart', 'B'),
+    (6, 'semiconductor-electronics', 'classification-by-energy-bands', 'An insulator has an energy gap of', 'zero', '0.7 eV', '1.1 eV', 'more than 3 eV', 'D'),
+    (7, 'semiconductor-electronics', 'intrinsic-semiconductors', 'In an intrinsic semiconductor', 'nₑ > n_h', 'nₑ < n_h', 'nₑ = n_h', 'nₑ = 0 at room temperature', 'C'),
+    (8, 'semiconductor-electronics', 'intrinsic-semiconductors', 'When a bond of a silicon crystal breaks, we get', 'one free electron and one hole', 'one free electron only', 'one hole only', 'a positive ion that moves', 'A'),
+    (9, 'semiconductor-electronics', 'doping-and-fermi-level', 'Which atom is a donor in silicon?', 'Boron', 'Aluminium', 'Indium', 'Arsenic', 'D'),
+    (10, 'semiconductor-electronics', 'doping-and-fermi-level', 'In thermal equilibrium a doped semiconductor follows the rule', 'nₑ + n_h = nᵢ', 'nₑ n_h = nᵢ²', 'nₑ = n_h', 'nₑ / n_h = nᵢ', 'B'),
+    (11, 'semiconductor-electronics', 'p-type-and-n-type', 'The majority carriers of a p-type semiconductor are', 'holes', 'free electrons', 'negative ions', 'protons', 'A'),
+    (12, 'semiconductor-electronics', 'p-type-and-n-type', 'The net charge of an n-type crystal is', 'negative', 'positive', 'zero', 'equal to the number of donors', 'C'),
+    (13, 'semiconductor-electronics', 'p-n-junction', 'The depletion region contains', 'many free electrons', 'many holes', 'neutral atoms only', 'fixed ions but no free carriers', 'D'),
+    (14, 'semiconductor-electronics', 'p-n-junction', 'The barrier potential of a silicon diode is about', '0.07 V', '0.7 V', '7 V', '1.1 V', 'B'),
+    (15, 'semiconductor-electronics', 'biasing-of-a-diode', 'In forward bias the depletion region becomes', 'narrower', 'wider', 'positively charged', 'a perfect insulator', 'A'),
+    (16, 'semiconductor-electronics', 'biasing-of-a-diode', 'A silicon diode (0.7 V) and a 100 Ω resistor are connected to 3 V in forward bias. The current is', '30 mA', '7 mA', '23 mA', '37 mA', 'C'),
+    (17, 'semiconductor-electronics', 'v-i-characteristics', 'The forward voltage beyond which the current rises rapidly is the', 'breakdown voltage', 'knee voltage', 'peak voltage', 'reverse voltage', 'B'),
+    (18, 'semiconductor-electronics', 'v-i-characteristics', 'The voltage of a diode changes by 0.1 V and the current by 10 mA. The dynamic resistance is', '1 Ω', '100 Ω', '0.01 Ω', '10 Ω', 'D'),
+    (19, 'semiconductor-electronics', 'rectifiers', 'The input of a full wave rectifier has 50 Hz. The frequency of its output is', '25 Hz', '50 Hz', '100 Hz', '200 Hz', 'C'),
+    (20, 'semiconductor-electronics', 'rectifiers', 'The capacitor of a filter circuit is connected', 'parallel to the load', 'in series with the load', 'between the diodes only', 'across the primary coil', 'A')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,

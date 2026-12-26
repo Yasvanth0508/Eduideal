@@ -26,6 +26,8 @@ const lessons: Record<string, Lesson> = {
     import("./ray-optics-and-optical-instruments/lesson").then((m) =>
       m.topic(n),
     ),
+  "semiconductor-electronics": (n) =>
+    import("./semiconductor-electronics/lesson").then((m) => m.topic(n)),
 };
 
 /** Topic pages of every chapter, by chapter slug and by chapter id. */

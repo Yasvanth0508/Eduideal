@@ -7,6 +7,7 @@ import { flashCards as induction } from "./electromagnetic-induction/flashcards"
 import { flashCards as alternating } from "./alternating-current/flashcards";
 import { flashCards as waves } from "./electromagnetic-waves/flashcards";
 import { flashCards as rayOptics } from "./ray-optics-and-optical-instruments/flashcards";
+import { flashCards as semiconductors } from "./semiconductor-electronics/flashcards";
 
 export const physicsFlashCards: {
   slug: string;
@@ -22,4 +23,5 @@ export const physicsFlashCards: {
   alternating,
   waves,
   rayOptics,
+  semiconductors,
 ];
