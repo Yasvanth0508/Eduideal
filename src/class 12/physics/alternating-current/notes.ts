@@ -807,7 +807,7 @@ As the armature coil is rotated in the magnetic field, angle 'θ' between the ma
 
 To start with, let the plane of the coil be **perpendicular to the magnetic field**. The magnetic flux linked with the coil is maximum at this position.
 
-Now let the coil be rotated. The side AB moves inward while the side CD moves outward. The amount of magnetic flux linked with the coil changes and, according to **Fleming's right hand rule**, the induced currents in the two sides have opposite directions: from A to B in one side and from C to D in the other. So both drive the current round the coil in the same sense, and the current in the external circuit flows in one direction, say from X to Y.
+Now let the coil be rotated. The side AB moves one way across the field while the side CD moves the opposite way. The amount of magnetic flux linked with the coil changes and, according to **Fleming's right hand rule**, the induced currents in the two sides have opposite directions: from A to B in one side and from C to D in the other. So both drive the current round the coil in the same sense, and the current in the external circuit flows in one direction, say from X to Y.
 
 After **half a rotation**, AB and CD have interchanged their positions. Each side now moves the other way, so the induced current in it is reversed. Thus the current in the external circuit flows from Y to X. In this way, **alternating current** and **alternating emf** are produced.
 
