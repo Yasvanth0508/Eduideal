@@ -39,7 +39,7 @@ const OXYGEN = facts(2);
 const lab: Lab = {
   title: "The Mystery of the Missing Mass",
   badge: "Δm → E_b",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3.2, 9], target: [0, 2.05, 0] },
   controls: [
     {

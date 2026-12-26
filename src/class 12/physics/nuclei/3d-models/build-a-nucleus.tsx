@@ -47,7 +47,7 @@ const steady = (v: Record<string, number>) =>
 const lab: Lab = {
   title: "Build Your Own Nucleus",
   badge: "A = Z + N",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3.1, 9.2], target: [0, 2.05, 0] },
   controls: [
     {

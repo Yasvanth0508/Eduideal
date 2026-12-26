@@ -22,7 +22,7 @@ const wagons = (grams: number) => (grams * 1e-3 * LIGHT2) / COAL / 1e5;
 const lab: Lab = {
   title: "One Gram and a Train of Coal",
   badge: "E = mc²",
-  night: true,
+  night: "ember",
   view: { position: [0.8, 4.6, 8.8], target: [0.2, 1.75, 0] },
   controls: [
     {

@@ -10,7 +10,7 @@ import {
   mix,
   NUC,
   pack,
-  stableProtons,
+  bestProtons,
   swarm,
 } from "../../shared/nuclei";
 import { crystal } from "../../shared/optics";
@@ -27,7 +27,7 @@ const tonnes = (kg: number) =>
 const lab: Lab = {
   title: "The Densest Matter on Earth",
   badge: "ρ = 2.3 × 10¹⁷ kg/m³",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3.2, 9], target: [0, 2, 0] },
   controls: [
     {
@@ -317,7 +317,7 @@ const lab: Lab = {
             size[i],
           );
         });
-        const z = Math.round(stableProtons(count));
+        const z = bestProtons(count);
         names[d](isotope(z, count));
         words[d](`${inside} nucleons in the box`);
       });

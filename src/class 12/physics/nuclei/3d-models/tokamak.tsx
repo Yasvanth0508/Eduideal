@@ -22,7 +22,7 @@ const Y = 2;
 const lab: Lab = {
   title: "A Star in a Magnetic Cage",
   badge: "Plasma at 10⁸ K",
-  night: true,
+  night: "ember",
   view: { position: [1.2, 5.6, 7.9], target: [0, 1.85, 0] },
   controls: [
     {
@@ -131,7 +131,7 @@ const lab: Lab = {
     }
     kit.cylinder(3.35, 0.16, kit.metal("#46587A"), [0, 0.2, 0]).userData.lift =
       -4;
-    kit.label("Magnetic coils", [3.1, 3.5, 0.6], { tone: "#D98A4E" });
+    kit.label("Magnetic coils", [2.3, 3.75, 0.6], { tone: "#D98A4E" });
     const tag = kit.label("", [0, 0.2, 3.5], { tone: "#FF8AD8" });
 
     /** Point on the plasma ring: angle round the ring, angle round the tube. */

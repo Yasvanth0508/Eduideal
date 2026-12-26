@@ -194,38 +194,43 @@ export const THEMES: Record<ThemeName, Theme> = {
     },
     label: ["rgba(20,13,48,0.86)", "rgba(178,160,255,0.42)"],
   },
-  /** Reactor hall: graphite, warm light from below and a floor of hexagons. */
+  /** Reactor hall: dark steel, strips of amber light and glowing hexagons. */
   ember: {
     sky: () =>
       picture(960, 640, (paint) => {
         const back = paint.createLinearGradient(0, 0, 0, 640);
-        back.addColorStop(0, "#14100F");
-        back.addColorStop(0.55, "#2A1A14");
-        back.addColorStop(1, "#140D0B");
+        back.addColorStop(0, "#0A0D12");
+        back.addColorStop(0.5, "#171C24");
+        back.addColorStop(0.68, "#1C1B1D");
+        back.addColorStop(1, "#0B0C0F");
         paint.fillStyle = back;
         paint.fillRect(0, 0, 960, 640);
-        // Steel ribs of the hall.
-        for (let i = -6; i <= 6; i++) {
-          const x = 480 + i * 92;
-          const rib = paint.createLinearGradient(x - 16, 0, x + 16, 0);
-          rib.addColorStop(0, "rgba(255,170,110,0)");
-          rib.addColorStop(
-            0.5,
-            `rgba(255,170,110,${0.085 - Math.abs(i) * 0.008})`,
-          );
-          rib.addColorStop(0.62, "rgba(0,0,0,0.3)");
-          rib.addColorStop(1, "rgba(0,0,0,0)");
-          paint.fillStyle = rib;
-          paint.fillRect(x - 16, 0, 32, 460);
+        // Steel plates of the wall, with a light strip in every second gap.
+        for (let i = -4; i <= 4; i++) {
+          const x = 480 + i * 124;
+          const plate = paint.createLinearGradient(x - 62, 0, x + 62, 0);
+          plate.addColorStop(0, "rgba(150,176,205,0.13)");
+          plate.addColorStop(0.08, "rgba(120,146,176,0.05)");
+          plate.addColorStop(0.92, "rgba(0,0,0,0.12)");
+          plate.addColorStop(1, "rgba(0,0,0,0.5)");
+          paint.fillStyle = plate;
+          paint.fillRect(x - 62, 0, 124, 400);
+          for (const y of [96, 232])
+            for (const side of [-46, 46]) {
+              paint.fillStyle = "rgba(170,192,216,0.2)";
+              paint.fillRect(x + side - 2, y, 4, 4);
+            }
+          if (i % 2 === 0) continue;
+          const dim = 1 - Math.abs(i) * 0.12;
+          cloud(paint, [x, 190, 44, 210], "255,138,44", 0.42 * dim);
+          cloud(paint, [x, 190, 7, 190], "255,214,150", 0.95 * dim);
         }
-        cloud(paint, [480, 330, 520, 270], "214,104,44", 0.4);
-        cloud(paint, [480, 420, 320, 120], "255,168,72", 0.24);
-        cloud(paint, [480, 0, 700, 130], "60,120,130", 0.2);
+        cloud(paint, [480, 410, 620, 90], "255,122,36", 0.42);
+        cloud(paint, [480, 410, 420, 26], "255,196,120", 0.4);
       }),
     floor: (paint, size) => {
       const r = 26;
       const step = r * Math.sqrt(3);
-      paint.lineWidth = 1.5;
       for (let row = -1; row * r * 1.5 < size + r; row++)
         for (let col = -1; col * step < size + step; col++) {
           const x = col * step + (row % 2 ? step / 2 : 0);
@@ -233,24 +238,30 @@ export const THEMES: Record<ThemeName, Theme> = {
           paint.beginPath();
           for (let k = 0; k < 6; k++) {
             const a = Math.PI / 6 + (k * Math.PI) / 3;
-            paint.lineTo(x + Math.cos(a) * (r - 2), y + Math.sin(a) * (r - 2));
+            paint.lineTo(x + Math.cos(a) * (r - 1), y + Math.sin(a) * (r - 1));
           }
           paint.closePath();
-          if ((col * 7 + row * 5) % 11 === 0) {
-            paint.fillStyle = "rgba(255,150,60,0.16)";
-            paint.fill();
-          }
-          paint.strokeStyle = "rgba(255,170,96,0.42)";
+          const kind = (((col * 7 + row * 5) % 13) + 13) % 13;
+          paint.fillStyle = kind
+            ? `rgba(${44 + kind},${52 + kind},${64 + kind},0.96)`
+            : "rgba(255,138,44,0.32)";
+          paint.fill();
+          // The hot seams shine between the plates.
+          paint.strokeStyle = "rgba(255,122,36,0.22)";
+          paint.lineWidth = 5;
+          paint.stroke();
+          paint.strokeStyle = "rgba(255,176,96,0.62)";
+          paint.lineWidth = 1.3;
           paint.stroke();
         }
-      fadeOut(paint, size, 0.3);
+      fadeOut(paint, size, 0.32);
       disc(paint, size, [
-        [0, "rgba(120,62,34,0.95)"],
-        [0.5, "rgba(66,38,26,0.7)"],
-        [1, "rgba(24,15,12,0)"],
+        [0, "rgba(40,46,58,0.95)"],
+        [0.5, "rgba(28,31,40,0.7)"],
+        [1, "rgba(12,14,18,0)"],
       ]);
     },
-    label: ["rgba(34,20,14,0.88)", "rgba(255,178,110,0.45)"],
+    label: ["rgba(16,19,26,0.9)", "rgba(255,166,84,0.5)"],
   },
   /** Under the sea: shafts of sunlight and a floor of ripples. */
   lagoon: {

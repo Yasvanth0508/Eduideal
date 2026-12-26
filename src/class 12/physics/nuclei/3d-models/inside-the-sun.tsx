@@ -26,7 +26,7 @@ const O: V3 = [0, 2.2, 0];
 const lab: Lab = {
   title: "The Fire inside the Sun",
   badge: "4 ¹H → ⁴He",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3, 9], target: [0, 2.1, 0] },
   readouts: (_, mode) =>
     mode === "cycle"
@@ -132,12 +132,16 @@ const lab: Lab = {
             [0, 0, 0],
             body,
           );
-          face.rotation.y = turn ? -Math.PI / 2 : 0;
+          face.rotation.y = turn;
+          // Each layer lies a hair in front of the one below.
+          if (turn) face.position.x = -0.015 * i;
+          else face.position.z = -0.015 * i;
           face.userData.lift = i * 0.5;
         }
       });
-      body.rotation.y = -0.9;
-      const core = kit.halo("#FFF3C4", 1.7, O);
+      // The open corner looks at the student.
+      body.rotation.y = Math.PI - 0.62;
+      const core = kit.halo("#FFF3C4", 1.7, [O[0], O[1], O[2] + 0.75]);
       core.userData.lift = 2.4;
       const crown = kit.halo("#FF8A2A", 6.6, O);
       crown.userData.lift = -5;
@@ -166,7 +170,7 @@ const lab: Lab = {
           light.position.set(
             O[0] + Math.cos(a) * r,
             O[1] + Math.sin(a) * r,
-            0.6,
+            0.95,
           );
           light.scale.setScalar(0.12 + 0.5 * Math.sin(Math.PI * u));
           light.material.opacity = Math.sin(Math.PI * u);
@@ -182,7 +186,7 @@ const lab: Lab = {
           light.position.set(
             O[0] + Math.cos(a) * r,
             O[1] + Math.sin(a) * r * 0.9,
-            0.8,
+            Math.min(r, 1.9) + 0.15,
           );
           light.material.opacity = 1 - smooth(u, 0.75, 1);
         }

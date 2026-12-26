@@ -19,7 +19,7 @@ import {
   mix,
   NUC,
   pack,
-  stableProtons,
+  bestProtons,
   swarm,
 } from "../../shared/nuclei";
 
@@ -41,7 +41,7 @@ const FLAGS: [z: number, a: number][] = [
 const lab: Lab = {
   title: "The Mountain of Stability",
   badge: "E_bn = E_b / A",
-  night: true,
+  night: "ember",
   view: { position: [0.3, 3.6, 9.4], target: [0, 2, 0] },
   controls: [
     {
@@ -57,7 +57,7 @@ const lab: Lab = {
   readouts: (v, mode) =>
     mode === "walk"
       ? [
-          ["Nucleus", isotope(Math.max(1, stableProtons(v.a)), v.a)],
+          ["Nucleus", isotope(bestProtons(v.a), v.a)],
           [
             "Binding energy per nucleon",
             `${num(bindingPerNucleon(v.a), 2)} MeV`,
@@ -260,9 +260,7 @@ const lab: Lab = {
         stem.position.set(x, foot + 0.12, 0.2);
         stem.scale.y = 0.24;
         tag.position.set(x, y + r + 0.24, 0.2);
-        text(
-          `${isotope(Math.max(1, stableProtons(a)), a)}: ${num(e, 2)} MeV per nucleon`,
-        );
+        text(`${isotope(bestProtons(a), a)}: ${num(e, 2)} MeV per nucleon`);
       };
     }
     const flash = burst(kit, NUC.energy, 1.5, 16);

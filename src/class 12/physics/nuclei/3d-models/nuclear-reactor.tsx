@@ -19,7 +19,7 @@ const STEAM = "#DCEBFA";
 const lab: Lab = {
   title: "Inside a Nuclear Power Plant",
   badge: "Fission → heat → steam → electricity",
-  night: true,
+  night: "ember",
   view: { position: [0.5, 4.2, 9.6], target: [0.1, 1.85, 0] },
   controls: [
     {
@@ -67,7 +67,7 @@ const lab: Lab = {
           text: "Steam pushes the blades. The turbine and the generator sit on one axle. Then the steam is cooled, becomes water again and goes back.",
           equation: "Heat → motion → electrical energy",
           set: { r: 20 },
-          view: { position: [2.3, 3.4, 5.6], target: [1.9, 1.9, 0] },
+          view: { position: [2.3, 3.5, 6.1], target: [1.9, 2.05, 0] },
         },
         {
           title: "Switch it off",

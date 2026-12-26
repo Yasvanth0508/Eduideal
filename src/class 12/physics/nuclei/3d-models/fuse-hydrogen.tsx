@@ -16,7 +16,7 @@ const hill = (r: number) =>
 const lab: Lab = {
   title: "Fuse Two Hydrogen Nuclei",
   badge: "²H + ³H → ⁴He + n",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3.2, 9], target: [0, 2.1, 0] },
   controls: [
     {
@@ -134,7 +134,7 @@ const lab: Lab = {
       const flash = burst(kit, NUC.energy, 2, 18);
       kit.label("Electric repulsion", [2.6, 1.35, 1.4], { tone: "#F2994A" });
       kit.label("Nuclear force", [0, 3.1, 0], { tone: NUC.glue });
-      const word = kit.label("", [-2.3, 4.05, 0]);
+      const word = kit.label("", [-2.2, 3.55, 0]);
       return ({ t, v }) => {
         const s = wrap(t * 0.17) * 5.9;
         const wins = v.e >= BARRIER;

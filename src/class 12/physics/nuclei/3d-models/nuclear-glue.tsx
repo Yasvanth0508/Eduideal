@@ -36,7 +36,7 @@ const say = (r: number) =>
 const lab: Lab = {
   title: "The Strongest Glue in Nature",
   badge: "Only a few fm",
-  night: true,
+  night: "ember",
   view: { position: [0.5, 3.2, 9], target: [0, 2.1, 0] },
   controls: [
     {
@@ -65,7 +65,7 @@ const lab: Lab = {
       min: 4,
       max: 200,
       step: 1,
-      initial: 16,
+      initial: 27,
       modes: ["near"],
     },
   ],
@@ -153,7 +153,8 @@ const lab: Lab = {
         {
           title: "A small nucleus",
           text: "Look at the golden nucleon in the middle. The green bonds show the nucleons that are near enough to attract it.",
-          set: { a: 16 },
+          set: { a: 27 },
+          view: { position: [0.4, 3.2, 6.9], target: [0, 2.8, 0] },
         },
         {
           title: "A large nucleus",
@@ -178,7 +179,7 @@ const lab: Lab = {
       const spots = pack(most);
       const kinds = mix(82, most);
       const balls = swarm(kit, most, ball);
-      const reach = 2.35;
+      const reach = 2.05;
       const near = spots
         .map((p, i) => ({
           i,

@@ -24,8 +24,8 @@ const after = (m: number) => ({
 const lab: Lab = {
   title: "Chadwick Finds the Neutron",
   badge: "1932",
-  night: true,
-  view: { position: [0.8, 3.7, 9], target: [0, 1.95, 0] },
+  night: "ember",
+  view: { position: [0.8, 3.8, 9.8], target: [0.1, 1.95, 0] },
   controls: [
     {
       id: "p",

@@ -2,14 +2,7 @@
 
 import React from "react";
 import * as THREE from "three";
-import {
-  clamp,
-  scientific,
-  smooth,
-  Stage,
-  type Lab,
-  type V3,
-} from "../../shared/lab";
+import { clamp, scientific, smooth, Stage, type Lab } from "../../shared/lab";
 import { depthLight, mix, NUC, pack, swarm } from "../../shared/nuclei";
 import { crystal } from "../../shared/optics";
 
@@ -30,7 +23,7 @@ const WIDTH = 6;
 const lab: Lab = {
   title: "Dive into a Gold Atom",
   badge: "Atom → nucleus: 10 000 times smaller",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3.2, 9], target: [0, 2.05, 0] },
   controls: [
     {
@@ -139,7 +132,8 @@ const lab: Lab = {
         [0, 2, -2.35],
       );
       chalk.userData.lift = -3;
-      kit.text("ATOM", 1.2, "#EAF2FF", [0, 2, -2.25]);
+      const { plane } = kit.text("ATOM", 1.2, "#EAF2FF", [0, 2, -2.2]);
+      plane.material.depthTest = false;
       kit.cylinder(0.008, 0.42, kit.metal("#DCE6F5"), [0, 0.86, 0.1]);
       kit.ion("", NUC.proton, 0.035).position.set(0, 1.08, 0.1);
       const glow = kit.halo(NUC.proton, 0.4, [0, 1.08, 0.1]);

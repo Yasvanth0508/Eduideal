@@ -13,7 +13,7 @@ const BEAT = 1.15;
 const lab: Lab = {
   title: "The Chain Reaction",
   badge: "1 → 2 → 4 → 8 …",
-  night: true,
+  night: "ember",
   view: { position: [2.4, 4.3, 8.4], target: [0, 2, 0] },
   controls: [
     {
@@ -71,6 +71,7 @@ const lab: Lab = {
     {
       id: "tame",
       label: "Controlled",
+      view: { position: [2.5, 4.5, 9.3], target: [0, 2.35, 0] },
       steps: [
         {
           title: "Rods catch neutrons",
@@ -141,11 +142,15 @@ const lab: Lab = {
     if (!wild) {
       const cover = kit.box([6.4, 0.14, 2], kit.metal("#7C8FB0"), [0, 4.2, 0]);
       cover.userData.lift = 0.3;
-      kit.label("Control rods", [2.9, 4.55, 0], { tone: "#7C8FB0" });
+      kit.label("Control rods", [0, 4.55, 0.4], { tone: "#7C8FB0" });
     }
-    const word = kit.label("", [0, wild ? 4.35 : -0.1, wild ? 0 : 1.6], {
-      tone: NUC.energy,
-    });
+    const word = kit.label(
+      "",
+      [wild ? 0 : -2.7, wild ? 4.35 : 4.6, wild ? 0 : 0.4],
+      {
+        tone: NUC.energy,
+      },
+    );
 
     interface Fission {
       id: number;

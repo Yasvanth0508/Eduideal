@@ -28,7 +28,7 @@ const TRACER = "#5CF2C8";
 const lab: Lab = {
   title: "Neutrons at Work",
   badge: "Research and radioisotopes",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3.2, 9], target: [0, 2.05, 0] },
   controls: [
     {

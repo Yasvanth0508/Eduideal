@@ -10,7 +10,7 @@ import {
   mix,
   NUC,
   pack,
-  stableProtons,
+  bestProtons,
   swarm,
 } from "../../shared/nuclei";
 
@@ -20,7 +20,7 @@ const radius = (a: number) => 1.2 * Math.cbrt(a);
 const lab: Lab = {
   title: "The Growing Drop",
   badge: "R = R₀ A^(1/3)",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3.1, 9], target: [0, 2.05, 0] },
   controls: [
     {
@@ -47,7 +47,7 @@ const lab: Lab = {
   readouts: (v, mode) =>
     mode === "grow"
       ? [
-          ["Nucleus", `${isotope(Math.max(1, stableProtons(v.a)), v.a)}`],
+          ["Nucleus", isotope(bestProtons(v.a), v.a)],
           ["Cube root of A", num(Math.cbrt(v.a), 2)],
           ["Radius R", `${num(radius(v.a), 1)} fm`],
         ]
@@ -68,7 +68,7 @@ const lab: Lab = {
           set: { a: 27 },
         },
         {
-          title: "Copper",
+          title: "Zinc",
           text: "More nucleons make the drop larger. But each layer needs more nucleons than the one below, so the radius grows more and more slowly.",
           equation: "R = 1.2 × 64^(1/3) = 4.8 fm",
           set: { a: 64 },
@@ -251,7 +251,7 @@ const lab: Lab = {
       const r = (reach + 1) * ball;
       ring.scale.setScalar(r);
       glow.scale.setScalar(r * 4);
-      const z = Math.max(1, Math.round(stableProtons(count)));
+      const z = bestProtons(count);
       name(`${ELEMENTS[z - 1]}: A = ${count}, R = ${num(radius(count), 1)} fm`);
       dot(v.a, radius(v.a));
     };

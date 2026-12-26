@@ -90,7 +90,7 @@ const unpack = {
 const lab: Lab = {
   title: "Isotopes, Isotones, Isobars",
   badge: "What is equal?",
-  night: true,
+  night: "ember",
   view: { position: [0.4, 3, 9], target: [0, 2, 0] },
   controls: [unpack],
   modes: [
@@ -270,6 +270,7 @@ const lab: Lab = {
       glow.material.opacity = 0.35;
       return {
         x,
+        glow,
         balls: swarm(kit, most, BALL),
         flock: follower(most, [x, 2.1, 0]),
         name: board(kit, [x, 0.02, 1.2], [1.7, 0.62]),
@@ -287,7 +288,8 @@ const lab: Lab = {
     });
     return ({ t, dt, step, v }) => {
       const kinds = groups[Math.min(step, groups.length - 1)];
-      columns.forEach(({ x, balls, flock, name }, c) => {
+      columns.forEach(({ x, glow, balls, flock, name }, c) => {
+        glow.material.opacity = 0.35 * (1 - v.u);
         const [z, n] = kinds[c];
         const total = z + n;
         const spots = pack(total);

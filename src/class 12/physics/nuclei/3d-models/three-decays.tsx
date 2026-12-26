@@ -21,7 +21,7 @@ const ALPHA = "#FFB45E";
 const lab: Lab = {
   title: "Three Ways to Decay",
   badge: "α · β · γ",
-  night: true,
+  night: "ember",
   view: { position: [0.6, 3.1, 9], target: [0, 2.05, 0] },
   modes: [
     {

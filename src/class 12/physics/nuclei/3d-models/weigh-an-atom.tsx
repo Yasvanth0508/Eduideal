@@ -15,7 +15,7 @@ const average = (p: number) => (p * 34.98 + (100 - p) * 36.98) / 100;
 const lab: Lab = {
   title: "How to Weigh an Atom",
   badge: "1 u = 1/12 of carbon-12",
-  night: true,
+  night: "ember",
   view: { position: [0.7, 3.4, 9], target: [0, 2, 0] },
   controls: [
     {
@@ -117,7 +117,6 @@ const lab: Lab = {
   ],
   build(kit, mode) {
     if (mode === "spectrometer") {
-      const O: V3 = [-1.55, 2.75, 0];
       const pole = kit.cylinder(
         2.35,
         0.16,

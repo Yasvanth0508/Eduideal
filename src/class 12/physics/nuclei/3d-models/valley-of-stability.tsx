@@ -4,6 +4,7 @@ import React from "react";
 import * as THREE from "three";
 import { clamp, plot, Stage, type Lab, type V3 } from "../../shared/lab";
 import {
+  bestProtons,
   comet,
   isotope,
   NUC,
@@ -49,14 +50,14 @@ const WORDS: Record<string, string> = {
 const lab: Lab = {
   title: "The Valley of Stability",
   badge: "N against Z",
-  night: true,
-  view: { position: [-3.6, 5.8, 7.6], target: [0, 0.9, 0] },
+  night: "ember",
+  view: { position: [-5, 7.9, 6.1], target: [0.05, 0.9, 0.2] },
   controls: [
     {
       id: "a",
       label: "Mass number A",
       min: 20,
-      max: 210,
+      max: 209,
       step: 1,
       initial: 100,
       modes: ["valley"],
@@ -103,13 +104,10 @@ const lab: Lab = {
           ["Position", WORDS[verdict(v.z, v.n)]],
         ]
       : [
-          [
-            "Stable number of protons",
-            `about ${Math.round(stableProtons(v.a))}`,
-          ],
+          ["Stable number of protons", String(bestProtons(v.a))],
           [
             "Stable number of neutrons",
-            `about ${Math.round(v.a - stableProtons(v.a))}`,
+            String(Math.round(v.a) - bestProtons(v.a)),
           ],
         ],
   modes: [
@@ -139,7 +137,7 @@ const lab: Lab = {
           text: "Follow the white line N = Z. For light nuclei it lies in the valley. Later it climbs up the wall: heavy nuclei need more neutrons than protons.",
           equation: "Z > 20: N > Z",
           set: { a: 200, o: 0 },
-          view: { position: [0.4, 6.8, 6.4], target: [0.3, 0.8, 0] },
+          view: { position: [-3.4, 9.6, 4.6], target: [0.2, 0.7, 0.2] },
         },
       ],
       legend: [
@@ -244,11 +242,11 @@ const lab: Lab = {
       return ground(z, a - z);
     };
     for (let i = 0; i < 26; i++)
-      for (let k = 0; k < 14; k++) {
+      for (let k = 0; k < 20; k++) {
         const [a0, a1] = [8 + i * 8.6, 8 + (i + 1) * 8.6];
         // Close to the start the valley is narrow.
         const wide = (a: number) => Math.min(REACH, a * 0.42);
-        const [u0, u1] = [k / 7 - 1, (k + 1) / 7 - 1];
+        const [u0, u1] = [k / 10 - 1, (k + 1) / 10 - 1];
         const p = spot(a0, u0 * wide(a0));
         const q = spot(a1, u0 * wide(a1));
         const r = spot(a1, u1 * wide(a1));
@@ -304,7 +302,7 @@ const lab: Lab = {
     return ({ dt, v, step }) => {
       const a = Math.round(v.a);
       const o = Math.round(v.o);
-      const best = Math.round(stableProtons(a));
+      const best = bestProtons(a);
       if (`${a}|${o}|${step}` !== key) {
         key = `${a}|${o}|${step}`;
         off = from = o;

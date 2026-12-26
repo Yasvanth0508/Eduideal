@@ -32,7 +32,7 @@ const Y = 2.2;
 const lab: Lab = {
   title: "Split a Uranium Nucleus",
   badge: "about 200 MeV",
-  night: true,
+  night: "ember",
   view: { position: [0.5, 3.2, 9], target: [0, 2.1, 0] },
   controls: [
     {
