@@ -199,6 +199,8 @@ export class SoftRenderer {
     const values = (geometry as THREE.BoxGeometry)
       .parameters as unknown as Record<string, number>;
     const map = (object.material as THREE.MeshBasicMaterial).map;
+    if (object.userData.silhouette)
+      return this.silhouette(object, matrix, look);
     switch (geometry.type) {
       case "SphereGeometry": {
         const whole =
@@ -504,6 +506,58 @@ export class SoftRenderer {
     });
   }
 
+  /** Clear glass of any shape: all faces towards the viewer in one fill. */
+  private silhouette(object: THREE.Mesh, matrix: THREE.Matrix4, look: Look) {
+    const { vertices, faces } = this.shape(object.geometry);
+    const points: THREE.Vector3[] = [];
+    let nearest = Infinity;
+    for (let i = 0; i < vertices.length; i += 3) {
+      const p = new THREE.Vector3(
+        vertices[i],
+        vertices[i + 1],
+        vertices[i + 2],
+      ).applyMatrix4(matrix);
+      nearest = Math.min(nearest, -p.z);
+      points.push(p);
+    }
+    if (nearest < this.near) return;
+    const flat = points.map((p) => this.project(p));
+    const front = faces.filter((face) => {
+      const [a, b, c] = face.map((index) => flat[index]);
+      return (b[0] - a[0]) * (c[1] - a[1]) < (b[1] - a[1]) * (c[0] - a[0]);
+    });
+    if (!front.length) return;
+    let left = Infinity;
+    let right = -Infinity;
+    for (const [x] of flat) {
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+    }
+    this.add(nearest - this.lift(object), look.alpha, (context) => {
+      const gradient = context.createLinearGradient(left, 0, right + 0.01, 0);
+      for (const [stop, white] of [
+        [0, 0.2],
+        [0.12, 0],
+        [0.3, 0.42],
+        [0.42, 0.06],
+        [0.88, 0],
+        [1, 0.25],
+      ])
+        gradient.addColorStop(stop, css(look.rgb, white));
+      context.fillStyle = gradient;
+      context.beginPath();
+      for (const face of front) {
+        face.forEach((index, i) =>
+          i
+            ? context.lineTo(flat[index][0], flat[index][1])
+            : context.moveTo(flat[index][0], flat[index][1]),
+        );
+        context.closePath();
+      }
+      context.fill();
+    });
+  }
+
   /** Wires, tubes and rings as rounded strokes. */
   private strand(
     object: THREE.Mesh,
@@ -601,15 +655,15 @@ export class SoftRenderer {
     if (!path) {
       if (object.geometry.type === "CircleGeometry") {
         const steps = v.radius < 0.1 ? 8 : 40;
-        path = Array.from(
-          { length: steps },
-          (_, i) =>
-            new THREE.Vector3(
-              Math.cos((i / steps) * TAU) * v.radius,
-              Math.sin((i / steps) * TAU) * v.radius,
-              0,
-            ),
-        );
+        const part = v.thetaLength < TAU - 0.01;
+        path = Array.from({ length: part ? steps + 1 : steps }, (_, i) => {
+          const angle = (v.thetaStart ?? 0) + (i / steps) * v.thetaLength;
+          return new THREE.Vector3(
+            Math.cos(angle) * v.radius,
+            Math.sin(angle) * v.radius,
+            0,
+          );
+        });
       } else {
         const shape = v.shapes as unknown as THREE.Shape | THREE.Shape[];
         path = (Array.isArray(shape) ? shape[0] : shape)

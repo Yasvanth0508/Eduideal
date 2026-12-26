@@ -488,6 +488,46 @@ export class Kit {
       });
   }
 
+  /** Soft glow that always faces the viewer. */
+  halo(
+    color: string,
+    size: number,
+    at: V3 = [0, 0, 0],
+    parent: THREE.Object3D = this.root,
+  ) {
+    const key = `halo|${color}`;
+    let texture = this.textCache.get(key);
+    if (!texture) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 64;
+      const context = canvas.getContext("2d")!;
+      const rgb = new THREE.Color(color).getStyle().replace(/rgb\(|\)/g, "");
+      const fade = context.createRadialGradient(32, 32, 0, 32, 32, 32);
+      fade.addColorStop(0, "rgba(255,255,255,1)");
+      fade.addColorStop(0.14, "rgba(255,255,255,0.9)");
+      fade.addColorStop(0.3, `rgba(${rgb},0.6)`);
+      fade.addColorStop(1, `rgba(${rgb},0)`);
+      context.fillStyle = fade;
+      context.fillRect(0, 0, 64, 64);
+      texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      this.textures.push(texture);
+      this.textCache.set(key, texture);
+    }
+    const sprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    );
+    sprite.position.set(...at);
+    sprite.scale.setScalar(size);
+    parent.add(sprite);
+    return sprite;
+  }
+
   bulb(at: V3) {
     const group = this.group(at);
     const glass = this.mesh(
@@ -652,8 +692,11 @@ export class Kit {
     const parent = options.parent ?? this.root;
     const anchor = this.group(at, parent);
     const el = document.createElement("div");
-    el.className =
-      "absolute left-0 top-0 whitespace-nowrap rounded-md border border-neutral-200 bg-white/95 px-2 py-0.5 text-xs font-semibold leading-4 text-neutral-800 shadow-sm";
+    el.className = `absolute left-0 top-0 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-semibold leading-4 shadow-sm ${
+      this.layer.dataset.night
+        ? "border-white/20 bg-slate-900/85 text-slate-50"
+        : "border-neutral-200 bg-white/95 text-neutral-800"
+    }`;
     if (options.tone) {
       el.style.borderLeft = `3px solid ${options.tone}`;
     }
