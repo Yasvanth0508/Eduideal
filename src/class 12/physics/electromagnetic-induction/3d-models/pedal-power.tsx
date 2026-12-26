@@ -186,6 +186,7 @@ const lab: Lab = {
     const coil = currentRing(kit, [0, 0, 0], 0.68, {
       count: 9,
       thickness: 0.09,
+      ball: 0.13,
       parent: spin,
     });
     rod(kit, "#64748B", 0.05)([Gx, Gy - 0.95, 0], [Gx, Gy + 1.15, 0]);
@@ -212,17 +213,21 @@ const lab: Lab = {
     let angle = 0;
     return ({ dt, v }) => {
       angle += dt * v.f * Math.PI * 1.2;
-      wheel.rotation.z = -angle * 0.5;
-      crank.rotation.z = -angle * 0.5;
+      // The water falls on the left side, so that side moves down with it.
+      // The pedals are pushed the other way round.
+      const turn = water ? angle * 0.3 : -angle * 0.5;
+      wheel.rotation.z = turn;
+      crank.rotation.z = turn;
       pedals.forEach((pedal, i) => {
-        const a = -angle * 0.5 + (i ? -Math.PI / 2 : Math.PI / 2);
+        const a = turn + (i ? -Math.PI / 2 : Math.PI / 2);
         pedal.position.set(
           W + Math.cos(a) * 0.5,
           wheelY + Math.sin(a) * 0.5,
           0.56,
         );
       });
-      drops?.(dt, v.f * 0.13, v.f > 0.05);
+      // A little faster than the blades it pushes.
+      drops?.(dt, v.f * 0.25, v.f > 0.05);
       spin.rotation.y = angle;
       small.rotation.y = angle;
       const top = peak(v);
