@@ -110,4 +110,21 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "alternating-current": plan(
+    [
+      "Values of AC",
+      "Read topics 1–3. Explain in your own words why the mean is zero over a full cycle but the heat is not.",
+      "Learning Hub",
+    ],
+    [
+      "Phase and impedance",
+      "Study topics 4–6. Draw the phasors of R, L and C, then find Z and the resonance frequency in Formula Studio.",
+      "Formula Studio",
+    ],
+    [
+      "Power and machines",
+      "Use topics 7–10. Compare the losses and uses of a transformer in Notes and derive the emf of the generator.",
+      "Notes",
+    ],
+  ),
 };

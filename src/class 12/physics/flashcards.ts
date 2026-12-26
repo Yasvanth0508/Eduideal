@@ -4,10 +4,18 @@ import { flashCards as potential } from "./electrostatic-potential-and-capacitan
 import { flashCards as movingCharges } from "./moving-charges-and-magnetism/flashcards";
 import { flashCards as magnetism } from "./magnetism-and-matter/flashcards";
 import { flashCards as induction } from "./electromagnetic-induction/flashcards";
+import { flashCards as alternating } from "./alternating-current/flashcards";
 
 export const physicsFlashCards: {
   slug: string;
   id: string;
   title: string;
   groups: FlashCardGroup[];
-}[] = [currentElectricity, potential, movingCharges, magnetism, induction];
+}[] = [
+  currentElectricity,
+  potential,
+  movingCharges,
+  magnetism,
+  induction,
+  alternating,
+];

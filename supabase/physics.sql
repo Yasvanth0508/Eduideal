@@ -100,7 +100,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'electromagnetic-induction', 'two-coaxial-coils', 'In the formula M = μ₀N₁N₂A/l for two coaxial solenoids, A is the area of', 'the outer coil', 'the inner coil', 'both coils together', 'the gap between the coils', 'B'),
     (18, 'electromagnetic-induction', 'two-coaxial-coils', 'Both coaxial solenoids get twice as many turns. The mutual inductance becomes', 'half', 'double', 'four times', 'eight times', 'C'),
     (19, 'electromagnetic-induction', 'rotating-rod-and-coil', 'A rod of length l turns about one end with angular velocity ω at right angles to a field B. The emf across it is', 'Bl²ω', 'Bl²ω/2', 'Blω/2', '2Bl²ω', 'B'),
-    (20, 'electromagnetic-induction', 'rotating-rod-and-coil', 'The emf of a rotating coil is largest when', 'the flux through it is largest', 'the plane of the coil is perpendicular to B', 'the plane of the coil is parallel to B', 'the coil stops', 'C')
+    (20, 'electromagnetic-induction', 'rotating-rod-and-coil', 'The emf of a rotating coil is largest when', 'the flux through it is largest', 'the plane of the coil is perpendicular to B', 'the plane of the coil is parallel to B', 'the coil stops', 'C'),
+    (1, 'alternating-current', 'alternating-emf-and-current', 'The frequency of a direct current is', '50 Hz', '60 Hz', 'zero', 'infinite', 'C'),
+    (2, 'alternating-current', 'alternating-emf-and-current', 'In ε = ε₀ sin ωt the emf has its first positive peak at the time', 'T/4', 'T/2', 'T', 'zero', 'A'),
+    (3, 'alternating-current', 'mean-value-of-ac', 'The mean value of an alternating current over one full cycle is', 'I₀/√2', '2I₀/π', 'I₀', 'zero', 'D'),
+    (4, 'alternating-current', 'mean-value-of-ac', 'The mean value of an alternating current over half a cycle is about', '50 % of the peak', '63.7 % of the peak', '70.7 % of the peak', '100 % of the peak', 'B'),
+    (5, 'alternating-current', 'rms-values', 'The rms value of the mains is 220 V. Its peak value is about', '156 V', '220 V', '311 V', '440 V', 'C'),
+    (6, 'alternating-current', 'rms-values', 'The rms value of a current compares the AC with a DC that produces the same', 'charge', 'heat', 'magnetic field', 'frequency', 'B'),
+    (7, 'alternating-current', 'ac-circuits-r-c-l', 'In a circuit with only a capacitor the current', 'is in phase with the emf', 'leads the emf by 90°', 'lags behind the emf by 90°', 'is zero', 'B'),
+    (8, 'alternating-current', 'ac-circuits-r-c-l', 'In a circuit with only an inductor the current', 'leads the emf by 90°', 'is in phase with the emf', 'lags behind the emf by 90°', 'lags behind the emf by 180°', 'C'),
+    (9, 'alternating-current', 'reactance-and-impedance', 'When the frequency is doubled, the capacitive reactance becomes', 'half', 'double', 'four times', 'the same', 'A'),
+    (10, 'alternating-current', 'reactance-and-impedance', 'A series circuit has R = 3 Ω, X_L = 8 Ω and X_C = 4 Ω. Its impedance is', '15 Ω', '7 Ω', '5 Ω', '3 Ω', 'C'),
+    (11, 'alternating-current', 'resonance-and-quality-factor', 'At resonance the impedance of a series LCR circuit is', 'zero', 'equal to R', 'equal to X_L + X_C', 'infinite', 'B'),
+    (12, 'alternating-current', 'resonance-and-quality-factor', 'Which change makes the resonance curve sharper?', 'A larger resistance', 'A smaller resistance', 'A larger voltage', 'A smaller voltage', 'B'),
+    (13, 'alternating-current', 'power-in-ac-circuits', 'The average power in a pure inductor connected to AC is', 'ε₀I₀', 'ε₀I₀/2', 'ε₀I₀/4', 'zero', 'D'),
+    (14, 'alternating-current', 'power-in-ac-circuits', 'The energy stored in an inductor of 2 H with a current of 3 A is', '3 J', '6 J', '9 J', '18 J', 'C'),
+    (15, 'alternating-current', 'lc-oscillations', 'In an LC circuit, when the capacitor has no charge,', 'all the energy is in the magnetic field', 'all the energy is in the electric field', 'the energy is lost', 'the current is zero', 'A'),
+    (16, 'alternating-current', 'lc-oscillations', 'In damped oscillations the amplitude', 'stays the same', 'grows', 'gradually decreases', 'is always zero', 'C'),
+    (17, 'alternating-current', 'transformer', 'A transformer has 100 turns in the primary and 200 in the secondary. An input of 220 V, 10 A gives an ideal output of', '440 V, 20 A', '440 V, 5 A', '110 V, 20 A', '220 V, 10 A', 'B'),
+    (18, 'alternating-current', 'transformer', 'Eddy current loss in a transformer is reduced by', 'thick copper wire', 'a laminated core', 'more turns', 'a higher voltage', 'B'),
+    (19, 'alternating-current', 'ac-generator-and-choke-coil', 'Which part passes the current of a generator from the turning rings to the outer circuit?', 'Armature', 'Field magnet', 'Brushes', 'Core', 'C'),
+    (20, 'alternating-current', 'ac-generator-and-choke-coil', 'A choke coil is better than a resistor for reducing AC because it', 'is cheaper', 'wastes very little energy', 'works only with DC', 'raises the voltage', 'B')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,

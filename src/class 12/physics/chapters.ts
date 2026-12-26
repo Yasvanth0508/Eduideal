@@ -184,6 +184,24 @@ export const physicsChapters: ChapterItem[] = [
       "EMF across a Rotating Rod and EMF by Changing Orientation",
     ],
   ]),
+  chapter(7, "alternating-current", "Alternating Current", [
+    [
+      "alternating-emf-and-current",
+      "Alternating EMF, Alternating Current and Direct Current",
+    ],
+    ["mean-value-of-ac", "Average or Mean Value of AC and Alternating EMF"],
+    ["rms-values", "Root Mean Square (RMS) Values"],
+    ["ac-circuits-r-c-l", "AC Circuit Analysis (R Only, C Only, L Only)"],
+    ["reactance-and-impedance", "Reactance, Impedance and Series AC Circuits"],
+    ["resonance-and-quality-factor", "Resonance and Quality Factor"],
+    [
+      "power-in-ac-circuits",
+      "Power in AC Circuits and Energy Stored in an Inductor",
+    ],
+    ["lc-oscillations", "LC Oscillations"],
+    ["transformer", "Transformer"],
+    ["ac-generator-and-choke-coil", "AC Generator and Choke Coil"],
+  ]),
   // more chapters
 ];
 
