@@ -202,6 +202,27 @@ export const physicsChapters: ChapterItem[] = [
     ["transformer", "Transformer"],
     ["ac-generator-and-choke-coil", "AC Generator and Choke Coil"],
   ]),
+  chapter(8, "electromagnetic-waves", "Electromagnetic Waves", [
+    ["displacement-current", "Displacement Current"],
+    ["maxwells-equations", "Maxwell's Equations"],
+    [
+      "em-waves-and-representation",
+      "Electromagnetic Waves and Their Representation",
+    ],
+    ["speed-of-em-waves", "Speed of Electromagnetic Waves"],
+    ["properties-of-em-waves", "Properties of Electromagnetic Waves"],
+    [
+      "energy-and-intensity",
+      "Physical Quantities of EM Waves: Speed, Energy and Intensity",
+    ],
+    ["momentum-and-field-relation", "Momentum and Field Relation of EM Waves"],
+    ["electromagnetic-spectrum", "Electromagnetic Spectrum"],
+    ["uses-of-em-waves", "Uses of Electromagnetic Waves"],
+    [
+      "microwave-oven-and-poynting-vector",
+      "Microwave Oven and Poynting Vector",
+    ],
+  ]),
   // more chapters
 ];
 

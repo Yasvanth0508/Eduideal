@@ -139,14 +139,11 @@ const lab: Lab = {
     zone.userData.lift = -3;
     fieldMarks(
       kit,
-      Array.from(
-        { length: 24 },
-        (_, i): V3 => [
-          ((i % 6) - 2.5) * 0.45,
-          2.42 + Math.floor(i / 6) * 0.45,
-          -0.35,
-        ],
-      ),
+      Array.from({ length: 24 }, (_, i): V3 => [
+        ((i % 6) - 2.5) * 0.45,
+        2.42 + Math.floor(i / 6) * 0.45,
+        -0.35,
+      ]),
       true,
       "#2563EB",
     ).forEach((mark) => {

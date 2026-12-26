@@ -127,4 +127,21 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "electromagnetic-waves": plan(
+    [
+      "Maxwell's idea",
+      "Read topics 1–3. Explain why a compass moves near the gap of a charging capacitor.",
+      "Learning Hub",
+    ],
+    [
+      "Speed, energy, push",
+      "Study topics 4–7. Find c from the two constants in Formula Studio, then compare a black surface and a mirror.",
+      "Formula Studio",
+    ],
+    [
+      "The spectrum",
+      "Use topics 8–10. Write the seven kinds of waves in order in Notes, with one source and two uses each.",
+      "Notes",
+    ],
+  ),
 };

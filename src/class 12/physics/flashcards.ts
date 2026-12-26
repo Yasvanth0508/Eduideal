@@ -5,6 +5,7 @@ import { flashCards as movingCharges } from "./moving-charges-and-magnetism/flas
 import { flashCards as magnetism } from "./magnetism-and-matter/flashcards";
 import { flashCards as induction } from "./electromagnetic-induction/flashcards";
 import { flashCards as alternating } from "./alternating-current/flashcards";
+import { flashCards as waves } from "./electromagnetic-waves/flashcards";
 
 export const physicsFlashCards: {
   slug: string;
@@ -18,4 +19,5 @@ export const physicsFlashCards: {
   magnetism,
   induction,
   alternating,
+  waves,
 ];

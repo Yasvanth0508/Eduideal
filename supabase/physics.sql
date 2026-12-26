@@ -120,7 +120,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'alternating-current', 'transformer', 'A transformer has 100 turns in the primary and 200 in the secondary. An input of 220 V, 10 A gives an ideal output of', '440 V, 20 A', '440 V, 5 A', '110 V, 20 A', '220 V, 10 A', 'B'),
     (18, 'alternating-current', 'transformer', 'Eddy current loss in a transformer is reduced by', 'thick copper wire', 'a laminated core', 'more turns', 'a higher voltage', 'B'),
     (19, 'alternating-current', 'ac-generator-and-choke-coil', 'Which part passes the current of a generator from the turning rings to the outer circuit?', 'Armature', 'Field magnet', 'Brushes', 'Core', 'C'),
-    (20, 'alternating-current', 'ac-generator-and-choke-coil', 'A choke coil is better than a resistor for reducing AC because it', 'is cheaper', 'wastes very little energy', 'works only with DC', 'raises the voltage', 'B')
+    (20, 'alternating-current', 'ac-generator-and-choke-coil', 'A choke coil is better than a resistor for reducing AC because it', 'is cheaper', 'wastes very little energy', 'works only with DC', 'raises the voltage', 'B'),
+    (1, 'electromagnetic-waves', 'displacement-current', 'Displacement current is produced by', 'charges that move in a wire', 'a changing electric flux', 'a steady electric field', 'a permanent magnet', 'B'),
+    (2, 'electromagnetic-waves', 'displacement-current', 'A capacitor is charged by a current of 0.15 A. The displacement current between its plates is', 'zero', '0.075 A', '0.15 A', '0.30 A', 'C'),
+    (3, 'electromagnetic-waves', 'maxwells-equations', 'Which equation says that there are no single magnetic poles?', '∮E·dS = q/ε₀', '∮B·dS = 0', '∮E·dl = −dφ/dt', '∮B·dl = μ₀(I + I_D)', 'B'),
+    (4, 'electromagnetic-waves', 'maxwells-equations', 'Which law was corrected by Maxwell?', 'Gauss''s law', 'Coulomb''s law', 'Faraday''s law', 'Ampere''s circuital law', 'D'),
+    (5, 'electromagnetic-waves', 'em-waves-and-representation', 'In an electromagnetic wave the electric field, the magnetic field and the direction of travel are', 'all parallel', 'at right angles to each other', 'at 45° to each other', 'in one plane', 'B'),
+    (6, 'electromagnetic-waves', 'em-waves-and-representation', 'In E = E₀ sin(kz − ωt) the wave number k is', '2π/λ', 'λ/2π', '2πλ', '1/λ²', 'A'),
+    (7, 'electromagnetic-waves', 'speed-of-em-waves', 'The speed of electromagnetic waves in free space is', '√(μ₀ε₀)', '1/√(μ₀ε₀)', 'μ₀ε₀', '√(μ₀/ε₀)', 'B'),
+    (8, 'electromagnetic-waves', 'speed-of-em-waves', 'In a medium with μ_r = 1 and ε_r = 4 the speed of the wave is', '3 × 10⁸ m/s', '1.5 × 10⁸ m/s', '0.75 × 10⁸ m/s', '6 × 10⁸ m/s', 'B'),
+    (9, 'electromagnetic-waves', 'properties-of-em-waves', 'Which charge produces electromagnetic waves?', 'A charge at rest', 'A charge in uniform motion', 'An accelerated charge', 'Every charge', 'C'),
+    (10, 'electromagnetic-waves', 'properties-of-em-waves', 'The electric and magnetic fields of a wave in vacuum have the phase difference', '0°', '45°', '90°', '180°', 'A'),
+    (11, 'electromagnetic-waves', 'energy-and-intensity', 'The average energy density of an electromagnetic wave is', '¼ε₀E₀²', '½ε₀E₀²', 'ε₀E₀²', '2ε₀E₀²', 'B'),
+    (12, 'electromagnetic-waves', 'energy-and-intensity', 'You move from 1 m to 2 m away from a small lamp. The intensity becomes', 'half', 'one fourth', 'double', 'the same', 'B'),
+    (13, 'electromagnetic-waves', 'momentum-and-field-relation', 'Light of energy U falls on a perfect mirror. The momentum given to the mirror is', 'U/2c', 'U/c', '2U/c', 'zero', 'C'),
+    (14, 'electromagnetic-waves', 'momentum-and-field-relation', 'A wave has E₀ = 60 V/m. Its magnetic amplitude B₀ is', '2 × 10⁻⁷ T', '1.8 × 10¹⁰ T', '5 × 10⁶ T', '60 T', 'A'),
+    (15, 'electromagnetic-waves', 'electromagnetic-spectrum', 'Which of these waves has the shortest wavelength?', 'Radio waves', 'Infrared rays', 'X-rays', 'Gamma rays', 'D'),
+    (16, 'electromagnetic-waves', 'electromagnetic-spectrum', 'Which list is in the order of increasing frequency?', 'Microwave, infrared, ultraviolet', 'Ultraviolet, infrared, microwave', 'X-rays, visible light, radio', 'Infrared, microwave, radio', 'A'),
+    (17, 'electromagnetic-waves', 'uses-of-em-waves', 'Which waves are used in a TV remote control?', 'Radio waves', 'Infrared rays', 'Ultraviolet rays', 'X-rays', 'B'),
+    (18, 'electromagnetic-waves', 'uses-of-em-waves', 'Which waves are used to kill germs in water purifiers?', 'Microwaves', 'Infrared rays', 'Ultraviolet rays', 'Radio waves', 'C'),
+    (19, 'electromagnetic-waves', 'microwave-oven-and-poynting-vector', 'A microwave oven heats food because the waves make', 'the metal walls hot', 'the water molecules turn', 'the air burn', 'the plate glow', 'B'),
+    (20, 'electromagnetic-waves', 'microwave-oven-and-poynting-vector', 'The direction of the Poynting vector is the direction of', 'the electric field', 'the magnetic field', 'the travel of the wave', 'the force on a charge', 'C')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,

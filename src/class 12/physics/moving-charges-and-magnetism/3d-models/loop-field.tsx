@@ -228,10 +228,11 @@ const lab: Lab = {
         }
         lineOfForce(
           kit,
-          Array.from(
-            { length: 31 },
-            (_, k): V3 => [sign * (-3.3 + k * 0.22), 0, 0],
-          ),
+          Array.from({ length: 31 }, (_, k): V3 => [
+            sign * (-3.3 + k * 0.22),
+            0,
+            0,
+          ]),
           INK.magnetic,
           { radius: 0.035, heads: [0.35, 0.75], parent: group },
         );

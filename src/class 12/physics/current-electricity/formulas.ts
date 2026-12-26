@@ -404,14 +404,12 @@ relation(
     [["R", "External resistance (Ω)", 17, [1, 50, 0.5]]],
   ],
 );
-const three = (["R_1", "R_2", "R_3"] as const).map(
-  (name, i): Quantity => [
-    name,
-    `${name.replace("_", "")} (Ω)`,
-    [2, 3, 6][i],
-    [0.5, 20, 0.5],
-  ],
-);
+const three = (["R_1", "R_2", "R_3"] as const).map((name, i): Quantity => [
+  name,
+  `${name.replace("_", "")} (Ω)`,
+  [2, 3, 6][i],
+  [0.5, 20, 0.5],
+]);
 relation(
   "series-resistance",
   "7.5",
@@ -591,14 +589,12 @@ ratio(
     constant: ["", "1000\\,"],
   },
 );
-const bulbs = (["P_1", "P_2", "P_3"] as const).map(
-  (name, i): Quantity => [
-    name,
-    `${name.replace("_", "")} (W)`,
-    [25, 60, 100][i],
-    [5, 500, 5],
-  ],
-);
+const bulbs = (["P_1", "P_2", "P_3"] as const).map((name, i): Quantity => [
+  name,
+  `${name.replace("_", "")} (W)`,
+  [25, 60, 100][i],
+  [5, 500, 5],
+]);
 relation(
   "bulbs",
   "9.6 9.7",

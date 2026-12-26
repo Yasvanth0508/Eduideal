@@ -177,10 +177,11 @@ const lab: Lab = {
     if (mode === "force") {
       const marks = fieldMarks(
         kit,
-        Array.from(
-          { length: 36 },
-          (_, i): V3 => [(i % 9) - 4, 0.8 + Math.floor(i / 9) * 0.86, -0.6],
-        ),
+        Array.from({ length: 36 }, (_, i): V3 => [
+          (i % 9) - 4,
+          0.8 + Math.floor(i / 9) * 0.86,
+          -0.6,
+        ]),
       );
       const body = kit.cylinder(
         0.42,
@@ -238,14 +239,11 @@ const lab: Lab = {
     const middle = 2.15;
     fieldMarks(
       kit,
-      Array.from(
-        { length: 32 },
-        (_, i): V3 => [
-          (i % 8) * 0.92 - 3.1,
-          0.75 + Math.floor(i / 8) * 0.93,
-          -0.35,
-        ],
-      ),
+      Array.from({ length: 32 }, (_, i): V3 => [
+        (i % 8) * 0.92 - 3.1,
+        0.75 + Math.floor(i / 8) * 0.93,
+        -0.35,
+      ]),
     ).forEach((mark) => {
       mark.children[0].userData.lift = -1;
     });

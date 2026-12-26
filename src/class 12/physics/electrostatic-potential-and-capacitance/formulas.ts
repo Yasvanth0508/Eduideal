@@ -526,14 +526,12 @@ relation(
     ],
   ],
 );
-const three = (["C_1", "C_2", "C_3"] as const).map(
-  (name, i): Quantity => [
-    name,
-    `${name.replace("_", "")} (µF)`,
-    [2, 3, 6][i],
-    [0.5, 20, 0.5],
-  ],
-);
+const three = (["C_1", "C_2", "C_3"] as const).map((name, i): Quantity => [
+  name,
+  `${name.replace("_", "")} (µF)`,
+  [2, 3, 6][i],
+  [0.5, 20, 0.5],
+]);
 relation(
   "capacitors-series",
   "7.2",

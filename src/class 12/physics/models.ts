@@ -5,6 +5,7 @@ import { movingCharges3DModels } from "./moving-charges-and-magnetism/3d-models"
 import { magnetism3DModels } from "./magnetism-and-matter/3d-models";
 import { induction3DModels } from "./electromagnetic-induction/3d-models";
 import { alternating3DModels } from "./alternating-current/3d-models";
+import { waves3DModels } from "./electromagnetic-waves/3d-models";
 
 /** 3D models of every chapter, by chapter slug and by chapter id. */
 export const physics3DModels: Record<string, Model3DItem[]> = {
@@ -20,4 +21,6 @@ export const physics3DModels: Record<string, Model3DItem[]> = {
   "phys-c06": induction3DModels,
   "alternating-current": alternating3DModels,
   "phys-c07": alternating3DModels,
+  "electromagnetic-waves": waves3DModels,
+  "phys-c08": waves3DModels,
 };

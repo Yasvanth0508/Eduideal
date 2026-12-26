@@ -5,6 +5,7 @@ import { movingChargesFormulas } from "./moving-charges-and-magnetism/formulas";
 import { magnetismFormulas } from "./magnetism-and-matter/formulas";
 import { inductionFormulas } from "./electromagnetic-induction/formulas";
 import { alternatingFormulas } from "./alternating-current/formulas";
+import { wavesFormulas } from "./electromagnetic-waves/formulas";
 
 /** Calculators of every chapter, by chapter slug and by chapter id. */
 export const physicsFormulas: Record<string, FormulaItem[]> = {
@@ -20,4 +21,6 @@ export const physicsFormulas: Record<string, FormulaItem[]> = {
   "phys-c06": inductionFormulas,
   "alternating-current": alternatingFormulas,
   "phys-c07": alternatingFormulas,
+  "electromagnetic-waves": wavesFormulas,
+  "phys-c08": wavesFormulas,
 };
