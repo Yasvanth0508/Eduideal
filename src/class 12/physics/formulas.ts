@@ -7,7 +7,11 @@ import { inductionFormulas } from "./electromagnetic-induction/formulas";
 import { alternatingFormulas } from "./alternating-current/formulas";
 import { wavesFormulas } from "./electromagnetic-waves/formulas";
 import { rayOpticsFormulas } from "./ray-optics-and-optical-instruments/formulas";
+import { waveOpticsFormulas } from "./wave-optics/formulas";
+import { dualNatureFormulas } from "./dual-nature-of-radiation-and-matter/formulas";
+import { nucleiFormulas } from "./nuclei/formulas";
 import { semiconductorFormulas } from "./semiconductor-electronics/formulas";
+import { atomsFormulas } from "./atoms/formulas";
 
 /** Calculators of every chapter, by chapter slug and by chapter id. */
 export const physicsFormulas: Record<string, FormulaItem[]> = {
@@ -27,6 +31,14 @@ export const physicsFormulas: Record<string, FormulaItem[]> = {
   "phys-c08": wavesFormulas,
   "ray-optics-and-optical-instruments": rayOpticsFormulas,
   "phys-c09": rayOpticsFormulas,
+  "wave-optics": waveOpticsFormulas,
+  "phys-c10": waveOpticsFormulas,
+  "dual-nature-of-radiation-and-matter": dualNatureFormulas,
+  "phys-c11": dualNatureFormulas,
+  nuclei: nucleiFormulas,
+  "phys-c13": nucleiFormulas,
   "semiconductor-electronics": semiconductorFormulas,
   "phys-c14": semiconductorFormulas,
+  atoms: atomsFormulas,
+  "phys-c12": atomsFormulas,
 };

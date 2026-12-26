@@ -249,7 +249,96 @@ export const physicsChapters: ChapterItem[] = [
       ["optical-instruments", "Optical Instruments"],
     ],
   ),
+  chapter(
+    11,
+    "dual-nature-of-radiation-and-matter",
+    "Dual Nature of Radiation and Matter",
+    [
+      ["electron-emission", "Electron Emission"],
+      [
+        "work-function-and-photoelectric-effect",
+        "Work Function and Photoelectric Effect",
+      ],
+      ["hertz-observations", "Hertz's Observations"],
+      [
+        "hallwachs-and-lenard-observations",
+        "Hallwachs' and Lenard's Observations",
+      ],
+      [
+        "experimental-study-of-photoelectric-effect",
+        "Experimental Study of Photoelectric Effect",
+      ],
+      ["laws-of-photoelectric-emission", "Laws of Photoelectric Emission"],
+      ["einsteins-photoelectric-equation", "Einstein's Photoelectric Equation"],
+      [
+        "graphs-of-photoelectric-effect",
+        "Important Graphs of Photoelectric Effect",
+      ],
+      ["particle-nature-of-light", "Particle Nature of Light"],
+      ["wave-nature-of-matter", "Wave Nature of Matter"],
+    ],
+  ),
+  chapter(10, "wave-optics", "Wave Optics", [
+    ["wavefront-and-its-types", "Wavefront and Its Types"],
+    [
+      "rays-and-wavefronts",
+      "Ray of Light, Converging and Diverging Wavefronts",
+    ],
+    ["huygens-principle", "Huygens Principle"],
+    ["reflection-by-wave-theory", "Reflection on the Basis of Wave Theory"],
+    ["refraction-by-wave-theory", "Refraction on the Basis of Wave Theory"],
+    ["coherent-sources", "Coherent Sources and Important Terms"],
+    [
+      "superposition-of-waves",
+      "Principle of Superposition, Resultant Amplitude and Intensity",
+    ],
+    ["interference-of-light", "Interference of Light"],
+    ["youngs-double-slit-experiment", "Young's Double Slit Experiment (YDSE)"],
+    ["diffraction-of-light", "Diffraction of Light"],
+  ]),
   // more chapters
+  chapter(12, "atoms", "Atoms", [
+    ["atom-and-thomson-model", "Atom and Thomson Model"],
+    [
+      "alpha-particle-scattering",
+      "Rutherford's α-Particle Scattering Experiment",
+    ],
+    ["rutherfords-atom-model", "Rutherford's Atom Model and Its Drawbacks"],
+    [
+      "closest-approach-and-impact-parameter",
+      "Distance of Closest Approach and Impact Parameter",
+    ],
+    ["electron-orbits", "Electron Orbits in Rutherford's Model"],
+    ["bohrs-model", "Bohr's Model of the Hydrogen Atom"],
+    [
+      "velocity-and-energy-in-bohrs-orbit",
+      "Velocity and Energy of an Electron in Bohr's Orbit",
+    ],
+    ["line-spectra-of-hydrogen", "Line Spectra of the Hydrogen Atom"],
+    ["spectral-series-of-hydrogen", "Spectral Series of the Hydrogen Atom"],
+    ["limitations-of-bohrs-model", "Limitations of Bohr's Model"],
+  ]),
+  chapter(13, "nuclei", "Nuclei", [
+    ["representation-of-an-element", "Representation of an Element"],
+    ["isotopes-isotones-isobars", "Isotopes, Isotones, Isobars and Nuclide"],
+    ["mass-unit-and-nuclear-size", "Atomic Mass Unit and Size of the Nucleus"],
+    ["nuclear-density-and-stability", "Nuclear Density and Nuclear Stability"],
+    [
+      "valley-of-stability-and-binding-energy",
+      "Valley of Stability and Nuclear Binding Energy",
+    ],
+    ["binding-energy-per-nucleon", "Binding Energy per Nucleon and Its Curve"],
+    [
+      "mass-defect-and-nuclear-forces",
+      "Expression of Binding Energy and Nuclear Forces",
+    ],
+    ["fission-and-fusion", "Nuclear Reactions: Fission and Fusion"],
+    [
+      "types-of-fission-and-reactor",
+      "Types of Nuclear Fission and Nuclear Reactor",
+    ],
+    ["uses-of-nuclear-reactor", "Principle and Uses of Nuclear Reactor"],
+  ]),
   chapter(14, "semiconductor-electronics", "Semiconductor Electronics", [
     [
       "metals-semiconductors-insulators",

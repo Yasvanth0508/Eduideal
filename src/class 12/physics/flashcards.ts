@@ -7,7 +7,11 @@ import { flashCards as induction } from "./electromagnetic-induction/flashcards"
 import { flashCards as alternating } from "./alternating-current/flashcards";
 import { flashCards as waves } from "./electromagnetic-waves/flashcards";
 import { flashCards as rayOptics } from "./ray-optics-and-optical-instruments/flashcards";
+import { flashCards as waveOptics } from "./wave-optics/flashcards";
+import { flashCards as dualNature } from "./dual-nature-of-radiation-and-matter/flashcards";
+import { flashCards as nuclei } from "./nuclei/flashcards";
 import { flashCards as semiconductors } from "./semiconductor-electronics/flashcards";
+import { flashCards as atoms } from "./atoms/flashcards";
 
 export const physicsFlashCards: {
   slug: string;
@@ -23,5 +27,9 @@ export const physicsFlashCards: {
   alternating,
   waves,
   rayOptics,
+  waveOptics,
+  dualNature,
+  nuclei,
   semiconductors,
+  atoms,
 ];

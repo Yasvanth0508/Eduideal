@@ -49,7 +49,11 @@ ratio(
   ["E", "Energy (J)", 3.424e-19],
   [["W", "Energy (eV)", 2.14, [0, 10, 0.01], "nonnegative"]],
   [],
-  { scale: E, constant: [tex`1.6\times10^{-19}\,`] },
+  {
+    scale: E,
+    constant: [tex`1.6\times10^{-19}\,`],
+    formula: tex`1\ \text{eV}=1.6\times10^{-19}\ \text{J}`,
+  },
 );
 ratio(
   "threshold-frequency",
@@ -79,7 +83,7 @@ relation(
       (v) => v.I / v.I_0,
     ],
   ],
-  { graph: "Photocurrent vs intensity" },
+  { graph: "Photocurrent vs intensity", formula: tex`I\propto I_0` },
 );
 relation(
   "photoelectric-equation",
@@ -103,18 +107,29 @@ relation(
   ],
   { graph: "Kinetic energy vs frequency" },
 );
-ratio(
+relation(
   "electron-speed",
   "7.1",
-  "Energy from the speed",
+  "Speed of the fastest photoelectrons",
   "The fastest photoelectrons move with several hundred kilometres per second. The mass of the electron is 9.11 × 10⁻³¹ kg.",
-  ["K_{max}", "Maximum kinetic energy (J)", 1.64e-19],
   [
-    ["m", "Mass (kg)", ELECTRON, [ELECTRON, 2 * ELECTRON, ELECTRON / 10]],
-    ["v_{max}^{2}", "Square of the maximum speed (m²/s²)", 3.6e11],
+    [
+      [
+        "K_{max}",
+        "Maximum kinetic energy (J)",
+        1.64e-19,
+        undefined,
+        "nonnegative",
+      ],
+      tex`\frac{1}{2}mv_{max}^{2}`,
+      (v) => 0.5 * ELECTRON * v["v_{max}"] ** 2,
+    ],
+    [
+      ["v_{max}", "Maximum speed (m/s)", 6e5, [0, 1.5e6, 1e4], "nonnegative"],
+      tex`\sqrt{\frac{2K_{max}}{m}}`,
+      (v) => Math.sqrt((2 * v["K_{max}"]) / ELECTRON),
+    ],
   ],
-  [],
-  { scale: 0.5, constant: ["", "2"] },
 );
 
 const saturation: Quantity = [
@@ -335,7 +350,7 @@ ratio(
   {
     scale: ((H * C) / E) * 1e9,
     constant: ["hc"],
-    formula: tex`E=\frac{hc}{\lambda}`,
+    formula: tex`E=h\nu=\frac{hc}{\lambda}`,
   },
 );
 ratio(
@@ -416,7 +431,7 @@ ratio(
   [lambda, "De Broglie wavelength (m)", 1.35e-10],
   [],
   [
-    ["v", "Speed (m/s)", 5.4e6, [5e5, 2e7, 1e5]],
+    ["v", "Speed (m/s)", 5.4e6, [1e6, 2e7, 1e5]],
     ["m", "Mass (kg)", ELECTRON, [ELECTRON, 20 * ELECTRON, ELECTRON / 2]],
   ],
   {
@@ -433,7 +448,7 @@ ratio(
   "One side is a wave quantity, the other side a particle quantity. Planck's constant connects them.",
   [lambda, "De Broglie wavelength (m)", 1.35e-10],
   [],
-  [["p", "Momentum (kg m/s)", 4.92e-24, [5e-25, 2e-23, 1e-25]]],
+  [["p", "Momentum (kg m/s)", 4.92e-24, [1e-24, 2e-23, 1e-25]]],
   { scale: H, constant: ["h"], formula: tex`\lambda=\frac{h}{p}` },
 );
 

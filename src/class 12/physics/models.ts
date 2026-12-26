@@ -7,7 +7,11 @@ import { induction3DModels } from "./electromagnetic-induction/3d-models";
 import { alternating3DModels } from "./alternating-current/3d-models";
 import { waves3DModels } from "./electromagnetic-waves/3d-models";
 import { rayOptics3DModels } from "./ray-optics-and-optical-instruments/3d-models";
+import { waveOptics3DModels } from "./wave-optics/3d-models";
+import { dualNature3DModels } from "./dual-nature-of-radiation-and-matter/3d-models";
+import { nuclei3DModels } from "./nuclei/3d-models";
 import { semiconductor3DModels } from "./semiconductor-electronics/3d-models";
+import { atoms3DModels } from "./atoms/3d-models";
 
 /** 3D models of every chapter, by chapter slug and by chapter id. */
 export const physics3DModels: Record<string, Model3DItem[]> = {
@@ -27,6 +31,14 @@ export const physics3DModels: Record<string, Model3DItem[]> = {
   "phys-c08": waves3DModels,
   "ray-optics-and-optical-instruments": rayOptics3DModels,
   "phys-c09": rayOptics3DModels,
+  "wave-optics": waveOptics3DModels,
+  "phys-c10": waveOptics3DModels,
+  "dual-nature-of-radiation-and-matter": dualNature3DModels,
+  "phys-c11": dualNature3DModels,
+  nuclei: nuclei3DModels,
+  "phys-c13": nuclei3DModels,
   "semiconductor-electronics": semiconductor3DModels,
   "phys-c14": semiconductor3DModels,
+  atoms: atoms3DModels,
+  "phys-c12": atoms3DModels,
 };

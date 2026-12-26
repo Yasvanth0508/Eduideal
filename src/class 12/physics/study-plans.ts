@@ -161,6 +161,57 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "wave-optics": plan(
+    [
+      "Wavefronts",
+      "Read topics 1–5. Draw Huygens' construction for a mirror and for a glass surface, then prove both laws without looking.",
+      "Learning Hub",
+    ],
+    [
+      "Adding waves",
+      "Study topics 6–8. In Formula Studio change the phase difference and watch the resultant amplitude and intensity.",
+      "Formula Studio",
+    ],
+    [
+      "Fringes",
+      "Use topics 9–10. Derive the path difference and the fringe width in Notes. Compare a double slit with a single slit.",
+      "Notes",
+    ],
+  ),
+  "dual-nature-of-radiation-and-matter": plan(
+    [
+      "Electrons come out",
+      "Read topics 1–4. Shine ultraviolet light on the zinc plate in 3D Models and explain why it becomes positive.",
+      "Learning Hub",
+    ],
+    [
+      "One photon, one electron",
+      "Study topics 5–7. Find the threshold frequency of caesium in Formula Studio, then change only the intensity and only the frequency.",
+      "Formula Studio",
+    ],
+    [
+      "Graphs, photons and waves",
+      "Use topics 8–10. Draw all nine graphs in Notes from memory and compare the wavelength of an electron and a ball.",
+      "Notes",
+    ],
+  ),
+  nuclei: plan(
+    [
+      "Inside the nucleus",
+      "Read topics 1–4. Name Z, N and A of five nuclei, then compare their radii and densities in Formula Studio.",
+      "Learning Hub",
+    ],
+    [
+      "Binding energy",
+      "Study topics 5–7. Calculate the mass defect and the binding energy of oxygen-16 and iron-56 yourself.",
+      "Formula Studio",
+    ],
+    [
+      "Fission, fusion and reactor",
+      "Use topics 8–10. Balance three nuclear reactions and draw the parts of a reactor in Notes without looking.",
+      "Notes",
+    ],
+  ),
   "semiconductor-electronics": plan(
     [
       "Bands and pure crystals",
@@ -175,6 +226,23 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
     [
       "Diode at work",
       "Use topics 9–10. Draw the V-I characteristic and both rectifier circuits in Notes without looking.",
+      "Notes",
+    ],
+  ),
+  atoms: plan(
+    [
+      "Find the nucleus",
+      "Read topics 1–3. Shoot α-particles at the gold foil in 3D Models and say what each observation proves.",
+      "Learning Hub",
+    ],
+    [
+      "Orbits and energies",
+      "Study topics 4–7. Find the closest approach, the radius, the velocity and the energy of an electron in Formula Studio.",
+      "Formula Studio",
+    ],
+    [
+      "Spectra",
+      "Use topics 8–10. Draw the energy levels with all five series in Notes and calculate the first Balmer line.",
       "Notes",
     ],
   ),
