@@ -34,11 +34,16 @@ export interface Experiment {
   limit?: (...params: number[]) => number;
   /** Only a graph shape: the lesson shows no formula for it. */
   sketch?: boolean;
+  /** The vertical axis starts at the lowest point of the curve, not at zero. */
+  zoom?: boolean;
 }
 const powers = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 /** Five significant figures, with very large and very small values as a × 10ⁿ. */
 export function fmt(v: number, digits = 5): string {
-  const [a, n] = v.toExponential(digits - 1).split("e").map(Number);
+  const [a, n] = v
+    .toExponential(digits - 1)
+    .split("e")
+    .map(Number);
   if (!Number.isFinite(v) || v === 0 || (n > -5 && n < 6))
     return Number(v.toPrecision(digits)).toString();
   const power = String(Math.abs(n)).replace(/\d/g, (d) => powers[Number(d)]);
@@ -169,44 +174,40 @@ export const experiments: Experiment[] = [
     explain: (_, k) =>
       `Horizontal line at ${k} M/s. Zero concentration is the limiting intercept.`,
   },
-  ...[false, true].map(
-    (isFirst): Experiment => ({
-      slug: isFirst ? "first-order-half-life" : "zero-order-half-life",
-      sections: [isFirst ? "7.4" : "6.3"],
-      title: isFirst ? "First-order half-life" : "Zero-order half-life",
-      graph: "Half-life vs initial concentration",
-      formula: isFirst
-        ? raw`t_{1/2}=\frac{\ln 2}{K}\approx\frac{0.693}{K}`
-        : raw`t_{1/2}=\frac{[R]_0}{2K}`,
-      fields: [initial, isFirst ? first : zero],
-      y: "Half-life (s)",
-      curve: (a, k) => (isFirst ? Math.LN2 / k : a / (2 * k)),
-      observe: isFirst
-        ? "Changing the initial amount leaves half-life unchanged."
-        : "The line passes through the origin. Its slope is 1/(2K).",
-      explain: (a, k) =>
-        `After one half-life, ${fmt(a / 2)} M remains. Slope = ${isFirst ? 0 : fmt(1 / (2 * k))}.`,
-    }),
-  ),
-  ...[false, true].map(
-    (ratio): Experiment => ({
-      slug: ratio ? "first-order-ratio" : "first-order-integrated",
-      sections: ratio ? ["7.3"] : ["7.2", "7.3"],
-      title: ratio ? "First-order log ratio" : "First-order integrated law",
-      graph: ratio ? "Log ratio vs time" : "ln(a − x) vs time",
-      formula: ratio
-        ? raw`\log_{10}\frac{a}{a-x}=\frac{Kt}{\ln 10}`
-        : raw`\frac{dx}{dt}=K(a-x),\quad\ln(a-x)=\ln a-Kt`,
-      fields: [time, initial, first],
-      y: ratio ? "log₁₀[a/(a − x)]" : "ln(a − x)",
-      curve: (t, a, k) => (ratio ? (k * t) / Math.LN10 : Math.log(a) - k * t),
-      observe: ratio
-        ? "The ratio is one at time zero. Its logarithm is zero."
-        : "Use concentrations in M. The intercept is ln(a), not a.",
-      explain: (t, a, k) =>
-        `Remaining = ${fmt(a * Math.exp(-k * t))} M. Slope = ${fmt(ratio ? k / Math.LN10 : -k)} s⁻¹.`,
-    }),
-  ),
+  ...[false, true].map((isFirst): Experiment => ({
+    slug: isFirst ? "first-order-half-life" : "zero-order-half-life",
+    sections: [isFirst ? "7.4" : "6.3"],
+    title: isFirst ? "First-order half-life" : "Zero-order half-life",
+    graph: "Half-life vs initial concentration",
+    formula: isFirst
+      ? raw`t_{1/2}=\frac{\ln 2}{K}\approx\frac{0.693}{K}`
+      : raw`t_{1/2}=\frac{[R]_0}{2K}`,
+    fields: [initial, isFirst ? first : zero],
+    y: "Half-life (s)",
+    curve: (a, k) => (isFirst ? Math.LN2 / k : a / (2 * k)),
+    observe: isFirst
+      ? "Changing the initial amount leaves half-life unchanged."
+      : "The line passes through the origin. Its slope is 1/(2K).",
+    explain: (a, k) =>
+      `After one half-life, ${fmt(a / 2)} M remains. Slope = ${isFirst ? 0 : fmt(1 / (2 * k))}.`,
+  })),
+  ...[false, true].map((ratio): Experiment => ({
+    slug: ratio ? "first-order-ratio" : "first-order-integrated",
+    sections: ratio ? ["7.3"] : ["7.2", "7.3"],
+    title: ratio ? "First-order log ratio" : "First-order integrated law",
+    graph: ratio ? "Log ratio vs time" : "ln(a − x) vs time",
+    formula: ratio
+      ? raw`\log_{10}\frac{a}{a-x}=\frac{Kt}{\ln 10}`
+      : raw`\frac{dx}{dt}=K(a-x),\quad\ln(a-x)=\ln a-Kt`,
+    fields: [time, initial, first],
+    y: ratio ? "log₁₀[a/(a − x)]" : "ln(a − x)",
+    curve: (t, a, k) => (ratio ? (k * t) / Math.LN10 : Math.log(a) - k * t),
+    observe: ratio
+      ? "The ratio is one at time zero. Its logarithm is zero."
+      : "Use concentrations in M. The intercept is ln(a), not a.",
+    explain: (t, a, k) =>
+      `Remaining = ${fmt(a * Math.exp(-k * t))} M. Slope = ${fmt(ratio ? k / Math.LN10 : -k)} s⁻¹.`,
+  })),
   {
     slug: "pseudo-first",
     sections: ["8.1"],
@@ -319,35 +320,33 @@ export const experiments: Experiment[] = [
           ? "Forward direction is spontaneous."
           : "Forward direction is non-spontaneous.",
   },
-  ...["threshold", "catalysis", "inhibition"].map(
-    (slug, i): Experiment => ({
-      slug,
-      sections: [["9.2", "9.4", "9.5"], ["3.4", "10.4"], ["10.5"]][i],
-      title: ["Threshold energy", "Catalysed pathway", "Inhibition model"][i],
-      graph: "Energy profile",
-      formula: raw`E_{peak}=E_R+E_a,\quad\Delta H=E_P-E_R`,
-      fields: [
-        ["Reaction coordinate", 0, 1, 0.01, 0.5],
-        ["Eₐ (kJ/mol)", 30, 100, 1, 60],
-        ["Eᵣ (kJ/mol)", 25, 50, 1, 30],
-        ["Energy released (kJ/mol)", 1, 24, 1, 10],
-        ...(i ? [["Barrier change (kJ/mol)", 1, 25, 1, 20] as Field] : []),
-      ],
-      y: "Potential E (kJ/mol)",
-      curve: profile,
-      other: i
-        ? (x, e, r, d, c) => profile(x, e + (i === 1 ? -c : c), r, d)
-        : undefined,
-      legend: i === 1 ? "Catalysed" : "Higher barrier",
-      observe: [
-        "Illustrative gas-phase H₂ + I₂ → 2HI. The peak is the transition state.",
-        "A lower barrier gives a faster route without changing the endpoints.",
-        "Illustrative higher barrier. Inhibitors can also act by other mechanisms.",
-      ][i],
-      explain: (_, e, r, d, c) =>
-        `Reactants ${r}, peak ${r + e}, products ${r - d}, ΔH = −${d} kJ/mol.${i ? ` Modified Eₐ = ${e + (i === 1 ? -c : c)} kJ/mol.` : ""}`,
-    }),
-  ),
+  ...["threshold", "catalysis", "inhibition"].map((slug, i): Experiment => ({
+    slug,
+    sections: [["9.2", "9.4", "9.5"], ["3.4", "10.4"], ["10.5"]][i],
+    title: ["Threshold energy", "Catalysed pathway", "Inhibition model"][i],
+    graph: "Energy profile",
+    formula: raw`E_{peak}=E_R+E_a,\quad\Delta H=E_P-E_R`,
+    fields: [
+      ["Reaction coordinate", 0, 1, 0.01, 0.5],
+      ["Eₐ (kJ/mol)", 30, 100, 1, 60],
+      ["Eᵣ (kJ/mol)", 25, 50, 1, 30],
+      ["Energy released (kJ/mol)", 1, 24, 1, 10],
+      ...(i ? [["Barrier change (kJ/mol)", 1, 25, 1, 20] as Field] : []),
+    ],
+    y: "Potential E (kJ/mol)",
+    curve: profile,
+    other: i
+      ? (x, e, r, d, c) => profile(x, e + (i === 1 ? -c : c), r, d)
+      : undefined,
+    legend: i === 1 ? "Catalysed" : "Higher barrier",
+    observe: [
+      "Illustrative gas-phase H₂ + I₂ → 2HI. The peak is the transition state.",
+      "A lower barrier gives a faster route without changing the endpoints.",
+      "Illustrative higher barrier. Inhibitors can also act by other mechanisms.",
+    ][i],
+    explain: (_, e, r, d, c) =>
+      `Reactants ${r}, peak ${r + e}, products ${r - d}, ΔH = −${d} kJ/mol.${i ? ` Modified Eₐ = ${e + (i === 1 ? -c : c)} kJ/mol.` : ""}`,
+  })),
 ];
 
 const Widget = dynamic(() => import("./widget"));

@@ -223,6 +223,32 @@ export const physicsChapters: ChapterItem[] = [
       "Microwave Oven and Poynting Vector",
     ],
   ]),
+  chapter(
+    9,
+    "ray-optics-and-optical-instruments",
+    "Ray Optics and Optical Instruments",
+    [
+      ["basic-concepts-of-light", "Basic Concepts of Light"],
+      ["reflection-and-plane-mirror", "Reflection of Light and Plane Mirror"],
+      ["spherical-mirrors", "Spherical Mirrors"],
+      [
+        "mirror-formula-and-uses",
+        "Mirror Formula, Magnification and Uses of Mirrors",
+      ],
+      ["refraction-of-light", "Refraction of Light and Laws of Refraction"],
+      ["glass-slab", "Refraction through Glass Slab and Compound Glass Slab"],
+      [
+        "depth-and-total-internal-reflection",
+        "Real and Apparent Depth, Critical Angle and Total Internal Reflection",
+      ],
+      [
+        "spherical-surfaces-and-lenses",
+        "Refraction through Spherical Surfaces and Lenses",
+      ],
+      ["dispersion-and-prism", "Dispersion of Light and Prism"],
+      ["optical-instruments", "Optical Instruments"],
+    ],
+  ),
   // more chapters
 ];
 

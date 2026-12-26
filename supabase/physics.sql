@@ -140,7 +140,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'electromagnetic-waves', 'uses-of-em-waves', 'Which waves are used in a TV remote control?', 'Radio waves', 'Infrared rays', 'Ultraviolet rays', 'X-rays', 'B'),
     (18, 'electromagnetic-waves', 'uses-of-em-waves', 'Which waves are used to kill germs in water purifiers?', 'Microwaves', 'Infrared rays', 'Ultraviolet rays', 'Radio waves', 'C'),
     (19, 'electromagnetic-waves', 'microwave-oven-and-poynting-vector', 'A microwave oven heats food because the waves make', 'the metal walls hot', 'the water molecules turn', 'the air burn', 'the plate glow', 'B'),
-    (20, 'electromagnetic-waves', 'microwave-oven-and-poynting-vector', 'The direction of the Poynting vector is the direction of', 'the electric field', 'the magnetic field', 'the travel of the wave', 'the force on a charge', 'C')
+    (20, 'electromagnetic-waves', 'microwave-oven-and-poynting-vector', 'The direction of the Poynting vector is the direction of', 'the electric field', 'the magnetic field', 'the travel of the wave', 'the force on a charge', 'C'),
+    (1, 'ray-optics-and-optical-instruments', 'basic-concepts-of-light', 'Light passes from air into water. Which quantity does not change?', 'Speed', 'Wavelength', 'Frequency', 'Direction at an oblique angle', 'C'),
+    (2, 'ray-optics-and-optical-instruments', 'basic-concepts-of-light', 'Which image can be obtained on a screen?', 'A real image', 'A virtual image', 'Both real and virtual images', 'Neither', 'A'),
+    (3, 'ray-optics-and-optical-instruments', 'reflection-and-plane-mirror', 'Two plane mirrors are held at 60°. The number of images of an object between them is', '3', '5', '6', '7', 'B'),
+    (4, 'ray-optics-and-optical-instruments', 'reflection-and-plane-mirror', 'A ray makes an angle of 30° with the surface of a plane mirror. The angle of reflection is', '30°', '45°', '90°', '60°', 'D'),
+    (5, 'ray-optics-and-optical-instruments', 'spherical-mirrors', 'The radius of curvature of a concave mirror is 40 cm. The size of its focal length is', '80 cm', '40 cm', '20 cm', '10 cm', 'C'),
+    (6, 'ray-optics-and-optical-instruments', 'spherical-mirrors', 'With the sign convention, the focal length of a convex mirror is', 'always positive', 'always negative', 'zero', 'infinite', 'A'),
+    (7, 'ray-optics-and-optical-instruments', 'mirror-formula-and-uses', 'An object stands 30 cm in front of a concave mirror of focal length 15 cm. The image is formed', '15 cm in front of the mirror', '30 cm in front of the mirror', '30 cm behind the mirror', 'at infinity', 'B'),
+    (8, 'ray-optics-and-optical-instruments', 'mirror-formula-and-uses', 'Which mirror is used as a rear view mirror in vehicles?', 'Plane mirror', 'Concave mirror', 'Parabolic mirror', 'Convex mirror', 'D'),
+    (9, 'ray-optics-and-optical-instruments', 'refraction-of-light', 'The speed of light in a medium is 2 × 10⁸ m/s. Its refractive index is', '0.67', '1.33', '1.5', '2', 'C'),
+    (10, 'ray-optics-and-optical-instruments', 'refraction-of-light', 'A ray passes obliquely from glass into air. It bends', 'away from the normal', 'towards the normal', 'along the normal', 'not at all', 'A'),
+    (11, 'ray-optics-and-optical-instruments', 'glass-slab', 'A ray passes through a glass slab with parallel faces. The emergent ray is', 'perpendicular to the incident ray', 'parallel to the incident ray but shifted', 'turned towards the base', 'along the incident ray for every angle', 'B'),
+    (12, 'ray-optics-and-optical-instruments', 'glass-slab', 'The lateral shift of a glass slab of thickness t is', 't sin (i − r)', 't cos r / sin (i − r)', 't sin i / cos r', 't sin (i − r) / cos r', 'D'),
+    (13, 'ray-optics-and-optical-instruments', 'depth-and-total-internal-reflection', 'A tank is 4 m deep and filled with water (μ = 4/3). Seen from above, it looks', '5.3 m deep', '4 m deep', '3 m deep', '1 m deep', 'C'),
+    (14, 'ray-optics-and-optical-instruments', 'depth-and-total-internal-reflection', 'Total internal reflection occurs when light goes from', 'a denser to a rarer medium with i greater than the critical angle', 'a rarer to a denser medium with i greater than the critical angle', 'a denser to a rarer medium with i smaller than the critical angle', 'vacuum to glass at any angle', 'A'),
+    (15, 'ray-optics-and-optical-instruments', 'spherical-surfaces-and-lenses', 'The power of a convex lens of focal length 25 cm is', '+0.25 D', '+4 D', '−4 D', '+25 D', 'B'),
+    (16, 'ray-optics-and-optical-instruments', 'spherical-surfaces-and-lenses', 'Two lenses of power +5 D and −2 D are in contact. The focal length of the combination is about', '14 cm', '20 cm', '50 cm', '33 cm', 'D'),
+    (17, 'ray-optics-and-optical-instruments', 'dispersion-and-prism', 'Which colour is deviated most by a prism?', 'Red', 'Yellow', 'Violet', 'Green', 'C'),
+    (18, 'ray-optics-and-optical-instruments', 'dispersion-and-prism', 'In the position of minimum deviation of a prism', 'i₁ = i₂ and r₁ = r₂', 'i₁ = 90°', 'r₁ = 0', 'i₁ = r₁', 'A'),
+    (19, 'ray-optics-and-optical-instruments', 'optical-instruments', 'A magnifying glass has a focal length of 5 cm. Its magnifying power for an image at 25 cm is', '5', '6', '20', '125', 'B'),
+    (20, 'ray-optics-and-optical-instruments', 'optical-instruments', 'A telescope has f₀ = 100 cm and fₑ = 5 cm. In normal adjustment its length and magnifying power are', '95 cm and 20', '105 cm and 500', '100 cm and 5', '105 cm and 20', 'D')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,

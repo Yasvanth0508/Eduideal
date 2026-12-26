@@ -144,4 +144,21 @@ export const physicsStudyPlans: Record<string, StudyPhase[]> = {
       "Notes",
     ],
   ),
+  "ray-optics-and-optical-instruments": plan(
+    [
+      "Light and mirrors",
+      "Read topics 1–4. Look into both sides of a steel spoon and explain the two images.",
+      "Learning Hub",
+    ],
+    [
+      "Bending of light",
+      "Study topics 5–7. Put a coin in a cup of water, then calculate its apparent depth in Formula Studio.",
+      "Formula Studio",
+    ],
+    [
+      "Lenses, prism, instruments",
+      "Use topics 8–10. Derive the lens maker's formula and the prism formula in Notes without looking.",
+      "Notes",
+    ],
+  ),
 };

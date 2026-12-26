@@ -6,6 +6,7 @@ import { magnetism3DModels } from "./magnetism-and-matter/3d-models";
 import { induction3DModels } from "./electromagnetic-induction/3d-models";
 import { alternating3DModels } from "./alternating-current/3d-models";
 import { waves3DModels } from "./electromagnetic-waves/3d-models";
+import { rayOptics3DModels } from "./ray-optics-and-optical-instruments/3d-models";
 
 /** 3D models of every chapter, by chapter slug and by chapter id. */
 export const physics3DModels: Record<string, Model3DItem[]> = {
@@ -23,4 +24,6 @@ export const physics3DModels: Record<string, Model3DItem[]> = {
   "phys-c07": alternating3DModels,
   "electromagnetic-waves": waves3DModels,
   "phys-c08": waves3DModels,
+  "ray-optics-and-optical-instruments": rayOptics3DModels,
+  "phys-c09": rayOptics3DModels,
 };

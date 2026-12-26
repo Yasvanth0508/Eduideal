@@ -34,6 +34,8 @@ interface Look {
   limit?: Experiment["limit"];
   /** The relation only draws the shape of a graph; it is not in the syllabus. */
   sketch?: boolean;
+  /** The vertical axis starts at the lowest point of the curve, not at zero. */
+  zoom?: boolean;
   /** Longer form of the relation shown in the lesson. */
   formula?: string;
 }
@@ -101,6 +103,7 @@ export function studio() {
       other: look.other,
       legend: look.legend,
       sketch: look.sketch,
+      zoom: look.zoom,
       limit: look.limit,
       explain: (...values) =>
         `${inputs[0].label}: ${fmt(values[0], 4)} · ${result.label}: ${fmt(curve(...values), 4)}`,

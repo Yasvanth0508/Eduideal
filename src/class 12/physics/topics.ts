@@ -22,6 +22,10 @@ const lessons: Record<string, Lesson> = {
     import("./alternating-current/lesson").then((m) => m.topic(n)),
   "electromagnetic-waves": (n) =>
     import("./electromagnetic-waves/lesson").then((m) => m.topic(n)),
+  "ray-optics-and-optical-instruments": (n) =>
+    import("./ray-optics-and-optical-instruments/lesson").then((m) =>
+      m.topic(n),
+    ),
 };
 
 /** Topic pages of every chapter, by chapter slug and by chapter id. */

@@ -33,7 +33,9 @@ function Plot({
   );
   const f = (x: number) => item.curve(x, ...params);
   const g = (x: number) => item.other?.(x, ...params) ?? 0;
-  const ys = [...samples.map(f), ...samples.map(g), 0];
+  const ys = item.zoom
+    ? samples.map(f)
+    : [...samples.map(f), ...samples.map(g), 0];
   const bottom = Math.min(...ys);
   const ceiling = Math.max(...ys);
   const span = ceiling - bottom || 1;
@@ -98,7 +100,7 @@ function Plot({
             <g key={p} fill="#525252">
               <path d={`M86 ${Y(y)}H574 M${X(x)} 45V310`} stroke="#e5e5e5" />
               <text x="78" y={Y(y) + 4} textAnchor="end">
-                {fmt(Math.abs(y) < span * 1e-5 ? 0 : y, 3)}
+                {fmt(Math.abs(y) < span * 1e-5 ? 0 : y, item.zoom ? 4 : 3)}
               </text>
               <text x={X(x)} y="333" textAnchor="middle">
                 {fmt(x, 4)}
@@ -106,7 +108,11 @@ function Plot({
             </g>
           );
         })}
-        <path d={`M86 25V310 M86 ${Y(0)}H574`} stroke="#525252" fill="none" />
+        <path
+          d={`M86 25V310 M86 ${item.zoom ? 310 : Y(0)}H574`}
+          stroke="#525252"
+          fill="none"
+        />
         <polyline
           points={line(f)}
           fill="none"
@@ -373,9 +379,7 @@ export function Studio({
         <Block tex={mode.target.equation!} />
         <div className="mx-auto h-px w-24 bg-neutral-200" />
         {valid ? (
-          <Block
-            tex={`\\mathbf{${fmt(answer)}}`}
-          />
+          <Block tex={`\\mathbf{${fmt(answer)}}`} />
         ) : (
           <p className="py-2 text-sm font-semibold text-[#C0222E]">{error}</p>
         )}
