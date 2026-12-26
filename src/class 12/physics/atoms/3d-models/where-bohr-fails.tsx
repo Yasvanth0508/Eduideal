@@ -37,7 +37,7 @@ const kepler = (time: number, e: number): [number, number] => {
 const lab: Lab = {
   title: "Where Bohr's Model Fails",
   badge: "Four open questions",
-  night: true,
+  night: "space",
   view: { position: [0.5, 3.9, 8.6], target: [0, 1.85, 0] },
   controls: [
     {

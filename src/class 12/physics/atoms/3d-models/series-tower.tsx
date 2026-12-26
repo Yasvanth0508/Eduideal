@@ -84,7 +84,7 @@ const arrowsOf = (to: number) =>
 const lab: Lab = {
   title: "The Tower of Series",
   badge: "Lyman to Pfund",
-  night: true,
+  night: "space",
   view: { position: [0.9, 3.4, 9.6], target: [0, 2.2, 0] },
   readouts: (_, mode) => {
     const one = SERIES.find(({ id }) => id === mode);

@@ -31,7 +31,7 @@ const RED = lightColor(656);
 const lab: Lab = {
   title: "Bohr's Three Postulates",
   badge: "mvr = nh/2π, E₂ − E₁ = hν",
-  night: true,
+  night: "space",
   view: { position: [0.5, 5, 8], target: [0, 1.5, 0] },
   controls: [
     {

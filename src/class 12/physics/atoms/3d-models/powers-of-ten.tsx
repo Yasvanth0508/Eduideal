@@ -44,7 +44,7 @@ const scene = (z: number) =>
 const lab: Lab = {
   title: "Zoom into a Gold Atom",
   badge: "10⁻² m → 10⁻¹⁴ m",
-  night: true,
+  night: "space",
   view: { position: [0.4, 2.7, 9.4], target: [0.3, 2, 0] },
   controls: [
     {
@@ -147,7 +147,12 @@ const lab: Lab = {
     const coin = thing(-2);
     coin.group.rotation.set(0.25, -0.35, 0);
     const gold = coin.paint(kit.metal(ATOM.gold));
-    const disc = kit.cylinder(1.5, 0.22, gold, [0, 0, 0], coin.group);
+    const disc = kit.mesh(
+      new THREE.CylinderGeometry(1.5, 1.5, 0.22, 64),
+      gold,
+      [0, 0, 0],
+      coin.group,
+    );
     disc.rotation.x = Math.PI / 2;
     const rim = kit.mesh(
       new THREE.TorusGeometry(1.42, 0.07, 10, 60),
@@ -165,6 +170,8 @@ const lab: Lab = {
     face.userData.lift = 0.9;
     const { plane } = kit.text("Au", 2.1, "#8A5A00", [0, 0, 0.14], coin.group);
     plane.userData.lift = 1.3;
+    // The letters face the camera, so the coin must not cut them.
+    plane.material.depthTest = false;
     coin.paint(plane.material);
 
     const hair = thing(-4);
@@ -239,7 +246,7 @@ const lab: Lab = {
     });
 
     const core = thing(-14, 0.01, 60);
-    nucleus(kit, 79, 118, 1.35, core.group, 2.8);
+    nucleus(kit, 79, 118, 1.4, core.group, 2.8);
     // The nucleus shines through the whole atom, so its place is never lost.
     const beacon = kit.halo("#FF5C50", 0.3, middle);
     beacon.userData.lift = 1;
@@ -300,7 +307,9 @@ const lab: Lab = {
       word(
         Math.abs(z - Math.round(z)) < 0.05
           ? `Width of the picture: 10${raised(Math.round(z))} m`
-          : "",
+          : z < -11 && z > -13.2
+            ? "Empty space. The red point is the nucleus."
+            : "",
       );
     };
   },

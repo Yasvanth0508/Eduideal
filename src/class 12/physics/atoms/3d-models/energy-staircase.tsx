@@ -28,7 +28,7 @@ const reach = (e: number) =>
 const lab: Lab = {
   title: "The Energy Staircase",
   badge: "Eₙ = −13.6/n² eV",
-  night: true,
+  night: "space",
   view: { position: [0.6, 3.5, 9.2], target: [-0.1, 2.2, 0] },
   controls: [
     {

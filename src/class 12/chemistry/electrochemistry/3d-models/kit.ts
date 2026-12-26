@@ -694,7 +694,7 @@ export class Kit {
     const el = document.createElement("div");
     el.className = `absolute left-0 top-0 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-semibold leading-4 shadow-sm ${
       this.layer.dataset.night
-        ? "border-white/20 bg-slate-900/85 text-slate-50"
+        ? "border-[var(--label-edge)] bg-[var(--label-fill)] text-slate-50"
         : "border-neutral-200 bg-white/95 text-neutral-800"
     }`;
     if (options.tone) {
@@ -753,9 +753,7 @@ export class Kit {
     for (const entry of this.labels) {
       const { el, anchor, line, steps } = entry;
       let shown =
-        showLabels &&
-        el.textContent !== "" &&
-        (!steps || steps.includes(step));
+        showLabels && el.textContent !== "" && (!steps || steps.includes(step));
       for (
         let node: THREE.Object3D | null = anchor;
         node && shown;

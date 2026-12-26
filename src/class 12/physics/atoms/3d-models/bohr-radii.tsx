@@ -19,7 +19,7 @@ const TONES = ["#FFD75E", "#3CDDF2", "#3EE787", "#FF9A3D"];
 const lab: Lab = {
   title: "How Large Are the Orbits?",
   badge: "r = 0.529 n²/Z Å",
-  night: true,
+  night: "space",
   view: { position: [0.3, 5.6, 7.6], target: [0, 1.05, 0.1] },
   controls: [
     {

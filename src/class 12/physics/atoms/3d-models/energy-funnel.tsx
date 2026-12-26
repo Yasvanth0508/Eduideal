@@ -18,7 +18,7 @@ const X = -1.35;
 const lab: Lab = {
   title: "The Energy Funnel",
   badge: "E = K + U",
-  night: true,
+  night: "space",
   view: { position: [1, 5, 9.9], target: [0.2, 2.2, 0] },
   controls: [
     {

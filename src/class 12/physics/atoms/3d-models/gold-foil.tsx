@@ -35,7 +35,7 @@ const SHOTS = Array.from({ length: 34 }, (_, i) => {
 const lab: Lab = {
   title: "The Gold Foil Experiment",
   badge: "Geiger and Marsden, 1911",
-  night: true,
+  night: "space",
   view: { position: [0.9, 5.4, 7.6], target: [-0.35, 0.95, 0] },
   controls: [
     {

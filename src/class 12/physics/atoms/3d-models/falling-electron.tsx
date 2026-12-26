@@ -42,7 +42,7 @@ const waveAt = (u: number) => 700 - 310 * clamp(u) ** 1.1;
 const lab: Lab = {
   title: "The Falling Electron",
   badge: "Why Rutherford's atom fails",
-  night: true,
+  night: "space",
   view: { position: [0.6, 4.6, 9], target: [0, 1.95, 0] },
   controls: [
     {

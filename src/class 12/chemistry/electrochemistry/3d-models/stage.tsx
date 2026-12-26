@@ -8,6 +8,7 @@ import { LiteRenderer } from "@/lib/three-lite";
 import { SolutionsModelShell } from "../../solutions/3d-models/model-ui";
 import { Slider } from "../../chemical-kinetics/formulas/formula-ui";
 import { Kit, type Frame, type V3 } from "./kit";
+import { THEMES, type ThemeName } from "./stage-themes";
 
 export interface View {
   position: V3;
@@ -51,8 +52,8 @@ export interface Lab {
   modes: Mode[];
   controls?: Control[];
   readouts?: (values: Values, mode: string) => [label: string, value: string][];
-  /** Dark optics room, where beams of light can glow. */
-  night?: boolean;
+  /** Dark room where light can glow. A name chooses the room of a chapter. */
+  night?: boolean | ThemeName;
   /** Builds the scene and returns the per-frame update. */
   build: (kit: Kit, mode: string) => (frame: Frame) => void;
 }
@@ -76,40 +77,20 @@ const typeset = (text: string) =>
     );
 
 /** Bench top as a soft disc that fades into the page. */
-function makeBench(night?: boolean) {
-  const size = night ? 512 : 128;
-  const half = size / 2;
+function makeBench(theme?: ThemeName) {
+  const size = theme ? 512 : 128;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const context = canvas.getContext("2d")!;
-  const disc = (stops: [number, string][]) => {
-    const fade = context.createRadialGradient(half, half, 10, half, half, half);
-    for (const [at, color] of stops) fade.addColorStop(at, color);
+  if (theme) THEMES[theme].floor(context, size);
+  else {
+    const fade = context.createRadialGradient(64, 64, 10, 64, 64, 64);
+    fade.addColorStop(0, "rgba(232,237,243,1)");
+    fade.addColorStop(0.6, "rgba(237,242,247,0.85)");
+    fade.addColorStop(1, "rgba(241,245,249,0)");
     context.fillStyle = fade;
     context.fillRect(0, 0, size, size);
-  };
-  if (night) {
-    // Rows of screw holes, as on a real optical table.
-    context.fillStyle = "#6E8FC4";
-    for (let x = 16; x < size; x += 20)
-      for (let y = 16; y < size; y += 24) context.fillRect(x, y, 2, 3);
-    context.globalCompositeOperation = "source-in";
-    disc([
-      [0, "rgba(120,152,206,0.75)"],
-      [1, "rgba(120,152,206,0)"],
-    ]);
-    context.globalCompositeOperation = "destination-over";
-    disc([
-      [0, "rgba(44,64,104,1)"],
-      [0.55, "rgba(32,48,82,0.8)"],
-      [1, "rgba(22,34,60,0)"],
-    ]);
-  } else
-    disc([
-      [0, "rgba(232,237,243,1)"],
-      [0.6, "rgba(237,242,247,0.85)"],
-      [1, "rgba(241,245,249,0)"],
-    ]);
+  }
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
   const bench = new THREE.Mesh(
@@ -173,17 +154,30 @@ export function Stage({ lab }: { lab: Lab }) {
       inset: "0",
     });
     host.style.position = "relative";
-    host.style.background = lab.night
-      ? "radial-gradient(ellipse at 50% 32%, #22355C 0%, #131E38 46%, #0A101F 100%)"
-      : "";
+    const theme = lab.night === true ? "lab" : lab.night || undefined;
+    host.style.background = theme ? THEMES[theme].sky() : "";
+    const lights = theme && THEMES[theme].lights?.();
+    const twinkle = document.createElement("div");
+    if (lights) {
+      twinkle.className =
+        "pointer-events-none absolute inset-0 animate-pulse motion-reduce:animate-none";
+      twinkle.style.background = lights;
+      twinkle.style.animationDuration = "4.5s";
+      host.append(twinkle);
+    }
     host.append(renderer.domElement);
     const layer = document.createElement("div");
     layer.className = "pointer-events-none absolute inset-0 overflow-hidden";
-    if (lab.night) layer.dataset.night = "true";
+    if (theme) {
+      layer.dataset.night = "true";
+      const [fill, edge] = THEMES[theme].label;
+      layer.style.setProperty("--label-fill", fill);
+      layer.style.setProperty("--label-edge", edge);
+    }
     host.append(layer);
 
     const scene = new THREE.Scene();
-    const bench = makeBench(lab.night);
+    const bench = makeBench(theme);
     scene.add(bench);
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80);
@@ -305,6 +299,7 @@ export function Stage({ lab }: { lab: Lab }) {
       renderer.dispose();
       renderer.domElement.remove();
       layer.remove();
+      twinkle.remove();
       viewRef.current = null;
     };
   }, [lab]);

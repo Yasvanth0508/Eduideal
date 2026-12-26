@@ -11,7 +11,7 @@ const metres = (value: number) =>
 const lab: Lab = {
   title: "A Pea in a Stadium",
   badge: "Atom : nucleus = 10 000 : 1",
-  night: true,
+  night: "space",
   view: { position: [0.8, 6.2, 8.4], target: [0, 0.7, 0] },
   controls: [
     {
@@ -195,7 +195,11 @@ const lab: Lab = {
     });
     kit.label("Electron", [2.7, 3.05, 0], {
       tone: ATOM.electron,
-      steps: [0, 2],
+      steps: [0],
+    });
+    kit.label("Electron", [-1.1, 2.35, 0], {
+      tone: ATOM.electron,
+      steps: [2],
     });
     const flyers = Array.from({ length: 6 }, (_, i) => ({
       item: spark(kit, 0.07),

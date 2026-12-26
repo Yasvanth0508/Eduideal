@@ -30,7 +30,7 @@ const GASES: { name: string; tone: string; lines: number[] }[] = [
 const lab: Lab = {
   title: "The Spectrum Lab",
   badge: "Bright lines and dark lines",
-  night: true,
+  night: "space",
   view: { position: [0.7, 3.6, 9.4], target: [0.1, 2, 0] },
   controls: [
     {

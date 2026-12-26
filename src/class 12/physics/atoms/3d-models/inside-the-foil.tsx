@@ -37,7 +37,7 @@ const HEIGHTS = [
 const lab: Lab = {
   title: "Inside the Gold Foil",
   badge: "What does the atom look like?",
-  night: true,
+  night: "space",
   view: { position: [1.4, 3.2, 9.2], target: [0, 2, 0] },
   controls: [
     {

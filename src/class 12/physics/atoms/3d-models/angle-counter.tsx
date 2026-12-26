@@ -30,7 +30,7 @@ const paint = (degrees: number) => {
 const lab: Lab = {
   title: "Counting the Flashes",
   badge: "Number against angle",
-  night: true,
+  night: "space",
   view: { position: [0.6, 5.2, 8.4], target: [0.1, 1.45, 0.4] },
   controls: [
     {

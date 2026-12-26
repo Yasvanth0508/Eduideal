@@ -28,7 +28,7 @@ const place = (nm: number) => (Math.log10(nm / 90) / 2 - 0.5) * LONG;
 const lab: Lab = {
   title: "Jump and Shine",
   badge: "1/λ = R(1/n₁² − 1/n₂²)",
-  night: true,
+  night: "space",
   view: { position: [0.3, 4.5, 9.6], target: [0, 1.95, 0] },
   controls: [
     {

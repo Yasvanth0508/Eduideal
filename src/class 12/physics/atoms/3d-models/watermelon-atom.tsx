@@ -24,7 +24,7 @@ const SEEDS: V3[] = Array.from({ length: PLUS }, (_, i) => {
 const lab: Lab = {
   title: "The Watermelon Atom",
   badge: "Thomson's model",
-  night: true,
+  night: "space",
   view: { position: [0.6, 2.9, 9.2], target: [0, 1.95, 0] },
   controls: [
     {

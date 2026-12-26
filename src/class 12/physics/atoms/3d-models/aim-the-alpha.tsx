@@ -44,7 +44,7 @@ const tone = (degrees: number) =>
 const lab: Lab = {
   title: "Aim the α-Particle",
   badge: "Impact parameter b",
-  night: true,
+  night: "space",
   view: { position: [0.2, 2.9, 9.6], target: [-0.1, 2, 0] },
   controls: [
     {

@@ -22,7 +22,7 @@ const speed = (r: number) => Math.sqrt(2.533 / r);
 const lab: Lab = {
   title: "What Holds the Electron?",
   badge: "Fₑ = mv²/r",
-  night: true,
+  night: "space",
   view: { position: [0.6, 4.6, 8], target: [0, 1.6, 0] },
   controls: [
     {

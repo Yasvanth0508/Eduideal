@@ -17,7 +17,7 @@ const left = (n: number) => {
 const lab: Lab = {
   title: "The Electron Wave",
   badge: "2πr = nλ",
-  night: true,
+  night: "space",
   view: { position: [0.6, 4.5, 8], target: [0.3, 1.75, 0] },
   controls: [
     {

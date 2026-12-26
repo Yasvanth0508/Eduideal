@@ -19,8 +19,8 @@ const hill = (Z: number, r: number) => (2.88 * Z) / (r * SCALE);
 const lab: Lab = {
   title: "The Electric Hill",
   badge: "Kinetic → potential energy",
-  night: true,
-  view: { position: [1, 4.1, 8.8], target: [0.35, 1.55, 0] },
+  night: "space",
+  view: { position: [1.1, 4.2, 9.6], target: [0.55, 1.6, 0] },
   controls: [
     {
       id: "E",
@@ -139,10 +139,10 @@ const lab: Lab = {
     const holder = kit.group([0, 0, 0], world);
     const word = kit.label("", [0, 0, 0], { parent: holder, tone: "#FFD75E" });
 
-    const speed = column(kit, [3.1, 0.12, 0.2], 2.6, ATOM.kinetic, 0.2);
-    const height = column(kit, [3.85, 0.12, 0.2], 2.6, ATOM.potential, 0.2);
-    kit.label("Kinetic", [3.05, 3.05, 0.2], { tone: ATOM.kinetic });
-    kit.label("Potential", [3.95, 3.4, 0.2], { tone: ATOM.potential });
+    const speed = column(kit, [3.2, 0.12, 0.2], 2.6, ATOM.kinetic, 0.2);
+    const height = column(kit, [3.8, 0.12, 0.2], 2.6, ATOM.potential, 0.2);
+    kit.label("Kinetic", [3.1, 3.0, 0.2], { tone: ATOM.kinetic });
+    kit.label("Potential", [3.75, 3.4, 0.2], { tone: ATOM.potential });
 
     let shape = "";
     let x = -EDGE;

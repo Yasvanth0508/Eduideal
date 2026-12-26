@@ -10,7 +10,7 @@ const LONG = 7;
 const lab: Lab = {
   title: "The Electron Race",
   badge: "v = 2.188 × 10⁶ Z/n m/s",
-  night: true,
+  night: "space",
   view: { position: [0.9, 5, 10], target: [0.25, 0.85, 0] },
   controls: [
     {
@@ -151,7 +151,9 @@ const lab: Lab = {
           };
           item.position.set(...place(0));
           wake(place, time > 0.01);
-          run.position.set(...place(0));
+          // Beside the start sign first, above the electron at the end.
+          const [x, y, far] = place(0);
+          run.position.set(x + 1.05 * (1 - time / n), y, far);
           write(
             time >= 1
               ? n === 1

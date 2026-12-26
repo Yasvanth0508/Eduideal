@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { clamp, INK, mixColor, smooth, type Kit, type V3 } from "./lab";
+import { clamp, INK, mixColor, noise, smooth, type Kit, type V3 } from "./lab";
 import { string } from "./waves";
 
 /** Colours of the atom models, on the dark background. */
@@ -80,7 +80,7 @@ export function inBall(i: number, n: number, skin = false): V3 {
   const flat = Math.sqrt(1 - y * y);
   const far = skin
     ? 1
-    : Math.cbrt((((i * 0.618034 + 0.35) % 1) * n + 0.4) / (n + 0.4));
+    : Math.cbrt((((i * 0.5698403 + 0.35) % 1) * n + 0.4) / (n + 0.4));
   return [
     Math.cos(i * GOLDEN) * flat * far,
     y * far,
@@ -158,7 +158,7 @@ export function nucleus(
     n === 1 ? radius : n < 5 ? radius * 0.56 : (radius * 1.02) / Math.cbrt(n);
   // Mixes both kinds evenly through the cluster.
   const order = Array.from({ length: n }, (_, i) => i).sort(
-    (a, b) => ((a * 0.7548777) % 1) - ((b * 0.7548777) % 1),
+    (a, b) => noise(a, 5) - noise(b, 5),
   );
   const red = new Set(order.slice(0, protons));
   const halo = kit.halo(ATOM.proton, radius * glow, [0, 0, 0], group);
