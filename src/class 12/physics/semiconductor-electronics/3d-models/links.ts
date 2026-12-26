@@ -6,9 +6,7 @@ export const modelLinks: ModelLinks = {
     { slug: "conduct-or-not", mode: "scale", label: "Resistivity scale" },
   ],
   "1.2": [{ slug: "conduct-or-not", mode: "test", label: "Test a metal" }],
-  "1.3": [
-    { slug: "conduct-or-not", mode: "test", label: "Heat the silicon" },
-  ],
+  "1.3": [{ slug: "conduct-or-not", mode: "test", label: "Heat the silicon" }],
   "1.4": [{ slug: "conduct-or-not", mode: "test", label: "Test an insulator" }],
   "2.1": [
     { slug: "levels-to-bands", mode: "grow", label: "From levels to bands" },
@@ -41,7 +39,9 @@ export const modelLinks: ModelLinks = {
     { slug: "moving-hole", mode: "hop", label: "Follow a hole" },
     { slug: "moving-hole", mode: "seats", label: "The empty seat" },
   ],
-  "4.4": [{ slug: "fermi-level", mode: "pure", label: "Bands of pure silicon" }],
+  "4.4": [
+    { slug: "fermi-level", mode: "pure", label: "Bands of pure silicon" },
+  ],
   "5.1": [
     { slug: "carrier-balance", mode: "current", label: "Pure or doped?" },
   ],
@@ -73,7 +73,9 @@ export const modelLinks: ModelLinks = {
   "7.4": [
     { slug: "one-way-valve", mode: "symbol", label: "Real part and symbol" },
   ],
-  "8.1": [{ slug: "biased-diode", mode: "forward", label: "Connect a battery" }],
+  "8.1": [
+    { slug: "biased-diode", mode: "forward", label: "Connect a battery" },
+  ],
   "8.2": [
     { slug: "biased-diode", mode: "forward", label: "Forward bias" },
     { slug: "barrier-hill", label: "Lower the hill" },
@@ -82,9 +84,7 @@ export const modelLinks: ModelLinks = {
     { slug: "biased-diode", mode: "reverse", label: "Reverse bias" },
     { slug: "barrier-hill", label: "Raise the hill" },
   ],
-  "9.1": [
-    { slug: "diode-curve", mode: "forward", label: "Draw the curve" },
-  ],
+  "9.1": [{ slug: "diode-curve", mode: "forward", label: "Draw the curve" }],
   "9.2": [
     { slug: "diode-curve", mode: "forward", label: "Find the knee" },
     { slug: "diode-curve", mode: "reverse", label: "Leak and breakdown" },

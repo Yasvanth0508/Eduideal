@@ -226,8 +226,6 @@ const lab: Lab = {
     voltmeter.group.scale.setScalar(0.8);
     const ammeter = kit.meter([-2.6, 1.5, 0.1]);
     ammeter.group.scale.setScalar(0.8);
-    kit.label("Voltage", [-3.72, 2.42, 0.4]);
-    kit.label("Current", [-3.72, 1.5, 0.4]);
     const heat = kit.halo("#F97316", 2.2, [-2.55, 3.55, -0.1]);
     heat.userData.lift = -0.4;
     const runs = loop.map((line) => flow(kit, line, 8));
