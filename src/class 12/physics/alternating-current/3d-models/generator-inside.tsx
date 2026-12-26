@@ -158,7 +158,7 @@ const lab: Lab = {
         [side * 1.12, 0, 0],
         magnet,
       );
-      kit.text(name, 0.95, "#ffffff", [side * 1.5, 0.1, 0.78], magnet);
+      kit.text(name, 0.95, "#ffffff", [side * 1.5, 0.1, 1.02], magnet);
     }
     for (const y of [-0.6, 0, 0.6])
       for (const z of [-0.42, 0.42])
