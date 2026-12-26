@@ -2,7 +2,8 @@
  * Rooms for the 3D models. Each one is painted once with a few lines of code,
  * so a new look costs no download.
  */
-export type ThemeName = "lab" | "grey" | "space" | "ember" | "lagoon" | "neon";
+export type ThemeName = "lab" | "grey" | "space" | "ember" | "lagoon" | "neon"
+  | "storm";
 
 type Paint = CanvasRenderingContext2D;
 interface Theme {
@@ -386,5 +387,131 @@ export const THEMES: Record<ThemeName, Theme> = {
       ]);
     },
     label: ["rgba(34,10,58,0.88)", "rgba(255,150,225,0.45)"],
+  },
+  /** Night of a thunderstorm: heavy clouds, lightning and a wet slate floor. */
+  storm: {
+    sky: () =>
+      picture(960, 640, (paint) => {
+        const back = paint.createLinearGradient(0, 0, 0, 640);
+        back.addColorStop(0, "#0E1622");
+        back.addColorStop(0.45, "#22334A");
+        back.addColorStop(0.64, "#2C4257");
+        back.addColorStop(1, "#0C131C");
+        paint.fillStyle = back;
+        paint.fillRect(0, 0, 960, 640);
+        const roll = dice(2741);
+        // Bright holes first, then dark heaps of cloud in front of them.
+        cloud(paint, [250, 210, 330, 150], "120,170,205", 0.42);
+        cloud(paint, [770, 250, 300, 130], "110,160,200", 0.36);
+        for (let i = 0; i < 46; i++) {
+          const high = roll();
+          cloud(
+            paint,
+            [
+              roll() * 960,
+              high * 210 - 20,
+              90 + roll() * 170,
+              34 + roll() * 46,
+            ],
+            i % 3 ? "10,16,26" : "78,104,132",
+            i % 3 ? 0.6 : 0.3,
+          );
+        }
+        cloud(paint, [480, 400, 640, 60], "150,196,220", 0.26);
+        for (let i = 0; i < 260; i++) {
+          const x = roll() * 960;
+          const y = roll() * 520;
+          const size = 8 + roll() * 16;
+          paint.strokeStyle = `rgba(190,222,240,${0.05 + roll() * 0.12})`;
+          paint.lineWidth = 0.8;
+          paint.beginPath();
+          paint.moveTo(x, y);
+          paint.lineTo(x - size * 0.22, y + size);
+          paint.stroke();
+        }
+      }),
+    lights: () =>
+      picture(
+        960,
+        640,
+        (paint) => {
+          const roll = dice(66);
+          const bolt = (x: number, y: number, end: number, wide: number) => {
+            const points: [number, number][] = [[x, y]];
+            while (y < end) {
+              x += (roll() - 0.5) * 44;
+              y += 12 + roll() * 20;
+              points.push([x, y]);
+              if (wide > 1.5 && roll() < 0.2) bolt(x, y, y + 70, 0.9);
+            }
+            for (const [size, color] of [
+              [wide * 7, "rgba(120,190,255,0.1)"],
+              [wide * 3, "rgba(170,215,255,0.26)"],
+              [wide, "rgba(245,251,255,0.95)"],
+            ] as const) {
+              paint.lineWidth = size;
+              paint.strokeStyle = color;
+              paint.lineJoin = "round";
+              paint.beginPath();
+              for (const point of points) paint.lineTo(...point);
+              paint.stroke();
+            }
+          };
+          cloud(paint, [150, 90, 220, 120], "150,205,255", 0.4);
+          cloud(paint, [845, 100, 200, 110], "150,205,255", 0.36);
+          bolt(150, 40, 360, 2.2);
+          bolt(850, 50, 350, 1.8);
+        },
+        true,
+      ),
+    floor: (paint, size) => {
+      // The branching trace that a discharge leaves on an insulator.
+      const half = size / 2;
+      const roll = dice(912);
+      paint.lineCap = "round";
+      const branch = (
+        x: number,
+        y: number,
+        way: number,
+        far: number,
+        wide: number,
+      ) => {
+        let angle = way;
+        for (let gone = 0; gone < far; gone += 9) {
+          angle = way + (roll() - 0.5) * 1.1;
+          const nx = x + Math.cos(angle) * 9;
+          const ny = y + Math.sin(angle) * 9;
+          for (const [line, color] of [
+            [wide * 4, "rgba(96,190,255,0.09)"],
+            [wide, "rgba(150,220,255,0.38)"],
+          ] as const) {
+            paint.lineWidth = line;
+            paint.strokeStyle = color;
+            paint.beginPath();
+            paint.moveTo(x, y);
+            paint.lineTo(nx, ny);
+            paint.stroke();
+          }
+          [x, y] = [nx, ny];
+          if (wide > 0.5 && roll() < 0.3)
+            branch(
+              x,
+              y,
+              way + (roll() < 0.5 ? -0.7 : 0.7),
+              (far - gone) * 0.55,
+              wide * 0.6,
+            );
+        }
+      };
+      for (let i = 0; i < 11; i++)
+        branch(half, half, (i / 11) * Math.PI * 2 + 0.2, half * 0.86, 1.7);
+      fadeOut(paint, size, 0.3);
+      disc(paint, size, [
+        [0, "rgba(58,86,110,0.9)"],
+        [0.5, "rgba(38,58,78,0.68)"],
+        [1, "rgba(14,22,32,0)"],
+      ]);
+    },
+    label: ["rgba(13,22,34,0.9)", "rgba(140,212,255,0.48)"],
   },
 };

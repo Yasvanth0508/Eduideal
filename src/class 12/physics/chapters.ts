@@ -41,6 +41,39 @@ function chapter(
 }
 
 export const physicsChapters: ChapterItem[] = [
+  chapter(1, "electric-charges-and-fields", "Electric Charges and Fields", [
+    [
+      "electric-charge-its-units-and-types-of-charge",
+      "Electric Charge, its Units and Types of Charge",
+    ],
+    [
+      "fundamental-law-of-electrostatics-classification-of-materials-and-methods-of-charging",
+      "Fundamental Law of Electrostatics, Classification of Materials and Methods of Charging",
+    ],
+    [
+      "difference-between-charge-and-mass-and-basic-properties-of-electric-charge",
+      "Difference between Charge and Mass, and Basic Properties of Electric Charge",
+    ],
+    ["coulombs-law", "Coulomb's Law"],
+    [
+      "dielectric-constant-permittivity-and-comparison-of-electrostatic-and-other-forces",
+      "Dielectric Constant, Permittivity and Comparison of Electrostatic and Other Forces",
+    ],
+    ["principle-of-superposition", "Principle of Superposition"],
+    [
+      "electric-field-and-electric-field-intensity",
+      "Electric Field and Electric Field Intensity",
+    ],
+    [
+      "electric-field-lines-and-force-due-to-a-continuous-charge-distribution",
+      "Electric Field Lines and Force due to a Continuous Charge Distribution",
+    ],
+    ["electric-dipole", "Electric Dipole"],
+    [
+      "electric-flux-gausss-theorem-and-its-applications",
+      "Electric Flux, Gauss's Theorem and its Applications",
+    ],
+  ]),
   chapter(
     2,
     "electrostatic-potential-and-capacitance",

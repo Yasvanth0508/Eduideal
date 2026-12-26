@@ -1,4 +1,5 @@
 import type { FormulaItem } from "../chemistry/chemical-kinetics/formulas";
+import { chargesFormulas } from "./electric-charges-and-fields/formulas";
 import { currentElectricityFormulas } from "./current-electricity/formulas";
 import { potentialFormulas } from "./electrostatic-potential-and-capacitance/formulas";
 import { movingChargesFormulas } from "./moving-charges-and-magnetism/formulas";
@@ -15,6 +16,8 @@ import { atomsFormulas } from "./atoms/formulas";
 
 /** Calculators of every chapter, by chapter slug and by chapter id. */
 export const physicsFormulas: Record<string, FormulaItem[]> = {
+  "electric-charges-and-fields": chargesFormulas,
+  "phys-c01": chargesFormulas,
   "current-electricity": currentElectricityFormulas,
   "phys-c03": currentElectricityFormulas,
   "electrostatic-potential-and-capacitance": potentialFormulas,

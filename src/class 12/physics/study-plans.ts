@@ -25,6 +25,23 @@ const plan = (
 ];
 
 export const physicsStudyPlans: Record<string, StudyPhase[]> = {
+  "electric-charges-and-fields": plan(
+    [
+      "Charge things up",
+      "Read topics 1–3. Charge the spheres by induction in 3D Models and say at every step where the electrons are.",
+      "Learning Hub",
+    ],
+    [
+      "Forces and fields",
+      "Study topics 4–8. Change the distance in Coulomb's law in Formula Studio, then draw the field lines of two charges from memory.",
+      "Formula Studio",
+    ],
+    [
+      "Dipoles and Gauss",
+      "Use topics 9–10. Write the Gaussian surface, the flux and the field for a wire, a sheet and a shell in Notes.",
+      "Notes",
+    ],
+  ),
   "current-electricity": plan(
     [
       "See what a current is",

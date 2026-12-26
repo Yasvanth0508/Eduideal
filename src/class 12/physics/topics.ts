@@ -6,6 +6,8 @@ type Lesson = (topic: number) => Promise<ComponentType>;
 
 /** One lazy lesson file per chapter. */
 const lessons: Record<string, Lesson> = {
+  "electric-charges-and-fields": (n) =>
+    import("./electric-charges-and-fields/lesson").then((m) => m.topic(n)),
   "current-electricity": (n) =>
     import("./current-electricity/lesson").then((m) => m.topic(n)),
   "electrostatic-potential-and-capacitance": (n) =>

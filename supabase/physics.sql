@@ -260,7 +260,27 @@ WITH bank (position_no, chapter, topic, prompt, a, b, c, d, correct) AS (
     (17, 'wave-optics', 'youngs-double-slit-experiment', 'In Young''s experiment λ = 600 nm, D = 2 m and d = 0.5 mm. The fringe width is', '0.24 mm', '1.2 mm', '2.4 mm', '4.8 mm', 'C'),
     (18, 'wave-optics', 'youngs-double-slit-experiment', 'The amplitudes of two interfering waves are in the ratio 2 : 1. The ratio of I_max to I_min is', '4 : 1', '9 : 1', '3 : 1', '2 : 1', 'B'),
     (19, 'wave-optics', 'diffraction-of-light', 'The first minimum of a single slit of width a lies in the direction given by', 'a sin θ = λ/2', 'a sin θ = 3λ/2', 'a sin θ = 2λ', 'a sin θ = λ', 'D'),
-    (20, 'wave-optics', 'diffraction-of-light', 'When the width of a single slit is halved, the width of the central maximum becomes', 'double', 'half', 'four times as large', 'unchanged', 'A')
+    (20, 'wave-optics', 'diffraction-of-light', 'When the width of a single slit is halved, the width of the central maximum becomes', 'double', 'half', 'four times as large', 'unchanged', 'A'),
+    (1, 'electric-charges-and-fields', 'electric-charge-its-units-and-types-of-charge', 'What does a body do when it becomes positively charged?', 'It gains protons', 'It loses electrons', 'It gains electrons', 'It loses neutrons', 'B'),
+    (2, 'electric-charges-and-fields', 'electric-charge-its-units-and-types-of-charge', 'One coulomb is equal to', '3 × 10⁹ stat coulomb', '3 × 10⁸ stat coulomb', '9 × 10⁹ stat coulomb', '1.6 × 10⁻¹⁹ stat coulomb', 'A'),
+    (3, 'electric-charges-and-fields', 'fundamental-law-of-electrostatics-classification-of-materials-and-methods-of-charging', 'A positive rod charges a metal sphere by induction. The charge of the sphere is', 'positive', 'zero', 'negative', 'positive, then negative', 'C'),
+    (4, 'electric-charges-and-fields', 'fundamental-law-of-electrostatics-classification-of-materials-and-methods-of-charging', 'Which material conducts better when it becomes warmer?', 'Glass', 'Copper', 'Plastic', 'Silicon', 'D'),
+    (5, 'electric-charges-and-fields', 'difference-between-charge-and-mass-and-basic-properties-of-electric-charge', 'How many electrons make a charge of −1.6 µC?', '10¹³', '10¹⁹', '1.6 × 10⁶', '6.25 × 10¹⁸', 'A'),
+    (6, 'electric-charges-and-fields', 'difference-between-charge-and-mass-and-basic-properties-of-electric-charge', 'Which charge is impossible for a body?', '3.2 × 10⁻¹⁹ C', '−1.6 × 10⁻¹⁹ C', '2.4 × 10⁻¹⁹ C', '8.0 × 10⁻¹⁹ C', 'C'),
+    (7, 'electric-charges-and-fields', 'coulombs-law', 'The distance between two charges is halved. The force becomes', 'half', 'four times larger', 'double', 'one fourth', 'B'),
+    (8, 'electric-charges-and-fields', 'coulombs-law', 'Two charges of 2 µC and 3 µC are 0.3 m apart in vacuum. The force is', '0.06 N', '6 N', '0.18 N', '0.6 N', 'D'),
+    (9, 'electric-charges-and-fields', 'dielectric-constant-permittivity-and-comparison-of-electrostatic-and-other-forces', 'The force between two charges is 16 N in vacuum. In water (K = 80) it is', '1280 N', '0.2 N', '5 N', '16 N', 'B'),
+    (10, 'electric-charges-and-fields', 'dielectric-constant-permittivity-and-comparison-of-electrostatic-and-other-forces', 'What is the unit of the dielectric constant?', 'It has no unit', 'C² N⁻¹ m⁻²', 'N m² C⁻²', 'V m⁻¹', 'A'),
+    (11, 'electric-charges-and-fields', 'principle-of-superposition', 'Three equal forces act on a charge at 120° to each other. The resultant is', '3F', 'F', 'zero', '2F', 'C'),
+    (12, 'electric-charges-and-fields', 'principle-of-superposition', 'Two forces of 3 N and 4 N act at a right angle. The resultant is', '7 N', '1 N', '12 N', '5 N', 'D'),
+    (13, 'electric-charges-and-fields', 'electric-field-and-electric-field-intensity', 'The SI unit of the electric field is', 'N C⁻¹', 'N C', 'C m⁻²', 'N m² C⁻¹', 'A'),
+    (14, 'electric-charges-and-fields', 'electric-field-and-electric-field-intensity', 'At twice the distance from a point charge the field is', 'half', 'one fourth', 'double', 'one eighth', 'B'),
+    (15, 'electric-charges-and-fields', 'electric-field-lines-and-force-due-to-a-continuous-charge-distribution', 'Two electric field lines never cross, because', 'they are parallel', 'they are closed loops', 'the field would have two directions there', 'the charge is conserved', 'C'),
+    (16, 'electric-charges-and-fields', 'electric-field-lines-and-force-due-to-a-continuous-charge-distribution', 'Where the field lines are close together, the field is', 'weak', 'zero', 'uniform', 'strong', 'D'),
+    (17, 'electric-charges-and-fields', 'electric-dipole', 'The dipole moment points', 'from +q to −q', 'from −q to +q', 'perpendicular to the axis', 'towards the observer', 'B'),
+    (18, 'electric-charges-and-fields', 'electric-dipole', 'The torque on a dipole in a uniform field is largest at the angle', '90°', '0°', '180°', '45°', 'A'),
+    (19, 'electric-charges-and-fields', 'electric-flux-gausss-theorem-and-its-applications', 'The total flux through a closed surface with the charge q inside depends on', 'the shape of the surface', 'the size of the surface', 'the charge q only', 'the position of q inside', 'C'),
+    (20, 'electric-charges-and-fields', 'electric-flux-gausss-theorem-and-its-applications', 'The field inside a uniformly charged thin shell is', 'σ/ε₀', 'σ/2ε₀', 'kq/r²', 'zero', 'D')
 )
 INSERT INTO public.questions (
   subject_id, chapter_id, topic_id, question_type, question_text,

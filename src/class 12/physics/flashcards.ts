@@ -1,4 +1,5 @@
 import type { FlashCardGroup } from "@/components/flash-cards";
+import { flashCards as charges } from "./electric-charges-and-fields/flashcards";
 import { flashCards as currentElectricity } from "./current-electricity/flashcards";
 import { flashCards as potential } from "./electrostatic-potential-and-capacitance/flashcards";
 import { flashCards as movingCharges } from "./moving-charges-and-magnetism/flashcards";
@@ -19,6 +20,7 @@ export const physicsFlashCards: {
   title: string;
   groups: FlashCardGroup[];
 }[] = [
+  charges,
   currentElectricity,
   potential,
   movingCharges,
