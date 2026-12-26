@@ -27,7 +27,7 @@ const amplitude = (p: number) => {
 const lab: Lab = {
   title: "Cut the Slit into Parts",
   badge: "a sin θ = nλ → dark",
-  night: true,
+  night: "lagoon",
   view: { position: [0.5, 2.9, 8.7], target: [0.1, 2.05, 0] },
   controls: [
     {
@@ -86,7 +86,7 @@ const lab: Lab = {
     },
   ],
   build(kit) {
-    const wall = kit.material("#5C709C");
+    const wall = kit.material("#B79C6C");
     for (const side of [-1, 1])
       kit.box([0.12, 0.85, 1.3], wall, [
         LEFT,

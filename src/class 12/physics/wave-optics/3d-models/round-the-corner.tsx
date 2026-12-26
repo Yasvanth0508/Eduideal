@@ -59,7 +59,7 @@ function person(kit: Kit, shirt: string) {
 const lab: Lab = {
   title: "Waves Go Round the Corner",
   badge: "Small opening → strong bending",
-  night: true,
+  night: "lagoon",
   view: { position: [0, 5.5, 7.2], target: [0, 0.35, 0.1] },
   controls: [
     {
@@ -175,7 +175,7 @@ const lab: Lab = {
       depth: 5,
       cols: 180,
       tone: sea ? "#38BDF8" : RAY.green,
-      deep: sea ? "#06264A" : "#08152B",
+      deep: sea ? "#06264A" : "#05222B",
       relief: sea ? 0.8 : 0,
       calm: sea ? 0.42 : 0.2,
       gain: 0.95,
@@ -185,7 +185,7 @@ const lab: Lab = {
       6.8,
       sea ? 0.42 : 1.1,
       WALL,
-      sea ? "#A8A29E" : "#7587B3",
+      sea ? "#A8A29E" : "#B79C6C",
     );
     const floats = sea
       ? [

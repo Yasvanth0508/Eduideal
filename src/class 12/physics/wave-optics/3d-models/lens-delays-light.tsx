@@ -39,7 +39,7 @@ function after(kind: string, h: number, f: number): { way: P; ahead: number } {
 const lab: Lab = {
   title: "The Lens That Delays Light",
   badge: "Plane → spherical",
-  night: true,
+  night: "lagoon",
   view: { position: [1.6, 3.4, 8.8], target: [0.1, 2, 0] },
   controls: [
     {
@@ -169,7 +169,10 @@ const lab: Lab = {
     }));
     const glow = kit.halo("#FFFFFF", 0.8, [0, Y, 0]);
     const focus = tag(kit, "F", RAY.sun);
-    kit.label("Plane wavefronts", [-2.7, Y + 1.65, 0], { tone: RAY.cyan });
+    kit.label("Plane wavefronts", [-2.7, Y + 1.65, 0], {
+      tone: RAY.cyan,
+      steps: [0, 2],
+    });
     const name = tag(kit, "", RAY.cyan);
     const gap = 0.62;
     return ({ t, v }) => {

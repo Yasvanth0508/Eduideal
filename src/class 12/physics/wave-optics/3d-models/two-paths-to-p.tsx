@@ -29,7 +29,7 @@ const height = (n: number) => {
 const lab: Lab = {
   title: "Two Paths to One Point",
   badge: "BP − AP = xd/D",
-  night: true,
+  night: "lagoon",
   view: { position: [0.7, 2.8, 8.7], target: [0, 2.05, 0] },
   controls: [
     {
@@ -120,14 +120,14 @@ const lab: Lab = {
     const math = mode === "triangles";
     const A: P = [LEFT, MID + HALF];
     const B: P = [LEFT, MID - HALF];
-    const wall = kit.material("#5C709C");
+    const wall = kit.material("#B79C6C");
     for (const [y, h] of [
       [MID, 2 * HALF - 0.14],
       [MID + HALF + 0.07 + 0.45, 0.9],
       [MID - HALF - 0.07 - 0.45, 0.9],
     ])
       kit.box([0.09, h, 1.2], wall, [LEFT, y, 0]);
-    const board = kit.box([0.08, 4.1, 1.5], kit.material("#33466E"), [
+    const board = kit.box([0.08, 4.1, 1.5], kit.material("#0F5562"), [
       RIGHT + 0.06,
       2.1,
       0,

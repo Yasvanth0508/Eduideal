@@ -11,7 +11,7 @@ const MOST = 25;
 const lab: Lab = {
   title: "Huygens' Wavelet Machine",
   badge: "Every point is a new source",
-  night: true,
+  night: "lagoon",
   view: { position: [1.2, 3, 8.4], target: [0, 2.05, 0] },
   controls: [
     {

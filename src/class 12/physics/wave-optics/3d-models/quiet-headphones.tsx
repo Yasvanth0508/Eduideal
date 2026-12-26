@@ -82,6 +82,7 @@ function head(kit: Kit) {
 const lab: Lab = {
   title: "Headphones That Make Silence",
   badge: "Sound + sound = silence",
+  night: "lagoon",
   view: { position: [-0.6, 3, 8.8], target: [0.1, 2, 0] },
   controls: [
     {

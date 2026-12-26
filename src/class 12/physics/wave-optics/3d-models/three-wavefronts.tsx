@@ -10,7 +10,7 @@ const Y = 2.1;
 const lab: Lab = {
   title: "Sphere, Cylinder, Plane",
   badge: "Source → shape of the wavefront",
-  night: true,
+  night: "lagoon",
   view: { position: [2.4, 3.5, 8.6], target: [0, 2, 0] },
   controls: [
     {

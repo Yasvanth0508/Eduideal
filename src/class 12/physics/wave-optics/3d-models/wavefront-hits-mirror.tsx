@@ -8,7 +8,7 @@ import { construction, REACH } from "./construction";
 const lab: Lab = {
   title: "A Wavefront Hits a Mirror",
   badge: "BC = AD → i = r",
-  night: true,
+  night: "lagoon",
   view: { position: [0.7, 3.7, 8.3], target: [0, 2, 0] },
   controls: [
     {

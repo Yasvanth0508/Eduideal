@@ -10,7 +10,7 @@ const WIDE = 7;
 const lab: Lab = {
   title: "Light Is Shared, Not Lost",
   badge: "Average = 2I₀",
-  night: true,
+  night: "lagoon",
   view: { position: [1.4, 4, 9.2], target: [0, 2.05, 0] },
   controls: [
     {
@@ -76,7 +76,7 @@ const lab: Lab = {
     });
     const tray = kit.box(
       [WIDE + 0.3, 0.08, 0.8],
-      kit.material("#33466E"),
+      kit.material("#0C4550"),
       [0, 0.32, 0],
     );
     tray.userData.lift = -3;

@@ -13,7 +13,7 @@ const LONG = 2.4;
 const lab: Lab = {
   title: "Waves Add Up",
   badge: "y = y₁ + y₂",
-  night: true,
+  night: "lagoon",
   view: { position: [1.4, 3.1, 8.8], target: [0, 2.05, 0] },
   controls: [
     {

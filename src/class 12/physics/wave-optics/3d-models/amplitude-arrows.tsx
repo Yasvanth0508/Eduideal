@@ -22,6 +22,7 @@ const sum = (v: Record<string, number>) =>
 const lab: Lab = {
   title: "Arrows for Amplitudes",
   badge: "R² = a² + b² + 2ab cos φ",
+  night: "lagoon",
   view: { position: [0.6, 3.2, 8.8], target: [0.1, 2, 0] },
   controls: [
     {

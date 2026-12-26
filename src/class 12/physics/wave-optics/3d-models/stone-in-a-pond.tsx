@@ -55,6 +55,7 @@ const apart = (r: number) => Math.abs(r - NEAR) / LONG;
 const lab: Lab = {
   title: "Ripples in a Quiet Pond",
   badge: "Same distance → same phase",
+  night: "lagoon",
   view: { position: [0, 5.4, 7.4], target: [0, 0.35, 0.1] },
   controls: [
     {

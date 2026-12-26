@@ -155,8 +155,8 @@ export function pool(
     at = [0, 0.05, 0] as V3,
     cols = 168,
     tone = RAY.cyan as string,
-    deep = "#071329",
-    rim = "#2B3D63",
+    deep = "#05222B",
+    rim = "#0C4550",
     gain = 0.9,
     relief = 0,
     /** Colour of calm water, from 0 (dark) to 1. */
@@ -270,7 +270,7 @@ export function screen(
     cols = 240,
     rows = 5,
     dark = "#0B1222",
-    frame = "#3A4B70",
+    frame = "#0F5562",
     parent = undefined as THREE.Object3D | undefined,
   } = {},
 ) {
@@ -367,7 +367,7 @@ export function plate(
   width: number,
   height: number,
   z: number,
-  color = "#52648C",
+  color = "#B79C6C",
 ) {
   const material = kit.material(color, { roughness: 0.4 });
   const parts = Array.from({ length: 3 }, () => {

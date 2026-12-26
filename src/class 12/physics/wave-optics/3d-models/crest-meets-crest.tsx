@@ -12,12 +12,12 @@ const LONG = 0.74;
 const FRONT = 1.9;
 const BACK = -2.3;
 const RINGS = 7;
-const DARK = "#7C8DB5";
+const DARK = "#8FC7C2";
 
 const lab: Lab = {
   title: "Where Crest Meets Crest",
   badge: "In step → bright",
-  night: true,
+  night: "lagoon",
   view: { position: [0, 6.6, 6], target: [0, 0.1, 0.05] },
   readouts: () => [
     ["Crest + crest", "bright"],
@@ -62,7 +62,7 @@ const lab: Lab = {
   build(kit) {
     const table = kit.box(
       [6.8, 0.06, FRONT - BACK + 0.5],
-      kit.material("#13203F", { roughness: 0.9 }),
+      kit.material("#062E38", { roughness: 0.9 }),
       [0, 0, (FRONT + BACK) / 2],
     );
     table.userData.lift = -10;
@@ -71,7 +71,7 @@ const lab: Lab = {
       [0, 2 * HALF - 0.16],
       [2.15, 2.5],
     ])
-      kit.box([w, 0.4, 0.09], kit.material("#5C709C"), [
+      kit.box([w, 0.4, 0.09], kit.material("#B79C6C"), [
         x < 0 ? -HALF - 0.08 - w / 2 : x > 0 ? HALF + 0.08 + w / 2 : 0,
         0.2,
         FRONT,

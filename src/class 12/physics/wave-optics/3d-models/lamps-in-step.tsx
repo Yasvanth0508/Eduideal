@@ -12,7 +12,7 @@ const GAP = 1.9;
 const lab: Lab = {
   title: "Two Lamps in Step",
   badge: "Constant phase difference",
-  night: true,
+  night: "lagoon",
   view: { position: [0, 5.2, 7.6], target: [0, 0.5, 0.1] },
   controls: [
     {
@@ -57,7 +57,7 @@ const lab: Lab = {
       ],
       legend: [
         [RAY.sun, "Crests of the light waves"],
-        ["#071329", "No light"],
+        ["#05222B", "No light"],
       ],
       takeaway:
         "Coherent sources give a steady pattern. We get them from one single source.",

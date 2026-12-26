@@ -16,7 +16,7 @@ const far = (m: number) => m * 1.75;
 const lab: Lab = {
   title: "Young's Double Slit Bench",
   badge: "β = λD/d",
-  night: true,
+  night: "lagoon",
   view: { position: [0.6, 5.3, 7.7], target: [0, 0.55, 0.1] },
   controls: [
     {
@@ -136,8 +136,8 @@ const lab: Lab = {
       cols: 188,
       gain: 1.05,
     });
-    const first = plate(kit, 3.4, 0.55, SOURCE, "#5C709C");
-    const second = plate(kit, 6.6, 0.55, SLITS, "#5C709C");
+    const first = plate(kit, 3.4, 0.55, SOURCE, "#B79C6C");
+    const second = plate(kit, 6.6, 0.55, SLITS, "#B79C6C");
     const board = screen(kit, [6.6, 1.2], [0, 0.75, 0]);
     const lamp = kit.group([0, 0.35, 3.15]);
     const body = kit.cylinder(

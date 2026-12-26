@@ -52,6 +52,13 @@ export const modelLinks: ModelLinks = {
     { slug: "huygens-wavelets", mode: "curved", label: "Curved wavefront" },
     { slug: "huygens-wavelets", mode: "back", label: "Why no wave runs back" },
   ],
+  "3.4": [
+    {
+      slug: "huygens-wavelets",
+      mode: "curved",
+      label: "Construct it yourself",
+    },
+  ],
   "4.1": [
     {
       slug: "wavefront-hits-mirror",

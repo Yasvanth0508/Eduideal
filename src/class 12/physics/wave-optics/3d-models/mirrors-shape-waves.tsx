@@ -11,7 +11,7 @@ const HALF = 1.3;
 const lab: Lab = {
   title: "Mirrors That Shape Waves",
   badge: "Plane → plane or spherical",
-  night: true,
+  night: "lagoon",
   view: { position: [-2.2, 3.4, 8.6], target: [0, 2, 0] },
   controls: [
     {

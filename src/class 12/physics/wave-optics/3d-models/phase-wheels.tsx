@@ -14,6 +14,7 @@ const SECOND = "#E8590C";
 const lab: Lab = {
   title: "Phase Wheels",
   badge: "Δ = λ/2π × φ",
+  night: "lagoon",
   view: { position: [0.3, 2.9, 9], target: [0.1, 2.1, 0] },
   controls: [
     {

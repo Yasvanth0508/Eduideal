@@ -18,7 +18,7 @@ const sinc = (x: number) => {
 const lab: Lab = {
   title: "Narrow Slit, Wide Band",
   badge: "ω = 2λD/a",
-  night: true,
+  night: "lagoon",
   view: { position: [1, 4.6, 7.9], target: [0, 1, -0.1] },
   controls: [
     {
@@ -181,9 +181,9 @@ const lab: Lab = {
       calm: 0.04,
       gain: 1.9,
       cols: 150,
-      deep: "#0A1226",
+      deep: "#061A22",
     });
-    const blades = plate(kit, 3.2, 0.95, SLIT, "#8FA3C8");
+    const blades = plate(kit, 3.2, 0.95, SLIT, "#CDB485");
     const board = screen(kit, [W, 0.9], [0, 0.6, 0]);
     const curve = string(kit, RAY.white, 0.035);
     const laser = kit.group([0, 0.42, 2.75]);

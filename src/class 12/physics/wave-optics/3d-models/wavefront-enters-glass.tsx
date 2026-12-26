@@ -10,7 +10,7 @@ const ratio = (v: Record<string, number>, mode: string) =>
 const lab: Lab = {
   title: "A Wavefront Enters Glass",
   badge: "sin i / sin r = v₁/v₂",
-  night: true,
+  night: "lagoon",
   view: { position: [0.7, 3.4, 8.6], target: [0, 2.05, 0] },
   controls: [
     {

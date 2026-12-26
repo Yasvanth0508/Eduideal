@@ -249,6 +249,25 @@ export const physicsChapters: ChapterItem[] = [
       ["optical-instruments", "Optical Instruments"],
     ],
   ),
+  chapter(10, "wave-optics", "Wave Optics", [
+    ["wavefront-and-its-types", "Wavefront and Its Types"],
+    [
+      "rays-and-wavefronts",
+      "Ray of Light, Converging and Diverging Wavefronts",
+    ],
+    ["huygens-principle", "Huygens Principle"],
+    ["reflection-by-wave-theory", "Reflection on the Basis of Wave Theory"],
+    ["refraction-by-wave-theory", "Refraction on the Basis of Wave Theory"],
+    ["coherent-sources", "Coherent Sources and Important Terms"],
+    [
+      "superposition-of-waves",
+      "Principle of Superposition, Resultant Amplitude and Intensity",
+    ],
+    ["interference-of-light", "Interference of Light"],
+    ["youngs-double-slit-experiment", "Young's Double Slit Experiment (YDSE)"],
+    ["diffraction-of-light", "Diffraction of Light"],
+  ]),
+  // more chapters
   chapter(
     11,
     "dual-nature-of-radiation-and-matter",
@@ -278,25 +297,6 @@ export const physicsChapters: ChapterItem[] = [
       ["wave-nature-of-matter", "Wave Nature of Matter"],
     ],
   ),
-  chapter(10, "wave-optics", "Wave Optics", [
-    ["wavefront-and-its-types", "Wavefront and Its Types"],
-    [
-      "rays-and-wavefronts",
-      "Ray of Light, Converging and Diverging Wavefronts",
-    ],
-    ["huygens-principle", "Huygens Principle"],
-    ["reflection-by-wave-theory", "Reflection on the Basis of Wave Theory"],
-    ["refraction-by-wave-theory", "Refraction on the Basis of Wave Theory"],
-    ["coherent-sources", "Coherent Sources and Important Terms"],
-    [
-      "superposition-of-waves",
-      "Principle of Superposition, Resultant Amplitude and Intensity",
-    ],
-    ["interference-of-light", "Interference of Light"],
-    ["youngs-double-slit-experiment", "Young's Double Slit Experiment (YDSE)"],
-    ["diffraction-of-light", "Diffraction of Light"],
-  ]),
-  // more chapters
   chapter(12, "atoms", "Atoms", [
     ["atom-and-thomson-model", "Atom and Thomson Model"],
     [

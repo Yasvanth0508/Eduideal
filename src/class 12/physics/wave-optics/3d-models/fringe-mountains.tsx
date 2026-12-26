@@ -16,7 +16,7 @@ const light = (v: Record<string, number>, degrees: number) => {
 const lab: Lab = {
   title: "Mountains of Light",
   badge: "I_max / I_min = (a + b)² / (a − b)²",
-  night: true,
+  night: "lagoon",
   view: { position: [1.8, 3.6, 8.6], target: [0, 1.95, 0] },
   controls: [
     {
@@ -127,7 +127,7 @@ const lab: Lab = {
       const bar = kit.box([WIDE / COUNT + 0.004, 1, 0.9], skin, [x, 0, 0]);
       return { x, bar, skin };
     });
-    const floor = kit.box([WIDE + 0.3, 0.08, 1.3], kit.material("#2A3A60"), [
+    const floor = kit.box([WIDE + 0.3, 0.08, 1.3], kit.material("#0C4550"), [
       0,
       base - 0.05,
       0,
@@ -159,7 +159,7 @@ const lab: Lab = {
     });
     if (mode === "unequal")
       kit.label("Slits", [-1.7, 3.95, -0.9], { tone: RAY.cyan });
-    const dark = new THREE.Color("#30426B");
+    const dark = new THREE.Color("#1C5C63");
     const gold = new THREE.Color("#FFC93C");
     return ({ v }) => {
       const now = mode === "equal" ? { ...v, r: 1 } : v;
