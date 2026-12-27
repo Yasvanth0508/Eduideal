@@ -49,6 +49,23 @@ const books: Record<string, Book> = {
         ),
     },
   ),
+  "inverse-trigonometric-functions": parted(
+    () => import("../inverse-trigonometric-functions/outline"),
+    {
+      "2.1": () =>
+        import("../inverse-trigonometric-functions/exercise-2-1").then(
+          (m) => m.questions21,
+        ),
+      "2.2": () =>
+        import("../inverse-trigonometric-functions/exercise-2-2").then(
+          (m) => m.questions22,
+        ),
+      miscellaneous: () =>
+        import("../inverse-trigonometric-functions/miscellaneous").then(
+          (m) => m.questionsMisc,
+        ),
+    },
+  ),
   "application-of-derivatives": whole(() =>
     import("../application-of-derivatives/exercises").then(
       (m) => m.derivativesExercises,

@@ -27,6 +27,31 @@ export const mathematicsChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "math-c02",
+    slug: "inverse-trigonometric-functions",
+    title: "Inverse Trigonometric Functions",
+    order: 2,
+    description: "Unit - 02: Inverse Trigonometric Functions",
+    topics: [
+      {
+        id: "math-c02-t01",
+        slug: "principal-values",
+        title: "Principal Values",
+        order: 1,
+        description:
+          "For Exercise 2.1: which angle has this value? The six principal branches.",
+      },
+      {
+        id: "math-c02-t02",
+        slug: "properties-of-inverse-functions",
+        title: "Properties of Inverse Functions",
+        order: 2,
+        description:
+          "For Exercise 2.2 and the Miscellaneous Exercise: replace x, half and double angles, sums of two angles.",
+      },
+    ],
+  },
+  {
     id: "math-c06",
     slug: "application-of-derivatives",
     title: "Application of Derivatives",

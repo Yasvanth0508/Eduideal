@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react/display-name -- these functions only return drawings */
 
 import React from "react";
 import { px, type Story } from "../../shared/frames";

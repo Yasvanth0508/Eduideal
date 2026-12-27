@@ -41,11 +41,23 @@ const programmingLesson = (topic: number) =>
 const programming = {
   "linear-programming-with-graphs": programmingLesson(1),
 };
+const inverseLesson = (topic: number) =>
+  dynamic(() =>
+    import("./inverse-trigonometric-functions/lesson").then((m) =>
+      m.topic(topic),
+    ),
+  );
+const inverse = {
+  "principal-values": inverseLesson(1),
+  "properties-of-inverse-functions": inverseLesson(2),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  "inverse-trigonometric-functions": inverse,
+  "math-c02": inverse,
   "relations-and-functions": relations,
   "math-c01": relations,
   "application-of-derivatives": derivatives,

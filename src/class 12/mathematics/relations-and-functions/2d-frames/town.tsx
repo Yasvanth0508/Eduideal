@@ -175,7 +175,7 @@ export const work = relation({
     a === b
       ? `${names[a]} works at the same place as ${a % 2 ? "himself" : "herself"}`
       : `${names[a]} works at the same place as ${names[b]}`,
-  behind: (x, floor, phone) => {
+  behind: (x, floor) => {
     const half = (x(1) - x(0)) / 2 - 4;
     const high = floor - 62;
     return (
