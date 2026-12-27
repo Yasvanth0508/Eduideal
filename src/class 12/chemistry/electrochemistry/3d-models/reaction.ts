@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { ATOM, grow, mix } from "../../biomolecules/3d-models/mol";
+import { group, isGroup } from "../../organic/3d-models/groups";
 import { smooth, type Frame, type Kit, type V3 } from "./kit";
 import type { Control, Lab, Step, View } from "./stage";
 
@@ -38,6 +39,8 @@ export interface Atom {
   color?: string;
   /** Charge in each frame: "+", "-" or a space. */
   charge?: string;
+  /** Keeps a group such as CH₃ as one ball with its formula. */
+  lump?: boolean;
 }
 /** First atom, second atom, order in each frame ("1", "2", "3", "0" or "." for partial). */
 export type Link = [a: string, b: string, orders: string, color?: string];
@@ -58,28 +61,46 @@ export function morph<Name extends string>(
 ) {
   const names = Object.keys(atoms) as Name[];
   const balls = {} as Record<Name, THREE.Object3D>;
+  /** Groups drawn with their real atoms, and the bonds that they turn away from. */
+  const groups: {
+    name: Name;
+    face: (bonds: THREE.Vector3[], follow?: number) => void;
+  }[] = [];
   const badges: {
     charge: string;
     plus: THREE.Object3D;
     minus: THREE.Object3D;
   }[] = [];
   for (const name of names) {
-    const { text, r, color, charge } = atoms[name];
+    const { text, r, color, charge, lump } = atoms[name];
     const plain = /^H[⁺]?$/.test(text);
     const size =
       r ??
       (plain ? 0.19 : text.length > 3 ? 0.38 : text.length > 1 ? 0.33 : 0.27);
-    balls[name] = kit.ion(
-      text,
-      color ?? tint(text),
-      size,
-      parent,
-      plain ? "#334155" : "#ffffff",
-    );
+    let reach = size;
+    if (kit.studio && !lump && isGroup(text)) {
+      const carbon = color && color !== ATOM.O && color !== ATOM.N;
+      const built = group(kit, text, {
+        parent,
+        color: carbon ? color : undefined,
+        scale: Math.min(1.12, Math.max(0.86, size / 0.38)),
+      });
+      balls[name] = built.ball;
+      groups.push({ name, face: built.face });
+      reach = built.radius;
+    } else
+      balls[name] = kit.ion(
+        text,
+        color ?? tint(text),
+        size,
+        parent,
+        plain ? "#334155" : "#ffffff",
+      );
     if (charge) {
       const badge = (sign: string, tone: string) => {
-        const ball = kit.ion(sign, tone, 0.17, balls[name]);
-        ball.position.set(size * 0.78, size * 0.78, size * 0.5);
+        const ball = kit.ion(sign, tone, kit.studio ? 0.13 : 0.17, balls[name]);
+        const out = kit.studio ? reach + 0.02 : reach * 0.78;
+        ball.position.set(out, out, reach * 0.6);
         return ball;
       };
       badges.push({
@@ -111,12 +132,33 @@ export function morph<Name extends string>(
           kit.mesh(dot, kit.material("#E9A20B"), [0, 0, 0], parent),
         )
       : [];
-    return { a: balls[a], b: balls[b], orders, sticks, dots };
+    return { a: balls[a], b: balls[b], from: a, to: b, orders, sticks, dots };
   });
 
   const along = new THREE.Vector3();
   const side = new THREE.Vector3();
-  const update = (u: number) => {
+  /** Turns the small atoms of each group away from its bonds. */
+  const turn = (i: number, f: number, follow: number) => {
+    for (const { name, face } of groups) {
+      if (!balls[name].visible) continue;
+      const ways = bonds
+        .filter(
+          ({ from, to, a, b, orders }) =>
+            (from === name || to === name) &&
+            a.visible &&
+            b.visible &&
+            !"0 ".includes(last(orders, f < 0.5 ? i : i + 1)),
+        )
+        .map(({ from, a, b }) =>
+          new THREE.Vector3()
+            .subVectors(b.position, a.position)
+            .multiplyScalar(from === name ? 1 : -1)
+            .normalize(),
+        );
+      face(ways, follow);
+    }
+  };
+  const update = (u: number, follow = 0.16) => {
     const i = Math.max(0, Math.floor(u + 1e-6));
     const f = smooth(u - i, 0.05, 0.95);
     for (const name of names) {
@@ -169,8 +211,9 @@ export function morph<Name extends string>(
         ball.position.lerpVectors(a.position, b.position, 0.26 + k * 0.16);
       });
     }
+    turn(i, f, follow);
   };
-  update(0);
+  update(0, 1);
   return { balls, update };
 }
 

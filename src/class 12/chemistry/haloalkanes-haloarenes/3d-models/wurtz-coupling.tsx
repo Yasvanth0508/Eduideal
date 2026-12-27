@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
@@ -213,5 +214,5 @@ const lab = processLab({
 });
 
 export default function WurtzCoupling() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["wurtz-coupling"]} />;
 }

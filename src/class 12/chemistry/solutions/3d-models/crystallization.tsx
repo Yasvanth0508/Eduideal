@@ -1,648 +1,227 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React from "react";
 import * as THREE from "three";
-import { LiteRenderer } from "@/lib/three-lite";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
-  SolutionsModelShell,
-  disposeObject,
-} from "./model-ui";
+  noise,
+  smooth,
+  type V3,
+} from "../../electrochemistry/3d-models/kit";
+import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { between, crowd, INK, molecule, roam } from "./parts";
 
-type CrystalMethod = "cool" | "evap";
-
-const METHODS: { key: CrystalMethod; label: string }[] = [
-  { key: "cool", label: "Cooling" },
-  { key: "evap", label: "Evaporation" },
-];
-
-const R = 1.08;
-const LOW = 0.14;
-const BASE_TOP = 1.85;
-
-interface SoluteDot {
-  mesh: THREE.Mesh;
-  vel: THREE.Vector3;
-}
-
-interface VapourBubble {
-  mesh: THREE.Mesh;
-  speed: number;
-  phase: number;
-}
-
-function makeLabStudent(): THREE.Group {
-  const g = new THREE.Group();
-  const skin = new THREE.MeshStandardMaterial({ color: 0xe8b48d, roughness: 0.55 });
-  const shirt = new THREE.MeshStandardMaterial({ color: 0x293c55, roughness: 0.5 });
-  const hair = new THREE.MeshStandardMaterial({ color: 0x38271e, roughness: 0.65 });
-  const pants = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
-
-  for (const dx of [-0.11, 0.11]) {
-    const leg = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.06, 0.065, 0.52, 12),
-      pants
-    );
-    leg.position.set(dx, 0.26, 0);
-    g.add(leg);
-  }
-
-  const torso = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.2, 0.48, 6, 12),
-    shirt
-  );
-  torso.position.y = 0.88;
-  g.add(torso);
-
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 18), skin);
-  head.position.y = 1.38;
-  g.add(head);
-
-  const hairCap = new THREE.Mesh(
-    new THREE.SphereGeometry(0.206, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.55),
-    hair
-  );
-  hairCap.position.set(0, 1.43, 0.015);
-  g.add(hairCap);
-
-  const arm = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.048, 0.052, 0.48, 12),
-    skin
-  );
-  arm.position.set(-0.28, 0.96, 0.04);
-  arm.rotation.z = 0.85;
-  g.add(arm);
-
-  g.position.set(1.95, 0, 0);
-  g.rotation.y = -0.25;
-  return g;
-}
-
-export default function CrystallizationModel({
-  preview = false,
-}: {
-  preview?: boolean;
-}) {
-  const mountRef = useRef<HTMLDivElement>(null);
-  const [method, setMethod] = useState<CrystalMethod>("cool");
-  const [progress, setProgress] = useState(preview ? 75 : 0);
-  const [running, setRunning] = useState(false);
-  const [finished, setFinished] = useState(false);
-
-  const stateRef = useRef({
-    method: "cool" as CrystalMethod,
-    progress: preview ? 75 : 0,
-    running: false,
-    finished: false,
-    lastCrystalStep: 0,
-  });
-
-  const sceneRefs = useRef<{
-    liquid: THREE.Mesh;
-    surface: THREE.Mesh;
-    soluteGroup: THREE.Group;
-    crystalGroup: THREE.Group;
-    vapourGroup: THREE.Group;
-    crystalGeo: THREE.OctahedronGeometry;
-    crystalMat: THREE.MeshPhysicalMaterial;
-    vapourGeo: THREE.SphereGeometry;
-    vapourMat: THREE.MeshBasicMaterial;
-    soluteGeo: THREE.SphereGeometry;
-    soluteMat: THREE.MeshStandardMaterial;
-    dots: SoluteDot[];
-    bubbles: VapourBubble[];
-  } | null>(null);
-
-  const addCrystalMesh = useCallback((scaleFactor = 1) => {
-    const refs = sceneRefs.current;
-    if (!refs) return;
-    const m = new THREE.Mesh(refs.crystalGeo, refs.crystalMat);
-    const a = Math.random() * Math.PI * 2;
-    const r = Math.sqrt(Math.random()) * 0.68;
-    const s = (0.7 + Math.random() * 0.7) * scaleFactor;
-    m.scale.set(s, s * 1.35, s);
-    m.position.set(
-      Math.cos(a) * r,
-      LOW + 0.06 + Math.random() * 0.14,
-      Math.sin(a) * r
-    );
-    m.rotation.set(Math.random(), Math.random(), Math.random());
-    refs.crystalGroup.add(m);
-  }, []);
-
-  const populateSolutes = useCallback((count: number) => {
-    const refs = sceneRefs.current;
-    if (!refs) return;
-    while (refs.soluteGroup.children.length) {
-      refs.soluteGroup.remove(refs.soluteGroup.children[0]);
-    }
-    refs.dots = [];
-    for (let i = 0; i < count; i++) {
-      const m = new THREE.Mesh(refs.soluteGeo, refs.soluteMat);
-      const a = Math.random() * Math.PI * 2;
-      const r = Math.sqrt(Math.random()) * 0.82;
-      m.position.set(
-        Math.cos(a) * r,
-        LOW + 0.1 + Math.random() * (BASE_TOP - LOW - 0.2),
-        Math.sin(a) * r
-      );
-      refs.soluteGroup.add(m);
-      refs.dots.push({
-        mesh: m,
-        vel: new THREE.Vector3(
-          (Math.random() - 0.5) * 0.5,
-          (Math.random() - 0.5) * 0.4,
-          (Math.random() - 0.5) * 0.5
-        ),
-      });
-    }
-  }, []);
-
-  const resetExperiment = useCallback(
-    (nextMethod?: CrystalMethod) => {
-      const m = nextMethod ?? stateRef.current.method;
-      stateRef.current = {
-        method: m,
-        progress: 0,
-        running: false,
-        finished: false,
-        lastCrystalStep: 0,
-      };
-      setProgress(0);
-      setRunning(false);
-      setFinished(false);
-
-      const refs = sceneRefs.current;
-      if (refs) {
-        while (refs.crystalGroup.children.length) {
-          refs.crystalGroup.remove(refs.crystalGroup.children[0]);
-        }
-        while (refs.vapourGroup.children.length) {
-          refs.vapourGroup.remove(refs.vapourGroup.children[0]);
-        }
-        refs.bubbles = [];
-        refs.liquid.scale.y = 1;
-        refs.liquid.position.y = (BASE_TOP + LOW) / 2;
-        refs.surface.position.y = BASE_TOP;
-        populateSolutes(90);
-      }
+const BLUE = "#1D6FE0";
+/** Particles of the solute, and how many of them end in the crystal. */
+const COUNT = 26;
+const lab: Lab = {
+  title: ABOUT.crystallization.title,
+  badge: "6.3 · CRYSTALLISATION",
+  view: { position: [0.6, 3.3, 8.2], target: [0.25, 1.65, 0] },
+  controls: [
+    {
+      id: "cool",
+      label: "Temperature",
+      unit: "°C",
+      min: 0,
+      max: 100,
+      step: 1,
+      initial: 0,
+      display: (value) => String(Math.round(80 - value * 0.6)),
+      modes: ["cooling"],
     },
-    [populateSolutes]
-  );
-
-  useEffect(() => {
-    const el = mountRef.current;
-    if (!el) return;
-
-    const w = el.clientWidth || 640;
-    const h = el.clientHeight || 420;
-
-    const renderer = new LiteRenderer({ antialias: true, alpha: false });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-    renderer.setSize(w, h);
-    renderer.setClearColor(0xffffff, 1);
-    el.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xffffff);
-
-    const camera = new THREE.PerspectiveCamera(35, w / h, 0.1, 100);
-    camera.position.set(0.6, 3.3, 6.8);
-
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xaab5c0, 2.2));
-    const key = new THREE.DirectionalLight(0xffffff, 2.8);
-    key.position.set(4, 7, 5);
-    scene.add(key);
-    const fill = new THREE.DirectionalLight(0xe5f4ff, 1.4);
-    fill.position.set(-5, 3, -3);
-    scene.add(fill);
-
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(4.2, 64),
-      new THREE.MeshStandardMaterial({ color: 0xf7f8f8, roughness: 0.95 })
+    {
+      id: "dry",
+      label: "Water that has evaporated",
+      unit: "%",
+      min: 0,
+      max: 100,
+      step: 1,
+      initial: 0,
+      display: (value) => String(Math.round(value * 0.7)),
+      modes: ["evaporation"],
+    },
+  ],
+  readouts: ({ cool, dry }, mode) => {
+    const go = mode === "cooling" ? cool : dry;
+    return [
+      ["Solution", go < 22 ? "Not yet full" : go < 40 ? "Just saturated" : "Saturated"],
+      ["Crystals", go < 32 ? "None" : go < 70 ? "Growing" : "Large and pure"],
+    ];
+  },
+  modes: [
+    {
+      id: "cooling",
+      label: "Cooling",
+      steps: [
+        {
+          title: "Hot solution",
+          text: "The water is hot. It holds a lot of copper sulphate, and all of it is dissolved.",
+          set: { cool: 0 },
+        },
+        {
+          title: "It cools down",
+          text: "Cold water can hold less solid. The first small crystal grows on the thread. It is called a seed.",
+          set: { cool: 48 },
+        },
+        {
+          title: "The crystal grows",
+          text: "More and more particles leave the water and take their place in the crystal. Other substances stay in the water, so the crystal is pure.",
+          equation: "Temperature ↓ → solubility ↓",
+          set: { cool: 100 },
+        },
+      ],
+      legend: [
+        [BLUE, "Copper sulphate"],
+        [INK.water, "Water"],
+        ["#F2590D", "Hot"],
+      ],
+      takeaway: "Slow cooling gives few large crystals, fast cooling many small ones.",
+    },
+    {
+      id: "evaporation",
+      label: "Evaporation",
+      steps: [
+        {
+          title: "Dilute solution",
+          text: "There is enough water for all particles. The dish stands in a warm place.",
+          set: { dry: 0 },
+        },
+        {
+          title: "Water leaves as vapour",
+          text: "Only water molecules go into the air. The level falls and the particles come closer together.",
+          set: { dry: 50 },
+        },
+        {
+          title: "Crystals at the bottom",
+          text: "The rest of the water cannot hold all particles. They form crystals. In this way we get salt from sea water.",
+          equation: "Less solvent → crystals",
+          set: { dry: 100 },
+        },
+      ],
+      legend: [
+        [BLUE, "Copper sulphate"],
+        [INK.water, "Water"],
+      ],
+      takeaway: "Evaporation removes only the solvent, never the dissolved solid.",
+    },
+  ],
+  build(kit, mode) {
+    const cooling = mode === "cooling";
+    const radius = cooling ? 1.75 : 2.15;
+    const full = cooling ? 2.8 : 2.2;
+    const { group: cup, liquid } = kit.beaker(
+      [-0.5, 0, 0],
+      radius,
+      cooling ? 3.4 : 2.6,
+      "#5AA7F0",
+      full,
     );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.02;
-    scene.add(floor);
-
-    const beaker = new THREE.Group();
-    scene.add(beaker);
-
-    const wall = new THREE.Mesh(
-      new THREE.CylinderGeometry(R, R, 2.5, 72, 1, true),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xdcebf1,
-        transparent: true,
-        opacity: 0.22,
-        roughness: 0.08,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      })
-    );
-    wall.position.y = 1.26;
-    beaker.add(wall);
-
-    const base = new THREE.Mesh(
-      new THREE.CircleGeometry(R, 72),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xeaf3f7,
-        transparent: true,
-        opacity: 0.3,
-        side: THREE.DoubleSide,
-      })
-    );
-    base.rotation.x = -Math.PI / 2;
-    base.position.y = 0.015;
-    beaker.add(base);
-
-    const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(R, 0.035, 12, 72),
-      new THREE.MeshStandardMaterial({
-        color: 0xb7cbd4,
-        metalness: 0.2,
-        roughness: 0.2,
-      })
-    );
-    rim.rotation.x = Math.PI / 2;
-    rim.position.y = 2.51;
-    beaker.add(rim);
-
-    const liquid = new THREE.Mesh(
-      new THREE.CylinderGeometry(R * 0.95, R * 0.95, BASE_TOP - LOW, 64, 1, true),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x7ac3e0,
-        transparent: true,
-        opacity: 0.38,
-        roughness: 0.16,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      })
-    );
-    liquid.position.y = (BASE_TOP + LOW) / 2;
-    beaker.add(liquid);
-
-    const surface = new THREE.Mesh(
-      new THREE.CircleGeometry(R * 0.95, 64),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xb3e1ed,
-        transparent: true,
-        opacity: 0.55,
-        side: THREE.DoubleSide,
-      })
-    );
-    surface.rotation.x = -Math.PI / 2;
-    surface.position.y = BASE_TOP;
-    beaker.add(surface);
-
-    const soluteGroup = new THREE.Group();
-    const crystalGroup = new THREE.Group();
-    const vapourGroup = new THREE.Group();
-    beaker.add(soluteGroup);
-    beaker.add(crystalGroup);
-    beaker.add(vapourGroup);
-
-    scene.add(makeLabStudent());
-
-    const soluteGeo = new THREE.SphereGeometry(0.045, 14, 12);
-    const soluteMat = new THREE.MeshStandardMaterial({
-      color: 0xd8873c,
-      roughness: 0.3,
+    const crystal = kit.material(BLUE, { clearcoat: 1 });
+    const gem = new THREE.OctahedronGeometry(1, 0);
+    const seeds: { at: V3; size: V3; turn: number }[] = cooling
+      ? [
+          { at: [0, 1.25, 0], size: [0.5, 0.78, 0.42], turn: 0.4 },
+          { at: [-0.36, 1.02, 0.12], size: [0.28, 0.46, 0.26], turn: 1.2 },
+          { at: [0.36, 1.08, 0.1], size: [0.26, 0.42, 0.24], turn: 2.1 },
+        ]
+      : Array.from({ length: 9 }, (_, i) => ({
+          at: [
+            Math.cos(i * 2.4) * (i ? 0.45 + 0.13 * i : 0),
+            0.2,
+            Math.sin(i * 2.4) * (i ? 0.45 + 0.13 * i : 0),
+          ] as V3,
+          size: [0.26 + 0.08 * noise(i), 0.34 + 0.12 * noise(i, 2), 0.24] as V3,
+          turn: i * 1.7,
+        }));
+    const gems = seeds.map(({ at, turn }) => {
+      const stone = kit.mesh(gem, crystal, at, cup);
+      stone.rotation.set(0.12, turn, 0.1);
+      return stone;
     });
-    const crystalGeo = new THREE.OctahedronGeometry(0.095, 0);
-    const crystalMat = new THREE.MeshPhysicalMaterial({
-      color: 0xbae6fd,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.15,
-      roughness: 0.12,
-      metalness: 0.1,
-      transparent: true,
-      opacity: 0.92,
-    });
-    const vapourGeo = new THREE.SphereGeometry(0.032, 10, 8);
-    const vapourMat = new THREE.MeshBasicMaterial({
-      color: 0x94a3b8,
-      transparent: true,
-      opacity: 0.45,
-    });
-
-    sceneRefs.current = {
-      liquid,
-      surface,
-      soluteGroup,
-      crystalGroup,
-      vapourGroup,
-      crystalGeo,
-      crystalMat,
-      vapourGeo,
-      vapourMat,
-      soluteGeo,
-      soluteMat,
-      dots: [],
-      bubbles: [],
-    };
-
-    populateSolutes(90);
-    if (preview) {
-      for (let i = 0; i < 22; i++) addCrystalMesh(1);
+    if (cooling) {
+      kit.cylinder(0.05, 4.1, kit.material("#B45309"), [-0.5, 3.52, 0]).rotation.z =
+        Math.PI / 2;
+      kit.cylinder(0.016, 2.2, kit.material("#64748B"), [0, 2.4, 0], cup);
     }
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.enablePan = false;
-    controls.minDistance = 4.5;
-    controls.maxDistance = 11;
-    controls.target.set(0.35, 1.15, 0);
-
-    const clock = new THREE.Clock();
-    let frameId = 0;
-
-    const animate = () => {
-      if (!preview) {
-        frameId = requestAnimationFrame(animate);
-      }
-      const dt = Math.min(clock.getDelta(), 0.04);
-      const st = stateRef.current;
-      const refs = sceneRefs.current;
-
-      if (refs) {
-        if (st.running && !st.finished) {
-          st.progress = Math.min(100, st.progress + dt * 11);
-          setProgress(Math.round(st.progress));
-
-          if (
-            st.progress > 12 &&
-            st.progress - st.lastCrystalStep >= 3.2 &&
-            refs.crystalGroup.children.length < 32
-          ) {
-            st.lastCrystalStep = st.progress;
-            addCrystalMesh();
-          }
-
-          if (st.method === "evap") {
-            const frac = 1 - (st.progress / 100) * 0.42;
-            const newTop = LOW + (BASE_TOP - LOW) * frac;
-            refs.liquid.scale.y = frac;
-            refs.liquid.position.y = (newTop + LOW) / 2;
-            refs.surface.position.y = newTop;
-
-            if (Math.random() < 0.3 && refs.bubbles.length < 22) {
-              const b = new THREE.Mesh(refs.vapourGeo, refs.vapourMat);
-              b.position.set(
-                (Math.random() - 0.5) * 1.2,
-                newTop + 0.05,
-                (Math.random() - 0.5) * 1.2
-              );
-              refs.vapourGroup.add(b);
-              refs.bubbles.push({
-                mesh: b,
-                speed: 0.45 + Math.random() * 0.4,
-                phase: Math.random() * 6.28,
-              });
-            }
-          }
-
-          if (st.progress >= 100) {
-            st.running = false;
-            st.finished = true;
-            setRunning(false);
-            setFinished(true);
-          }
-        }
-
-        const currentTop = refs.surface.position.y;
-
-        // Animate dissolved solute particles inside current liquid bounds
-        for (const p of refs.dots) {
-          p.mesh.position.addScaledVector(p.vel, dt);
-          const rad = Math.hypot(p.mesh.position.x, p.mesh.position.z);
-          if (rad > 0.84) {
-            const nx = p.mesh.position.x / rad;
-            const nz = p.mesh.position.z / rad;
-            p.mesh.position.x = nx * 0.84;
-            p.mesh.position.z = nz * 0.84;
-            const dot = p.vel.x * nx + p.vel.z * nz;
-            p.vel.x -= 2 * dot * nx;
-            p.vel.z -= 2 * dot * nz;
-          }
-          if (p.mesh.position.y < LOW + 0.08) {
-            p.mesh.position.y = LOW + 0.08;
-            p.vel.y = Math.abs(p.vel.y);
-          }
-          if (p.mesh.position.y > currentTop - 0.08) {
-            p.mesh.position.y = currentTop - 0.08;
-            p.vel.y = -Math.abs(p.vel.y);
-          }
-        }
-
-        // Animate rising vapour bubbles
-        for (let i = refs.bubbles.length - 1; i >= 0; i--) {
-          const b = refs.bubbles[i];
-          b.mesh.position.y += b.speed * dt;
-          b.mesh.position.x += Math.sin(clock.elapsedTime * 3 + b.phase) * 0.004;
-          if (b.mesh.position.y > 2.85) {
-            refs.vapourGroup.remove(b.mesh);
-            refs.bubbles.splice(i, 1);
-          }
-        }
-      }
-
-      controls.update();
-      renderer.render(scene, camera);
-    };
-    animate();
-
-    const ro = new ResizeObserver(([entry]) => {
-      if (!entry) return;
-      const nw = entry.contentRect.width;
-      const nh = entry.contentRect.height;
-      if (nw > 0 && nh > 0) {
-        camera.aspect = nw / nh;
-        camera.updateProjectionMatrix();
-        renderer.setSize(nw, nh);
-      }
+    const dots = Array.from({ length: COUNT }, (_, i) => {
+      const dot = kit.mesh(
+        new THREE.SphereGeometry(0.115, 16, 12),
+        crystal,
+        [0, 0, 0],
+        cup,
+      );
+      return { dot, joins: i < COUNT * 0.72, start: 0.34 + (i / COUNT) * 0.6 };
     });
-    ro.observe(el);
-
-    return () => {
-      ro.disconnect();
-      cancelAnimationFrame(frameId);
-      controls.dispose();
-      disposeObject(scene);
-      soluteGeo.dispose();
-      soluteMat.dispose();
-      crystalGeo.dispose();
-      crystalMat.dispose();
-      vapourGeo.dispose();
-      vapourMat.dispose();
-      renderer.dispose();
-      if (el.contains(renderer.domElement)) el.removeChild(renderer.domElement);
-      sceneRefs.current = null;
-    };
-  }, [addCrystalMesh, populateSolutes, preview]);
-
-  const handleMethodChange = (m: CrystalMethod) => {
-    setMethod(m);
-    resetExperiment(m);
-  };
-
-  const handleStartPause = () => {
-    if (finished) {
-      resetExperiment(method);
-      stateRef.current.running = true;
-      setRunning(true);
-      return;
+    const water = crowd(kit, "water", 16, cup);
+    // Thermometer beside the glass, or vapour above the dish.
+    let paintHeat = (_go: number, _t: number) => undefined as void;
+    if (cooling) {
+      const tube = kit.group([2.25, 0.15, 0]);
+      kit.cylinder(0.16, 2.8, kit.material("#EAF1F8", { opacity: 0.5 }), [0, 1.5, 0], tube);
+      const red = kit.material("#F2590D", { clearcoat: 1 });
+      kit.mesh(new THREE.SphereGeometry(0.26, 20, 14), red, [0, 0.12, 0], tube);
+      const column = kit.cylinder(0.075, 1, red, [0, 0, 0], tube);
+      const label = kit.label("", [2.25, 3.35, 0], { tone: "#F2590D" });
+      const [hot, cold] = [new THREE.Color("#F2590D"), new THREE.Color("#2563EB")];
+      paintHeat = (go) => {
+        const tall = 2.4 - go * 1.7;
+        column.scale.y = tall;
+        column.position.y = 0.2 + tall / 2;
+        red.color.copy(hot).lerp(cold, go);
+        label(`${Math.round(80 - go * 60)} °C`);
+      };
+    } else {
+      const vapour = Array.from({ length: 9 }, () => molecule(kit, "water", cup));
+      kit.label("Water vapour", [1.35, 3.5, 0], { steps: [1], tone: "#0284C7" });
+      paintHeat = (go, t) =>
+        vapour.forEach((item, i) => {
+          const u = (((t * 0.16 + i / 9) % 1) + 1) % 1;
+          item.visible = go > 0.03 && go < 0.98;
+          item.position.set(
+            (noise(i) - 0.5) * 2.6 + 0.2 * Math.sin(t + i),
+            full * (1 - go * 0.62) + u * 2.2,
+            (noise(i, 4) - 0.5) * 1.6,
+          );
+          item.rotation.z = t + i;
+          item.scale.setScalar(Math.max(0.01, Math.min(1, u * 5, (1 - u) * 4)));
+        });
     }
-    const next = !running;
-    stateRef.current.running = next;
-    setRunning(next);
-  };
+    kit.label("Dissolved copper sulphate", [-2.7, 2.5, 0.8], { steps: [0], tone: BLUE });
+    kit.label(cooling ? "Crystal on a thread" : "Crystals", cooling ? [-0.5, 0.2, 1.75] : [-0.5, -0.1, 2.2], {
+      steps: [1, 2],
+      tone: BLUE,
+    });
+    return ({ t, v }) => {
+      const go = (cooling ? (v.cool ?? 0) : (v.dry ?? 0)) / 100;
+      const level = cooling ? full : full * (1 - go * 0.62);
+      liquid.setLevel(level);
+      paintHeat(go, t);
+      const grown = smooth(go, 0.3, 1);
+      gems.forEach((stone, i) => {
+        const size = smooth(grown, i * 0.06, 0.6 + i * 0.05);
+        stone.visible = size > 0.02;
+        stone.scale.set(
+          ...(seeds[i].size.map((s) => Math.max(0.01, s * size)) as V3),
+        );
+      });
+      const room = { r: radius - 0.35, low: 0.4, high: Math.max(0.55, level - 0.2) };
+      dots.forEach(({ dot, joins, start }, i) => {
+        const swim = roam(i + 30, t, room, 1 + (cooling ? (1 - go) * 1.2 : 0));
+        const goal = seeds[i % seeds.length].at;
+        const u = joins ? smooth(go, start - 0.12, start) : 0;
+        dot.position.set(...between(swim, goal, u));
+        dot.visible = u < 0.97;
+      });
+      water.forEach((item, i) => {
+        item.position.set(...roam(i + 90, t, room, 1 + (cooling ? 1 - go : 0)));
+        item.rotation.set(i, t * 0.4 + i, 0);
+        item.visible = cooling || i / 16 >= go * 0.62;
+      });
+    };
+  },
+};
 
-  const stageTitle = finished
-    ? "Crystals formed"
-    : progress === 0
-      ? "Before crystallization"
-      : progress < 35
-        ? "Process beginning"
-        : progress < 70
-          ? "Crystal nuclei forming"
-          : "Crystals growing";
-
-  const explanation = finished
-    ? method === "cool"
-      ? "As the hot saturated solution cools, solubility decreases. Excess dissolved solute comes out as pure solid crystals."
-      : "As solvent evaporates, the solution becomes concentrated. Solute separates out and forms pure solid crystals."
-    : progress === 0
-      ? "The solution contains dissolved solute particles mixed uniformly with the solvent. Start the experiment to observe crystal formation."
-      : method === "cool"
-        ? "Cooling lowers solubility, causing dissolved solute particles to nucleate and grow into solid crystals."
-        : "Evaporation lowers the solvent level, concentrating the solution so dissolved solute separates into solid crystals.";
-
-  return (
-    <SolutionsModelShell
-      title="Crystallization Laboratory"
-      badge={`6.3 · ${method === "cool" ? "COOLING" : "EVAPORATION"}`}
-      mountRef={mountRef}
-      minHeightClass="min-h-[620px]"
-      preview={preview}
-      canvasOverlay={
-        <div className="pointer-events-none absolute left-4 top-3 z-10 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white/95 px-2.5 py-1 text-[10px] font-bold tracking-wider text-neutral-700 shadow-2xs">
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                finished
-                  ? "bg-emerald-500"
-                  : running
-                    ? "bg-amber-500"
-                    : "bg-neutral-300"
-              }`}
-            />
-            {finished ? "CRYSTALS FORMED" : running ? "IN PROGRESS" : "READY"}
-          </span>
-        </div>
-      }
-      toolbarLeft={
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex rounded-xl bg-neutral-100 p-1">
-            {METHODS.map((m) => (
-              <button
-                key={m.key}
-                type="button"
-                onClick={() => handleMethodChange(m.key)}
-                className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-                  method === m.key
-                    ? "bg-[#C0222E] text-white shadow-sm"
-                    : "text-neutral-600 hover:text-neutral-900"
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={handleStartPause}
-            className="cursor-pointer rounded-lg bg-[#C0222E] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#a61d28]"
-          >
-            {finished
-              ? "Run Again"
-              : running
-                ? "Pause Experiment"
-                : progress > 0
-                  ? "Resume"
-                  : "Start Experiment"}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => resetExperiment(method)}
-            className="cursor-pointer rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-600 transition-colors hover:bg-neutral-50"
-          >
-            Reset
-          </button>
-        </div>
-      }
-      sidePanel={
-        <>
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C0222E]">
-            6.3 · CRYSTALLIZATION
-          </p>
-          <h3 className="text-xl font-bold leading-tight tracking-tight text-neutral-900">
-            {stageTitle}
-          </h3>
-          <p className="mt-2 text-xs leading-relaxed text-neutral-600">
-            {explanation}
-          </p>
-
-          <div className="mt-4">
-            <div className="mb-1.5 flex items-center justify-between text-[11px]">
-              <span className="text-neutral-500">Crystallization progress</span>
-              <span className="font-semibold text-neutral-800">{progress}%</span>
-            </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-200">
-              <div
-                className="h-full rounded-full bg-[#C0222E] transition-all duration-200"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-          </div>
-
-          <ul className="mt-4 space-y-1.5">
-            <li className="flex items-center gap-2 text-xs text-neutral-700">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#7ac3e0]" />
-              <span>Liquid solvent</span>
-            </li>
-            <li className="flex items-center gap-2 text-xs text-neutral-700">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#d8873c]" />
-              <span>Dissolved solute</span>
-            </li>
-            <li className="flex items-center gap-2 text-xs text-neutral-700">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#7dd3fc] ring-1 ring-[#0284c7]/40" />
-              <span>Pure solid crystals</span>
-            </li>
-          </ul>
-
-          <div className="mt-auto pt-5">
-            <div className="border-l-2 border-[#C0222E] bg-white/80 py-2 pl-3 text-xs leading-relaxed text-neutral-700">
-              <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C0222E]">
-                Lab Assistant
-              </p>
-              <p>
-                {finished
-                  ? "Pure solid crystals have separated from the solution!"
-                  : running
-                    ? method === "cool"
-                      ? "Cooling has started—watch tiny crystal nuclei appear and grow."
-                      : "Evaporation is lowering the solvent level as crystals form."
-                    : "Choose Cooling or Evaporation and click Start Experiment."}
-              </p>
-            </div>
-          </div>
-        </>
-      }
-    />
-  );
+export default function Crystallization() {
+  return <Stage lab={lab} about={ABOUT.crystallization} />;
 }

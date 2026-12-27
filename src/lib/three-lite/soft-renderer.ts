@@ -17,6 +17,8 @@ interface Look {
   rgb: [number, number, number];
   alpha: number;
   metal: boolean;
+  /** Ball with a clear highlight and a thin bright edge. */
+  studio?: boolean;
   /** Ignores light, for text, screens and glows. */
   flat: boolean;
   doubleSide: boolean;
@@ -118,6 +120,7 @@ export class SoftRenderer {
       rgb: [color.r * 255, color.g * 255, color.b * 255],
       alpha: material.transparent ? material.opacity : 1,
       metal: material.userData.metal ?? (material.metalness ?? 0) > 0.45,
+      studio: material.userData.studio,
       flat: material instanceof THREE.MeshBasicMaterial,
       doubleSide: material.side === THREE.DoubleSide,
     };
@@ -289,7 +292,7 @@ export class SoftRenderer {
       (value) => Math.round(value / 4) * 4,
     ) as Look["rgb"];
     const alpha = Math.round(look.alpha * 20) / 20;
-    const key = `${r},${g},${b},${alpha},${look.metal},${look.flat}`;
+    const key = `${r},${g},${b},${alpha},${look.metal},${look.flat},${look.studio}`;
     let image = this.balls.get(key);
     if (image) return image;
     if (this.balls.size > 160) this.balls.clear();
@@ -319,6 +322,18 @@ export class SoftRenderer {
     context.beginPath();
     context.arc(48, 48, 47, 0, TAU);
     context.fill();
+    if (look.studio && !look.flat && alpha >= 0.95) {
+      const spot = context.createRadialGradient(61, 27, 0, 61, 27, 13);
+      spot.addColorStop(0, "rgba(255,255,255,0.7)");
+      spot.addColorStop(1, "rgba(255,255,255,0)");
+      context.fillStyle = spot;
+      context.fill();
+      const rim = context.createRadialGradient(54, 42, 40, 48, 48, 49);
+      rim.addColorStop(0, "rgba(214,232,255,0)");
+      rim.addColorStop(1, "rgba(214,232,255,0.3)");
+      context.fillStyle = rim;
+      context.fill();
+    }
     this.balls.set(key, image);
     return image;
   }
