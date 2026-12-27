@@ -763,7 +763,11 @@ Answer **(C)**.`,
           ],
           [
             "Side AD: D minus A",
-            x`$$(-1+1)\hat i+\left(-\frac12-\frac12\right)\hat j+(4-4)\hat k = -\hat j$$`,
+            x`For $\hat i$: $-1+1 = 0$. For $\hat k$: $4-4 = 0$.
+For $\hat j$:
+$$-\frac12-\frac12 = -1$$
+So:
+$$\overrightarrow{AD} = -\hat j$$`,
           ],
           [
             "Lengths",
