@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getChapterWithTopics, getTopicBySlug } from "@/features/subjects/queries";
 import { TopicDetailView } from "@/features/subjects/components/topic-detail-view";
 import { ChapterWorkspaceView } from "@/features/subjects/components/chapter-workspace-view";
@@ -85,6 +85,9 @@ export default async function DynamicTopicPage({ params }: DynamicTopicPageProps
   }
 
   const user = await requireSubjectAccess(subjectSlug);
+  // Mathematics topics have moving pictures. They live in the Learning Hub.
+  if (subjectSlug === "mathematics")
+    redirect(`/${subjectSlug}/${chapterSlug}/learning-hub?topic=${topicSlug}`);
   return (
     <TopicDetailView
       subjectSlug={subjectSlug}
