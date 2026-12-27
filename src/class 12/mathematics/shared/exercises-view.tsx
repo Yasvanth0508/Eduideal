@@ -184,7 +184,10 @@ function PartView({
           {passage(ask)}
         </div>
       )}
-      <div ref={picture} className="-mx-2 mt-4 max-w-2xl sm:mx-auto">
+      <div
+        ref={picture}
+        className={`-mx-2 mt-4 sm:mx-auto ${story.plain && !space ? "max-w-4xl" : "max-w-2xl"}`}
+      >
         {solid && (
           <div className="mb-3 flex justify-center">
             <Tabs

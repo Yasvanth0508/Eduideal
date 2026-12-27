@@ -41,7 +41,7 @@ export function feet(p: Vec, b: Vec, q: Vec, c: Vec): [Vec, Vec] {
 
 type Turn = [w: number, x: number, y: number, z: number];
 /** Camera that looks from `eye`. The z-axis points upwards if it can. */
-function camera(eye: Vec, up: Vec = [0, 0, 1]): [Vec, Vec, Vec] {
+export function camera(eye: Vec, up: Vec = [0, 0, 1]): [Vec, Vec, Vec] {
   const d = unit(eye);
   const flat = add(up, d, -dot(up, d));
   const u = size(flat) > 0.05 ? unit(flat) : unit(add([0, 1, 0], d, -d[1]));

@@ -12,6 +12,7 @@ import {
   unit,
   type Vec,
 } from "../../shared/space";
+import { plainFrame } from "../../shared/plain-frame";
 import { ijk, line, LINES_10 } from "../tex";
 
 const RED = "#C0222E";
@@ -24,6 +25,7 @@ const E1: Vec = [1, 0, 0];
 const E2: Vec = [0, 1, 0];
 const E3: Vec = [0, 0, 1];
 const at = ([x, y, z]: Vec) => `(${num(x)}, ${num(y)}, ${num(z)})`;
+const rounded = (p: Vec) => p.map((n) => Number(n.toFixed(1))) as Vec;
 const half = Math.SQRT1_2;
 
 /* ---------- Exercise 11.1 ---------- */
@@ -559,14 +561,97 @@ export const run4 = runStory({
   reach: 6.2,
   strip: "r = a + λ b.",
 });
-export const run5 = runStory({
+const [a5, b5]: Vec[] = [
+  [2, -1, 4],
+  [1, 2, -1],
+];
+const run5Old = runStory({
   title: "Line through (2, −1, 4) with the direction i + 2j − k",
-  a: [2, -1, 4],
-  b: [1, 2, -1],
+  a: a5,
+  b: b5,
   reach: 5.2,
-  span: [-2, 3],
+  span: [-1, 2],
   strip: "r = a + λ b.",
 });
+export const run5: Story = {
+  ...run5Old,
+  // Steps of 0.1 keep the coordinates short.
+  control: { ...run5Old.control, step: 0.1, display: (v) => num(v, 1) },
+  plain: plainFrame({
+    title: run5Old.title,
+    // From here the line, b, r and the axes all point in different directions.
+    eye: [0.249, 0.9285, 0.2756],
+    axes: 2.4,
+    range: [-1, 2],
+    start: { name: "A", at: a5, color: BLUE, text: "(2, −1, 4)" },
+    mover: (v) => {
+      const p = add(a5, b5, v);
+      return { name: "P", at: p, color: GREEN, text: at(rounded(p)) };
+    },
+    lines: (v) => [
+      {
+        id: "line",
+        kind: "line",
+        from: add(a5, b5, -1.32),
+        to: add(a5, b5, 2.95),
+        color: RED,
+        name: "The line",
+        tex: line(a5, b5),
+        about: "goes through A, parallel to b",
+      },
+      {
+        id: "b",
+        kind: "arrow",
+        from: O,
+        to: b5,
+        color: AMBER,
+        name: "Direction b",
+        tex: `\\vec b = ${ijk(b5)}`,
+        about: "where the line goes",
+      },
+      {
+        id: "r",
+        kind: "arrow",
+        from: O,
+        to: add(a5, b5, v),
+        color: GREEN,
+        name: "Position of P",
+        tex: `\\vec r = ${ijk(rounded(add(a5, b5, v)))}`,
+        about: "from the origin O to P",
+      },
+    ],
+    caption: (v) => {
+      const p = at(rounded(add(a5, b5, v)));
+      return Math.abs(v) < 0.05
+        ? "λ = 0: no step along b. P is at the given point A."
+        : `λ = ${num(v, 1)}: start at A, go ${num(Math.abs(v), 1)} × b ${v < 0 ? "backwards" : "forwards"}, and you are at P ${p}.`;
+    },
+    desktop: {
+      width: 860,
+      height: 500,
+      origin: [520, 390],
+      unit: 53,
+      font: 16,
+      cards: {
+        line: { left: 16, top: 374, width: 270, arrow: ["right", 404] },
+        r: { left: 462, top: 14, width: 236, arrow: ["down", 476] },
+        b: { left: 636, top: 412, width: 208, arrow: ["left", 450] },
+      },
+    },
+    phone: {
+      width: 360,
+      height: 480,
+      origin: [272, 322],
+      unit: 38,
+      font: 12.5,
+      cards: {
+        line: { left: 6, top: 398, width: 206, arrow: ["up", 148], tex: 12.6 },
+        r: { left: 180, top: 8, width: 174, arrow: ["down", 240] },
+        b: { left: 218, top: 398, width: 136, arrow: ["up", 257] },
+      },
+    },
+  }),
+};
 export const run6 = runStory({
   title: "Line through (−2, 4, −5), parallel to a given line",
   a: [-2, 4, -5],

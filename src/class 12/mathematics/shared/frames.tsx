@@ -27,6 +27,12 @@ export interface Story {
   height?: number;
   /** Equations beside the picture, each with an arrow to its line. */
   labels?: (v: number) => Callout[];
+  /** A calm picture with its own layout for computers and phones. */
+  plain?: React.ComponentType<{
+    v: number;
+    onMove: (v: number) => void;
+    full: boolean;
+  }>;
   /** Or a 3D model that is moved by the same slider. */
   model?: React.ComponentType<{ value: number }>;
   /** Area behind the picture, so that a test can check it. */
@@ -87,7 +93,13 @@ export function StoryFrame({
   value: number;
   onChange: (value: number) => void;
 }) {
-  const { control, scene: Scene, model: Model, height = 380 } = story;
+  const {
+    control,
+    scene: Scene,
+    plain: Plain,
+    model: Model,
+    height = 380,
+  } = story;
   const [playing, setPlaying] = useState(false);
   const [wide, setWide] = useState(false);
   useEffect(() => {
@@ -136,6 +148,22 @@ export function StoryFrame({
       {Model ? (
         <div className={wide ? "min-h-0 flex-1" : "h-[300px] sm:h-[380px]"}>
           <Model value={value} />
+        </div>
+      ) : Plain ? (
+        <div
+          className={
+            wide ? "flex min-h-0 flex-1 items-center justify-center" : ""
+          }
+          style={wide ? { containerType: "size" } : undefined}
+        >
+          <Plain
+            v={shown}
+            full={wide}
+            onMove={(next) => {
+              setPlaying(false);
+              onChange(next);
+            }}
+          />
         </div>
       ) : (
         Scene && (
