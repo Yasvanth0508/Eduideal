@@ -1448,7 +1448,8 @@ $$A^2 = x^2y^2 = 4r^2x^2-x^4$$`,
           ],
           [
             "Solve and check",
-            x`$$\frac{d}{dx}(A^2) = 8r^2x-4x^3 = 4x(2r^2-x^2) = 0$$
+            x`$$\frac{d}{dx}(A^2) = 8r^2x-4x^3$$
+$$= 4x(2r^2-x^2) = 0$$
 $$x^2 = 2r^2$$
 $$\frac{d^2}{dx^2}(A^2) = 8r^2-12x^2 = -16r^2 < 0$$
 So it is a maximum.`,
