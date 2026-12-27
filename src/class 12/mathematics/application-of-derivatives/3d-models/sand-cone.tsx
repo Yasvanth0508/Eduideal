@@ -18,7 +18,7 @@ export const lab: Lab = {
   title: "The Sand Cone",
   badge: "V = (1/3)πr²h,  r = 6h",
   sky: SKY,
-  view: { position: [3.2, 4.4, 10], target: [0, 2.05, 0] },
+  view: { position: [3.3, 4.5, 10.8], target: [0, 1.9, 0] },
   controls: [cone],
   readouts: (v) => coneRows(v.h),
   modes: [

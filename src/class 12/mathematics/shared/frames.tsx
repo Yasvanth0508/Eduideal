@@ -161,9 +161,11 @@ export function StoryFrame({
 export function LessonFrame({ story, tip }: { story: Story; tip?: string }) {
   const [value, setValue] = useState(story.control.initial);
   return (
-    <div className="max-w-2xl py-1">
+    <div className="mx-auto max-w-2xl py-2">
       {tip && (
-        <p className="mb-2 text-sm font-semibold text-neutral-900">{tip}</p>
+        <p className="mb-2 text-center text-sm font-semibold text-neutral-900">
+          {tip}
+        </p>
       )}
       <StoryFrame story={story} value={value} onChange={setValue} />
     </div>

@@ -24,24 +24,32 @@ export const exercise61: Exercise = {
       story: chapati,
       steps: [
         {
-          title: "Given",
-          text: x`A circle with the radius $r$. We need $\dfrac{dA}{dr}$ at $r = 3$ and at $r = 4$.`,
+          title: "What is given",
+          text: x`A circle with the radius $r$. The question says “with respect to its radius”, so we need $\dfrac{dA}{dr}$. There is no time in this question.`,
           at: 2,
         },
         {
-          title: "Formula",
-          text: x`$$A = \pi r^2$$
-$$\Rightarrow\quad \frac{dA}{dr} = 2\pi r$$`,
+          title: "Write the formula",
+          text: x`The area of a circle is:
+$$A = \pi r^2$$`,
+          at: 2.5,
+        },
+        {
+          title: "Differentiate",
+          text: x`$\pi$ is only a number, so it stays. The derivative of $r^2$ is $2r$.
+$$\frac{dA}{dr} = \pi\cdot\frac{d}{dr}\left(r^2\right) = \pi\cdot 2r = 2\pi r$$
+This is the length of the edge. The new area is a thin ring along the edge.`,
           at: 3,
         },
         {
-          title: "Put (a) r = 3 cm",
-          text: x`$$\frac{dA}{dr} = 2\pi(3) = 6\pi$$`,
+          title: "(a) Put r = 3 cm",
+          text: x`$$\frac{dA}{dr} = 2\pi\times 3 = 6\pi$$`,
           at: 3,
         },
         {
-          title: "Put (b) r = 4 cm",
-          text: x`$$\frac{dA}{dr} = 2\pi(4) = 8\pi$$`,
+          title: "(b) Put r = 4 cm",
+          text: x`$$\frac{dA}{dr} = 2\pi\times 4 = 8\pi$$
+The larger circle has a longer edge, so its area grows faster.`,
           at: 4,
         },
       ],
@@ -54,21 +62,42 @@ $$\Rightarrow\quad \frac{dA}{dr} = 2\pi r$$`,
       story: models.cubeVolume,
       steps: [
         {
-          title: "Given",
-          text: x`$\dfrac{dV}{dt} = 8$ cm³/s and the edge $x = 12$ cm. Find $\dfrac{dS}{dt}$.`,
+          title: "What is given",
+          text: x`Let the edge of the cube be $x$, its volume $V$ and its surface area $S$.
+$$\frac{dV}{dt} = 8\ \text{cm}^3/\text{s},\qquad x = 12\ \text{cm}$$
+We need $\dfrac{dS}{dt}$.`,
           at: 6,
         },
-        { title: "Formulas", text: x`$$V = x^3,\qquad S = 6x^2$$`, at: 9 },
         {
-          title: "First find dx/dt",
-          text: x`$$\frac{dV}{dt} = 3x^2\frac{dx}{dt} = 8$$
-$$\Rightarrow\quad \frac{dx}{dt} = \frac{8}{3x^2}$$`,
+          title: "Write the formulas",
+          text: x`$$V = x^3$$
+$$S = 6x^2$$
+Both depend on $x$. So we first find how fast $x$ grows.`,
+          at: 9,
+        },
+        {
+          title: "Differentiate the volume",
+          text: x`Use the chain rule, because $x$ changes with the time.
+$$\frac{dV}{dt} = 3x^2\cdot\frac{dx}{dt}$$`,
           at: 12,
         },
         {
-          title: "Then the surface",
-          text: x`$$\frac{dS}{dt} = 12x\cdot\frac{dx}{dt} = 12x\cdot\frac{8}{3x^2} = \frac{32}{x}$$
-$$= \frac{32}{12} = \frac{8}{3}$$`,
+          title: "Find dx/dt",
+          text: x`Put $\dfrac{dV}{dt} = 8$ and divide by $3x^2$.
+$$8 = 3x^2\cdot\frac{dx}{dt}$$
+$$\frac{dx}{dt} = \frac{8}{3x^2}$$`,
+          at: 12,
+        },
+        {
+          title: "Differentiate the surface",
+          text: x`$$\frac{dS}{dt} = 6\cdot 2x\cdot\frac{dx}{dt} = 12x\cdot\frac{dx}{dt}$$
+Now use the $\dfrac{dx}{dt}$ that we found.
+$$\frac{dS}{dt} = 12x\cdot\frac{8}{3x^2} = \frac{96x}{3x^2} = \frac{32}{x}$$`,
+          at: 12,
+        },
+        {
+          title: "Put x = 12 cm",
+          text: x`$$\frac{dS}{dt} = \frac{32}{12} = \frac{8}{3}$$`,
           at: 12,
         },
       ],
@@ -81,19 +110,31 @@ $$= \frac{32}{12} = \frac{8}{3}$$`,
       story: paint,
       steps: [
         {
-          title: "Given",
-          text: x`$\dfrac{dr}{dt} = 3$ cm/s and $r = 10$ cm. Find $\dfrac{dA}{dt}$.`,
+          title: "What is given",
+          text: x`$$\frac{dr}{dt} = 3\ \text{cm/s},\qquad r = 10\ \text{cm}$$
+We need how fast the area grows with time: $\dfrac{dA}{dt}$.`,
           at: 4,
         },
         {
-          title: "Formula",
-          text: x`$$A = \pi r^2$$
-$$\Rightarrow\quad \frac{dA}{dt} = 2\pi r\,\frac{dr}{dt}$$`,
-          at: 7,
+          title: "Write the formula",
+          text: x`$$A = \pi r^2$$`,
+          at: 6,
+        },
+        {
+          title: "Differentiate with respect to time",
+          text: x`The radius $r$ itself changes with time. So the chain rule gives one more factor $\dfrac{dr}{dt}$.
+$$\frac{dA}{dt} = \frac{dA}{dr}\cdot\frac{dr}{dt} = 2\pi r\cdot\frac{dr}{dt}$$`,
+          at: 8,
         },
         {
           title: "Put the values",
-          text: x`$$\frac{dA}{dt} = 2\pi(10)(3) = 60\pi$$`,
+          text: x`$$\frac{dA}{dt} = 2\pi\times 10\times 3$$
+$$= 60\pi$$`,
+          at: 10,
+        },
+        {
+          title: "What it means",
+          text: x`At this moment about $60\pi \approx 188.5$ cm² of floor are covered in one second. At $r = 5$ cm it was only $30\pi$. Double the radius gives double the rate.`,
           at: 10,
         },
       ],
@@ -106,20 +147,29 @@ $$\Rightarrow\quad \frac{dA}{dt} = 2\pi r\,\frac{dr}{dt}$$`,
       story: models.cubeEdge,
       steps: [
         {
-          title: "Given",
-          text: x`$\dfrac{dx}{dt} = 3$ cm/s and the edge $x = 10$ cm. Find $\dfrac{dV}{dt}$.`,
+          title: "What is given",
+          text: x`Let the edge of the cube be $x$.
+$$\frac{dx}{dt} = 3\ \text{cm/s},\qquad x = 10\ \text{cm}$$
+We need $\dfrac{dV}{dt}$.`,
           at: 5,
         },
         {
-          title: "Formula",
-          text: x`$$V = x^3$$
-$$\Rightarrow\quad \frac{dV}{dt} = 3x^2\,\frac{dx}{dt}$$
-In the model you see the $3x^2$: three new layers, each with the area $x^2$.`,
+          title: "Write the formula",
+          text: x`$$V = x^3$$`,
+          at: 6,
+        },
+        {
+          title: "Differentiate with respect to time",
+          text: x`The derivative of $x^3$ is $3x^2$. The chain rule adds the factor $\dfrac{dx}{dt}$.
+$$\frac{dV}{dt} = 3x^2\cdot\frac{dx}{dt}$$
+In the model you see this $3x^2$: three new layers, each with the area $x^2$.`,
           at: 8,
         },
         {
           title: "Put the values",
-          text: x`$$\frac{dV}{dt} = 3(10)^2(3) = 900$$`,
+          text: x`First square the edge, then multiply.
+$$\frac{dV}{dt} = 3\times(10)^2\times 3$$
+$$= 3\times 100\times 3 = 900$$`,
           at: 10,
         },
       ],
@@ -132,19 +182,32 @@ In the model you see the $3x^2$: three new layers, each with the area $x^2$.`,
       story: pond,
       steps: [
         {
-          title: "Given",
-          text: x`The speed of the wave is the rate of the radius: $\dfrac{dr}{dt} = 5$ cm/s. At this moment $r = 8$ cm.`,
+          title: "What is given",
+          text: x`The wave is a circle. Its speed is the rate at which the radius grows.
+$$\frac{dr}{dt} = 5\ \text{cm/s},\qquad r = 8\ \text{cm}$$
+We need $\dfrac{dA}{dt}$ for the area inside the wave.`,
           at: 3,
         },
         {
-          title: "Formula",
-          text: x`$$A = \pi r^2$$
-$$\Rightarrow\quad \frac{dA}{dt} = 2\pi r\,\frac{dr}{dt}$$`,
-          at: 6,
+          title: "Write the formula",
+          text: x`$$A = \pi r^2$$`,
+          at: 5,
+        },
+        {
+          title: "Differentiate with respect to time",
+          text: x`$$\frac{dA}{dt} = \frac{dA}{dr}\cdot\frac{dr}{dt} = 2\pi r\cdot\frac{dr}{dt}$$
+$2\pi r$ is the length of the wave. $\dfrac{dr}{dt}$ is how far it moves in one second.`,
+          at: 6.5,
         },
         {
           title: "Put the values",
-          text: x`$$\frac{dA}{dt} = 2\pi(8)(5) = 80\pi$$`,
+          text: x`$$\frac{dA}{dt} = 2\pi\times 8\times 5$$
+$$= 80\pi$$`,
+          at: 8,
+        },
+        {
+          title: "What it means",
+          text: x`The speed of the wave stays 5 cm/s, but the area grows faster and faster: $40\pi$ at $r = 4$ cm and $80\pi$ at $r = 8$ cm.`,
           at: 8,
         },
       ],
@@ -157,20 +220,26 @@ $$\Rightarrow\quad \frac{dA}{dt} = 2\pi r\,\frac{dr}{dt}$$`,
       story: lights,
       steps: [
         {
-          title: "Given",
-          text: x`$\dfrac{dr}{dt} = 0.7$ cm/s. Find $\dfrac{dC}{dt}$. No radius is given, and we will see why.`,
+          title: "What is given",
+          text: x`$$\frac{dr}{dt} = 0.7\ \text{cm/s}$$
+We need $\dfrac{dC}{dt}$ for the circumference $C$. No radius is given. Let us see why.`,
           at: 3,
         },
         {
-          title: "Formula",
-          text: x`$$C = 2\pi r$$
-$$\Rightarrow\quad \frac{dC}{dt} = 2\pi\,\frac{dr}{dt}$$
-There is no $r$ on the right side. The size of the circle does not matter.`,
-          at: 6,
+          title: "Write the formula",
+          text: x`$$C = 2\pi r$$`,
+          at: 5,
+        },
+        {
+          title: "Differentiate with respect to time",
+          text: x`$2\pi$ is a number and stays. The derivative of $r$ is $\dfrac{dr}{dt}$.
+$$\frac{dC}{dt} = 2\pi\cdot\frac{dr}{dt}$$
+There is no $r$ on the right side. So the size of the circle does not matter.`,
+          at: 7,
         },
         {
           title: "Put the value",
-          text: x`$$\frac{dC}{dt} = 2\pi(0.7) = 1.4\pi$$`,
+          text: x`$$\frac{dC}{dt} = 2\pi\times 0.7 = 1.4\pi$$`,
           at: 10,
         },
       ],
@@ -183,23 +252,37 @@ There is no $r$ on the right side. The size of the circle does not matter.`,
       story: screen,
       steps: [
         {
-          title: "Given",
-          text: x`$\dfrac{dx}{dt} = -5$ (decreasing) and $\dfrac{dy}{dt} = +4$ (increasing), in cm/min. At this moment $x = 8$ and $y = 6$.`,
+          title: "What is given",
+          text: x`Decreasing means a minus sign. Increasing means a plus sign.
+$$\frac{dx}{dt} = -5,\qquad \frac{dy}{dt} = +4\quad(\text{cm/min})$$
+At this moment $x = 8$ cm and $y = 6$ cm.`,
           at: -0.6,
         },
         {
-          title: "(a) Perimeter",
+          title: "(a) Formula for the perimeter",
           text: x`$$P = 2(x+y)$$
-$$\frac{dP}{dt} = 2\left(\frac{dx}{dt}+\frac{dy}{dt}\right)$$
-$$= 2(-5+4) = -2$$`,
+Differentiate both sides with respect to time.
+$$\frac{dP}{dt} = 2\left(\frac{dx}{dt}+\frac{dy}{dt}\right)$$`,
+          at: -0.3,
+        },
+        {
+          title: "(a) Put the values",
+          text: x`$$\frac{dP}{dt} = 2(-5+4) = 2(-1) = -2$$
+The minus sign says that the perimeter gets smaller.`,
           at: 0,
         },
         {
-          title: "(b) Area",
-          text: x`Use the product rule for $A = xy$.
-$$\frac{dA}{dt} = x\frac{dy}{dt}+y\frac{dx}{dt}$$
-$$= 8(4)+6(-5) = 2$$
-In the picture: green won 32, red lost 30.`,
+          title: "(b) Formula for the area",
+          text: x`$$A = x\,y$$
+Both $x$ and $y$ change, so we need the product rule.
+$$\frac{dA}{dt} = x\cdot\frac{dy}{dt}+y\cdot\frac{dx}{dt}$$`,
+          at: 0,
+        },
+        {
+          title: "(b) Put the values",
+          text: x`$$\frac{dA}{dt} = 8\times 4+6\times(-5)$$
+$$= 32-30 = 2$$
+In the picture: the green part wins 32, the red part loses 30. So the area still grows a little.`,
           at: 0,
         },
       ],
@@ -212,20 +295,37 @@ In the picture: green won 32, red lost 30.`,
       story: models.pump,
       steps: [
         {
-          title: "Given",
-          text: x`$\dfrac{dV}{dt} = 900$ cm³/s and $r = 15$ cm. Find $\dfrac{dr}{dt}$.`,
+          title: "What is given",
+          text: x`The gas that is pumped in is the rate of the volume.
+$$\frac{dV}{dt} = 900\ \text{cm}^3/\text{s},\qquad r = 15\ \text{cm}$$
+We need $\dfrac{dr}{dt}$.`,
           at: 6,
         },
         {
-          title: "Formula",
-          text: x`$$V = \frac{4}{3}\pi r^3$$
-$$\Rightarrow\quad \frac{dV}{dt} = 4\pi r^2\,\frac{dr}{dt}$$`,
-          at: 10,
+          title: "Write the formula",
+          text: x`The balloon is a sphere.
+$$V = \frac{4}{3}\pi r^3$$`,
+          at: 9,
+        },
+        {
+          title: "Differentiate with respect to time",
+          text: x`The derivative of $r^3$ is $3r^2$. The 3 cancels with the 3 below the line.
+$$\frac{dV}{dt} = \frac{4}{3}\pi\cdot 3r^2\cdot\frac{dr}{dt}$$
+$$= 4\pi r^2\cdot\frac{dr}{dt}$$`,
+          at: 12,
         },
         {
           title: "Put the values",
-          text: x`$$900 = 4\pi(15)^2\,\frac{dr}{dt} = 900\pi\,\frac{dr}{dt}$$
-$$\Rightarrow\quad \frac{dr}{dt} = \frac{1}{\pi}$$`,
+          text: x`$$900 = 4\pi\times(15)^2\times\frac{dr}{dt}$$
+$$900 = 4\pi\times 225\times\frac{dr}{dt}$$
+$$900 = 900\pi\times\frac{dr}{dt}$$`,
+          at: 15,
+        },
+        {
+          title: "Solve for dr/dt",
+          text: x`Divide both sides by $900\pi$.
+$$\frac{dr}{dt} = \frac{900}{900\pi} = \frac{1}{\pi}$$
+This is about 0.32 cm in one second. At $r = 5$ cm it was 9 times faster.`,
           at: 15,
         },
       ],
@@ -238,20 +338,26 @@ $$\Rightarrow\quad \frac{dr}{dt} = \frac{1}{\pi}$$`,
       story: models.skin,
       steps: [
         {
-          title: "Given",
-          text: x`A sphere with $r = 10$ cm. “With the radius” means: find $\dfrac{dV}{dr}$. There is no time here.`,
+          title: "What is given",
+          text: x`A balloon in the shape of a sphere with $r = 10$ cm. The words “increasing **with the radius**” mean: find $\dfrac{dV}{dr}$. There is no time in this question.`,
           at: 5,
         },
         {
-          title: "Formula",
-          text: x`$$V = \frac{4}{3}\pi r^3$$
-$$\Rightarrow\quad \frac{dV}{dr} = 4\pi r^2$$
-This is the surface of the sphere: the new volume is one thin skin.`,
-          at: 7,
+          title: "Write the formula",
+          text: x`$$V = \frac{4}{3}\pi r^3$$`,
+          at: 6,
         },
         {
-          title: "Put the value",
-          text: x`$$\frac{dV}{dr} = 4\pi(10)^2 = 400\pi$$`,
+          title: "Differentiate with respect to r",
+          text: x`$$\frac{dV}{dr} = \frac{4}{3}\pi\cdot 3r^2$$
+$$= 4\pi r^2$$
+This is the surface area of the sphere. The new volume lies like a thin skin on the balloon.`,
+          at: 8,
+        },
+        {
+          title: "Put r = 10 cm",
+          text: x`$$\frac{dV}{dr} = 4\pi\times(10)^2$$
+$$= 4\pi\times 100 = 400\pi$$`,
           at: 10,
         },
       ],
@@ -264,27 +370,39 @@ This is the surface of the sphere: the new volume is one thin skin.`,
       story: ladder,
       steps: [
         {
-          title: "Given",
-          text: x`Let the foot be $x$ from the wall and the top at the height $y$. $\dfrac{dx}{dt} = 2$ cm/s and $x = 4$ m.`,
+          title: "What is given",
+          text: x`Let the foot of the ladder be $x$ from the wall, and the top at the height $y$.
+$$\text{ladder} = 5\ \text{m},\qquad \frac{dx}{dt} = 2\ \text{cm/s},\qquad x = 4\ \text{m}$$
+We need $\dfrac{dy}{dt}$.`,
           at: 2,
         },
         {
-          title: "Relation",
-          text: x`Wall, ground and ladder make a right triangle.
+          title: "Write the relation",
+          text: x`The wall, the ground and the ladder make a right triangle. By the Pythagoras theorem:
 $$x^2+y^2 = 5^2$$
-$$\text{At } x = 4:\quad y = \sqrt{25-16} = 3\ \text{m}$$`,
+$$x^2+y^2 = 25$$`,
+          at: 3,
+        },
+        {
+          title: "Find the height at this moment",
+          text: x`Put $x = 4$.
+$$16+y^2 = 25$$
+$$y^2 = 9$$
+$$y = 3\ \text{m}$$`,
           at: 4,
         },
         {
-          title: "Differentiate",
-          text: x`$$2x\frac{dx}{dt}+2y\frac{dy}{dt} = 0$$
-$$\Rightarrow\quad \frac{dy}{dt} = -\frac{x}{y}\cdot\frac{dx}{dt}$$`,
+          title: "Differentiate the relation",
+          text: x`The length 5 never changes, so the right side becomes 0.
+$$2x\cdot\frac{dx}{dt}+2y\cdot\frac{dy}{dt} = 0$$
+$$2y\cdot\frac{dy}{dt} = -2x\cdot\frac{dx}{dt}$$
+$$\frac{dy}{dt} = -\frac{x}{y}\cdot\frac{dx}{dt}$$`,
           at: 4,
         },
         {
           title: "Put the values",
-          text: x`$$\frac{dy}{dt} = -\frac{4}{3}\cdot 2 = -\frac{8}{3}$$
-The minus sign says that the height gets smaller.`,
+          text: x`$$\frac{dy}{dt} = -\frac{4}{3}\times 2 = -\frac{8}{3}$$
+$x$ and $y$ are both in metres, so the metres cancel. The answer is in cm/s, like $\dfrac{dx}{dt}$. The minus sign says that the height gets smaller.`,
           at: 4,
         },
       ],
@@ -297,26 +415,42 @@ The minus sign says that the height gets smaller.`,
       story: coaster,
       steps: [
         {
-          title: "Given",
-          text: x`The curve $6y = x^3+2$ and the condition $\dfrac{dy}{dt} = 8\,\dfrac{dx}{dt}$.`,
+          title: "What is given",
+          text: x`$$6y = x^3+2$$
+“$y$ changes 8 times as fast as $x$” means:
+$$\frac{dy}{dt} = 8\cdot\frac{dx}{dt}$$`,
           at: 1,
         },
         {
           title: "Differentiate the curve",
-          text: x`$$6\,\frac{dy}{dt} = 3x^2\,\frac{dx}{dt}$$`,
-          at: 2.5,
+          text: x`Differentiate both sides with respect to time. The 2 is a number, so it goes away.
+$$6\cdot\frac{dy}{dt} = 3x^2\cdot\frac{dx}{dt}$$`,
+          at: 2,
         },
         {
           title: "Use the condition",
-          text: x`$$6\cdot 8\,\frac{dx}{dt} = 3x^2\,\frac{dx}{dt}$$
-$$\Rightarrow\quad x^2 = 16$$
-$$\Rightarrow\quad x = \pm 4$$`,
+          text: x`Put $8\cdot\dfrac{dx}{dt}$ in the place of $\dfrac{dy}{dt}$.
+$$6\times 8\cdot\frac{dx}{dt} = 3x^2\cdot\frac{dx}{dt}$$
+Now $\dfrac{dx}{dt}$ is on both sides and cancels.
+$$48 = 3x^2$$`,
+          at: 3,
+        },
+        {
+          title: "Solve for x",
+          text: x`$$x^2 = \frac{48}{3} = 16$$
+$$x = +4\quad\text{or}\quad x = -4$$`,
           at: 4,
         },
         {
-          title: "Find y",
-          text: x`$$x = 4:\quad y = \frac{64+2}{6} = 11$$
-$$x = -4:\quad y = \frac{-64+2}{6} = -\frac{31}{3}$$`,
+          title: "Find y for x = 4",
+          text: x`$$6y = 4^3+2 = 66$$
+$$y = \frac{66}{6} = 11$$`,
+          at: 4,
+        },
+        {
+          title: "Find y for x = −4",
+          text: x`$$6y = (-4)^3+2 = -64+2 = -62$$
+$$y = \frac{-62}{6} = -\frac{31}{3}$$`,
           at: -4,
         },
       ],
@@ -329,19 +463,27 @@ $$x = -4:\quad y = \frac{-64+2}{6} = -\frac{31}{3}$$`,
       story: models.bubble,
       steps: [
         {
-          title: "Given",
-          text: x`$\dfrac{dr}{dt} = \dfrac{1}{2}$ cm/s and $r = 1$ cm. Find $\dfrac{dV}{dt}$.`,
+          title: "What is given",
+          text: x`$$\frac{dr}{dt} = \frac{1}{2}\ \text{cm/s},\qquad r = 1\ \text{cm}$$
+We need $\dfrac{dV}{dt}$.`,
           at: 0.5,
         },
         {
-          title: "Formula",
-          text: x`$$V = \frac{4}{3}\pi r^3$$
-$$\Rightarrow\quad \frac{dV}{dt} = 4\pi r^2\,\frac{dr}{dt}$$`,
-          at: 0.8,
+          title: "Write the formula",
+          text: x`An air bubble is a sphere.
+$$V = \frac{4}{3}\pi r^3$$`,
+          at: 0.7,
+        },
+        {
+          title: "Differentiate with respect to time",
+          text: x`$$\frac{dV}{dt} = \frac{4}{3}\pi\cdot 3r^2\cdot\frac{dr}{dt}$$
+$$= 4\pi r^2\cdot\frac{dr}{dt}$$`,
+          at: 0.85,
         },
         {
           title: "Put the values",
-          text: x`$$\frac{dV}{dt} = 4\pi(1)^2\cdot\frac{1}{2} = 2\pi$$`,
+          text: x`$$\frac{dV}{dt} = 4\pi\times(1)^2\times\frac{1}{2}$$
+$$= 2\pi$$`,
           at: 1,
         },
       ],
@@ -354,20 +496,33 @@ $$\Rightarrow\quad \frac{dV}{dt} = 4\pi r^2\,\frac{dr}{dt}$$`,
       story: models.stretch,
       steps: [
         {
-          title: "Given",
-          text: x`Diameter $= \dfrac{3}{2}(2x+1)$. The radius is half of it: $r = \dfrac{3}{4}(2x+1)$.`,
+          title: "What is given",
+          text: x`$$\text{Diameter} = \frac{3}{2}(2x+1)$$
+The question says “with respect to $x$”, so we need $\dfrac{dV}{dx}$.`,
           at: 0.5,
         },
         {
-          title: "Volume with x only",
-          text: x`$$V = \frac{4}{3}\pi\left[\frac{3}{4}(2x+1)\right]^3$$
+          title: "Find the radius",
+          text: x`The radius is half of the diameter.
+$$r = \frac{1}{2}\times\frac{3}{2}(2x+1) = \frac{3}{4}(2x+1)$$`,
+          at: 0.8,
+        },
+        {
+          title: "Write the volume with x only",
+          text: x`$$V = \frac{4}{3}\pi r^3 = \frac{4}{3}\pi\left[\frac{3}{4}(2x+1)\right]^3$$
+$$= \frac{4}{3}\pi\times\frac{27}{64}(2x+1)^3$$
 $$= \frac{9\pi}{16}(2x+1)^3$$`,
           at: 1.2,
         },
         {
-          title: "Differentiate",
-          text: x`The bracket $2x+1$ gives one more factor 2.
-$$\frac{dV}{dx} = \frac{9\pi}{16}\cdot 3(2x+1)^2\cdot 2$$
+          title: "Differentiate with respect to x",
+          text: x`The power 3 comes down. The bracket $2x+1$ gives one more factor 2.
+$$\frac{dV}{dx} = \frac{9\pi}{16}\times 3(2x+1)^2\times 2$$`,
+          at: 1.6,
+        },
+        {
+          title: "Simplify",
+          text: x`$$\frac{dV}{dx} = \frac{54\pi}{16}(2x+1)^2$$
 $$= \frac{27\pi}{8}(2x+1)^2$$`,
           at: 2,
         },
@@ -381,24 +536,42 @@ $$= \frac{27\pi}{8}(2x+1)^2$$`,
       story: models.sand,
       steps: [
         {
-          title: "Given",
-          text: x`$\dfrac{dV}{dt} = 12$ cm³/s and $h = \dfrac{r}{6}$, so $r = 6h$. Find $\dfrac{dh}{dt}$ at $h = 4$ cm.`,
+          title: "What is given",
+          text: x`The sand that falls is the rate of the volume.
+$$\frac{dV}{dt} = 12\ \text{cm}^3/\text{s},\qquad h = 4\ \text{cm}$$
+We need $\dfrac{dh}{dt}$.`,
           at: 2,
         },
         {
-          title: "Volume with h only",
-          text: x`$$V = \frac{1}{3}\pi r^2h = \frac{1}{3}\pi(6h)^2h = 12\pi h^3$$`,
+          title: "Use the extra relation",
+          text: x`The height is one-sixth of the radius.
+$$h = \frac{r}{6}$$
+$$r = 6h$$`,
+          at: 2.5,
+        },
+        {
+          title: "Write the volume with h only",
+          text: x`$$V = \frac{1}{3}\pi r^2h$$
+$$= \frac{1}{3}\pi(6h)^2h$$
+$$= \frac{1}{3}\pi\times 36h^2\times h = 12\pi h^3$$`,
           at: 3,
         },
         {
-          title: "Differentiate",
-          text: x`$$\frac{dV}{dt} = 36\pi h^2\,\frac{dh}{dt}$$`,
-          at: 4,
+          title: "Differentiate with respect to time",
+          text: x`$$\frac{dV}{dt} = 12\pi\cdot 3h^2\cdot\frac{dh}{dt}$$
+$$= 36\pi h^2\cdot\frac{dh}{dt}$$`,
+          at: 3.5,
         },
         {
           title: "Put the values",
-          text: x`$$12 = 36\pi(4)^2\,\frac{dh}{dt}$$
-$$\Rightarrow\quad \frac{dh}{dt} = \frac{12}{576\pi} = \frac{1}{48\pi}$$`,
+          text: x`$$12 = 36\pi\times(4)^2\times\frac{dh}{dt}$$
+$$12 = 576\pi\times\frac{dh}{dt}$$`,
+          at: 4,
+        },
+        {
+          title: "Solve for dh/dt",
+          text: x`$$\frac{dh}{dt} = \frac{12}{576\pi} = \frac{1}{48\pi}$$
+This is very slow, because the cone is already wide. The same sand makes only a thin layer.`,
           at: 4,
         },
       ],
@@ -411,20 +584,36 @@ $$\Rightarrow\quad \frac{dh}{dt} = \frac{12}{576\pi} = \frac{1}{48\pi}$$`,
       story: factory,
       steps: [
         {
-          title: "Given",
-          text: x`The cost $C(x)$ and $x = 17$ units. Marginal cost means $\dfrac{dC}{dx}$.`,
+          title: "What is given",
+          text: x`$$C(x) = 0.007x^3-0.003x^2$$
+$$\qquad +\,15x+4000$$
+$x = 17$ units are produced. **Marginal cost** means the rate of change of the cost: $\dfrac{dC}{dx}$.`,
           at: 6,
         },
         {
-          title: "Differentiate",
-          text: x`$$\frac{dC}{dx} = 0.021x^2-0.006x+15$$
-The fixed cost 4000 goes away.`,
-          at: 12,
+          title: "Differentiate each part",
+          text: x`$$\frac{d}{dx}(0.007x^3) = 0.021x^2$$
+$$\frac{d}{dx}(-0.003x^2) = -0.006x$$
+$$\frac{d}{dx}(15x) = 15,\qquad \frac{d}{dx}(4000) = 0$$`,
+          at: 10,
+        },
+        {
+          title: "Write the marginal cost",
+          text: x`$$MC = 0.021x^2-0.006x+15$$
+The fixed cost 4000 is gone. It does not depend on the number of units.`,
+          at: 14,
         },
         {
           title: "Put x = 17",
-          text: x`$$MC = 0.021(289)-0.006(17)+15$$
-$$= 6.069-0.102+15 = 20.967$$`,
+          text: x`$$0.021\times(17)^2-0.006\times 17+15$$
+$$= 0.021\times 289-0.102+15$$
+$$= 6.069-0.102+15$$
+$$= 20.967$$`,
+          at: 17,
+        },
+        {
+          title: "What it means",
+          text: x`One more unit after the 17th costs about ₹ 20.97.`,
           at: 17,
         },
       ],
@@ -437,18 +626,27 @@ $$= 6.069-0.102+15 = 20.967$$`,
       story: shop,
       steps: [
         {
-          title: "Given",
-          text: x`The revenue $R(x)$ and $x = 7$ units. Marginal revenue means $\dfrac{dR}{dx}$.`,
+          title: "What is given",
+          text: x`$$R(x) = 13x^2+26x+15$$
+$x = 7$ units are sold. **Marginal revenue** means the rate of change of the revenue: $\dfrac{dR}{dx}$.`,
           at: 3,
         },
         {
-          title: "Differentiate",
-          text: x`$$MR = \frac{dR}{dx} = 26x+26$$`,
+          title: "Differentiate each part",
+          text: x`$$\frac{d}{dx}(13x^2) = 26x$$
+$$\frac{d}{dx}(26x) = 26,\qquad \frac{d}{dx}(15) = 0$$`,
+          at: 4,
+        },
+        {
+          title: "Write the marginal revenue",
+          text: x`$$MR = 26x+26$$`,
           at: 5,
         },
         {
           title: "Put x = 7",
-          text: x`$$MR = 26(7)+26 = 182+26 = 208$$`,
+          text: x`$$MR = 26\times 7+26$$
+$$= 182+26 = 208$$
+One more unit brings about ₹ 208.`,
           at: 7,
         },
       ],
@@ -462,14 +660,20 @@ $$= 6.069-0.102+15 = 20.967$$`,
       story: pizza,
       steps: [
         {
-          title: "Given",
-          text: x`A circle and $r = 6$ cm. Find $\dfrac{dA}{dr}$.`,
+          title: "What is given",
+          text: x`A circle with $r = 6$ cm. “With respect to its radius” means: find $\dfrac{dA}{dr}$.`,
           at: 3,
         },
         {
-          title: "Formula and value",
+          title: "Write the formula and differentiate",
           text: x`$$A = \pi r^2$$
-$$\Rightarrow\quad \frac{dA}{dr} = 2\pi r = 2\pi(6) = 12\pi$$`,
+$$\frac{dA}{dr} = \pi\cdot 2r = 2\pi r$$`,
+          at: 4.5,
+        },
+        {
+          title: "Put r = 6 cm",
+          text: x`$$\frac{dA}{dr} = 2\pi\times 6 = 12\pi$$
+This is option (B).`,
           at: 6,
         },
       ],
@@ -483,13 +687,22 @@ $$\Rightarrow\quad \frac{dA}{dr} = 2\pi r = 2\pi(6) = 12\pi$$`,
       story: shopTwo,
       steps: [
         {
-          title: "Given",
-          text: x`The revenue $R(x)$ and $x = 15$. Find $\dfrac{dR}{dx}$.`,
+          title: "What is given",
+          text: x`$$R(x) = 3x^2+36x+5,\qquad x = 15$$
+Marginal revenue means $\dfrac{dR}{dx}$.`,
           at: 5,
         },
         {
-          title: "Differentiate and put x = 15",
-          text: x`$$MR = \frac{dR}{dx} = 6x+36 = 6(15)+36 = 126$$`,
+          title: "Differentiate",
+          text: x`$$MR = \frac{dR}{dx} = 3\cdot 2x+36+0$$
+$$= 6x+36$$`,
+          at: 10,
+        },
+        {
+          title: "Put x = 15",
+          text: x`$$MR = 6\times 15+36$$
+$$= 90+36 = 126$$
+This is option (D).`,
           at: 15,
         },
       ],

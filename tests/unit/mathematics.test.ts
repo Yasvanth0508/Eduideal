@@ -35,13 +35,13 @@ const near = (value: number, wanted: number) =>
   );
 
 describe("Mathematics: Exercise 6.1", () => {
-  it("has all 18 questions, and short solutions", () => {
+  it("has all 18 questions, each solved in three to six steps", () => {
     assert.deepEqual(
       questions.map(({ n }) => n),
       Array.from({ length: 18 }, (_, i) => i + 1),
     );
     for (const { n, steps } of questions)
-      assert.ok(steps.length >= 2 && steps.length <= 4, `Question ${n}`);
+      assert.ok(steps.length >= 3 && steps.length <= 6, `Question ${n}`);
   });
   it("typesets every formula", () => {
     const texts = [

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   Box,
   Check,
   ClipboardList,
+  Eye,
   Film,
   ListChecks,
 } from "lucide-react";
@@ -38,6 +39,8 @@ function QuestionPage({
   const [full, setFull] = useState(false);
   const [value, setValue] = useState(steps[0].at ?? story.control.initial);
   const [chosen, setChosen] = useState<number | null>(null);
+  const picture = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const last = step === steps.length - 1;
   const done = full || last;
   const right = options?.findIndex((_, i) =>
@@ -47,6 +50,17 @@ function QuestionPage({
     setStep(to);
     const at = steps[to].at;
     if (at !== undefined) setValue(at);
+    // The new step comes to the middle of the screen.
+    requestAnimationFrame(() =>
+      list.current?.lastElementChild?.scrollIntoView({
+        block: "center",
+        behavior: "smooth",
+      }),
+    );
+  };
+  const look = (at: number) => {
+    setValue(at);
+    picture.current?.scrollIntoView({ block: "center", behavior: "smooth" });
   };
   const showAll = () => {
     setFull(!full);
@@ -55,8 +69,8 @@ function QuestionPage({
   };
   const shown = full ? steps : steps.slice(0, step + 1);
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-      <div className="mb-6 flex items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
+    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div className="mb-4 flex items-center justify-between gap-4 border-b border-[#E5E5E5] pb-3">
         <button
           type="button"
           onClick={() => go(null)}
@@ -107,10 +121,11 @@ function QuestionPage({
         )}
       </section>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
-        <div className="lg:sticky lg:top-20 lg:self-start">
-          <StoryFrame story={story} value={value} onChange={setValue} />
-        </div>
+      {/* One column: question, picture, solution. */}
+      <div ref={picture} className="mx-auto mt-5 max-w-2xl">
+        <StoryFrame story={story} value={value} onChange={setValue} />
+      </div>
+      <div className="mt-8">
         <div className="min-w-0">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="text-lg font-bold text-black">Solution</h2>
@@ -123,24 +138,29 @@ function QuestionPage({
               {full ? "Show step by step" : "View full solution"}
             </button>
           </div>
-          <ol className="space-y-3">
+          <ol ref={list} className="space-y-3">
             {shown.map((item, i) => (
               <li
                 key={item.title}
                 className={`rounded-xl border p-4 ${!full && i === step ? "border-red-200 bg-red-50/60" : "border-[#E5E5E5] bg-white"}`}
               >
-                <button
-                  type="button"
-                  className="flex w-full cursor-pointer items-center gap-2.5 text-left text-sm font-bold text-neutral-900"
-                  onClick={() =>
-                    item.at === undefined ? undefined : setValue(item.at)
-                  }
-                >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C0222E] text-xs text-white">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C0222E] text-xs font-bold text-white">
                     {i + 1}
                   </span>
-                  {item.title}
-                </button>
+                  <h3 className="flex-1 text-sm font-bold text-neutral-900 sm:text-[15px]">
+                    {item.title}
+                  </h3>
+                  {item.at !== undefined && (
+                    <button
+                      type="button"
+                      onClick={() => look(item.at!)}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1 text-xs font-semibold text-neutral-500 hover:text-[#C0222E]"
+                    >
+                      <Eye className="h-3.5 w-3.5" /> See in picture
+                    </button>
+                  )}
+                </div>
                 <div className="mt-2.5 space-y-2.5 text-[15px] leading-7 text-neutral-700">
                   {passage(item.text)}
                 </div>

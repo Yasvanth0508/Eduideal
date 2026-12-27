@@ -313,13 +313,14 @@ export function ChapterWorkspaceView({
   const isSplitPaneModule =
     moduleSlug === "learning-hub" ||
     moduleSlug === "practice-arena" ||
+    moduleSlug === "formula-sheet" ||
     moduleSlug === "notes";
 
   return (
     <div
       className={`bg-white text-black antialiased font-sans flex flex-col selection:bg-[#C0222E] selection:text-white ${
         isSplitPaneModule
-          ? "h-screen overflow-hidden"
+          ? "h-screen overflow-hidden print:h-auto print:overflow-visible"
           : "min-h-screen justify-between"
       }`}
     >
