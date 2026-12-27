@@ -32,7 +32,8 @@ Both have four equal quarters. So find one quarter and multiply by 4.
 
 You need this integral:
 
-$$\int\sqrt{a^2-x^2}\,dx = \frac{x}{2}\sqrt{a^2-x^2}+\frac{a^2}{2}\sin^{-1}\frac{x}{a}+C$$
+$$\int\sqrt{a^2-x^2}\,dx$$
+$$= \frac{x}{2}\sqrt{a^2-x^2}+\frac{a^2}{2}\sin^{-1}\frac{x}{a}+C$$
 
 ### 2.1 When the Curve Goes Below the Axis
 

@@ -4,7 +4,7 @@ export default String.raw`
 
 > **Definition:** A line makes the angles $\alpha, \beta, \gamma$ with the $x$-, $y$- and $z$-axis. The cosines of these angles are its **direction cosines** $l, m, n$. They tell where the line points.
 
-$$l = \cos\alpha,\qquad m = \cos\beta,\qquad n = \cos\gamma$$
+$$l = \cos\alpha,\quad m = \cos\beta,\quad n = \cos\gamma$$
 $$\boxed{l^2+m^2+n^2 = 1}$$
 
 ### 1.2 Direction Ratios

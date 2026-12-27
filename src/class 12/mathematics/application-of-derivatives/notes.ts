@@ -51,8 +51,10 @@ $$\boxed{MC = \frac{dC}{dx}} \qquad \boxed{MR = \frac{dR}{dx}}$$
 
 > **Definition:** Walk along the graph from left to right. If you go **up**, the function is **increasing**. If you go **down**, it is **decreasing**.
 
-$$\text{increasing:}\quad x_1 < x_2\ \Rightarrow\ f(x_1) < f(x_2)$$
-$$\text{decreasing:}\quad x_1 < x_2\ \Rightarrow\ f(x_1) > f(x_2)$$
+Increasing:
+$$x_1 < x_2\ \Rightarrow\ f(x_1) < f(x_2)$$
+Decreasing:
+$$x_1 < x_2\ \Rightarrow\ f(x_1) > f(x_2)$$
 
 **The test with the derivative**
 
@@ -84,7 +86,8 @@ $$\text{decreasing:}\quad x_1 < x_2\ \Rightarrow\ f(x_1) > f(x_2)$$
 
 First solve $f'(c) = 0$. Then look at $f''(c)$.
 
-$$\boxed{f''(c) < 0\ \Rightarrow\ \text{maximum}} \qquad \boxed{f''(c) > 0\ \Rightarrow\ \text{minimum}}$$
+$$\boxed{f''(c) < 0\ \Rightarrow\ \text{maximum}}$$
+$$\boxed{f''(c) > 0\ \Rightarrow\ \text{minimum}}$$
 
 If $f''(c) = 0$, the test fails. Then use the first derivative test.
 
@@ -106,5 +109,6 @@ If $f''(c) = 0$, the test fails. Then use the first derivative test.
 **Example:** A box from a sheet of 18 cm by 18 cm, with squares of side $x$ cut off:
 
 $$V = x(18-2x)^2$$
-$$V'(x) = (18-2x)(18-6x) = 0\ \Rightarrow\ x = 3\ \text{cm}$$
+$$V'(x) = (18-2x)(18-6x) = 0$$
+$$x = 3\ \text{cm}$$
 `;

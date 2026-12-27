@@ -33,7 +33,7 @@ export function mathsLesson({
   exercises: string[][];
 }) {
   const base = `/mathematics/${slug}`;
-  return makeTopics(id, slug, notes, experiments, models, {
+  const make = makeTopics(id, slug, notes, experiments, models, {
     subjectSlug: "mathematics",
     extras: Object.fromEntries(
       Object.entries(frames).map(([section, [story, tip]]) => [
@@ -73,4 +73,15 @@ export function mathsLesson({
       </div>
     ),
   });
+  return (number: number) => {
+    const Topic = make(number);
+    return function MathsTopic() {
+      return (
+        // Tables and long formulas must fit on a phone.
+        <div className="max-sm:[&_.katex-display_.katex]:!text-[15px] max-sm:[&_table]:!min-w-0 max-sm:[&_table]:!text-[13px] max-sm:[&_td]:!px-2 max-sm:[&_th]:!px-2">
+          <Topic />
+        </div>
+      );
+    };
+  };
 }

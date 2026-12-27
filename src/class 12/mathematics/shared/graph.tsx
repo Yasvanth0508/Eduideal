@@ -293,7 +293,7 @@ export function MiniGraph({
       {found && (
         <Words
           x={Math.min(left + width - 50, Math.max(left + 50, X(v)))}
-          y={lowest ? Y(now) - 16 : Math.max(top + 46, Y(now) + 28)}
+          y={lowest ? top + 54 : base - 14}
           size={15}
           color="#15803D"
         >

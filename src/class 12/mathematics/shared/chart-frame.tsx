@@ -78,7 +78,11 @@ function Chart({
   // On a phone the third card gets a line of its own.
   const lines = small ? Math.ceil(cards.length / 2) : 1;
   const tall = height + (lines - 1) * 54;
-  const [left, top0, wide, high] = SIZES[device].plot;
+  const [left0, top0, wide0, high] = SIZES[device].plot;
+  // Long names on the upright axis need more room.
+  const names = (spec.yMarks ?? []).map(([, name]) => name.length);
+  const left = Math.max(left0, Math.max(0, ...names) * font * 0.62 + 12);
+  const wide = wide0 - (left - left0);
   const top = top0 + (lines - 1) * 54;
   let { x, y } = spec;
   if (spec.round) {

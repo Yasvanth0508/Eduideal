@@ -201,7 +201,7 @@ $$2y = 1\ \Rightarrow\ y = \frac12,\ x = \frac32$$`,
             ],
             [
               "Extra test for an open region",
-              x`Draw $3x+5y < 7$. This half plane lies below the red line. It has no point in common with the region. So 7 is really the minimum.`,
+              x`Draw $3x+5y < 7$. This half plane lies below the line $Z = 7$. It has no point in common with the region. So 7 is really the minimum.`,
               7,
             ],
           ),
