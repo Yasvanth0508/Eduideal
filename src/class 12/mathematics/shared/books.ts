@@ -130,6 +130,21 @@ const books: Record<string, Book> = {
       (m) => m.derivativesExercises,
     ),
   ),
+  integrals: parted(() => import("../integrals/outline"), {
+    "7.1": () => import("../integrals/exercise-7-1").then((m) => m.questions71),
+    "7.2": () => import("../integrals/exercise-7-2").then((m) => m.questions72),
+    "7.3": () => import("../integrals/exercise-7-3").then((m) => m.questions73),
+    "7.4": () => import("../integrals/exercise-7-4").then((m) => m.questions74),
+    "7.5": () => import("../integrals/exercise-7-5").then((m) => m.questions75),
+    "7.6": () => import("../integrals/exercise-7-6").then((m) => m.questions76),
+    "7.7": () => import("../integrals/exercise-7-7").then((m) => m.questions77),
+    "7.8": () => import("../integrals/exercise-7-8").then((m) => m.questions78),
+    "7.9": () => import("../integrals/exercise-7-9").then((m) => m.questions79),
+    "7.10": () =>
+      import("../integrals/exercise-7-10").then((m) => m.questions710),
+    miscellaneous: () =>
+      import("../integrals/miscellaneous").then((m) => m.questionsMisc7),
+  }),
   "application-of-integrals": whole(() =>
     import("../application-of-integrals/exercises").then(
       (m) => m.integralsExercises,

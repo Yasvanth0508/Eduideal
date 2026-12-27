@@ -183,6 +183,47 @@ export const mathematicsChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "math-c07",
+    slug: "integrals",
+    title: "Integrals",
+    order: 7,
+    description: "Unit - 07: Integrals",
+    topics: [
+      {
+        id: "math-c07-t01",
+        slug: "anti-derivatives",
+        title: "Integration as Anti Derivative",
+        order: 1,
+        description:
+          "Find the road from its slope, with a table and two easy rules",
+      },
+      {
+        id: "math-c07-t02",
+        slug: "substitution-and-special-integrals",
+        title: "Substitution and Special Integrals",
+        order: 2,
+        description:
+          "The chain rule backwards, trigonometric functions and completing the square",
+      },
+      {
+        id: "math-c07-t03",
+        slug: "partial-fractions-and-parts",
+        title: "Partial Fractions and Integration by Parts",
+        order: 3,
+        description:
+          "Split a fraction, use the product rule backwards, and integrate square roots",
+      },
+      {
+        id: "math-c07-t04",
+        slug: "definite-integrals",
+        title: "Definite Integrals",
+        order: 4,
+        description:
+          "Water in a tank: borders, substitution with new borders, and properties that save work",
+      },
+    ],
+  },
+  {
     id: "math-c08",
     slug: "application-of-integrals",
     title: "Application of Integrals",

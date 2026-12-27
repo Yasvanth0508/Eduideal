@@ -137,7 +137,13 @@ class Reader {
   private argument(): Node {
     const token = this.peek();
     if (token === "(" || token === "[" || token === "{") return this.power();
+    const number = /^\d/.test(token ?? "");
     let all = this.power();
+    // "cos 2(ax + b)"
+    if (number && this.peek() === "(") {
+      const [a, b] = [all, this.power()];
+      return (v) => a(v) * b(v);
+    }
     // "sin 2x" reads all simple factors.
     while (
       this.peek() !== undefined &&

@@ -76,11 +76,21 @@ const continuity = {
   "derivative-rules": continuityLesson(2),
   "special-methods": continuityLesson(3),
 };
+const integrationLesson = (topic: number) =>
+  dynamic(() => import("./integrals/lesson").then((m) => m.topic(topic)));
+const integration = {
+  "anti-derivatives": integrationLesson(1),
+  "substitution-and-special-integrals": integrationLesson(2),
+  "partial-fractions-and-parts": integrationLesson(3),
+  "definite-integrals": integrationLesson(4),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  integrals: integration,
+  "math-c07": integration,
   "continuity-and-differentiability": continuity,
   "math-c05": continuity,
   determinants: determinants,

@@ -28,6 +28,7 @@ const COUNTS: Record<string, number[]> = {
   determinants: [8, 5, 5, 18, 16, 9],
   "continuity-and-differentiability": [34, 10, 15, 10, 18, 11, 17, 22],
   "application-of-derivatives": [18, 19, 29, 16],
+  integrals: [22, 39, 24, 25, 23, 24, 11, 22, 10, 21, 40],
   "application-of-integrals": [4, 5],
   "three-dimensional-geometry": [5, 15, 5],
   "linear-programming": [10],

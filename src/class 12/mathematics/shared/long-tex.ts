@@ -1,7 +1,7 @@
 /* Long formulas on small screens: they are cut into pieces at good places. */
 
 /** Rough number of letters that a formula shows. */
-const widthOf = (tex: string): number => {
+export const widthOf = (tex: string): number => {
   let text = tex.replace(/\\(left|right|displaystyle|quad|,|;)/g, "");
   // A fraction is as wide as its longer part.
   for (let i = 0; i < 6; i++)
@@ -30,6 +30,9 @@ export function cut(tex: string, most = 30): string[] {
       parts.push(tex.slice(from, i));
       from = i;
     }
+    // The bars of "\\left| … \\right|" belong together, too.
+    if (/^\\left(?![a-z])/.test(tex.slice(i, i + 6))) depth++;
+    if (/^\\right(?![a-z])/.test(tex.slice(i, i + 7))) depth--;
     if (c === "{" || c === "(" || c === "[") depth++;
     if (c === "}" || c === ")" || c === "]") depth--;
   }
@@ -48,7 +51,7 @@ export function cut(tex: string, most = 30): string[] {
 }
 /** "head = …" on one or more lines. */
 export const display = (head: string, tex: string) =>
-  cut(tex)
+  cut(tex, head ? 26 : 30)
     .map((line, i) => `$$${i || !head ? "" : `${head} = `}${line}$$`)
     .join("\n");
 /** The same inside of a sentence. */

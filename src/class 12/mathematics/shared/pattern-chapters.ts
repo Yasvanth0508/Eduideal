@@ -6,6 +6,7 @@ export const PATTERN_CHAPTERS = [
   "determinants",
   "continuity-and-differentiability",
   "application-of-derivatives",
+  "integrals",
   "application-of-integrals",
   "three-dimensional-geometry",
   "linear-programming",

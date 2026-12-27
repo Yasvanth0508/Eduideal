@@ -65,8 +65,14 @@ export interface HillSpec {
 }
 const STEPS = 160;
 const near = (a: number, b: number, by: number) => Math.abs(a - b) < by;
-const short = (n: number) =>
+export const short = (n: number) =>
   Math.abs(n) >= 1000 ? num(n, 0) : Math.abs(n) >= 100 ? num(n, 1) : num(n, 2);
+
+/** A small factor needs more digits. Else the product looks wrong. */
+const fine = (n: number) =>
+  Math.abs(n) >= 0.1 || Math.abs(n) < 1e-5
+    ? short(n)
+    : num(Number(n.toPrecision(2)), 6);
 
 /** Small gear. It turns with its number. */
 const Gear = ({
@@ -95,7 +101,7 @@ const Gear = ({
   );
 };
 
-function SidePanel({
+export function SidePanel({
   panel,
   v,
   spec,
@@ -103,7 +109,7 @@ function SidePanel({
 }: {
   panel: Panel;
   v: number;
-  spec: HillSpec;
+  spec: Pick<HillSpec, "letter" | "rest">;
   box: [number, number, number, number];
 }) {
   const { phone } = useLook();
@@ -129,7 +135,7 @@ function SidePanel({
     const wide = W * (phone ? 0.6 : 0.62);
     const text = `${times === 1 ? "" : `${num(times)} × `}${[...rates]
       .reverse()
-      .map((r) => (r < 0 ? `(${short(r)})` : short(r)))
+      .map((r) => (r < 0 ? `(${fine(r)})` : fine(r)))
       .join(" × ")} = ${short(total)}`;
     return (
       <g>
@@ -147,6 +153,8 @@ function SidePanel({
             font - (split ? 2 : 0),
             fit(split ? name : label),
           );
+          const rate = i ? rates[i - 1] : 1;
+          const speed = `× ${rate < 0 ? `(${fine(rate)})` : fine(rate)}`;
           return (
             <g key={i}>
               {i > 0 && (
@@ -197,10 +205,13 @@ function SidePanel({
               {i > 0 && (
                 <Pill
                   at={[x0 + wide + 10, y - each / 2 + 1]}
-                  text={`× ${rates[i - 1] < 0 ? `(${short(rates[i - 1])})` : short(rates[i - 1])}`}
+                  text={speed}
                   color={color}
                   fill={color}
-                  size={phone ? 12.5 : 14}
+                  size={Math.min(
+                    phone ? 12.5 : 14,
+                    (left + W - x0 - wide - 14) / (speed.length * 0.56 + 1.1),
+                  )}
                   anchor="start"
                 />
               )}
@@ -244,12 +255,17 @@ function SidePanel({
         const color = TONES[i % TONES.length];
         const wide = (Math.abs(values[i]) / most) * half;
         const bar = Math.min(phone ? 13 : 19, each * 0.34);
+        const number = short(values[i]);
+        const size = Math.min(
+          font,
+          (W - 40) / ((name.length + number.length) * 0.56),
+        );
         return (
           <g key={name}>
             <text
               x={px(left + 14)}
               y={px(y - bar * 0.35)}
-              fontSize={font}
+              fontSize={px(size)}
               fontWeight="700"
               fill={color}
             >
@@ -263,7 +279,7 @@ function SidePanel({
               fontWeight="800"
               fill="#0F172A"
             >
-              {short(values[i])}
+              {number}
             </text>
             <rect
               x={px(values[i] < 0 ? mid - wide : mid)}
