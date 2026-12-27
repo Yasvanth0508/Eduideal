@@ -24,6 +24,13 @@ export interface Story {
   scene?: (props: { v: number }) => ReactNode;
   /** Or a 3D model that is moved by the same slider. */
   model?: React.ComponentType<{ value: number }>;
+  /** Function behind the picture, so that a test can check it. */
+  curve?: {
+    f: (x: number) => number;
+    d: (x: number) => number;
+    range: [number, number];
+    turns: { x: number; name: string; kind?: string; tag?: string }[];
+  };
 }
 
 /** Short number with a real minus sign. */

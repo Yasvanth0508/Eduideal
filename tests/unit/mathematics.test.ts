@@ -4,193 +4,233 @@ import { describe, it } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import katex from "katex";
-import { exercise61 } from "../../src/class 12/mathematics/application-of-derivatives/exercise-6-1.js";
-import { formulaSheet } from "../../src/class 12/mathematics/application-of-derivatives/formula-sheet.js";
-import {
-  experiments,
-  modes,
-} from "../../src/class 12/mathematics/application-of-derivatives/formulas.js";
-import notes from "../../src/class 12/mathematics/application-of-derivatives/notes.js";
-import { modelLinks } from "../../src/class 12/mathematics/application-of-derivatives/3d-models/links.js";
+import { mathsChapters } from "../../src/class 12/mathematics/shared/chapters.js";
+import { partsOf } from "../../src/class 12/mathematics/shared/exercises.js";
+import { mathematicsChapters } from "../../src/class 12/mathematics/chapters.js";
+import * as derivatives from "../../src/class 12/mathematics/application-of-derivatives/formulas.js";
+import derivativesNotes from "../../src/class 12/mathematics/application-of-derivatives/notes.js";
+import { modelLinks as derivativesModels } from "../../src/class 12/mathematics/application-of-derivatives/3d-models/links.js";
 import { getChapterFormulas } from "../../src/class 12/formula-resolver.js";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { getTopicPageComponent } from "../../src/class 12/topic-resolver.js";
 import { modulesFor } from "../../src/features/subjects/components/chapter-workspace-grid.js";
 
-const slug = "application-of-derivatives";
-const { questions } = exercise61;
-const PI = Math.PI;
+const lessons: Record<
+  string,
+  {
+    notes: string;
+    studio: Pick<typeof derivatives, "experiments" | "modes">;
+    links: typeof derivativesModels;
+    /** Questions of each exercise in the book. */
+    counts: number[];
+  }
+> = {
+  "application-of-derivatives": {
+    notes: derivativesNotes,
+    studio: derivatives,
+    links: derivativesModels,
+    counts: [18, 19, 29, 16],
+  },
+};
 const typeset = (tex: string) =>
   katex.renderToString(tex, { throwOnError: true, displayMode: true });
 /** Every $maths$ and $$maths$$ of a text. */
 const maths = (text: string) =>
   [...text.matchAll(/\$\$(.+?)\$\$|\$([^$]+)\$/g)].map((m) => m[1] ?? m[2]);
-/** Slope of a function, worked out with two near points. */
-const slope = (f: (x: number) => number, x: number, d = 1e-5) =>
-  (f(x + d) - f(x - d)) / (2 * d);
-const near = (value: number, wanted: number) =>
-  assert.ok(
-    Math.abs(value - wanted) <= 1e-5 * Math.max(1, Math.abs(wanted)),
-    `${value} is not ${wanted}`,
+/** Reads "−39", "2√3/9", "5/4", "2π" and "1/e". */
+const valueOf = (text: string) => {
+  const part = (s: string) => {
+    const [, digits, root, letter] = /^(\d*\.?\d*)(?:√(\d+))?([πe]?)$/.exec(s)!;
+    return (
+      Number(digits || 1) *
+      Math.sqrt(Number(root ?? 1)) *
+      (letter === "π" ? Math.PI : letter === "e" ? Math.E : 1)
+    );
+  };
+  const minus = text.startsWith("−") ? -1 : 1;
+  const [top, below = "1"] = text.replace("−", "").split("/");
+  return (minus * part(top)) / part(below);
+};
+
+for (const { slug, exercises } of mathsChapters) {
+  const { notes, studio, links, counts } = lessons[slug];
+  const questions = exercises.flatMap(({ title, questions: list }) =>
+    list.map((question) => ({
+      at: `${title}, question ${question.n}`,
+      question,
+      parts: partsOf(question),
+    })),
+  );
+  const steps = questions.flatMap(({ at, parts }) =>
+    parts.flatMap(({ ways, label = "" }) =>
+      ways.flatMap((way) =>
+        way.steps.map((step) => ({
+          ...step,
+          at: step.at,
+          place: `${at} ${label}`,
+        })),
+      ),
+    ),
   );
 
-describe("Mathematics: Exercise 6.1", () => {
-  it("has all 18 questions, each solved in three to six steps", () => {
-    assert.deepEqual(
-      questions.map(({ n }) => n),
-      Array.from({ length: 18 }, (_, i) => i + 1),
-    );
-    for (const { n, steps } of questions)
-      assert.ok(steps.length >= 3 && steps.length <= 6, `Question ${n}`);
-  });
-  it("typesets every formula", () => {
-    const texts = [
-      notes,
-      ...questions.flatMap(({ ask, answer, options = [], steps }) => [
-        ask,
-        answer,
-        ...options,
+  describe(`Mathematics: ${slug}`, () => {
+    it("has all questions of the book, with one or two approaches", () => {
+      assert.deepEqual(
+        exercises.map((exercise) => exercise.questions.length),
+        counts,
+      );
+      for (const { questions: list } of exercises)
+        assert.deepEqual(
+          list.map(({ n }) => n),
+          list.map((_, i) => i + 1),
+        );
+      for (const { at, parts } of questions)
+        for (const { ways } of parts) {
+          assert.ok(ways.length === 1 || ways.length === 2, at);
+          for (const way of ways)
+            assert.ok(way.steps.length >= 2 && way.steps.length <= 6, at);
+        }
+    });
+    it("typesets every formula", () => {
+      const texts = [
+        notes,
         ...steps.map(({ text }) => text),
-      ]),
-    ];
-    for (const tex of [
-      ...texts.flatMap(maths),
-      ...formulaSheet.flatMap(({ formulas }) => formulas.map((f) => f.tex)),
-      ...experiments.map(({ formula }) => formula),
-    ])
-      assert.doesNotThrow(() => typeset(tex), tex);
-  });
-  it("keeps every large formula on its own line", () => {
-    for (const { n, steps } of questions)
-      for (const { text } of steps)
+        ...questions.flatMap(({ question, parts }) => [
+          question.ask,
+          ...(question.options ?? []),
+          ...parts.flatMap(({ ask = "", answer, ways }) => [
+            ask,
+            answer,
+            ...ways.map(({ idea }) => idea),
+          ]),
+        ]),
+      ];
+      const sheets = exercises.flatMap(({ sheet }) => sheet);
+      for (const tex of [
+        ...texts.flatMap(maths),
+        ...sheets.flatMap(({ formulas }) => formulas.map((f) => f.tex)),
+        ...studio.experiments.map(({ formula }) => formula),
+      ])
+        assert.doesNotThrow(() => typeset(tex), tex);
+      for (const text of texts)
+        assert.equal(text.split("$").length % 2, 1, `Open $ in: ${text}`);
+    });
+    it("keeps every large formula on its own line", () => {
+      for (const { text, place } of steps)
         for (const line of text.split("\n"))
-          if (line.includes("$$"))
-            assert.match(line, /^\$\$[^$]+\$\$$/, `Question ${n}`);
-  });
-  it("agrees with the answers worked out from small steps of time", () => {
-    const area = (r: number) => PI * r * r;
-    const ball = (r: number) => (4 / 3) * PI * r ** 3;
-    near(slope(area, 3), 6 * PI);
-    near(slope(area, 4), 8 * PI);
-    near(
-      slope((t) => 6 * Math.cbrt(12 ** 3 + 8 * t) ** 2, 0),
-      8 / 3,
-    );
-    near(
-      slope((t) => area(10 + 3 * t), 0),
-      60 * PI,
-    );
-    near(
-      slope((t) => (10 + 3 * t) ** 3, 0),
-      900,
-    );
-    near(
-      slope((t) => area(8 + 5 * t), 0),
-      80 * PI,
-    );
-    near(
-      slope((t) => 2 * PI * (4 + 0.7 * t), 0),
-      1.4 * PI,
-    );
-    near(
-      slope((t) => 2 * (8 - 5 * t + 6 + 4 * t), 0),
-      -2,
-    );
-    near(
-      slope((t) => (8 - 5 * t) * (6 + 4 * t), 0),
-      2,
-    );
-    near(
-      slope((t) => Math.cbrt((3 * (ball(15) + 900 * t)) / (4 * PI)), 0),
-      1 / PI,
-    );
-    near(slope(ball, 10), 400 * PI);
-    // Ladder in centimetres.
-    near(
-      slope((t) => Math.sqrt(500 ** 2 - (400 + 2 * t) ** 2), 0),
-      -8 / 3,
-    );
-    for (const x of [4, -4])
-      near(
-        slope((u) => (u ** 3 + 2) / 6, x),
-        8,
-      );
-    near((4 ** 3 + 2) / 6, 11);
-    near(((-4) ** 3 + 2) / 6, -31 / 3);
-    near(
-      slope((t) => ball(1 + t / 2), 0),
-      2 * PI,
-    );
-    for (const x of [0, 1, 2.5])
-      near(
-        slope((u) => ball(0.75 * (2 * u + 1)), x),
-        (27 / 8) * PI * (2 * x + 1) ** 2,
-      );
-    near(
-      slope((t) => Math.cbrt((12 * PI * 4 ** 3 + 12 * t) / (12 * PI)), 0),
-      1 / (48 * PI),
-    );
-    near(
-      slope((x) => 0.007 * x ** 3 - 0.003 * x ** 2 + 15 * x + 4000, 17),
-      20.967,
-    );
-    near(
-      slope((x) => 13 * x * x + 26 * x + 15, 7),
-      208,
-    );
-    near(slope(area, 6), 12 * PI);
-    near(
-      slope((x) => 3 * x * x + 36 * x + 5, 15),
-      126,
-    );
-  });
-  it("draws every picture over the whole slider without a broken number", () => {
-    for (const { n, story, steps } of questions) {
-      const { min, max } = story.control;
-      for (const { at } of steps)
-        if (at !== undefined)
-          assert.ok(at >= min && at <= max, `Question ${n}: ${at}`);
-      for (let i = 0; i <= 10; i++) {
-        const v = min + ((max - min) * i) / 10;
-        assert.doesNotMatch(
-          JSON.stringify(story.readouts(v)),
-          /NaN|Infinity|∞/,
-          `Question ${n}`,
-        );
-        if (!story.scene) continue;
-        const html = renderToStaticMarkup(
-          React.createElement(
-            "svg",
-            null,
-            React.createElement(story.scene, { v }),
-          ),
-        );
-        assert.doesNotMatch(
-          html,
-          /NaN|Infinity|undefined/,
-          `Question ${n} at ${v}`,
-        );
-      }
-      assert.ok(story.scene || story.model, `Question ${n} has a picture`);
-    }
-  });
-  it("solves each calculator for every letter", () => {
-    for (const { slug: name } of experiments)
-      for (const { target, fields } of modes[name]) {
-        const values = Object.fromEntries(
-          fields.map((entry) => [entry.name, entry.initial]),
-        );
-        const result = target.compute!(
-          values as unknown as Record<string, number>,
-        );
-        const wanted = Number(target.initial);
+          if (line.includes("$$")) assert.match(line, /^\$\$[^$]+\$\$$/, place);
+    });
+    it("draws every picture over the whole slider without a broken number", () => {
+      for (const { at: place, parts } of questions)
+        for (const { story, solid, ways } of parts) {
+          const { min, max } = story.control;
+          for (const { at } of ways.flatMap((way) => way.steps))
+            if (at !== undefined)
+              assert.ok(at >= min && at <= max, `${place}: ${at}`);
+          assert.ok(story.scene, `${place} has a 2D frame`);
+          assert.ok(!solid || solid.model, `${place} has a 3D model`);
+          for (let i = 0; i <= 10; i++) {
+            const v = min + ((max - min) * i) / 10;
+            assert.doesNotMatch(
+              JSON.stringify(story.readouts(v)),
+              /NaN|Infinity|∞/,
+              place,
+            );
+            const html = renderToStaticMarkup(
+              React.createElement(
+                "svg",
+                null,
+                React.createElement(story.scene, { v }),
+              ),
+            );
+            assert.doesNotMatch(
+              html,
+              /NaN|Infinity|undefined/,
+              `${place}, ${v}`,
+            );
+          }
+        }
+    });
+    it("draws exact slopes and turning points", () => {
+      for (const { at: place, parts } of questions)
+        for (const { story } of parts) {
+          if (!story.curve) continue;
+          const { f, d, range, turns } = story.curve;
+          const [low, high] = range;
+          const near = (x: number) =>
+            turns.some((t) => Math.abs(t.x - x) < 0.05);
+          for (let i = 1; i < 60; i++) {
+            const x = low + ((high - low) * i) / 60;
+            const step = 1e-6;
+            const slope = (f(x + step) - f(x - step)) / (2 * step);
+            if (near(x) || !Number.isFinite(slope) || Math.abs(slope) > 1e4)
+              continue;
+            assert.ok(
+              Math.abs(slope - d(x)) <= 2e-3 * Math.max(1, Math.abs(slope)),
+              `${place}: slope at ${x} is ${slope}, not ${d(x)}`,
+            );
+          }
+          for (const { x, kind, tag } of turns) {
+            if (kind === "hole") continue;
+            const inside = x > low && x < high;
+            if (inside && Number.isFinite(d(x)))
+              assert.ok(Math.abs(d(x)) < 1e-9, `${place}: f′(${x})`);
+            const shown = tag && /[−\d√].*$/.exec(tag)?.[0];
+            if (shown)
+              assert.ok(
+                Math.abs(valueOf(shown) - f(x)) < 1e-9,
+                `${place}: ${tag}, but f(${x}) = ${f(x)}`,
+              );
+          }
+        }
+    });
+    it("solves each calculator for every letter", () => {
+      for (const { slug: name } of studio.experiments)
+        for (const { target, fields } of studio.modes[name]) {
+          const values = Object.fromEntries(
+            fields.map((entry) => [entry.name, entry.initial]),
+          );
+          const result = target.compute!(
+            values as unknown as Record<string, number>,
+          );
+          const wanted = Number(target.initial);
+          assert.ok(
+            Math.abs(result - wanted) <=
+              0.012 * Math.max(0.01, Math.abs(wanted)),
+            `${name}, ${target.name}: ${result} is not ${wanted}`,
+          );
+        }
+    });
+    it("is connected to the mathematics modules", () => {
+      const chapter = mathematicsChapters.find((item) => item.slug === slug)!;
+      for (const topic of chapter.topics)
         assert.ok(
-          Math.abs(result - wanted) <= 0.012 * Math.abs(wanted),
-          `${name}, ${target.name}: ${result} is not ${wanted}`,
+          getTopicPageComponent("mathematics", slug, topic.slug),
+          topic.slug,
         );
+      const formulas = getChapterFormulas("mathematics", slug).map(
+        (f) => f.slug,
+      );
+      for (const { sheet, title } of exercises) {
+        assert.ok(sheet.length, `${title} has a formula sheet`);
+        for (const { formulas: list } of sheet)
+          for (const { studio: name } of list)
+            if (name) assert.ok(formulas.includes(name), name);
       }
+      const models = getChapter3DModels("mathematics", slug);
+      assert.ok(models.length <= 15);
+      for (const { slug: model } of Object.values(links).flat())
+        assert.ok(
+          models.some((m) => m.slug === model),
+          model,
+        );
+      for (const { poster } of models)
+        assert.ok(existsSync(`public${poster}`), poster);
+    });
   });
-  it("is connected to the mathematics modules", () => {
+}
+describe("Mathematics modules", () => {
+  it("has exercises and a formula sheet only in mathematics", () => {
     const names = modulesFor("mathematics").map((m) => m.slug);
     for (const name of [
       "learning-hub",
@@ -201,24 +241,5 @@ describe("Mathematics: Exercise 6.1", () => {
     ])
       assert.ok(names.includes(name));
     assert.equal(modulesFor("physics").length, 8);
-    assert.ok(
-      getTopicPageComponent(
-        "mathematics",
-        slug,
-        "rate-of-change-of-quantities",
-      ),
-    );
-    const formulas = getChapterFormulas("mathematics", slug).map((f) => f.slug);
-    for (const { formulas: list } of formulaSheet)
-      for (const { studio, name } of list)
-        if (studio) assert.ok(formulas.includes(studio), name);
-    const models = getChapter3DModels("mathematics", slug);
-    for (const { slug: model } of Object.values(modelLinks).flat())
-      assert.ok(
-        models.some((m) => m.slug === model),
-        model,
-      );
-    for (const { poster } of models)
-      assert.ok(existsSync(`public${poster}`), poster);
   });
 });

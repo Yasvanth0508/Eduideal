@@ -1,0 +1,301 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+/** The answers are worked out here again with numbers only. */
+type Fn = (x: number) => number;
+const { PI, E, sin, cos, tan, sqrt, cbrt, log, abs, exp, atan, asin } = Math;
+/** Slope of a function, worked out with two near points. */
+const slope = (f: Fn, x: number, d = 1e-5) => (f(x + d) - f(x - d)) / (2 * d);
+const near = (value: number, wanted: number, room = 1e-5) =>
+  assert.ok(
+    abs(value - wanted) <= room * Math.max(1, abs(wanted)),
+    `${value} is not ${wanted}`,
+  );
+/** Place of the largest value, found by trying many points twice. */
+function top(f: Fn, from: number, to: number) {
+  let [low, high] = [from, to];
+  let best = low;
+  for (let round = 0; round < 4; round++) {
+    const step = (high - low) / 2000;
+    for (let i = 0; i <= 2000; i++)
+      if (f(low + i * step) > f(best)) best = low + i * step;
+    [low, high] = [Math.max(from, best - step), Math.min(to, best + step)];
+  }
+  return best;
+}
+const bottom = (f: Fn, from: number, to: number) => top((x) => -f(x), from, to);
+const climbs = (f: Fn, from: number, to: number) => {
+  for (let i = 1; i <= 400; i++) {
+    const [a, b] = [i - 1, i].map((n) => from + ((to - from) * n) / 400);
+    if (f(b) <= f(a)) return false;
+  }
+  return true;
+};
+const falls = (f: Fn, from: number, to: number) =>
+  climbs((x) => -f(x), from, to);
+
+describe("Application of Derivatives, answers", () => {
+  it("Exercise 6.1", () => {
+    const area = (r: number) => PI * r * r;
+    const ball = (r: number) => (4 / 3) * PI * r ** 3;
+    near(slope(area, 3), 6 * PI);
+    near(slope(area, 4), 8 * PI);
+    near(
+      slope((t) => 6 * Math.cbrt(12 ** 3 + 8 * t) ** 2, 0),
+      8 / 3,
+    );
+    near(
+      slope((t) => area(10 + 3 * t), 0),
+      60 * PI,
+    );
+    near(
+      slope((t) => (10 + 3 * t) ** 3, 0),
+      900,
+    );
+    near(
+      slope((t) => area(8 + 5 * t), 0),
+      80 * PI,
+    );
+    near(
+      slope((t) => 2 * PI * (4 + 0.7 * t), 0),
+      1.4 * PI,
+    );
+    near(
+      slope((t) => 2 * (8 - 5 * t + 6 + 4 * t), 0),
+      -2,
+    );
+    near(
+      slope((t) => (8 - 5 * t) * (6 + 4 * t), 0),
+      2,
+    );
+    near(
+      slope((t) => Math.cbrt((3 * (ball(15) + 900 * t)) / (4 * PI)), 0),
+      1 / PI,
+    );
+    near(slope(ball, 10), 400 * PI);
+    // Ladder in centimetres.
+    near(
+      slope((t) => Math.sqrt(500 ** 2 - (400 + 2 * t) ** 2), 0),
+      -8 / 3,
+    );
+    for (const x of [4, -4])
+      near(
+        slope((u) => (u ** 3 + 2) / 6, x),
+        8,
+      );
+    near((4 ** 3 + 2) / 6, 11);
+    near(((-4) ** 3 + 2) / 6, -31 / 3);
+    near(
+      slope((t) => ball(1 + t / 2), 0),
+      2 * PI,
+    );
+    for (const x of [0, 1, 2.5])
+      near(
+        slope((u) => ball(0.75 * (2 * u + 1)), x),
+        (27 / 8) * PI * (2 * x + 1) ** 2,
+      );
+    near(
+      slope((t) => Math.cbrt((12 * PI * 4 ** 3 + 12 * t) / (12 * PI)), 0),
+      1 / (48 * PI),
+    );
+    near(
+      slope((x) => 0.007 * x ** 3 - 0.003 * x ** 2 + 15 * x + 4000, 17),
+      20.967,
+    );
+    near(
+      slope((x) => 13 * x * x + 26 * x + 15, 7),
+      208,
+    );
+    near(slope(area, 6), 12 * PI);
+    near(
+      slope((x) => 3 * x * x + 36 * x + 5, 15),
+      126,
+    );
+  });
+  it("Exercise 6.2", () => {
+    const cases: [Fn, up: [number, number][], down: [number, number][]][] = [
+      [(x) => 3 * x + 17, [[-9, 9]], []],
+      [(x) => exp(2 * x), [[-3, 3]], []],
+      [sin, [[0, PI / 2]], [[PI / 2, PI]]],
+      [(x) => 2 * x * x - 3 * x, [[3 / 4, 9]], [[-9, 3 / 4]]],
+      [
+        (x) => 2 * x ** 3 - 3 * x * x - 36 * x + 7,
+        [
+          [-9, -2],
+          [3, 9],
+        ],
+        [[-2, 3]],
+      ],
+      [(x) => x * x + 2 * x - 5, [[-1, 9]], [[-9, -1]]],
+      [(x) => 10 - 6 * x - 2 * x * x, [[-9, -1.5]], [[-1.5, 9]]],
+      [
+        (x) => -2 * x ** 3 - 9 * x * x - 12 * x + 1,
+        [[-2, -1]],
+        [
+          [-9, -2],
+          [-1, 9],
+        ],
+      ],
+      [(x) => 6 - 9 * x - x * x, [[-9, -4.5]], [[-4.5, 9]]],
+      [
+        (x) => (x + 1) ** 3 * (x - 3) ** 3,
+        [
+          [1, 3],
+          [3, 9],
+        ],
+        [
+          [-9, -1],
+          [-1, 1],
+        ],
+      ],
+      [(x) => log(1 + x) - (2 * x) / (2 + x), [[-0.99, 9]], []],
+      [
+        (x) => (x * (x - 2)) ** 2,
+        [
+          [0, 1],
+          [2, 9],
+        ],
+        [
+          [-9, 0],
+          [1, 2],
+        ],
+      ],
+      [(x) => (4 * sin(x)) / (2 + cos(x)) - x, [[0, PI / 2]], []],
+      [log, [[0.01, 99]], []],
+      [(x) => x * x - x + 1, [[0.5, 1]], [[-1, 0.5]]],
+      [cos, [], [[0, PI / 2]]],
+      [(x) => cos(2 * x), [], [[0, PI / 2]]],
+      [(x) => cos(3 * x), [[PI / 3, PI / 2]], [[0, PI / 3]]],
+      [tan, [[0, 1.57]], []],
+      [(x) => x ** 100 + sin(x) - 1, [[0, PI]], []],
+      [(x) => x * x - 1.99 * x + 1, [[1, 2]], []],
+      [
+        (x) => x + 1 / x,
+        [
+          [-9, -1],
+          [1, 9],
+        ],
+        [],
+      ],
+      [(x) => log(sin(x)), [[0.01, PI / 2]], [[PI / 2, 3.13]]],
+      [
+        (x) => log(abs(cos(x))),
+        [[1.5 * PI + 0.01, 2 * PI]],
+        [[0, PI / 2 - 0.01]],
+      ],
+      [(x) => x ** 3 - 3 * x * x + 3 * x - 100, [[-9, 9]], []],
+      [
+        (x) => x * x * exp(-x),
+        [[0, 2]],
+        [
+          [-2, 0],
+          [2, 9],
+        ],
+      ],
+    ];
+    cases.forEach(([f, up, down], i) => {
+      for (const [a, b] of up)
+        assert.ok(climbs(f, a, b), `case ${i}: ${a}, ${b}`);
+      for (const [a, b] of down)
+        assert.ok(falls(f, a, b), `case ${i}: ${a}, ${b}`);
+    });
+    // Question 14: a little below −2 the function no longer climbs everywhere.
+    assert.ok(!climbs((x) => x * x - 2.05 * x + 1, 1, 2));
+  });
+  it("Exercise 6.3", () => {
+    const f7: Fn = (x) => 3 * x ** 4 - 8 * x ** 3 + 12 * x * x - 48 * x + 25;
+    near(f7(top(f7, 0, 3)), 25);
+    near(f7(bottom(f7, 0, 3)), -39);
+    const f10: Fn = (x) => 2 * x ** 3 - 24 * x + 107;
+    near(f10(top(f10, 1, 3)), 89);
+    near(f10(top(f10, -3, -1)), 139);
+    near(
+      top((x) => x ** 4 - 62 * x * x + 120 * x + 9, 0, 2),
+      1,
+      1e-3,
+    );
+    const f12: Fn = (x) => x + sin(2 * x);
+    near(f12(top(f12, 0, 2 * PI)), 2 * PI);
+    near(f12(bottom(f12, 0, 2 * PI)), 0);
+    const places: [Fn, number, number, wanted: number][] = [
+      [(x) => 41 - 72 * x - 18 * x * x, -9, 9, -2],
+      [(x) => x * (24 - x), 0, 24, 12],
+      [(x) => x * (60 - x) ** 3, 0, 60, 15],
+      [(x) => x ** 2 * (35 - x) ** 5, 0, 35, 10],
+      [(x) => -(x ** 3) - (16 - x) ** 3, 0, 16, 8],
+      [(x) => x * (18 - 2 * x) ** 2, 0, 9, 3],
+      [(x) => x * (45 - 2 * x) * (24 - 2 * x), 0, 12, 5],
+      [(t) => sin(t) * cos(t), 0, PI / 2, PI / 4],
+      [(r) => 75 * r - r ** 3, 0, 8, 5],
+      [(r) => -2 * PI * r * r - 200 / r, 0.5, 9, cbrt(50 / PI)],
+      [
+        (x) => -((x / 4) ** 2) - (28 - x) ** 2 / (4 * PI),
+        0,
+        28,
+        112 / (PI + 4),
+      ],
+      [(h) => h * h * (2 - h), 0, 2, 4 / 3],
+      // Cone with r²h = 1: the curved surface is least at h = √2 r.
+      [(r) => -r * sqrt(r * r + r ** -4), 0.1, 5, 2 ** (-1 / 6)],
+      [(a) => sin(a) ** 2 * cos(a), 0, PI / 2, atan(sqrt(2))],
+      // Cone with r² + rl = 1, written with the angle.
+      [(a) => (sin(a) / (1 + sin(a))) ** 1.5 / tan(a), 0.01, 1.5, asin(1 / 3)],
+      [(x) => -(x * x + ((x * x) / 2 - 5) ** 2), 0, 9, 2 * sqrt(2)],
+    ];
+    for (const [f, a, b, wanted] of places) near(top(f, a, b), wanted, 1e-3);
+    const cone = (4 / 3) ** 2 * (2 - 4 / 3) * (PI / 3);
+    near(cone, ((8 / 27) * 4 * PI) / 3);
+    const f28: Fn = (x) => (1 - x + x * x) / (1 + x + x * x);
+    near(f28(bottom(f28, -50, 50)), 1 / 3);
+    const f29: Fn = (x) => cbrt(x * (x - 1) + 1);
+    near(f29(top(f29, 0, 1)), 1);
+  });
+  it("Miscellaneous Exercise 6", () => {
+    near(
+      top((x) => log(x) / x, 0.1, 50),
+      E,
+      1e-3,
+    );
+    const b = 10;
+    near(
+      slope((t) => (b / 2) * sqrt((b - 3 * t) ** 2 - (b * b) / 4), 0),
+      -sqrt(3) * b,
+    );
+    const f3: Fn = (x) => (4 * sin(x) - 2 * x - x * cos(x)) / (2 + cos(x));
+    assert.ok(climbs(f3, 0, PI / 2) && climbs(f3, 1.5 * PI, 2 * PI));
+    assert.ok(falls(f3, PI / 2, 1.5 * PI));
+    const f4: Fn = (x) => x ** 3 + x ** -3;
+    assert.ok(climbs(f4, -9, -1) && climbs(f4, 1, 9));
+    assert.ok(falls(f4, -1, -0.01) && falls(f4, 0.01, 1));
+    const f5: Fn = (t) => sin(t) * (1 + cos(t));
+    near(f5(top(f5, 0, PI)), (3 * sqrt(3)) / 4);
+    const f6: Fn = (x) => 70 * 4 + 45 * 4 * (x + 4 / x);
+    near(f6(bottom(f6, 0.1, 9)), 1000);
+    const r7 = bottom(
+      (r) => PI * r * r + ((1 - 2 * PI * r) / 4) ** 2,
+      0,
+      0.159,
+    );
+    near((1 - 2 * PI * r7) / 4, 2 * r7, 1e-3);
+    const rest: Fn = (x) => (10 - x - (PI * x) / 2) / 2;
+    const x8 = top((x) => x * rest(x) + (PI * x * x) / 8, 0, 3.8);
+    near(x8, 20 / (PI + 4), 1e-3);
+    near(rest(20 / (PI + 4)), 10 / (PI + 4));
+    const f9: Fn = (t) => 2 / cos(t) + 3 / sin(t);
+    near(f9(bottom(f9, 0.05, 1.5)), (2 ** (2 / 3) + 3 ** (2 / 3)) ** 1.5);
+    const f10: Fn = (x) => (x - 2) ** 4 * (x + 1) ** 3;
+    near(top(f10, -1, 1.5), 2 / 7, 1e-3);
+    near(bottom(f10, 1, 3), 2, 1e-2);
+    assert.ok(climbs(f10, -2, 0));
+    const f11: Fn = (x) => cos(x) ** 2 + sin(x);
+    near(f11(top(f11, 0, PI)), 5 / 4);
+    near(f11(bottom(f11, 0, PI)), 1);
+    const f14: Fn = (h) => PI * h * (1 - (h * h) / 4);
+    near(top(f14, 0, 2), 2 / sqrt(3), 1e-3);
+    near(f14(2 / sqrt(3)), (4 * PI) / (3 * sqrt(3)));
+    const f15: Fn = (x) => x * (1 - x) ** 2;
+    near(top(f15, 0, 1), 1 / 3, 1e-3);
+    near(f15(1 / 3), 4 / 27);
+    near(314 / (3.14 * 100), 1);
+  });
+});

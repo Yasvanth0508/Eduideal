@@ -159,8 +159,8 @@ export function makeTopics(
     subjectSlug?: string;
     /** Shown after the text of a section, for example a moving picture. */
     extras?: Record<string, ReactNode>;
-    /** Shown once below the last section. */
-    end?: ReactNode;
+    /** Shown once below the last section of a topic. */
+    end?: (topic: number) => ReactNode;
   } = {},
 ) {
   const sections = notes
@@ -237,7 +237,7 @@ export function makeTopics(
                   })}
               </Section>
             ))}
-          {end}
+          {end?.(number)}
         </article>
       );
     };

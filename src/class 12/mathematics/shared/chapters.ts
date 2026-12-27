@@ -1,14 +1,18 @@
-import { exercise61 } from "../application-of-derivatives/exercise-6-1";
-import { formulaSheet } from "../application-of-derivatives/formula-sheet";
-import type { Exercise, SheetGroup } from "./exercises";
+import { derivativesExercises } from "../application-of-derivatives/exercises";
+import type { Exercise } from "./exercises";
 
-/** Exercises and formula sheet of each finished chapter. */
-export const mathsChapters: Record<
-  string,
-  { exercises: Exercise[]; sheet: SheetGroup[] }
-> = {
-  "application-of-derivatives": {
-    exercises: [exercise61],
-    sheet: formulaSheet,
+export interface MathsChapter {
+  slug: string;
+  name: string;
+  exercises: Exercise[];
+}
+/** Exercises and formula sheets of the finished chapters, in book order. */
+export const mathsChapters: MathsChapter[] = [
+  {
+    slug: "application-of-derivatives",
+    name: "Application of Derivatives",
+    exercises: derivativesExercises,
   },
-};
+];
+export const findChapter = (slug: string) =>
+  mathsChapters.find((chapter) => chapter.slug === slug);
