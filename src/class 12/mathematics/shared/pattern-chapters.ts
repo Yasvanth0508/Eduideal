@@ -12,4 +12,5 @@ export const PATTERN_CHAPTERS = [
   "vector-algebra",
   "three-dimensional-geometry",
   "linear-programming",
+  "probability",
 ];

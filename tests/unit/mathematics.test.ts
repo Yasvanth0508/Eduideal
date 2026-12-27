@@ -34,6 +34,7 @@ const COUNTS: Record<string, number[]> = {
   "vector-algebra": [5, 19, 18, 12, 19],
   "three-dimensional-geometry": [5, 15, 5],
   "linear-programming": [10],
+  probability: [17, 18, 14, 13],
 };
 const typeset = (tex: string) =>
   katex.renderToString(tex, { throwOnError: true, displayMode: true });

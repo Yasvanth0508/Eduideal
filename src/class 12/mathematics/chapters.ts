@@ -347,6 +347,31 @@ export const mathematicsChapters: ChapterItem[] = [
       },
     ],
   },
+  {
+    id: "math-c13",
+    slug: "probability",
+    title: "Probability",
+    order: 13,
+    description: "Unit - 13: Probability",
+    topics: [
+      {
+        id: "math-c13-t01",
+        slug: "conditional-probability-and-independent-events",
+        title: "Conditional Probability and Independent Events",
+        order: 1,
+        description:
+          "For Exercises 13.1 and 13.2: what changes if something has already happened.",
+      },
+      {
+        id: "math-c13-t02",
+        slug: "total-probability-and-bayes-theorem",
+        title: "Total Probability and Bayes’ Theorem",
+        order: 2,
+        description:
+          "For Exercise 13.3 and the Miscellaneous Exercise: add all ways, then look back.",
+      },
+    ],
+  },
 ];
 
 export default mathematicsChapters;

@@ -201,6 +201,16 @@ const books: Record<string, Book> = {
       (m) => m.programmingExercises,
     ),
   ),
+  probability: parted(() => import("../probability/outline"), {
+    "13.1": () =>
+      import("../probability/exercise-13-1").then((m) => m.questions131),
+    "13.2": () =>
+      import("../probability/exercise-13-2").then((m) => m.questions132),
+    "13.3": () =>
+      import("../probability/exercise-13-3").then((m) => m.questions133),
+    miscellaneous: () =>
+      import("../probability/miscellaneous").then((m) => m.questionsMisc13),
+  }),
 };
 
 /** React needs the same promise each time, so every one is kept. */

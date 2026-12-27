@@ -99,11 +99,19 @@ const vectors = {
   "vectors-and-their-parts": vectorsLesson(1),
   "products-of-vectors": vectorsLesson(2),
 };
+const chanceLesson = (topic: number) =>
+  dynamic(() => import("./probability/lesson").then((m) => m.topic(topic)));
+const chance = {
+  "conditional-probability-and-independent-events": chanceLesson(1),
+  "total-probability-and-bayes-theorem": chanceLesson(2),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  probability: chance,
+  "math-c13": chance,
   "vector-algebra": vectors,
   "math-c10": vectors,
   "differential-equations": equations,

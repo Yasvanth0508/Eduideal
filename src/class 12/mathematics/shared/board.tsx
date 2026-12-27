@@ -3,6 +3,7 @@
 import React, { useId } from "react";
 import { Pill } from "../inverse-trigonometric-functions/2d-frames/fair";
 import { useLook } from "./device";
+import { cardsHigh, FactCards, type Fact } from "./facts";
 import { px, type Story } from "./frames";
 import {
   Card,
@@ -20,6 +21,7 @@ import { GOOD, Kid, type Spot } from "./people";
    slider value: arrows, fields, children … The board draws it on a map or in
    a room with three axes, and puts the numbers on cards beside it. */
 
+export type { Fact };
 export type P = readonly number[];
 export const TONE = {
   a: "#1D4ED8",
@@ -72,13 +74,6 @@ export type Item =
   | { kind: "drone"; at: P }
   | { kind: "cart"; at: P }
   | { kind: "text"; at: P; text: string; color: string; move?: Spot };
-export interface Fact {
-  name: string;
-  value: string;
-  color?: string;
-  /** The value that we look for. */
-  ok?: boolean;
-}
 export interface BoardSpec {
   title: string;
   control: Omit<Story["control"], "id" | "step"> & { step?: number };
@@ -237,10 +232,8 @@ const Cart = ({ at: [x, y], size }: { at: Spot; size: number }) => (
 export function board(spec: BoardSpec): Story {
   const { view, items, cards, tests } = spec;
   const { control } = spec;
-  /** On a phone four cards stand in two rows. */
-  const perRow = (n: number) => (n > 3 ? 2 : n);
   const count = cards(control.initial).length;
-  const phoneHigh = 296 + 66 * Math.ceil(count / perRow(count)) + 10;
+  const phoneHigh = 296 + cardsHigh(count);
   return {
     title: spec.title,
     control: {
@@ -305,11 +298,6 @@ export function board(spec: BoardSpec): Story {
             keep={keep}
           />
         );
-      const all = cards(v);
-      const row = perRow(all.length);
-      const [cw, ch] = phone
-        ? [(360 - 8 * (row + 1)) / row, 58]
-        : [side - 18, Math.min(92, (380 - 10 * (all.length + 1)) / all.length)];
       const axes = !flat ? view.axes : undefined;
       return (
         <>
@@ -549,57 +537,7 @@ export function board(spec: BoardSpec): Story {
               );
             return null;
           })}
-          {all.map(({ name, value, color = "#334155", ok }, i) => {
-            const [cx, cy] = phone
-              ? [
-                  8 + (i % row) * (cw + 8),
-                  H + 8 + Math.floor(i / row) * (ch + 8),
-                ]
-              : [9, 10 + i * (ch + 10)];
-            const tone = ok ? GOOD : color;
-            const text = ok ? `${value} ✓` : value;
-            return (
-              <g key={i}>
-                <rect
-                  x={px(cx)}
-                  y={px(cy)}
-                  width={px(cw)}
-                  height={px(ch)}
-                  rx="10"
-                  fill={ok ? "#ECFDF5" : "#fff"}
-                  stroke={tone}
-                  strokeWidth="2"
-                />
-                <text
-                  x={px(cx + cw / 2)}
-                  y={px(cy + ch * 0.34)}
-                  textAnchor="middle"
-                  fontSize={px(
-                    Math.min(
-                      phone ? 11.5 : 13.5,
-                      (cw - 10) / (name.length * 0.55),
-                    ),
-                  )}
-                  fontWeight="600"
-                  fill="#475569"
-                >
-                  {name}
-                </text>
-                <text
-                  x={px(cx + cw / 2)}
-                  y={px(cy + ch * 0.76)}
-                  textAnchor="middle"
-                  fontSize={px(
-                    Math.min(phone ? 16 : 20, (cw - 12) / (text.length * 0.58)),
-                  )}
-                  fontWeight="800"
-                  fill={tone}
-                >
-                  {text}
-                </text>
-              </g>
-            );
-          })}
+          <FactCards list={cards(v)} phone={phone} side={side} top={H} />
         </>
       );
     },
