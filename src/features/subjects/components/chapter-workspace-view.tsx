@@ -313,7 +313,6 @@ export function ChapterWorkspaceView({
   const isSplitPaneModule =
     moduleSlug === "learning-hub" ||
     moduleSlug === "practice-arena" ||
-    moduleSlug === "formula-sheet" ||
     moduleSlug === "notes";
 
   return (
