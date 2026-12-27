@@ -54,6 +54,11 @@ export interface Story {
     /** Area from the beginning up to v. */
     upTo: (v: number) => number;
   };
+  /** Pairs of functions that must be equal everywhere, for the test. */
+  facts?: {
+    range: [number, number];
+    pairs: [name: string, a: (x: number) => number, b: (x: number) => number][];
+  };
   /** Function behind the picture, so that a test can check it. */
   curve?: {
     f: (x: number) => number;

@@ -124,7 +124,10 @@ export const detail = (
   letters: Detail["letters"],
   ...lines: Line[]
 ): Detail => ({
-  formulas,
+  // Some ways add the same formula two times.
+  formulas: formulas.filter(
+    ([tex], i) => formulas.findIndex(([other]) => other === tex) === i,
+  ),
   letters,
   steps: lines.map(([title, text, at]) => ({ title, text, at })),
 });

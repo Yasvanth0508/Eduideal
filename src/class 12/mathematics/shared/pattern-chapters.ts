@@ -4,6 +4,7 @@ export const PATTERN_CHAPTERS = [
   "inverse-trigonometric-functions",
   "matrices",
   "determinants",
+  "continuity-and-differentiability",
   "application-of-derivatives",
   "application-of-integrals",
   "three-dimensional-geometry",

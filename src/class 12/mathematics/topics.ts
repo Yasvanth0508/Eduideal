@@ -65,11 +65,24 @@ const determinants = {
   "cofactors-and-inverse": determinantsLesson(2),
   "systems-of-equations": determinantsLesson(3),
 };
+const continuityLesson = (topic: number) =>
+  dynamic(() =>
+    import("./continuity-and-differentiability/lesson").then((m) =>
+      m.topic(topic),
+    ),
+  );
+const continuity = {
+  continuity: continuityLesson(1),
+  "derivative-rules": continuityLesson(2),
+  "special-methods": continuityLesson(3),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  "continuity-and-differentiability": continuity,
+  "math-c05": continuity,
   determinants: determinants,
   "math-c04": determinants,
   matrices: matrices,

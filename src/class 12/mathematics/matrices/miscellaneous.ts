@@ -735,7 +735,7 @@ This is option (C). Be careful with the signs: **both** parts get a minus sign.`
           [
             [
               "(p+q)^3 = p^3+3p^2q+3pq^2+q^3",
-              "It works here, because $I$ and $A$ may change places.",
+              "It works here, because I and A may change places.",
             ],
             ["I\\cdot A = A", "The identity matrix changes nothing."],
           ],

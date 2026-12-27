@@ -103,7 +103,7 @@ function Basics({ formulas, letters }: Detail) {
               className="flex flex-col gap-x-4 py-2 text-[15px] leading-7 sm:flex-row"
             >
               <dt className="shrink-0 text-neutral-900 sm:w-44">
-                {passage(`$${tex}$`)}
+                {passage(`$\\displaystyle ${tex}$`)}
               </dt>
               <dd className="min-w-0 text-neutral-700">{passage(meaning)}</dd>
             </div>

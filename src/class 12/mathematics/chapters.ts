@@ -117,6 +117,39 @@ export const mathematicsChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "math-c05",
+    slug: "continuity-and-differentiability",
+    title: "Continuity and Differentiability",
+    order: 5,
+    description: "Unit - 05: Continuity and Differentiability",
+    topics: [
+      {
+        id: "math-c05-t01",
+        slug: "continuity",
+        title: "Continuity",
+        order: 1,
+        description:
+          "See when a graph has no gap, and find the letter that closes a gap",
+      },
+      {
+        id: "math-c05-t02",
+        slug: "derivative-rules",
+        title: "Rules for Derivatives",
+        order: 2,
+        description:
+          "Chain rule, product rule, implicit functions, exponential function and logarithm",
+      },
+      {
+        id: "math-c05-t03",
+        slug: "special-methods",
+        title: "Special Methods",
+        order: 3,
+        description:
+          "Logarithmic differentiation, parametric form and the second derivative",
+      },
+    ],
+  },
+  {
     id: "math-c06",
     slug: "application-of-derivatives",
     title: "Application of Derivatives",

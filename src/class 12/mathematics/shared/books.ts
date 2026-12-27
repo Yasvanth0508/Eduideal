@@ -88,6 +88,43 @@ const books: Record<string, Book> = {
     miscellaneous: () =>
       import("../determinants/miscellaneous").then((m) => m.questionsMisc4),
   }),
+  "continuity-and-differentiability": parted(
+    () => import("../continuity-and-differentiability/outline"),
+    {
+      "5.1": () =>
+        import("../continuity-and-differentiability/exercise-5-1").then(
+          (m) => m.questions51,
+        ),
+      "5.2": () =>
+        import("../continuity-and-differentiability/exercise-5-2").then(
+          (m) => m.questions52,
+        ),
+      "5.3": () =>
+        import("../continuity-and-differentiability/exercise-5-3").then(
+          (m) => m.questions53,
+        ),
+      "5.4": () =>
+        import("../continuity-and-differentiability/exercise-5-4").then(
+          (m) => m.questions54,
+        ),
+      "5.5": () =>
+        import("../continuity-and-differentiability/exercise-5-5").then(
+          (m) => m.questions55,
+        ),
+      "5.6": () =>
+        import("../continuity-and-differentiability/exercise-5-6").then(
+          (m) => m.questions56,
+        ),
+      "5.7": () =>
+        import("../continuity-and-differentiability/exercise-5-7").then(
+          (m) => m.questions57,
+        ),
+      miscellaneous: () =>
+        import("../continuity-and-differentiability/miscellaneous").then(
+          (m) => m.questionsMisc5,
+        ),
+    },
+  ),
   "application-of-derivatives": whole(() =>
     import("../application-of-derivatives/exercises").then(
       (m) => m.derivativesExercises,

@@ -26,6 +26,7 @@ const COUNTS: Record<string, number[]> = {
   "inverse-trigonometric-functions": [14, 15, 14],
   matrices: [10, 22, 12, 1, 11],
   determinants: [8, 5, 5, 18, 16, 9],
+  "continuity-and-differentiability": [34, 10, 15, 10, 18, 11, 17, 22],
   "application-of-derivatives": [18, 19, 29, 16],
   "application-of-integrals": [4, 5],
   "three-dimensional-geometry": [5, 15, 5],
@@ -141,6 +142,9 @@ for (const slug of bookSlugs)
               assert.ok(detail, `${at} ${label}`);
               assert.ok(detail.steps.length > short.length, `${at} ${label}`);
               assert.ok(detail.formulas.length && detail.letters.length, at);
+              // They are shown as plain words.
+              for (const [, say] of detail.formulas)
+                assert.doesNotMatch(say, /\*\*|\$/, `${at}: ${say}`);
             }
       });
       it("calculates every line with numbers correctly", () => {
@@ -338,6 +342,22 @@ for (const slug of bookSlugs)
                 `${place}: ${tag}, but f(${x}) = ${f(x)}`,
               );
           }
+        }
+    });
+    it("shows only true equations in the pictures", () => {
+      for (const { at: place, parts } of questions)
+        for (const { story, label = "" } of parts) {
+          if (!story.facts) continue;
+          const [from, to] = story.facts.range;
+          for (const [name, a, b] of story.facts.pairs)
+            for (let i = 1; i < 40; i++) {
+              const v = from + ((to - from) * (i + 0.137)) / 40;
+              const [p, q] = [a(v), b(v)];
+              assert.ok(
+                Math.abs(p - q) <= 1e-3 * Math.max(1, Math.abs(p)),
+                `${place}${label}, ${name}: ${p} is not ${q} at ${v}`,
+              );
+            }
         }
     });
     it("measures exact areas", () => {
