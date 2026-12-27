@@ -130,6 +130,11 @@ const FormulaSheetView = dynamic(
   { loading: () => <BrandSpinner label="Loading Formula Sheet..." /> }
 );
 
+const PatternsView = dynamic(
+  () => import("@/class 12/mathematics/shared/patterns-view").then((m) => m.PatternsView),
+  { loading: () => <BrandSpinner label="Loading Core Patterns..." /> }
+);
+
 export type ChapterProgress = ChapterProgressStats;
 
 export interface ChapterWorkspaceViewProps {
@@ -283,7 +288,7 @@ export function ChapterWorkspaceView({
   const searchParams = useSearchParams();
   const initialModelSlug = searchParams.get("model");
   const initialFormulaSlug = searchParams.get("formula");
-  const modules = modulesFor(subjectSlug);
+  const modules = modulesFor(subjectSlug, chapterSlug);
   const currentModule =
     modules.find((m) => m.slug === moduleSlug) || modules[0];
 
@@ -435,6 +440,8 @@ export function ChapterWorkspaceView({
         <ExercisesView chapterSlug={chapterSlug} chapterName={chapterName} />
       ) : moduleSlug === "formula-sheet" ? (
         <FormulaSheetView chapterSlug={chapterSlug} chapterName={chapterName} />
+      ) : moduleSlug === "core-patterns" ? (
+        <PatternsView chapterSlug={chapterSlug} chapterName={chapterName} />
       ) : moduleSlug === "notes" ? (
         <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
           <NotesNotebookView
@@ -628,9 +635,13 @@ export function ChapterWorkspaceView({
                       status: "Pending Publication",
                     },
                     {
-                      phase: "Phase 4: Active Recall & Flashcard Mastery",
+                      phase: modules.some(({ id }) => id === "core-patterns")
+                        ? "Phase 4: Core Patterns"
+                        : "Phase 4: Active Recall & Flashcard Mastery",
                       time: "Recommended: Day 7",
-                      desc: "Rapid revision using Flash Cards deck and review saved notebook takeaways before chapter assessment.",
+                      desc: modules.some(({ id }) => id === "core-patterns")
+                        ? "Go through the Core Patterns of each exercise: recognise the question, then say the steps."
+                        : "Rapid revision using Flash Cards deck and review saved notebook takeaways before chapter assessment.",
                       status: "Pending Publication",
                     },
                   ])).map((step, idx) => (

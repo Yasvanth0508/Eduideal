@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import katex from "katex";
 import { mathsChapters } from "../../src/class 12/mathematics/shared/chapters.js";
 import { partsOf } from "../../src/class 12/mathematics/shared/exercises.js";
+import { PATTERN_CHAPTERS } from "../../src/class 12/mathematics/shared/pattern-chapters.js";
 import { mathematicsChapters } from "../../src/class 12/mathematics/chapters.js";
 import * as derivatives from "../../src/class 12/mathematics/application-of-derivatives/formulas.js";
 import derivativesNotes from "../../src/class 12/mathematics/application-of-derivatives/notes.js";
@@ -79,6 +80,45 @@ const valueOf = (text: string) => {
   return (minus * part(top)) / part(below);
 };
 
+/** Calculates TeX that has only numbers in it. Other TeX gives null. */
+const calculate = (tex: string) => {
+  let code = tex
+    .replace(/\\(left|right|d(?=frac)|,|;| )/g, (_, word) =>
+      word === "d" ? "\\" : " ",
+    )
+    .replace(/\\times/g, "*")
+    .replace(/\\div/g, "/")
+    .replace(/\\sqrt(\d)/g, "\\sqrt{$1}")
+    .replace(/\\frac(\d)(\d)/g, "\\frac{$1}{$2}")
+    .replace(/\^(\d)/g, "**$1")
+    .replace(/\\sqrt\{/g, "R{")
+    .replace(/\\frac\{/g, "F{");
+  // "F{a}{b}" becomes "F(a,b)", and a number before a root is a product.
+  code = code
+    .replace(/\}\s*\{/g, ",")
+    .replace(/\{/g, "(")
+    .replace(/\}/g, ")")
+    .replace(/\[/g, "(")
+    .replace(/\]/g, ")")
+    .replace(/([\d)])\s*(?=[RF(])/g, (all, before, at, text) =>
+      /[RF]$/.test(text.slice(0, at + 1)) ? all : `${before}*`,
+    )
+    .replace(/\)\s*(?=\d)/g, ")*");
+  if (!/\d/.test(code) || !/^[\d\s.,+\-*/()RF]+$/.test(code)) return null;
+  // A minus sign in front of a power belongs to the whole power.
+  code = code.replace(/\((-\d+)\)\*\*2/g, "($1)*($1)");
+  try {
+    return Number(
+      new Function("R", "F", `return (${code})`)(
+        Math.sqrt,
+        (a: number, b: number) => a / b,
+      ),
+    );
+  } catch {
+    return null;
+  }
+};
+
 for (const { slug, exercises } of mathsChapters) {
   const { notes, studio, links, counts } = lessons[slug];
   const questions = exercises.flatMap(({ title, questions: list }) =>
@@ -91,7 +131,7 @@ for (const { slug, exercises } of mathsChapters) {
   const steps = questions.flatMap(({ at, parts }) =>
     parts.flatMap(({ ways, label = "" }) =>
       ways.flatMap((way) =>
-        way.steps.map((step) => ({
+        [...way.steps, ...(way.detail?.steps ?? [])].map((step) => ({
           ...step,
           at: step.at,
           place: `${at} ${label}`,
@@ -100,7 +140,60 @@ for (const { slug, exercises } of mathsChapters) {
     ),
   );
 
+  const patterns = exercises.flatMap((exercise) => exercise.patterns ?? []);
+
   describe(`Mathematics: ${slug}`, () => {
+    if (PATTERN_CHAPTERS.includes(slug)) {
+      it("has a detailed solution for every approach", () => {
+        for (const { at, parts } of questions)
+          for (const { ways, label = "" } of parts)
+            for (const { detail, steps: short } of ways) {
+              assert.ok(detail, `${at} ${label}`);
+              assert.ok(detail.steps.length > short.length, `${at} ${label}`);
+              assert.ok(detail.formulas.length && detail.letters.length, at);
+            }
+      });
+      it("calculates every line with numbers correctly", () => {
+        const lines = [
+          ...steps.flatMap(({ text, place }) =>
+            maths(text).map((tex) => [place, tex]),
+          ),
+          ...patterns.flatMap((p) =>
+            p.steps.map(([, tex]) => [`Pattern ${p.name}`, tex]),
+          ),
+        ];
+        let checked = 0;
+        const single = lines.flatMap(([place, tex]) =>
+          tex
+            .split(/,\\ |,\\quad|\\Rightarrow|\\text\{ and \}/)
+            .map((part) => [place, part]),
+        );
+        for (const [place, tex] of single) {
+          const sides = tex
+            .replace(/^[xyz]:|^\\hat [ijk]:/, "")
+            .split("=")
+            .map(calculate)
+            .filter((value) => value !== null);
+          for (const value of sides.slice(1)) {
+            checked++;
+            assert.ok(
+              Math.abs(value - sides[0]) < 1e-9,
+              `${place}: ${tex} gives ${sides.join(" and ")}`,
+            );
+          }
+        }
+        assert.ok(checked > 200, `only ${checked} lines were calculated`);
+      });
+      it("has a core pattern for every question", () => {
+        for (const exercise of exercises)
+          assert.deepEqual(
+            [...new Set(exercise.patterns!.flatMap((p) => p.questions))].sort(
+              (a, b) => a - b,
+            ),
+            exercise.questions.map(({ n }) => n),
+          );
+      });
+    }
     it("has all questions of the book, with one or two approaches", () => {
       assert.deepEqual(
         exercises.map((exercise) => exercise.questions.length),
@@ -128,8 +221,21 @@ for (const { slug, exercises } of mathsChapters) {
           ...parts.flatMap(({ ask = "", answer, ways }) => [
             ask,
             answer,
-            ...ways.map(({ idea }) => idea),
+            ...ways.flatMap(({ idea, detail }) => [
+              idea,
+              ...(detail?.letters ?? []).flatMap(([tex, meaning]) => [
+                `$${tex}$`,
+                meaning,
+              ]),
+            ]),
           ]),
+        ]),
+        ...patterns.flatMap(({ spot, example, answer, trap, steps: list }) => [
+          ...spot,
+          example,
+          answer,
+          trap,
+          ...list.map(([, tex]) => `$${tex}$`),
         ]),
       ];
       const sheets = exercises.flatMap(({ sheet }) => sheet);
@@ -137,6 +243,17 @@ for (const { slug, exercises } of mathsChapters) {
         ...texts.flatMap(maths),
         ...sheets.flatMap(({ formulas }) => formulas.map((f) => f.tex)),
         ...studio.experiments.map(({ formula }) => formula),
+        ...patterns.map(({ rule }) => rule),
+        ...questions.flatMap(({ parts }) =>
+          parts.flatMap(({ ways, story }) => [
+            ...ways.flatMap(({ detail }) =>
+              (detail?.formulas ?? []).map(([tex]) => tex),
+            ),
+            ...[story.control.min, story.control.max].flatMap((v) =>
+              (story.labels?.(v) ?? []).map(({ tex }) => tex),
+            ),
+          ]),
+        ),
       ])
         assert.doesNotThrow(() => typeset(tex), tex);
       for (const text of texts)
@@ -151,7 +268,10 @@ for (const { slug, exercises } of mathsChapters) {
       for (const { at: place, parts } of questions)
         for (const { story, solid, ways } of parts) {
           const { min, max } = story.control;
-          for (const { at } of ways.flatMap((way) => way.steps))
+          for (const { at } of ways.flatMap((way) => [
+            ...way.steps,
+            ...(way.detail?.steps ?? []),
+          ]))
             if (at !== undefined)
               assert.ok(at >= min && at <= max, `${place}: ${at}`);
           assert.ok(story.scene, `${place} has a 2D frame`);
@@ -287,5 +407,11 @@ describe("Mathematics modules", () => {
     ])
       assert.ok(names.includes(name));
     assert.equal(modulesFor("physics").length, 8);
+    const geometry = modulesFor(
+      "mathematics",
+      "three-dimensional-geometry",
+    ).map((m) => m.slug);
+    assert.ok(geometry.includes("core-patterns"));
+    assert.ok(!geometry.includes("flash-cards"));
   });
 });

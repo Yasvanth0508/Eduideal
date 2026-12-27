@@ -107,7 +107,8 @@ $$k = -\frac{10}{7}$$`,
           [
             "Read the vectors",
             x`$$\vec b_1 = \hat i-2\hat j+2\hat k,\quad \vec b_2 = 3\hat i-2\hat j-2\hat k$$
-$$\vec a_2-\vec a_1 = (-4-6)\hat i+(0-2)\hat j+(-1-2)\hat k$$
+$$\vec a_2-\vec a_1$$
+$$= (-4-6)\hat i+(0-2)\hat j+(-1-2)\hat k$$
 $$= -10\hat i-2\hat j-3\hat k$$`,
             0,
           ],
@@ -152,7 +153,8 @@ $$\vec b_2 = 3\hat i+8\hat j-5\hat k$$`,
           [
             "Cross product",
             x`$$\vec b_1\times\vec b_2 = \begin{vmatrix}\hat i & \hat j & \hat k\\ 3 & -16 & 7\\ 3 & 8 & -5\end{vmatrix}$$
-$$= (80-56)\hat i-(-15-21)\hat j+(24+48)\hat k$$
+$$= (80-56)\hat i+(15+21)\hat j$$
+$$+\ (24+48)\hat k$$
 $$= 24\hat i+36\hat j+72\hat k$$`,
             0.4,
           ],

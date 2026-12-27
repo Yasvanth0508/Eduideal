@@ -19,7 +19,7 @@ export async function generateMetadata({
   params,
 }: DynamicTopicPageProps): Promise<Metadata> {
   const { subjectSlug, chapterSlug, topicSlug } = await params;
-  const workspaceModule = modulesFor(subjectSlug).find((m) => m.slug === topicSlug);
+  const workspaceModule = modulesFor(subjectSlug, chapterSlug).find((m) => m.slug === topicSlug);
 
   if (workspaceModule) {
     const chapterData = await getChapterWithTopics(subjectSlug, chapterSlug);
@@ -47,7 +47,7 @@ export async function generateMetadata({
 
 export default async function DynamicTopicPage({ params }: DynamicTopicPageProps) {
   const { subjectSlug, chapterSlug, topicSlug } = await params;
-  const workspaceModule = modulesFor(subjectSlug).find((m) => m.slug === topicSlug);
+  const workspaceModule = modulesFor(subjectSlug, chapterSlug).find((m) => m.slug === topicSlug);
 
   if (workspaceModule) {
     const [user, chapterData] = await Promise.all([

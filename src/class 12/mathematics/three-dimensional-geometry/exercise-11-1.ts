@@ -182,7 +182,8 @@ $$\frac{-2}{\sqrt{17}},\ \frac{-3}{\sqrt{17}},\ \frac{-2}{\sqrt{17}}$$`,
           [
             "Side CA",
             x`$$CA:\ 8,\ 10,\ -2$$
-$$\text{length} = \sqrt{64+100+4} = \sqrt{168} = 2\sqrt{42}$$
+$$\text{length} = \sqrt{64+100+4}$$
+$$= \sqrt{168} = 2\sqrt{42}$$
 $$\frac{4}{\sqrt{42}},\ \frac{5}{\sqrt{42}},\ \frac{-1}{\sqrt{42}}$$`,
             1,
           ],

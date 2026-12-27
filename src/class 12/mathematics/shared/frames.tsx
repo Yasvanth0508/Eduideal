@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { Maximize2, Minimize2, Pause, Play } from "lucide-react";
+import { Callouts, type Callout } from "./callouts";
 import { Slider } from "../../chemistry/chemical-kinetics/formulas/formula-ui";
 
 /** The one slider of a picture. */
@@ -22,6 +23,10 @@ export interface Story {
   readouts: (value: number) => [label: string, value: string][];
   /** Drawing inside a 640 × 380 picture. */
   scene?: (props: { v: number }) => ReactNode;
+  /** Height of the picture, if it is not 380. */
+  height?: number;
+  /** Equations beside the picture, each with an arrow to its line. */
+  labels?: (v: number) => Callout[];
   /** Or a 3D model that is moved by the same slider. */
   model?: React.ComponentType<{ value: number }>;
   /** Area behind the picture, so that a test can check it. */
@@ -82,7 +87,7 @@ export function StoryFrame({
   value: number;
   onChange: (value: number) => void;
 }) {
-  const { control, scene: Scene, model: Model } = story;
+  const { control, scene: Scene, model: Model, height = 380 } = story;
   const [playing, setPlaying] = useState(false);
   const [wide, setWide] = useState(false);
   useEffect(() => {
@@ -134,15 +139,35 @@ export function StoryFrame({
         </div>
       ) : (
         Scene && (
-          <svg
-            viewBox="0 0 640 380"
-            className={`block w-full select-none ${wide ? "min-h-0 flex-1" : ""}`}
-            role="img"
-            aria-label={story.title}
-            fontFamily="inherit"
+          <div
+            className={
+              wide ? "flex min-h-0 flex-1 items-center justify-center" : ""
+            }
+            style={wide ? { containerType: "size" } : undefined}
           >
-            <Scene v={shown} />
-          </svg>
+            <div
+              className="relative [container-type:inline-size]"
+              style={{
+                aspectRatio: `640 / ${height}`,
+                width: wide
+                  ? `min(100cqw, ${(100 * 640) / height}cqh)`
+                  : "100%",
+              }}
+            >
+              <svg
+                viewBox={`0 0 640 ${height}`}
+                className="block h-full w-full select-none"
+                role="img"
+                aria-label={story.title}
+                fontFamily="inherit"
+              >
+                <Scene v={shown} />
+              </svg>
+              {story.labels && (
+                <Callouts items={story.labels(shown)} height={height} />
+              )}
+            </div>
+          </div>
         )
       )}
       <figcaption

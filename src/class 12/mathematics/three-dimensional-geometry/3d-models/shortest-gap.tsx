@@ -2,11 +2,13 @@
 
 import React from "react";
 import { num, rod, Stage, type Lab } from "../../../physics/shared/lab";
+import { typeset } from "../../shared/callouts";
 import { connect, pictureOf } from "../../shared/model-parts";
 import { SKY } from "../../shared/sky";
 import { add, less, size, type Vec } from "../../shared/space";
+import { line as equation } from "../tex";
 import { ends, gaps, PAIRS } from "./controls";
-import { room } from "./room";
+import { LINE, room } from "./room";
 
 const VIEWS = {
   gap12: { k: 0.62, move: [-1.3, 1.5, -0.8], spans: [-0.6, 3, -0.4, 2] },
@@ -40,7 +42,7 @@ export const lab: Lab = {
   title: "Shortest Distance of Two Lines",
   badge: "d = |(b₁ × b₂) · (a₂ − a₁)| / |b₁ × b₂|",
   sky: SKY,
-  view: { position: [5.6, 3.4, 7.4], target: [0, 1.7, 0] },
+  view: { position: [6.9, 4.4, 9.3], target: [0, 2.15, 0] },
   ...connect(gaps),
   modes: [
     {
@@ -53,7 +55,7 @@ export const lab: Lab = {
     {
       id: "gapM4",
       label: "Miscellaneous, question 4",
-      view: { position: [-4.8, 3.8, 7.4], target: [0, 1.6, 0] },
+      view: { position: [-5.8, 4.3, 8.9], target: [0, 1.65, 0] },
       steps: steps("gapM4", "(8, 8, 4)", "9"),
       legend,
       takeaway: "The shortest way is at right angles to both lines.",
@@ -67,19 +69,31 @@ export const lab: Lab = {
     space.axes(1.15 / k);
     kit.shadow(0, 0, 6, 5);
     const line = (a: Vec, b: Vec, from: number, to: number, color: string) => {
-      rod(kit, color, 0.05)(space.at(add(a, b, from)), space.at(add(a, b, to)));
-      return space.at(add(a, b, to + 0.12));
+      const [start, end] = [space.at(add(a, b, from)), space.at(add(a, b, to))];
+      rod(kit, color, LINE)(start, end);
+      return [start, end] as const;
     };
-    kit.label("line 1", line(a1, b1, spans[0], spans[1], "#C0222E"), {
-      tone: "#C0222E",
-    });
-    kit.label("line 2", line(a2, b2, spans[2], spans[3], "#2563EB"), {
-      tone: "#2563EB",
-    });
+    // Each box stands on the side of its line, so the arrows do not cross.
+    const turned = id === "gapM4";
+    kit.callout(
+      turned ? "top right" : "top left",
+      "Line 1",
+      "#C0222E",
+    )(
+      ...line(a1, b1, spans[0], spans[1], "#C0222E"),
+      typeset(equation(a1, b1)),
+    );
+    kit.callout(
+      turned ? "top left" : "top right",
+      "Line 2",
+      "#2563EB",
+    )(
+      ...line(a2, b2, spans[2], spans[3], "#2563EB"),
+      typeset(equation(a2, b2, "\\mu")),
+    );
+    const label = kit.callout("left", "Way from P to Q", "#16A34A");
     const [p3, q3] = [space.point("#C0222E"), space.point("#2563EB")];
-    const way = rod(kit, "#16A34A", 0.06);
-    const middle = kit.group();
-    const name = kit.label("", [0, 0, 0], { parent: middle, tone: "#16A34A" });
+    const way = rod(kit, "#16A34A", LINE);
     // Small square at each end when the way is shortest.
     const marks = [0, 1, 2, 3].map(() => rod(kit, "#F59E0B", 0.022));
     return ({ v }) => {
@@ -90,9 +104,7 @@ export const lab: Lab = {
       way(space.at(p), space.at(q));
       const gap = less(q, p);
       const d = size(gap);
-      middle.position.set(...space.at(add(p, gap, 0.5)));
-      middle.position.x += 0.42;
-      name(`PQ = ${num(d)}`);
+      label(space.at(p), space.at(q), typeset(`PQ = ${num(d)}`));
       const done = share > 0.985;
       const s = 0.2 / k;
       [

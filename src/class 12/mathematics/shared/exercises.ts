@@ -9,12 +9,21 @@ export interface Step {
   /** Slider value that the picture shows in this step. */
   at?: number;
 }
+/** The same way once more, in very small steps and very easy words. */
+export interface Detail {
+  /** Formulas of this sum: the formula, and how to say it in words. */
+  formulas: [tex: string, say: string][];
+  /** Letters of this sum and what they mean. */
+  letters: [tex: string, meaning: string][];
+  steps: Step[];
+}
 /** One way to solve a sum. A sum has one way, or two at most. */
 export interface Way {
   name: string;
   /** What this way does, in one easy sentence. */
   idea: string;
   steps: Step[];
+  detail?: Detail;
 }
 /** A sum, or one part of it, such as (a) or (ii). */
 export interface Part {
@@ -46,6 +55,23 @@ export interface SheetGroup {
     studio?: string;
   }[];
 }
+/** A type of question: how to recognise it and what to do then. */
+export interface Pattern {
+  name: string;
+  /** Signs in the question that show this pattern. */
+  spot: string[];
+  /** Key formula. */
+  rule: string;
+  /** What to do, and the same step with the numbers of the example. */
+  steps: [todo: string, example: string][];
+  /** The question of the example in short. */
+  example: string;
+  answer: string;
+  /** Mistake that students make here. */
+  trap: string;
+  /** Questions of the exercise that follow this pattern. */
+  questions: number[];
+}
 export interface Exercise {
   /** Used in the address: "6.1" or "miscellaneous". */
   id: string;
@@ -54,6 +80,8 @@ export interface Exercise {
   questions: Question[];
   /** Formulas that this exercise needs. */
   sheet: SheetGroup[];
+  /** Core patterns: every question belongs to at least one. */
+  patterns?: Pattern[];
 }
 
 /** A 2D frame turned into a 3D picture with the same slider and numbers. */
@@ -87,6 +115,41 @@ export const partsOf = (question: Question): Part[] =>
   "parts" in question ? question.parts : [question];
 
 export type Line = [title: string, text: string, at?: number];
+/** Short way to write a detailed solution. */
+export const detail = (
+  formulas: Detail["formulas"],
+  letters: Detail["letters"],
+  ...lines: Line[]
+): Detail => ({
+  formulas,
+  letters,
+  steps: lines.map(([title, text, at]) => ({ title, text, at })),
+});
+/** Detailed solutions of an exercise: "8 (ii)" → one for each way. */
+export type Details = Record<string, Detail[]>;
+export const partKey = (n: number, { label }: Part) =>
+  label ? `${n} ${label}` : String(n);
+/** Adds the detailed solutions to the ways of an exercise. */
+export function withDetails(exercise: Exercise, book: Details): Exercise {
+  const fill = (n: number, part: Part): Part => ({
+    ...part,
+    ways: part.ways.map((one, i) => ({
+      ...one,
+      detail: book[partKey(n, part)]?.[i],
+    })),
+  });
+  return {
+    ...exercise,
+    questions: exercise.questions.map((question) =>
+      "parts" in question
+        ? {
+            ...question,
+            parts: question.parts.map((part) => fill(question.n, part)),
+          }
+        : { ...question, ...fill(question.n, question) },
+    ),
+  };
+}
 /** Short way to write a way. */
 export const way = (name: string, idea: string, ...lines: Line[]): Way => ({
   name,

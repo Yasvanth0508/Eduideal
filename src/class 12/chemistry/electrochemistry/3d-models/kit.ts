@@ -38,6 +38,29 @@ export const COLORS = {
   water: "#7CC4F5",
 };
 
+/** Equation box at the edge of the picture. A thin arrow leads to its line. */
+interface CalloutEntry {
+  box: HTMLDivElement;
+  formula: HTMLSpanElement;
+  arrow: SVGGElement;
+  corner: Corner;
+  from: THREE.Vector3;
+  to: THREE.Vector3;
+  /** Part of the line where the arrow ends. */
+  t: number;
+  html: string;
+}
+export type Corner = "top" | "top left" | "top right" | "left" | "right";
+type Point = [x: number, y: number];
+const crossing = (a: Point, b: Point, c: Point, d: Point) => {
+  const side = (p: Point, q: Point, r: Point) =>
+    (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  return (
+    side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0
+  );
+};
+const TIPS = [0.12, 0.25, 0.4, 0.6, 0.75, 0.88];
+
 const ease = (x: number) => {
   const c = Math.min(1, Math.max(0, x));
   return c * c * (3 - 2 * c);
@@ -79,6 +102,8 @@ export class Kit {
   private textCache = new Map<string, THREE.Texture>();
 
   private finishes = new Map<Finish, THREE.Texture>();
+  private callouts: CalloutEntry[] = [];
+  private board?: HTMLDivElement;
 
   constructor(private layer: HTMLElement) {}
 
@@ -723,6 +748,139 @@ export class Kit {
     };
   }
 
+  /**
+   * Name and equation of a line in a box beside the picture. All boxes have one
+   * size. "left" and "right" stand at the bottom. Returns a function that moves
+   * the line and can change the equation.
+   */
+  callout(corner: Corner, name: string, tone: string) {
+    const svg = "http://www.w3.org/2000/svg";
+    if (!this.board) {
+      this.board = document.createElement("div");
+      this.board.className = "absolute inset-0";
+      this.board.style.containerType = "inline-size";
+      const sheet = document.createElementNS(svg, "svg");
+      sheet.setAttribute("class", "absolute inset-0 h-full w-full");
+      this.board.append(sheet);
+      this.layer.append(this.board);
+    }
+    const arrow = document.createElementNS(svg, "g");
+    arrow.setAttribute("fill", "#0F172A");
+    arrow.setAttribute("stroke", "#0F172A");
+    arrow.append(
+      document.createElementNS(svg, "line"),
+      document.createElementNS(svg, "path"),
+    );
+    this.board.firstElementChild!.append(arrow);
+    const box = document.createElement("div");
+    box.className =
+      "absolute flex flex-col items-center justify-center overflow-hidden rounded-lg border border-slate-300 bg-white text-center text-slate-900";
+    const [top, middle, left] = [
+      corner.startsWith("top"),
+      corner === "top",
+      corner.endsWith("left"),
+    ];
+    Object.assign(box.style, {
+      [top ? "top" : "bottom"]: "8px",
+      [middle || left ? "left" : "right"]: middle ? "50%" : "8px",
+      transform: middle ? "translateX(-50%)" : "",
+      width: "min(47.5%, 304px)",
+      height: "clamp(42px, 10.4cqw, 64px)",
+      borderLeft: `4px solid ${tone}`,
+    });
+    const title = document.createElement("span");
+    title.className = "font-semibold leading-tight text-slate-600";
+    title.style.fontSize = "clamp(9.5px, 1.95cqw, 12.5px)";
+    title.textContent = name;
+    const formula = document.createElement("span");
+    formula.className =
+      "mt-[0.8cqw] whitespace-nowrap leading-tight [&_.katex]:!text-[1em]";
+    formula.style.fontSize = "min(16px, max(min(11px, 2.8cqw), 2.5cqw))";
+    box.append(title, formula);
+    this.board.append(box);
+    const entry: CalloutEntry = {
+      box,
+      formula,
+      arrow,
+      corner,
+      from: new THREE.Vector3(),
+      to: new THREE.Vector3(),
+      t: -1,
+      html: "",
+    };
+    this.callouts.push(entry);
+    return (from: V3, to: V3, html: string) => {
+      entry.from.set(...from);
+      entry.to.set(...to);
+      if (entry.html === html) return;
+      entry.html = html;
+      formula.innerHTML = html;
+    };
+  }
+
+  /** Leads each box with a straight arrow to a free place on its line. */
+  private point(camera: THREE.Camera, width: number, height: number) {
+    const place = new THREE.Vector3();
+    const flat = (from: THREE.Vector3): Point => {
+      place.copy(from);
+      this.root.localToWorld(place).project(camera);
+      return [((place.x + 1) / 2) * width, ((1 - place.y) / 2) * height];
+    };
+    const ends = this.callouts.map(({ from, to }) => [flat(from), flat(to)]);
+    const ways: [Point, Point][] = [];
+    this.callouts.forEach((entry, i) => {
+      const { box, corner, arrow } = entry;
+      const [wide, high] = [box.offsetWidth, box.offsetHeight];
+      const left = corner.endsWith("left")
+        ? 8
+        : corner === "top"
+          ? (width - wide) / 2
+          : width - 8 - wide;
+      const top = corner.startsWith("top");
+      const [a, b] = ends[i];
+      const way = (t: number): [Point, Point] => {
+        const x = a[0] + (b[0] - a[0]) * t;
+        const y = a[1] + (b[1] - a[1]) * t;
+        return [
+          [
+            Math.min(left + wide - 18, Math.max(left + 18, x)),
+            top ? 8 + high : height - 8 - high,
+          ],
+          [x, y],
+        ];
+      };
+      const cost = (t: number) => {
+        const [start, tip] = way(t);
+        let sum = Math.hypot(tip[0] - start[0], tip[1] - start[1]);
+        ends.forEach(([c, d], j) => {
+          if (j !== i && crossing(start, tip, c, d)) sum += width * 0.4;
+        });
+        for (const [c, d] of ways)
+          if (crossing(start, tip, c, d)) sum += width * 0.8;
+        return sum;
+      };
+      const best = TIPS.reduce((t, next) => (cost(next) < cost(t) ? next : t));
+      // Stay at the old place as long as it is nearly as good. No jumping.
+      if (entry.t < 0 || cost(best) < cost(entry.t) * 0.75) entry.t = best;
+      const [start, tip] = way(entry.t);
+      ways.push([start, tip]);
+      const far = Math.hypot(tip[0] - start[0], tip[1] - start[1]) || 1;
+      const [ux, uy] = [(tip[0] - start[0]) / far, (tip[1] - start[1]) / far];
+      const [x, y] = [tip[0] - ux * 4, tip[1] - uy * 4];
+      const [bx, by] = [x - ux * 9, y - uy * 9];
+      const [line, head] = arrow.children;
+      line.setAttribute("x1", start[0].toFixed(1));
+      line.setAttribute("y1", start[1].toFixed(1));
+      line.setAttribute("x2", bx.toFixed(1));
+      line.setAttribute("y2", by.toFixed(1));
+      line.setAttribute("stroke-width", "1.4");
+      head.setAttribute(
+        "d",
+        `M${x.toFixed(1)} ${y.toFixed(1)}L${(bx - uy * 3.6).toFixed(1)} ${(by + ux * 3.6).toFixed(1)}L${(bx + uy * 3.6).toFixed(1)} ${(by - ux * 3.6).toFixed(1)}Z`,
+      );
+    });
+  }
+
   /** Runs after the scene update: faces text to the viewer and places labels. */
   sync(
     camera: THREE.Camera,
@@ -748,6 +906,10 @@ export class Kit {
         .copy(parentTurn.invert())
         .multiply(swing)
         .multiply(camera.quaternion);
+    }
+    if (this.board) {
+      this.board.style.display = showLabels ? "" : "none";
+      if (showLabels) this.point(camera, width, height);
     }
     const point = new THREE.Vector3();
     for (const entry of this.labels) {
@@ -794,6 +956,7 @@ export class Kit {
     });
     this.textures.forEach((texture) => texture.dispose());
     this.labels.forEach(({ el }) => el.remove());
+    this.board?.remove();
     this.root.removeFromParent();
   }
 }

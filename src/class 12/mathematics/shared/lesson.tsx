@@ -1,9 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import { ClipboardList, PencilRuler } from "lucide-react";
+import { ClipboardList, PencilRuler, Shapes } from "lucide-react";
 import type { Experiment } from "../../chemistry/chemical-kinetics/formulas";
 import { makeTopics, type ModelLinks } from "../../physics/shared/lesson";
 import { LessonFrame, type Story } from "./frames";
+import { PATTERN_CHAPTERS } from "./pattern-chapters";
 
 const button =
   "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors";
@@ -51,6 +52,15 @@ export function mathsLesson({
               <ClipboardList className="h-4 w-4 text-[#C0222E]" />
               Formulas of {exerciseTitle(id)}
             </Link>
+            {PATTERN_CHAPTERS.includes(slug) && (
+              <Link
+                href={`${base}/core-patterns?exercise=${id}`}
+                className={`${button} border border-[#E5E5E5] bg-white text-black hover:border-black`}
+              >
+                <Shapes className="h-4 w-4 text-[#C0222E]" />
+                Core Patterns
+              </Link>
+            )}
             <Link
               href={`${base}/exercises?exercise=${id}`}
               className={`${button} bg-[#C0222E] text-white hover:bg-[#a61c27]`}

@@ -2,11 +2,13 @@
 
 import React from "react";
 import { rod, Stage, vector, type Lab } from "../../../physics/shared/lab";
+import { typeset } from "../../shared/callouts";
 import { connect, pictureOf } from "../../shared/model-parts";
 import { SKY } from "../../shared/sky";
 import { add, unit, type Vec } from "../../shared/space";
+import { ijk, line } from "../tex";
 import { cosines } from "./controls";
-import { room } from "./room";
+import { LINE, room } from "./room";
 
 const O: Vec = [0, 0, 0];
 const AXES: [Vec, string][] = [
@@ -26,7 +28,7 @@ export const lab: Lab = {
   title: "Angles with the Three Axes",
   badge: "l = cos α,  m = cos β,  n = cos γ",
   sky: SKY,
-  view: { position: [4.6, 3.6, 7.4], target: [0, 1.75, 0] },
+  view: { position: [5.3, 3.95, 8.6], target: [0, 1.95, 0] },
   ...connect(cosines),
   modes: [
     {
@@ -75,7 +77,7 @@ export const lab: Lab = {
     {
       id: "fromRatios",
       label: "Ratios −18, 12, −4",
-      view: { position: [7.2, 3.4, 4.2], target: [0, 1.7, 0] },
+      view: { position: [8.1, 3.7, 4.7], target: [0, 1.95, 0] },
       steps: [
         {
           title: "Walk along the axes",
@@ -106,10 +108,17 @@ export const lab: Lab = {
     space.axes(long);
     kit.shadow(0, 0, 5, 4);
     const end = ratios ? d : add(O, unit(d), 1.35);
-    const arrow = vector(kit, "#7C3AED", 0.055);
+    const arrow = vector(kit, "#7C3AED", LINE);
     arrow(space.at(O), space.at(end));
     if (mode === "threeAngles")
-      rod(kit, "#7C3AED", 0.04)(space.at(O), space.at(add(O, unit(d), -0.9)));
+      rod(kit, "#7C3AED", LINE)(space.at(O), space.at(add(O, unit(d), -0.9)));
+    const box = kit.callout("top", ratios ? "Vector" : "Line", "#7C3AED");
+    const whole: Vec = mode === "threeAngles" ? [0, -1, 1] : d;
+    box(
+      space.at(O),
+      space.at(end),
+      typeset(ratios ? `\\vec v = ${ijk(d)}` : line(O, whole)),
+    );
     if (mode === "equalAngles") {
       const c = 0.78;
       const corner = (i: number): Vec => [

@@ -12,6 +12,7 @@ import {
   unit,
   type Vec,
 } from "../../shared/space";
+import { ijk, line, LINES_10 } from "../tex";
 
 const RED = "#C0222E";
 const BLUE = "#2563EB";
@@ -40,7 +41,7 @@ export const threeAngles = spaceStory({
       to: slanted,
       span: [-0.9, 1.15],
       color: VIOLET,
-      name: "line",
+      note: { name: "Line", tex: line(O, [0, -1, 1]) },
     },
     {
       kind: "arc",
@@ -61,7 +62,7 @@ export const threeAngles = spaceStory({
       name: "135°",
     },
   ],
-  card: ["α = 90° with x", "β = 135° with y", "γ = 45° with z"],
+  strip: "Angles: 90° with x, 135° with y, 45° with z",
   hint: "Seen along the x-axis: 135° and 45° in true size",
   readouts: () => [
     ["l = cos 90°", "0"],
@@ -94,7 +95,13 @@ export const equalAngles = spaceStory({
       color: "#94A3B8",
       thin: true,
     })),
-    { kind: "arrow", from: O, to: diagonal, color: VIOLET, name: "line" },
+    {
+      kind: "arrow",
+      from: O,
+      to: diagonal,
+      color: VIOLET,
+      note: { name: "Line", tex: line(O, diagonal) },
+    },
     {
       kind: "arc",
       at: O,
@@ -107,7 +114,7 @@ export const equalAngles = spaceStory({
     { kind: "arc", at: O, a: E2, b: diagonal, r: 0.6, color: GREEN, name: "α" },
     { kind: "arc", at: O, a: E3, b: diagonal, r: 0.6, color: BLUE, name: "α" },
   ],
-  card: ["α = β = γ", "cos²α + cos²α + cos²α = 1"],
+  strip: "α = β = γ, so cos²α + cos²α + cos²α = 1",
   hint: "Seen along the line: the three axes look the same",
   readouts: () => [
     ["l = m = n", "± 1/√3 = ± 0.577"],
@@ -121,7 +128,13 @@ export const fromRatios = spaceStory({
   axes: 12,
   look: cross(ratios, E3),
   things: [
-    { kind: "arrow", from: O, to: ratios, color: VIOLET, name: "" },
+    {
+      kind: "arrow",
+      from: O,
+      to: ratios,
+      color: VIOLET,
+      note: { name: "Vector", tex: `\\vec v = ${ijk(ratios)}` },
+    },
     {
       kind: "point",
       at: ratios,
@@ -135,10 +148,13 @@ export const fromRatios = spaceStory({
       from: O,
       to: add(O, unit(ratios), 5),
       color: AMBER,
-      name: "",
+      note: {
+        name: "Unit vector, drawn larger",
+        tex: "\\hat v = -\\tfrac{9}{11}\\hat i+\\tfrac{6}{11}\\hat j-\\tfrac{2}{11}\\hat k",
+      },
     },
   ],
-  card: ["length = √(18² + 12² + 4²)", "= √484 = 22"],
+  strip: "length = √(18² + 12² + 4²) = √484 = 22",
   hint: "Seen from the side: the arrow in its true length",
   readouts: (v) => [
     ["Length seen now", num(seen(cross(ratios, E3), v).length(ratios), 1)],
@@ -162,8 +178,11 @@ export const collinear = spaceStory({
       at: A4,
       to: [3, 5, 3],
       span: [-1.35, 1.35],
-      color: "#64748B",
-      name: "",
+      color: VIOLET,
+      note: {
+        name: "Line through A, B and C",
+        tex: "\\frac{x-2}{3} = \\frac{y-3}{5} = \\frac{z-4}{3}",
+      },
     },
     {
       kind: "point",
@@ -190,7 +209,7 @@ export const collinear = spaceStory({
       side: [-12, -8],
     },
   ],
-  card: ["AB: −3, −5, −3", "BC: 6, 10, 6 = −2 × AB"],
+  strip: "AB: −3, −5, −3 and BC: 6, 10, 6 = −2 × AB",
   hint: "Seen along AB: the three points become one point",
   readouts: () => [
     ["Direction ratios of AB", "−3, −5, −3"],
@@ -203,6 +222,10 @@ const [A5, B5, C5]: Vec[] = [
   [-1, 1, 2],
   [-5, -5, -2],
 ];
+const side = (name: string, from: Vec, to: Vec) => ({
+  name: `Side ${name}`,
+  tex: `\\overrightarrow{${name}} = ${ijk(less(to, from))}`,
+});
 export const triangle = spaceStory({
   title: "Triangle with the corners A, B and C",
   reach: 7.6,
@@ -210,9 +233,9 @@ export const triangle = spaceStory({
   look: cross(less(B5, A5), less(C5, A5)),
   things: [
     { kind: "face", points: [A5, B5, C5], color: "#FBBF24" },
-    { kind: "arrow", from: A5, to: B5, color: RED },
-    { kind: "arrow", from: B5, to: C5, color: BLUE },
-    { kind: "arrow", from: C5, to: A5, color: GREEN },
+    { kind: "arrow", from: A5, to: B5, color: RED, note: side("AB", A5, B5) },
+    { kind: "arrow", from: B5, to: C5, color: BLUE, note: side("BC", B5, C5) },
+    { kind: "arrow", from: C5, to: A5, color: GREEN, note: side("CA", C5, A5) },
     {
       kind: "point",
       at: A5,
@@ -235,7 +258,7 @@ export const triangle = spaceStory({
       side: [0, 26],
     },
   ],
-  card: ["AB = 2√17 (red)", "BC = 2√17 (blue)", "CA = 2√42 (green)"],
+  strip: "AB = 2√17, BC = 2√17, CA = 2√42",
   hint: "Seen from the front: AB and BC are equally long",
   readouts: () => [
     ["AB", num(size(less(B5, A5)))],
@@ -262,7 +285,10 @@ export const perpendicularThree = spaceStory({
       from: O,
       to: unit(d),
       color: [RED, GREEN, VIOLET][i],
-      name: `L${"₁₂₃"[i]}`,
+      note: {
+        name: `Line ${i + 1}`,
+        tex: `\\vec b_${i + 1} = \\tfrac{1}{13}(${ijk(d)})`,
+      },
     })),
     {
       kind: "arc",
@@ -292,11 +318,11 @@ export const perpendicularThree = spaceStory({
       name: "",
     },
   ],
-  card: ["L₁: (12, −3, −4)/13", "L₂: (4, 12, 3)/13", "L₃: (3, −4, 12)/13"],
-  hint: "Seen along L₃: L₁ and L₂ make a true right angle",
+  strip: "Sum of products = 0 for each pair of lines",
+  hint: "Seen along line 3: lines 1 and 2 make a true right angle",
   readouts: (v) => [
     [
-      "L₁ and L₂, seen now",
+      "Lines 1 and 2, seen now",
       `${num(seen(three[2], v).angle(three[0], three[1]), 0)}°`,
     ],
     ["True angle of each pair", "90°"],
@@ -310,7 +336,7 @@ function pairStory({
   names,
   reach,
   look,
-  card,
+  strip,
   hint,
   readouts,
   sides,
@@ -320,7 +346,7 @@ function pairStory({
   names: [string, string, string, string];
   reach: number;
   look: Vec;
-  card: string[];
+  strip: string;
   hint: string;
   readouts: Story["readouts"];
   sides?: ([number, number] | undefined)[];
@@ -338,7 +364,7 @@ function pairStory({
         to: less(b, a),
         span: [-0.35, 1.35],
         color: RED,
-        name: "",
+        note: { name: `Line ${names[0]}${names[1]}`, tex: line(a, less(b, a)) },
       },
       {
         kind: "line",
@@ -346,7 +372,10 @@ function pairStory({
         to: less(d, c),
         span: [-0.35, 1.35],
         color: BLUE,
-        name: "",
+        note: {
+          name: `Line ${names[2]}${names[3]}`,
+          tex: line(c, less(d, c), "\\mu"),
+        },
       },
       ...points.map((p, i) => ({
         kind: "point" as const,
@@ -356,7 +385,7 @@ function pairStory({
         side: sides?.[i],
       })),
     ],
-    card,
+    strip,
     hint,
     readouts,
   });
@@ -376,7 +405,7 @@ export const perpendicularPair = pairStory({
   names: ["A", "B", "C", "D"],
   reach: 6.4,
   look: cross(dir2b, dir2a),
-  card: ["AB: 2, 5, −4", "CD: 3, 2, 4", "6 + 10 − 16 = 0"],
+  strip: "2 × 3 + 5 × 2 + (−4) × 4 = 6 + 10 − 16 = 0",
   hint: "Seen from the front: a true right angle",
   readouts: (v) => [
     [
@@ -403,7 +432,7 @@ export const parallelPair = pairStory({
   names: ["A", "B", "C", "D"],
   reach: 7.4,
   look: [2, 4, 4],
-  card: ["AB: −2, −4, −4", "CD: 2, 4, 4"],
+  strip: "AB: −2, −4, −4 and CD: 2, 4, 4 = −1 × AB",
   hint: "Seen along AB: both lines become points",
   readouts: () => [
     ["Direction ratios of AB", "−2, −4, −4"],
@@ -411,10 +440,10 @@ export const parallelPair = pairStory({
     ["Ratio", "−1 in all three"],
   ],
   sides: [
-    [-12, -8],
-    [-12, 20],
+    [12, 6],
     [12, 20],
-    [12, -8],
+    [-12, 14],
+    [-12, -8],
   ],
 });
 
@@ -425,7 +454,8 @@ function runStory({
   b,
   reach,
   span = [-1.6, 1.8],
-  card,
+  strip,
+  tex,
   other,
   start = -1,
   side = [-12, -10],
@@ -437,7 +467,9 @@ function runStory({
   b: Vec;
   reach: number;
   span?: [number, number];
-  card: string;
+  strip: string;
+  /** Equation of the line, if it is not the vector form. */
+  tex?: string;
   /** A second line with the same direction. */
   other?: Vec;
   start?: number;
@@ -461,13 +493,35 @@ function runStory({
                 to: b,
                 span: [-1, 1.2] as [number, number],
                 color: "#94A3B8",
-                name: "given line",
+                note: {
+                  name: "Given line",
+                  tex: "\\frac{x+3}{3} = \\frac{y-4}{5} = \\frac{z+8}{6}",
+                },
               },
             ]
           : []),
-        { kind: "line", at: a, to: b, span, color: RED, name: "" },
-        { kind: "arrow", from: a, to: add(a, b), color: AMBER, name: "b" },
-        { kind: "arrow", from: O, to: p, color: "#64748B", name: "" },
+        {
+          kind: "line",
+          at: a,
+          to: b,
+          span,
+          color: RED,
+          note: { name: "Line", tex: tex ?? line(a, b) },
+        },
+        {
+          kind: "arrow",
+          from: a,
+          to: add(a, b),
+          color: AMBER,
+          note: { name: "Direction", tex: `\\vec b = ${ijk(b)}` },
+        },
+        {
+          kind: "arrow",
+          from: O,
+          to: p,
+          color: GREEN,
+          note: { name: "Position of P now", tex: `\\vec r = ${ijk(p)}` },
+        },
         {
           kind: "point",
           at: a,
@@ -478,7 +532,7 @@ function runStory({
         { kind: "point", at: p, color: GREEN, name: "P", steps: true, side },
       ];
     },
-    card: (v) => [card, `λ = ${num(v)}:  P = ${at(add(a, b, v))}`],
+    strip: (v) => `${strip} λ = ${num(v)} gives P = ${at(add(a, b, v))}`,
     control: {
       label: "Number λ",
       min: span[0],
@@ -503,7 +557,7 @@ export const run4 = runStory({
   b: [3, 2, -2],
   eye: [0.45, 1, 0.42],
   reach: 6.2,
-  card: "r = a + λ b",
+  strip: "r = a + λ b.",
 });
 export const run5 = runStory({
   title: "Line through (2, −1, 4) with the direction i + 2j − k",
@@ -511,7 +565,7 @@ export const run5 = runStory({
   b: [1, 2, -1],
   reach: 5.2,
   span: [-2, 3],
-  card: "r = a + λ b",
+  strip: "r = a + λ b.",
 });
 export const run6 = runStory({
   title: "Line through (−2, 4, −5), parallel to a given line",
@@ -520,7 +574,8 @@ export const run6 = runStory({
   other: [-3, 4, -8],
   reach: 13,
   span: [-1.1, 1.4],
-  card: "same direction 3, 5, 6",
+  strip: "Same direction.",
+  tex: "\\frac{x+2}{3} = \\frac{y-4}{5} = \\frac{z+5}{6}",
   axes: 8,
   side: [12, 10],
 });
@@ -530,7 +585,7 @@ export const run7 = runStory({
   b: [3, 7, 2],
   reach: 12,
   span: [-1.2, 1.4],
-  card: "r = a + λ b",
+  strip: "r = a + λ b.",
   axes: 7,
 });
 export const runAxis = runStory({
@@ -539,7 +594,7 @@ export const runAxis = runStory({
   b: E1,
   reach: 3.6,
   span: [-3, 3],
-  card: "y = 0 and z = 0 at every point",
+  strip: "y = 0 and z = 0.",
   axes: 2.8,
 });
 
@@ -548,7 +603,7 @@ function angleStory(
   title: string,
   b1: Vec,
   b2: Vec,
-  card: string[],
+  strip: string,
   zoom: [number, number] = [1, 1],
 ): Story {
   const [u, w] = [add(O, unit(b1), zoom[0]), add(O, unit(b2), zoom[1])];
@@ -564,8 +619,22 @@ function angleStory(
     axes: 0.95,
     look,
     things: [
-      { kind: "line", at: O, to: u, span: [-1, 1.1], color: RED, name: "b₁" },
-      { kind: "line", at: O, to: w, span: [-1, 1.1], color: BLUE, name: "b₂" },
+      {
+        kind: "line",
+        at: O,
+        to: u,
+        span: [-1, 1.1],
+        color: RED,
+        note: { name: "Direction of line 1", tex: `\\vec b_1 = ${ijk(b1)}` },
+      },
+      {
+        kind: "line",
+        at: O,
+        to: w,
+        span: [-1, 1.1],
+        color: BLUE,
+        note: { name: "Direction of line 2", tex: `\\vec b_2 = ${ijk(b2)}` },
+      },
       {
         kind: "arc",
         at: O,
@@ -576,7 +645,7 @@ function angleStory(
         name: Math.abs(sharp - 90) < 1e-6 ? "90°" : "θ",
       },
     ],
-    card,
+    strip,
     hint: `Seen from the front: the true angle ${num(sharp, 1)}°`,
     readouts: (v) => [
       ["Angle seen now", `${num(seen(look, v).angle(b1, second), 1)}°`],
@@ -589,37 +658,37 @@ export const angle8a = angleStory(
   "Angle between the directions (3, 2, 6) and (1, 2, 2)",
   [3, 2, 6],
   [1, 2, 2],
-  ["b₁ = 3i + 2j + 6k", "b₂ = i + 2j + 2k"],
+  "b₁ · b₂ = 19,  |b₁| = 7,  |b₂| = 3",
 );
 export const angle8b = angleStory(
   "Angle between the directions (1, −1, −2) and (3, −5, −4)",
   [1, -1, -2],
   [3, -5, -4],
-  ["b₁ = i − j − 2k", "b₂ = 3i − 5j − 4k"],
+  "b₁ · b₂ = 16,  |b₁| = √6,  |b₂| = 5√2",
 );
 export const angle9a = angleStory(
   "Angle between the directions (2, 5, −3) and (−1, 8, 4)",
   [2, 5, -3],
   [-1, 8, 4],
-  ["direction 1: 2, 5, −3", "direction 2: −1, 8, 4"],
+  "b₁ · b₂ = 26,  |b₁| = √38,  |b₂| = 9",
 );
 export const angle9b = angleStory(
   "Angle between the directions (2, 2, 1) and (4, 1, 8)",
   [2, 2, 1],
   [4, 1, 8],
-  ["direction 1: 2, 2, 1", "direction 2: 4, 1, 8"],
+  "b₁ · b₂ = 18,  |b₁| = 3,  |b₂| = 9",
 );
 export const angle11 = angleStory(
   "The directions (7, −5, 1) and (1, 2, 3) are at right angles",
   [7, -5, 1],
   [1, 2, 3],
-  ["direction 1: 7, −5, 1", "direction 2: 1, 2, 3", "7 − 10 + 3 = 0"],
+  "b₁ · b₂ = 7 − 10 + 3 = 0",
 );
 export const angleM1 = angleStory(
   "An example with a = 3, b = 1, c = 2",
   [3, 1, 2],
   [-1, -1, 2],
-  ["a, b, c = 3, 1, 2", "b−c, c−a, a−b = −1, −1, 2", "−3 − 1 + 4 = 0"],
+  "Example a = 3, b = 1, c = 2:  −3 − 1 + 4 = 0",
 );
 
 /** The slider changes a number inside the directions. */
@@ -631,6 +700,7 @@ function searchStory({
   b1,
   b2,
   equation,
+  lines,
   step = 0.02,
 }: {
   title: string;
@@ -640,6 +710,8 @@ function searchStory({
   b1: (n: number) => Vec;
   b2: (n: number) => Vec;
   equation: string;
+  /** Both lines as the question gives them. */
+  lines: [string, string];
   step?: number;
 }): Story {
   const close = (n: number) => Math.abs(n - best[0]) < step;
@@ -659,7 +731,7 @@ function searchStory({
         to: unit(b1(n)),
         span: [-1, 1.1],
         color: RED,
-        name: "line 1",
+        note: { name: "Line 1", tex: lines[0] },
       },
       {
         kind: "line",
@@ -667,7 +739,7 @@ function searchStory({
         to: unit(b2(n)),
         span: [-1, 1.1],
         color: BLUE,
-        name: "line 2",
+        note: { name: "Line 2", tex: lines[1] },
       },
       {
         kind: "arc",
@@ -679,13 +751,10 @@ function searchStory({
         name: `${num(close(n) ? 90 : angle(b1(n), b2(n)), 1)}°`,
       },
     ],
-    card: (n) => [
-      `${letter} = ${num(n)}`,
-      equation,
+    strip: (n) =>
       close(n)
-        ? `right angle at ${letter} = ${best[1]}`
-        : `sum of products = ${num(dot(b1(n), b2(n)))}`,
-    ],
+        ? `Sum of products = 0: right angle at ${letter} = ${best[1]}`
+        : `${equation} = ${num(dot(b1(n), b2(n)))}`,
     control: {
       label: `Value of ${letter}`,
       min: range[0],
@@ -718,7 +787,8 @@ export const searchP = searchStory({
   best: [70 / 11, "70/11"],
   b1: (p) => [-3, (2 * p) / 7, 2],
   b2: (p) => [(-3 * p) / 7, 1, -5],
-  equation: "−3 · (−3p/7) + (2p/7) · 1 + 2 · (−5)",
+  equation: "Sum of products 11p/7 − 10",
+  lines: LINES_10,
 });
 export const searchK = searchStory({
   title: "The number k turns both lines. At one value they are at right angles",
@@ -727,7 +797,11 @@ export const searchK = searchStory({
   best: [-10 / 7, "−10/7"],
   b1: (k) => [-3, 2 * k, 2],
   b2: (k) => [3 * k, 1, -5],
-  equation: "−3 · 3k + 2k · 1 + 2 · (−5)",
+  equation: "Sum of products −7k − 10",
+  lines: [
+    "\\frac{x-1}{-3} = \\frac{y-2}{2k} = \\frac{z-3}{2}",
+    "\\frac{x-1}{3k} = \\frac{y-1}{1} = \\frac{z-6}{-5}",
+  ],
 });
 
 /** Two skew lines and their common perpendicular. */
@@ -741,7 +815,8 @@ function gapStory({
   reach,
   spans,
   axes,
-  card,
+  d,
+  lines = [line(a1, b1), line(a2, b2, "\\mu")],
 }: {
   title: string;
   a1: Vec;
@@ -752,7 +827,9 @@ function gapStory({
   reach: number;
   spans: [[number, number], [number, number]];
   axes?: number;
-  card: string[];
+  /** Shortest distance in TeX. */
+  d: string;
+  lines?: [string, string];
 }): Story {
   const [p, q] = feet(a1, b1, a2, b2);
   const gap = less(q, p);
@@ -771,7 +848,7 @@ function gapStory({
         to: b1,
         span: spans[0],
         color: RED,
-        name: "line 1",
+        note: { name: "Line 1", tex: lines[0] },
       },
       {
         kind: "line",
@@ -779,9 +856,15 @@ function gapStory({
         to: b2,
         span: spans[1],
         color: BLUE,
-        name: "line 2",
+        note: { name: "Line 2", tex: lines[1] },
       },
-      { kind: "segment", from: p, to: q, color: GREEN, name: "d" },
+      {
+        kind: "segment",
+        from: p,
+        to: q,
+        color: GREEN,
+        note: { name: "Shortest distance", tex: `d = ${d}` },
+      },
       {
         kind: "arc",
         at: p,
@@ -800,10 +883,10 @@ function gapStory({
         color: AMBER,
         name: "",
       },
-      { kind: "point", at: a1, color: RED, name: "a₁", side: [-10, -9] },
-      { kind: "point", at: a2, color: BLUE, name: "a₂", side: [-10, -9] },
+      { kind: "point", at: a1, color: RED, name: at(a1), side: [-10, -9] },
+      { kind: "point", at: a2, color: BLUE, name: at(a2), side: [-10, -9] },
     ],
-    card,
+    strip: "The green piece is at right angles to both lines",
     hint: "Seen along line 1: it is a point, and d has its true length",
     readouts: (v) => [
       ["Length of d, seen now", num(seen(look, v, gap).length(gap))],
@@ -825,7 +908,7 @@ export const gap12 = gapStory({
     [-0.5, 2.4],
   ],
   axes: 3.6,
-  card: ["d ⊥ line 1", "d ⊥ line 2"],
+  d: "\\frac{3\\sqrt2}{2}",
 });
 export const gap13 = gapStory({
   title: "Shortest distance between two skew lines, question 13",
@@ -840,7 +923,11 @@ export const gap13 = gapStory({
     [-3.2, 3.2],
   ],
   axes: 7,
-  card: ["d ⊥ line 1", "d ⊥ line 2"],
+  d: "2\\sqrt{29}",
+  lines: [
+    "\\frac{x+1}{7} = \\frac{y+1}{-6} = \\frac{z+1}{1}",
+    "\\frac{x-3}{1} = \\frac{y-5}{-2} = \\frac{z-7}{1}",
+  ],
 });
 export const gap14 = gapStory({
   title: "Shortest distance between two skew lines, question 14",
@@ -855,7 +942,7 @@ export const gap14 = gapStory({
     [-2.1, 0.35],
   ],
   axes: 3.4,
-  card: ["d ⊥ line 1", "d ⊥ line 2"],
+  d: "\\frac{3}{\\sqrt{19}}",
 });
 export const gap15 = gapStory({
   title: "Shortest distance between two skew lines, question 15",
@@ -870,7 +957,11 @@ export const gap15 = gapStory({
     [-2.2, 1.4],
   ],
   axes: 3,
-  card: ["d ⊥ line 1", "d ⊥ line 2"],
+  d: "\\frac{8}{\\sqrt{29}}",
+  lines: [
+    line([1, -2, 3], [-1, 1, -2], "t"),
+    line([1, -1, -1], [1, 2, -2], "s"),
+  ],
 });
 export const gapM4 = gapStory({
   title: "Shortest distance between two skew lines, question 4",
@@ -885,7 +976,7 @@ export const gapM4 = gapStory({
     [-1.2, 2.4],
   ],
   axes: 6,
-  card: ["d ⊥ line 1", "d ⊥ line 2"],
+  d: "9",
 });
 
 const P5: Vec = [1, 2, -4];
@@ -905,8 +996,8 @@ export const bothPerpendicular = spaceStory({
       at: P5,
       to: unit(g1),
       span: [-5.5, 6.5],
-      color: "#64748B",
-      name: "b₁",
+      color: VIOLET,
+      note: { name: "Direction of line 1", tex: `\\vec b_1 = ${ijk(g1)}` },
     },
     {
       kind: "line",
@@ -914,7 +1005,7 @@ export const bothPerpendicular = spaceStory({
       to: unit(g2),
       span: [-5.5, 6.5],
       color: BLUE,
-      name: "b₂",
+      note: { name: "Direction of line 2", tex: `\\vec b_2 = ${ijk(g2)}` },
     },
     {
       kind: "line",
@@ -922,13 +1013,13 @@ export const bothPerpendicular = spaceStory({
       to: n5,
       span: [-0.7, 1.05],
       color: RED,
-      name: "b₁ × b₂",
+      note: { name: "New line", tex: line(P5, n5) },
     },
     { kind: "arc", at: P5, a: g1, b: n5, r: 1.3, color: AMBER, name: "" },
     { kind: "arc", at: P5, a: g2, b: n5, r: 1.3, color: AMBER, name: "" },
     { kind: "point", at: P5, color: GREEN, name: "(1, 2, −4)", side: [14, 24] },
   ],
-  card: ["b₁: 3, −16, 7", "b₂: 3, 8, −5", "new line: 2, 3, 6"],
+  strip: "b₁ × b₂ = (24, 36, 72) = 12 × (2, 3, 6)",
   hint: "Seen along the new line: it is only a point",
   readouts: () => [
     ["(3, −16, 7) · (2, 3, 6)", num(dot(g1, n5))],

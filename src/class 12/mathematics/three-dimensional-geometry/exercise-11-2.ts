@@ -534,7 +534,8 @@ $$\vec a_2-\vec a_1 = (4,6,8)$$`,
             "Cross product",
             x`$$\vec b_1\times\vec b_2 = \begin{vmatrix}\hat i & \hat j & \hat k\\ 7 & -6 & 1\\ 1 & -2 & 1\end{vmatrix}$$
 $$= -4\hat i-6\hat j-8\hat k$$
-$$|\vec b_1\times\vec b_2| = \sqrt{16+36+64} = \sqrt{116} = 2\sqrt{29}$$`,
+$$|\vec b_1\times\vec b_2| = \sqrt{16+36+64}$$
+$$= \sqrt{116} = 2\sqrt{29}$$`,
             0.4,
           ],
           [
@@ -573,10 +574,16 @@ $$= 3\hat i+3\hat j+3\hat k$$`,
             "Cross product",
             x`$$\vec b_1\times\vec b_2 = \begin{vmatrix}\hat i & \hat j & \hat k\\ 1 & -3 & 2\\ 2 & 3 & 1\end{vmatrix}$$
 $$= -9\hat i+3\hat j+9\hat k$$
-$$|\vec b_1\times\vec b_2| = \sqrt{81+9+81} = \sqrt{171} = 3\sqrt{19}$$`,
+$$|\vec b_1\times\vec b_2| = \sqrt{81+9+81}$$
+$$= \sqrt{171} = 3\sqrt{19}$$`,
             0.4,
           ],
-          ["Dot product", x`$$(-9)(3)+3(3)+9(3) = -27+9+27 = 9$$`, 0.7],
+          [
+            "Dot product",
+            x`$$(-9)(3)+3(3)+9(3)$$
+$$= -27+9+27 = 9$$`,
+            0.7,
+          ],
           [
             "Use the formula",
             x`${RULE}
@@ -610,7 +617,12 @@ $$= 2\hat i-4\hat j-3\hat k$$
 $$|\vec b_1\times\vec b_2| = \sqrt{4+16+9} = \sqrt{29}$$`,
             0.4,
           ],
-          ["Dot product", x`$$2(0)+(-4)(1)+(-3)(-4) = -4+12 = 8$$`, 0.7],
+          [
+            "Dot product",
+            x`$$2(0)+(-4)(1)+(-3)(-4)$$
+$$= 0-4+12 = 8$$`,
+            0.7,
+          ],
           [
             "Use the formula",
             x`${RULE}

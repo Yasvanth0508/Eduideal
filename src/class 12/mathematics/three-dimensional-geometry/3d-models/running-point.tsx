@@ -2,11 +2,13 @@
 
 import React from "react";
 import { num, rod, Stage, vector, type Lab } from "../../../physics/shared/lab";
+import { typeset } from "../../shared/callouts";
 import { connect, pictureOf } from "../../shared/model-parts";
 import { SKY } from "../../shared/sky";
 import { add, type Vec } from "../../shared/space";
+import { ijk, line as equation } from "../tex";
 import { running } from "./controls";
-import { room } from "./room";
+import { LINE, room } from "./room";
 
 const O: Vec = [0, 0, 0];
 const LINES: Record<string, { a: Vec; b: Vec; span: [number, number] }> = {
@@ -43,13 +45,13 @@ export const lab: Lab = {
   title: "A Point Runs Along a Line",
   badge: "r = a + λ b",
   sky: SKY,
-  view: { position: [5.4, 3.6, 7.2], target: [0.2, 1.7, 0] },
+  view: { position: [6.6, 4.1, 8.8], target: [0.2, 1.75, 0] },
   ...connect(running),
   modes: [
     {
       id: "run4",
       label: "Question 4",
-      view: { position: [7.4, 3.4, 4], target: [0.2, 1.7, 0] },
+      view: { position: [9, 3.8, 4.9], target: [0.2, 1.75, 0] },
       steps: steps("run4", "(1, 2, 3)", "(4, 4, 1)"),
       legend,
       takeaway: "One point and one direction fix a line.",
@@ -68,18 +70,31 @@ export const lab: Lab = {
     const space = room(kit, k, [-0.5, 1, -0.6]);
     space.axes(5.6);
     kit.shadow(0, 0, 6, 5);
-    rod(
-      kit,
-      "#C0222E",
-      0.035,
-    )(space.at(add(a, b, span[0] - 0.15)), space.at(add(a, b, span[1] + 0.15)));
-    vector(kit, "#2563EB", 0.05)(space.at(O), space.at(a));
-    kit.label("a", space.at(add(O, a, 0.55)), { tone: "#2563EB" });
-    vector(kit, "#F59E0B", 0.065)(space.at(a), space.at(add(a, b)));
-    kit.label("b", space.at(add(a, b, 0.5)), { tone: "#D97706" });
+    const far = [span[0] - 0.15, span[1] + 0.15].map((t) =>
+      space.at(add(a, b, t)),
+    );
+    rod(kit, "#C0222E", LINE * 0.8)(far[0], far[1]);
+    vector(kit, "#2563EB", LINE)(space.at(O), space.at(a));
+    vector(kit, "#F59E0B", LINE)(space.at(a), space.at(add(a, b)));
+    kit.callout("top left", "Line", "#C0222E")(
+      far[0],
+      far[1],
+      typeset(equation(a, b)),
+    );
+    kit.callout("top right", "Direction", "#D97706")(
+      space.at(a),
+      space.at(add(a, b)),
+      typeset(`\\vec b = ${ijk(b)}`),
+    );
+    kit.callout("left", "Position of A", "#2563EB")(
+      space.at(O),
+      space.at(a),
+      typeset(`\\vec a = ${ijk(a)}`),
+    );
+    const now = kit.callout("right", "Position of P now", "#16A34A");
     space.point("#2563EB")(a, "A", [-0.22, 0.24, 0]);
     const run = space.point("#16A34A");
-    const [reach] = [vector(kit, "#16A34A", 0.035)];
+    const reach = vector(kit, "#16A34A", LINE);
     const feet = [0, 1, 2].map(() => rod(kit, "#94A3B8", 0.014));
     return ({ v }) => {
       const p = add(a, b, v[mode]);
@@ -89,6 +104,8 @@ export const lab: Lab = {
         [0.2, 0.42, 0],
       );
       reach(space.at(O), space.at(p));
+      const rounded = p.map((n) => Number(n.toFixed(1))) as Vec;
+      now(space.at(O), space.at(p), typeset(`\\vec r = ${ijk(rounded)}`));
       const way: Vec[] = [O, [p[0], 0, 0], [p[0], p[1], 0], p];
       feet.forEach((line, i) => line(space.at(way[i]), space.at(way[i + 1])));
     };

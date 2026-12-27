@@ -11,17 +11,28 @@ import {
   Eye,
   Film,
   ListChecks,
+  Shapes,
 } from "lucide-react";
 import Link from "next/link";
+import { MathFormula } from "@/components/ui/math-formula";
 import { passage } from "../../physics/shared/lesson";
 import { findChapter } from "./chapters";
-import { partsOf, type Exercise, type Part, type Question } from "./exercises";
+import {
+  partsOf,
+  type Detail,
+  type Exercise,
+  type Part,
+  type Question,
+} from "./exercises";
 import { StoryFrame } from "./frames";
 
 const red =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#C0222E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#a61c27]";
 const plain =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:border-black disabled:cursor-default disabled:opacity-40";
+
+const small =
+  "inline-flex items-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-black hover:border-black";
 
 /** Row of buttons where one is chosen. */
 function Tabs<T>({
@@ -52,20 +63,78 @@ function Tabs<T>({
   );
 }
 
+/** Formulas and letters of a detailed solution. */
+function Basics({ formulas, letters }: Detail) {
+  return (
+    <div className="mb-4 space-y-4">
+      <section className="rounded-xl border border-[#E5E5E5] bg-white p-4 sm:p-5">
+        <h3 className="mb-3 text-[15px] font-bold text-black">
+          Formulas we use
+        </h3>
+        <ul className="space-y-3">
+          {formulas.map(([tex, say]) => (
+            <li key={tex} className="rounded-lg bg-[#FAFAFA] px-3 py-3">
+              <div className="space-y-2.5 overflow-x-auto overflow-y-hidden py-1 text-neutral-900 [&_.katex-display]:!my-0 [&_.katex]:!text-[15px] sm:[&_.katex]:!text-[19px]">
+                {tex.split(/,\\quad\s*/).map((piece) => (
+                  <MathFormula
+                    key={piece}
+                    expression={piece}
+                    display
+                    className="!my-0 !p-0"
+                  />
+                ))}
+              </div>
+              <p className="mt-2 text-center text-sm leading-6 text-neutral-600">
+                {say}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="rounded-xl border border-[#E5E5E5] bg-white p-4 sm:p-5">
+        <h3 className="mb-2 text-[15px] font-bold text-black">
+          What each letter means
+        </h3>
+        <dl className="divide-y divide-neutral-100">
+          {letters.map(([tex, meaning]) => (
+            <div
+              key={tex}
+              className="flex flex-col gap-x-4 py-2 text-[15px] leading-7 sm:flex-row"
+            >
+              <dt className="shrink-0 text-neutral-900 sm:w-44">
+                {passage(`$${tex}$`)}
+              </dt>
+              <dd className="min-w-0 text-neutral-700">{passage(meaning)}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  );
+}
+
 /** Picture and solution of one sum, or of one part of it. */
 function PartView({
   part,
+  deep,
+  setDeep,
   onDone,
   next,
 }: {
   part: Part;
+  /** Shows the detailed solution. */
+  deep: boolean;
+  setDeep: (deep: boolean) => void;
   onDone: () => void;
   /** Opens the next part. */
   next?: { label: string; open: () => void };
 }) {
   const { story, solid, ways, answer, label, ask } = part;
   const [wayAt, setWay] = useState(0);
-  const { idea, steps } = ways[wayAt];
+  const { idea, detail } = ways[wayAt];
+  const stepsOf = (to: number, deeper: boolean) =>
+    (deeper && ways[to].detail?.steps) || ways[to].steps;
+  const steps = stepsOf(wayAt, deep);
   const [step, setStep] = useState(0);
   const [full, setFull] = useState(false);
   const [space, setSpace] = useState(false);
@@ -90,7 +159,12 @@ function PartView({
   const choose = (to: number) => {
     setWay(to);
     setStep(0);
-    show(ways[to].steps[0].at);
+    show(stepsOf(to, deep)[0].at);
+  };
+  const change = (to: boolean) => {
+    setDeep(to);
+    setStep(0);
+    show(stepsOf(wayAt, to)[0].at);
   };
   const look = (at: number) => {
     setValue(at);
@@ -166,13 +240,39 @@ function PartView({
             items={ways.map((w, i) => [i, `Approach ${i + 1}: ${w.name}`])}
           />
         )}
+        {detail && (
+          <div
+            role="group"
+            aria-label="Type of solution"
+            className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-neutral-100 p-1"
+          >
+            {(
+              [
+                [false, "Short solution", "For quick reading"],
+                [true, "Detailed solution", "Every small step"],
+              ] as const
+            ).map(([kind, name, about]) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={kind === deep}
+                onClick={() => change(kind)}
+                className={`cursor-pointer rounded-lg px-2 py-2.5 text-center transition-colors ${kind === deep ? "bg-white text-[#C0222E] shadow-sm" : "text-neutral-700 hover:bg-white/60"}`}
+              >
+                <span className="block text-sm font-bold">{name}</span>
+                <span className="block text-xs text-neutral-600">{about}</span>
+              </button>
+            ))}
+          </div>
+        )}
         <div className="mb-4 mt-3 border-l-4 border-[#C0222E] pl-3 text-[15px] leading-7 text-neutral-700">
           {passage(idea)}
         </div>
+        {deep && detail && <Basics {...detail} />}
         <ol ref={list} className="space-y-3">
           {shown.map((item, i) => (
             <li
-              key={`${wayAt}-${i}`}
+              key={`${wayAt}-${deep}-${i}`}
               className={`rounded-xl border p-4 ${!full && i === step ? "border-red-200 bg-red-50/60" : "border-[#E5E5E5] bg-white"}`}
             >
               <div className="flex items-center gap-2.5">
@@ -249,8 +349,15 @@ function QuestionPage({
   question,
   title,
   count,
+  deep,
+  setDeep,
+  patterns,
   go,
 }: {
+  /** Core patterns that solve this question. */
+  patterns: { name: string; href: string }[];
+  deep: boolean;
+  setDeep: (deep: boolean) => void;
   question: Question;
   title: string;
   count: number;
@@ -320,6 +427,22 @@ function QuestionPage({
             })}
           </div>
         )}
+        {patterns.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E5E5E5] pt-3.5 sm:ml-[52px]">
+            <span className="text-xs font-semibold text-neutral-600">
+              Core pattern:
+            </span>
+            {patterns.map(({ name, href }) => (
+              <Link
+                key={name}
+                href={href}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-[#C0222E] hover:border-[#C0222E]"
+              >
+                <Shapes className="h-3.5 w-3.5" /> {name}
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* One column: question, picture, solution. */}
@@ -337,6 +460,8 @@ function QuestionPage({
         <PartView
           key={at}
           part={part}
+          deep={deep}
+          setDeep={setDeep}
           onDone={() => setDone(true)}
           next={
             following && {
@@ -383,6 +508,8 @@ export function ExercisesView({
   chapterName: string;
 }) {
   const search = useSearchParams();
+  // The chosen type of solution stays for the next questions.
+  const [deep, setDeep] = useState(false);
   const chapter = findChapter(chapterSlug);
   if (!chapter) return null;
   const exercise: Exercise =
@@ -391,6 +518,7 @@ export function ExercisesView({
   const { id, questions } = exercise;
   const wanted = Number(search.get("question"));
   const active = questions.find(({ n }) => n === wanted);
+  const patternPage = `/mathematics/${chapterSlug}/core-patterns?exercise=${id}`;
   const address = (n: number | null) =>
     `?exercise=${id}${n ? `&question=${n}` : ""}`;
   // The address keeps the question, so the back button of the browser works.
@@ -405,6 +533,14 @@ export function ExercisesView({
         question={active}
         title={exercise.title}
         count={questions.length}
+        deep={deep}
+        setDeep={setDeep}
+        patterns={(exercise.patterns ?? []).flatMap(
+          ({ name, questions: list }, i) =>
+            list.includes(active.n)
+              ? [{ name, href: `${patternPage}#pattern-${i + 1}` }]
+              : [],
+        )}
         go={(n) => visit(address(n))}
       />
     );
@@ -419,12 +555,20 @@ export function ExercisesView({
             {chapterName}: {exercise.about}
           </p>
         </div>
-        <Link
-          href={`/mathematics/${chapterSlug}/formula-sheet?exercise=${id}`}
-          className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-black hover:border-black"
-        >
-          <ClipboardList className="h-4 w-4 text-[#C0222E]" /> View all formulas
-        </Link>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {exercise.patterns && (
+            <Link href={patternPage} className={small}>
+              <Shapes className="h-4 w-4 text-[#C0222E]" /> Core patterns
+            </Link>
+          )}
+          <Link
+            href={`/mathematics/${chapterSlug}/formula-sheet?exercise=${id}`}
+            className={small}
+          >
+            <ClipboardList className="h-4 w-4 text-[#C0222E]" /> View all
+            formulas
+          </Link>
+        </div>
       </header>
       <div className="mb-6">
         <Tabs

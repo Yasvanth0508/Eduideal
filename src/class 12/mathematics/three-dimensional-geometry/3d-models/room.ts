@@ -2,6 +2,9 @@ import * as THREE from "three";
 import { rod, vector, type Kit, type V3 } from "../../../physics/shared/lab";
 import { add, angle, dot, unit, type Vec } from "../../shared/space";
 
+/** Every line and every vector has the same thickness. */
+export const LINE = 0.045;
+
 /** The z-axis of the book points upwards. x comes to the front, y goes right. */
 export function room(kit: Kit, k: number, origin: V3 = [0, 1.7, 0]) {
   const at = ([x, y, z]: Vec): V3 => [

@@ -11,8 +11,10 @@ import {
   Calendar,
   ArrowRight,
   PencilRuler,
+  Shapes,
   ClipboardList,
 } from "lucide-react";
+import { PATTERN_CHAPTERS } from "@/class 12/mathematics/shared/pattern-chapters";
 
 export interface ChapterModuleDefinition {
   id: string;
@@ -223,10 +225,25 @@ const MATHS_MODULES: ChapterModuleDefinition[] = [
   models,
   ...others,
 ];
-export const modulesFor = (subjectSlug: string) =>
-  subjectSlug.toLowerCase().trim() === "mathematics"
-    ? MATHS_MODULES
-    : CHAPTER_MODULES;
+/** Core patterns stand in the place of the flash cards. */
+const PATTERN_MODULES = MATHS_MODULES.map((module) =>
+  module.id === "flash-cards"
+    ? {
+        ...module,
+        id: "core-patterns",
+        slug: "core-patterns",
+        title: "Core Patterns",
+        icon: Shapes,
+        description: "Recognise the type of a question and follow its steps. Made for last-minute revision.",
+      }
+    : module
+);
+export const modulesFor = (subjectSlug: string, chapterSlug = "") =>
+  subjectSlug.toLowerCase().trim() !== "mathematics"
+    ? CHAPTER_MODULES
+    : PATTERN_CHAPTERS.includes(chapterSlug)
+      ? PATTERN_MODULES
+      : MATHS_MODULES;
 
 export interface ChapterWorkspaceGridProps {
   subjectSlug: string;
@@ -248,7 +265,7 @@ export function ChapterWorkspaceGrid({
       className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 ${className}`}
       data-testid="chapter-workspace-grid"
     >
-      {modulesFor(subjectSlug).map((module) => {
+      {modulesFor(subjectSlug, chapterSlug).map((module) => {
         const IconComponent = module.icon;
         const targetHref = `/${subjectSlug}/${chapterSlug}/${module.slug}`;
         const { color } = module;
