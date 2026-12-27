@@ -6,7 +6,10 @@
  * node --import tsx scripts/maths/place-cards.ts join
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import type { PlainSpec } from "../../src/class 12/mathematics/shared/plain-frame";
+import type {
+  PlainLayouts,
+  PlainSpec,
+} from "../../src/class 12/mathematics/shared/plain-frame";
 import { texWidth } from "../../src/class 12/mathematics/shared/plain-text";
 import {
   cardHeight,
@@ -209,17 +212,17 @@ function gridMargins(device: Device) {
   const [sides, ends] =
     device === "desktop"
       ? [
-          [48, 130, 210, 290],
+          [56, 108, 160, 220, 290],
           [24, 60, 105],
         ]
       : [
-          [36, 60, 90],
+          [36, 60, 78, 92],
           [18, 78, 146],
         ];
   for (const ml of sides)
     for (const mr of device === "desktop" ? [24, 110, 200, 280] : [14, 40, 70])
       for (const mt of ends)
-        for (const mb of ends) list.push([ml, mt, mr, Math.max(34, mb)]);
+        for (const mb of ends) list.push([ml, mt, mr, Math.max(44, mb)]);
   return list;
 }
 type Moments = { v: number; scene: ReturnType<PlainSpec["scene"]> }[];
@@ -391,8 +394,10 @@ function cards(
     const [ex] = P([spec.grid.wide, 0, 0]);
     const [, ey] = P([0, spec.grid.high, 0]);
     numbers.push(
-      [ox - 8, oy + 3, ex + 8, oy + font * 1.6],
-      [ox - font * 2.5, ey - 4, ox - 3, oy + 4],
+      [ox - 8, oy + 3, ex + 8, oy + font * 1.7],
+      [ox - font * 2.7, ey - 4, ox - 3, oy + 4],
+      [ex, oy - font * 0.8, ex + font * 1.4, oy + font * 0.8],
+      [ox - font * 0.7, ey - font * 1.6, ox + font * 0.7, ey],
     );
   }
   const frames = moments.map(({ scene }) => ({
@@ -415,7 +420,10 @@ function cards(
   ];
   for (const key of keys) {
     let best: [number, TagSide] = [Infinity, "l"];
-    for (const side of SIDES) {
+    const fixed = frames
+      .flatMap(({ labels }) => labels)
+      .find((l) => (l.key ?? l.name) === key)?.side;
+    for (const side of fixed ? [fixed] : SIDES) {
       let sum = side.length === 1 ? 0 : 2;
       for (const { lines, dots, labels } of frames) {
         const label = labels.find((l) => (l.key ?? l.name) === key);
@@ -427,7 +435,7 @@ function cards(
         for (const { piece: p, thin } of lines)
           if (meets(p, box, 2)) sum += thin ? 6 : 34;
         for (const p of axes) if (meets(p, box, 1)) sum += 9;
-        for (const b of numbers) if (hit(b, box)) sum += 14;
+        if (!fixed) for (const b of numbers) if (hit(b, box)) sum += 14;
         for (const [x, y] of dots)
           if (
             hit([x - 8, y - 8, x + 8, y + 8], box) &&
@@ -541,13 +549,18 @@ function cards(
                 if (d < 13) sum += (13 - d) * (line.thin ? 0.4 : 2.4);
               }
               for (const p of axes) {
-                if (crossing(way, p)) sum += 16;
+                if (crossing(way, p)) sum += spec.grid ? 45 : 16;
                 const d = far(way[1], p);
-                if (d < 10) sum += (10 - d) * 1.4;
+                const room = spec.grid ? 26 : 10;
+                if (d < room) sum += (room - d) * 1.4;
               }
               if (boxes[k].some((b) => meets(way, b, 3))) ok = false;
+              if (spec.grid && boxes[k].some((b) => meets(way, b, 9)))
+                sum += 12;
+              if (numbers.some((b) => meets(way, b, 1))) sum += 12;
               for (const [x, y] of dots)
                 if (Math.hypot(way[1][0] - x, way[1][1] - y) < 20) sum += 5;
+                else if (spec.grid && far([x, y], way) < 26) sum += 8;
               if (far([W / 2, H / 2], way) < 0) sum += 0;
             }
             if (!ok) continue;
@@ -655,7 +668,7 @@ function cards(
 /* Each picture is one job: "name" writes a part, "join" puts all parts together. */
 const PARTS = "node_modules/.cache/maths-layouts";
 mkdirSync(PARTS, { recursive: true });
-const approved: Record<string, unknown> = JSON.parse(
+const approved: Record<string, Partial<PlainLayouts>> = JSON.parse(
   readFileSync("scripts/maths/approved.json", "utf8"),
 );
 const short = (value: unknown): unknown =>
@@ -671,14 +684,16 @@ const short = (value: unknown): unknown =>
 const [command] = process.argv.slice(2);
 if (command === "names") console.log(Object.keys(specs).join(" "));
 const joined = (name: string) => {
-  const { desktop, phone } = JSON.parse(
-    readFileSync(`${PARTS}/${name}.json`, "utf8"),
-  ) as Record<Device, PlainLayout>;
+  const { desktop, phone } = {
+    ...JSON.parse(readFileSync(`${PARTS}/${name}.json`, "utf8")),
+    // The author has chosen these layouts. They stay as they are.
+    ...approved[name],
+  } as PlainLayouts;
   return short({ desktop, phone: trim(name, phone) });
 };
 /** Takes away empty room above and below a phone picture. */
 function trim(name: string, layout: PlainLayout): PlainLayout {
-  if (approved[name]) return layout;
+  if (approved[name]?.phone) return layout;
   const spec = specs[name];
   const { font } = DEVICES.phone;
   const P = project(layout);
@@ -745,8 +760,7 @@ export const layouts = ${JSON.stringify(all)} satisfies Record<string, PlainLayo
   }
 } else if (command !== "names")
   for (const name of process.argv.slice(2)) {
-    if (approved[name]) {
-      // The author has chosen this layout. It stays as it is.
+    if (approved[name]?.desktop && approved[name].phone) {
       writeFileSync(`${PARTS}/${name}.json`, JSON.stringify(approved[name]));
       continue;
     }

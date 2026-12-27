@@ -38,6 +38,8 @@ export interface PlainPoint {
   key?: string;
   /** The label stands on this line, where there is room. */
   slide?: [Vec, Vec];
+  /** Fixed side of the label, for corners on an axis. */
+  side?: TagSide;
 }
 export interface PlainArc {
   at: Vec;
@@ -125,7 +127,7 @@ export function tagBox(
   const wide = tagText(point).length * font * 0.5 + font * 1.3;
   const high = font * 1.7;
   const [dx, dy] = TAG_WAY[side];
-  const gap = point.bare ? 5 : dx && dy ? 7 : 17;
+  const gap = point.bare ? 5 : point.side ? 11 : dx && dy ? 7 : 17;
   const cx = x + dx * (gap + wide / 2);
   const cy = y + dy * (gap + high / 2);
   return [cx - wide / 2, cy - high / 2, cx + wide / 2, cy + high / 2];
@@ -150,6 +152,12 @@ export function placeTags(
     left + width,
     top + DEVICES[device].card,
   ]);
+  const dots = points
+    .filter(({ bare }) => !bare)
+    .map((point): Box => {
+      const [x, y] = P(point.at);
+      return [x - 8, y - 8, x + 8, y + 8];
+    });
   const boxes: Box[] = [];
   for (const point of points) {
     const at = P(point.at);
@@ -176,6 +184,7 @@ export function placeTags(
           const bad =
             boxes.filter((other) => hit(box, other, 3)).length * 10 +
             cards.filter((other) => hit(box, other, 3)).length * 10 +
+            dots.filter((dot) => hit(box, dot, 2)).length * 8 +
             (box[0] < 3 || box[2] > layout.width - 3 ? 20 : 0) +
             (box[1] < 3 || box[3] > layout.height - 3 ? 20 : 0);
           return { box, bad };
@@ -187,7 +196,7 @@ export function placeTags(
     let box = tagBox(
       point,
       at,
-      layout.tags[point.key ?? point.name] ?? "l",
+      layout.tags[point.key ?? point.name] ?? point.side ?? "l",
       font,
     );
     const over = boxes.findIndex((other) => hit(box, other, 3));

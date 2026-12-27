@@ -1,7 +1,14 @@
-import { way, type Exercise, type Line } from "../shared/exercises";
+import {
+  way,
+  withDetails,
+  type Exercise,
+  type Line,
+} from "../shared/exercises";
 import * as picture from "./2d-frames/regions";
 import * as models from "./3d-models/stories";
+import { details121 } from "./detailed-solutions";
 import { sheet121 } from "./formula-sheet";
+import { patterns121 } from "./patterns";
 
 const x = String.raw;
 const corner = (...lines: Line[]) =>
@@ -17,7 +24,7 @@ const moving = (...lines: Line[]) =>
     ...lines,
   );
 
-export const programmingExercises: Exercise[] = [
+const book: Exercise[] = [
   {
     id: "12.1",
     title: "Exercise 12.1",
@@ -448,4 +455,7 @@ There is no feasible region. So there is no maximum.`,
       },
     ],
   },
+];
+export const programmingExercises: Exercise[] = [
+  { ...withDetails(book[0], details121), patterns: patterns121 },
 ];

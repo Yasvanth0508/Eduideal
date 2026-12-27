@@ -789,7 +789,8 @@ $$f(\pi) = 0-1 = -1$$`,
                 "Find the values",
                 x`$$f(-2) = -8-\frac12\cdot 4 = -10$$
 $$f(4) = 16-\frac12\cdot 16 = 8$$
-$$f\left(\frac92\right) = 18-\frac12\cdot\frac{81}{4} = 18-\frac{81}{8} = 7.875$$`,
+$$f\left(\frac92\right) = 18-\frac12\cdot\frac{81}{4}$$
+$$= 18-\frac{81}{8} = 7.875$$`,
                 4.5,
               ],
               [
@@ -898,7 +899,8 @@ $$= 12(x^3-2x^2+2x-4)$$`,
           [
             "Factorise",
             x`Group the terms.
-$$x^3-2x^2+2x-4 = x^2(x-2)+2(x-2)$$
+$$x^3-2x^2+2x-4$$
+$$= x^2(x-2)+2(x-2)$$
 $$f'(x) = 12(x-2)(x^2+2)$$`,
             1.2,
           ],
@@ -976,7 +978,8 @@ $$x = \frac{\pi}{4}\ \text{ and }\ x = \frac{5\pi}{4}$$`,
           "Join the sine and the cosine into one single sine.",
           [
             "Take √2 outside",
-            x`$$\sin x+\cos x = \sqrt2\left(\frac{1}{\sqrt2}\sin x+\frac{1}{\sqrt2}\cos x\right)$$`,
+            x`$$\sin x+\cos x$$
+$$= \sqrt2\left(\frac{1}{\sqrt2}\sin x+\frac{1}{\sqrt2}\cos x\right)$$`,
             0,
           ],
           [
@@ -1561,7 +1564,8 @@ That is about $r = 2.52$ cm and $h = 5.03$ cm.`,
           [
             "Name the pieces",
             x`Let $x$ m be used for the square. Then $28-x$ m is left for the circle.
-$$\text{side} = \frac{x}{4},\qquad 2\pi r = 28-x\ \Rightarrow\ r = \frac{28-x}{2\pi}$$`,
+$$\text{side} = \frac{x}{4}$$
+$$2\pi r = 28-x\ \Rightarrow\ r = \frac{28-x}{2\pi}$$`,
             6,
           ],
           [

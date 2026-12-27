@@ -144,7 +144,8 @@ $$= \frac{\cos x\,(4-\cos x)}{(2+\cos x)^2}$$`,
           [
             "What decides the sign?",
             x`$4-\cos x$ is always positive, and the bottom is a square. So $f'(x)$ has the same sign as $\cos x$.
-$$\cos x = 0\ \Rightarrow\ x = \frac{\pi}{2}\ \text{ or }\ x = \frac{3\pi}{2}\quad\text{in }[0,2\pi]$$`,
+$$\cos x = 0\quad\text{in }[0,2\pi]$$
+$$x = \frac{\pi}{2}\ \text{ or }\ x = \frac{3\pi}{2}$$`,
             PI / 2,
           ],
           [
@@ -275,7 +276,8 @@ So the cost is a minimum at $x = 2$.`,
           ],
           [
             "Find the cost",
-            x`$$C = 280+180(2+2) = 280+720 = 1000$$
+            x`$$C = 280+180(2+2)$$
+$$= 280+720 = 1000$$
 The base is a square of 2 m by 2 m.`,
             2,
           ],
@@ -387,7 +389,8 @@ That is about $x = 2.80$ m and $y = 1.40$ m.`,
           [
             "Write the two pieces",
             x`Let $\theta$ be the angle at the base. P has the distance $b$ from the base and $a$ from the upright side.
-$$\text{lower piece} = \frac{b}{\sin\theta},\qquad \text{upper piece} = \frac{a}{\cos\theta}$$
+$$\text{lower piece} = \frac{b}{\sin\theta}$$
+$$\text{upper piece} = \frac{a}{\cos\theta}$$
 $$l = a\sec\theta+b\,\text{cosec}\,\theta$$`,
             28,
           ],
@@ -412,7 +415,8 @@ For a smaller $\theta$ it is $-$, for a larger $\theta$ it is $+$. So it is a mi
           [
             "Find the length",
             x`From $\tan\theta$ we get $\sec\theta$ and $\text{cosec}\,\theta$.
-$$\sec\theta = \frac{\sqrt{a^{\frac23}+b^{\frac23}}}{a^{\frac13}},\qquad \text{cosec}\,\theta = \frac{\sqrt{a^{\frac23}+b^{\frac23}}}{b^{\frac13}}$$
+$$\sec\theta = \frac{\sqrt{a^{\frac23}+b^{\frac23}}}{a^{\frac13}}$$
+$$\text{cosec}\,\theta = \frac{\sqrt{a^{\frac23}+b^{\frac23}}}{b^{\frac13}}$$
 $$l = \sqrt{a^{\frac23}+b^{\frac23}}\left(a^{\frac23}+b^{\frac23}\right)$$
 $$= \left(a^{\frac23}+b^{\frac23}\right)^{\frac32}$$`,
             48.8,
@@ -540,7 +544,8 @@ $$R'^2 = r^2-(h-r)^2 = 2rh-h^2$$`,
           ],
           [
             "Solve dV/dh = 0",
-            x`$$\frac{dV}{dh} = \frac{\pi}{3}\left(4rh-3h^2\right) = \frac{\pi h}{3}(4r-3h) = 0$$
+            x`$$\frac{dV}{dh} = \frac{\pi}{3}\left(4rh-3h^2\right)$$
+$$= \frac{\pi h}{3}(4r-3h) = 0$$
 $$h = \frac{4r}{3}$$`,
             1.333,
           ],

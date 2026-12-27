@@ -1,0 +1,490 @@
+import type { Pattern } from "../shared/exercises";
+
+const x = String.raw;
+
+export const patterns61: Pattern[] = [
+  {
+    name: "Rate with respect to a length",
+    spot: [
+      "“with respect to its radius”, “increasing **with the radius**”",
+      "There is **no time** in the question",
+    ],
+    rule: x`\frac{dA}{dr}`,
+    example: x`Area of a circle at $r = 6$ cm`,
+    steps: [
+      ["Write the formula.", x`A = \pi r^2`],
+      ["Differentiate with this letter.", x`\frac{dA}{dr} = 2\pi r`],
+      ["Put the number.", x`2\pi\times 6 = 12\pi`],
+    ],
+    answer: x`$12\pi$ cm²/cm`,
+    trap: "Do not write $\\dfrac{dr}{dt}$ here. No second is mentioned.",
+    questions: [1, 9, 13, 17],
+  },
+  {
+    name: "One rate given, another rate wanted",
+    spot: [
+      "“is increasing at the rate of 3 cm/s”",
+      "“How fast is the area (volume, surface) increasing when …?”",
+    ],
+    rule: x`\frac{dA}{dt} = \frac{dA}{dr}\cdot\frac{dr}{dt}`,
+    example: x`Circle, $\dfrac{dr}{dt} = 3$, $r = 10$`,
+    steps: [
+      [
+        "Write what is given and what is wanted.",
+        x`\frac{dr}{dt} = 3,\ \ \frac{dA}{dt} = ?`,
+      ],
+      ["Write the formula.", x`A = \pi r^2`],
+      [
+        "Differentiate with the chain rule.",
+        x`\frac{dA}{dt} = 2\pi r\cdot\frac{dr}{dt}`,
+      ],
+      ["Put the numbers last.", x`2\pi\times 10\times 3 = 60\pi`],
+    ],
+    answer: x`$60\pi$ cm²/s`,
+    trap: "Put the number for $r$ **after** you differentiate, never before.",
+    questions: [2, 3, 4, 5, 6, 12],
+  },
+  {
+    name: "Volume rate given, length rate wanted",
+    spot: [
+      "“pumping in 900 cm³ of gas per second”, “sand is pouring at 12 cm³/s”",
+      "“rate at which the radius (height) increases”",
+    ],
+    rule: x`\frac{dV}{dt} = 4\pi r^2\cdot\frac{dr}{dt}`,
+    example: x`Balloon, $\dfrac{dV}{dt} = 900$, $r = 15$`,
+    steps: [
+      ["What is poured in is dV/dt.", x`\frac{dV}{dt} = 900`],
+      ["Write V with one letter only.", x`V = \frac43\pi r^3`],
+      ["Differentiate.", x`\frac{dV}{dt} = 4\pi r^2\cdot\frac{dr}{dt}`],
+      ["Put the numbers.", x`900 = 900\pi\cdot\frac{dr}{dt}`],
+      ["Divide.", x`\frac{dr}{dt} = \frac1\pi`],
+    ],
+    answer: x`$\dfrac1\pi$ cm/s`,
+    trap: "A cone has two letters. First use the extra rule, for example $r = 6h$, so that only **one** is left.",
+    questions: [8, 14],
+  },
+  {
+    name: "Two things change together",
+    spot: [
+      "“the length is decreasing … and the width is increasing”",
+      "“a ladder leaning against a wall”",
+    ],
+    rule: x`\frac{d(xy)}{dt} = x\cdot\frac{dy}{dt}+y\cdot\frac{dx}{dt}`,
+    example: x`$x = 8$, $y = 6$, $\dfrac{dx}{dt} = -5$, $\dfrac{dy}{dt} = 4$`,
+    steps: [
+      [
+        "Decreasing gets a minus, increasing a plus.",
+        "-5\\ \\text{ and }\\ +4",
+      ],
+      ["Write one equation with both letters.", "A = xy"],
+      [
+        "Differentiate the whole equation.",
+        x`x\cdot\frac{dy}{dt}+y\cdot\frac{dx}{dt}`,
+      ],
+      ["Put the numbers.", x`8\times 4+6\times(-5) = 2`],
+    ],
+    answer: x`The area increases at $2$ cm²/min`,
+    trap: "For the ladder use $x^2+y^2 = 25$ and first find the **missing length** $y$.",
+    questions: [7, 10],
+  },
+  {
+    name: "“8 times as fast”",
+    spot: [
+      "“the $y$-coordinate is changing 8 times as fast as the $x$-coordinate”",
+    ],
+    rule: x`\frac{dy}{dt} = 8\cdot\frac{dx}{dt}`,
+    example: x`$6y = x^3+2$`,
+    steps: [
+      [
+        "Differentiate the curve with the time.",
+        x`6\cdot\frac{dy}{dt} = 3x^2\cdot\frac{dx}{dt}`,
+      ],
+      ["Put 8·dx/dt in place of dy/dt and cancel.", "48 = 3x^2"],
+      ["Find x. There are two answers.", x`x = \pm 4`],
+      ["Find y for each x.", x`y = 11\ \text{ and }\ y = -\frac{31}{3}`],
+    ],
+    answer: x`$(4,\,11)$ and $\left(-4,\,-\dfrac{31}{3}\right)$`,
+    trap: "Do not forget the **negative** root.",
+    questions: [11],
+  },
+  {
+    name: "Marginal cost and marginal revenue",
+    spot: [
+      "“marginal cost”, “marginal revenue”",
+      "A formula $C(x)$ or $R(x)$ in rupees",
+    ],
+    rule: x`MC = \frac{dC}{dx},\quad MR = \frac{dR}{dx}`,
+    example: x`$R(x) = 13x^2+26x+15$ at $x = 7$`,
+    steps: [
+      ["Marginal means: differentiate.", "MR = 26x+26"],
+      ["Put the number of units.", x`26\times 7+26 = 208`],
+    ],
+    answer: "₹ 208",
+    trap: "Do not calculate $R(7)$. That is the **total** revenue.",
+    questions: [15, 16, 18],
+  },
+];
+
+export const patterns62: Pattern[] = [
+  {
+    name: "Show that a function is increasing",
+    spot: [
+      "“Show that $f$ is increasing on $\\mathbf{R}$”, “Prove that …”",
+      "The interval is already given",
+    ],
+    rule: x`f'(x) > 0\ \Rightarrow\ \text{increasing}`,
+    example: x`$f(x) = x^3-3x^2+3x-100$`,
+    steps: [
+      ["Differentiate.", "f'(x) = 3x^2-6x+3"],
+      ["Make a square or factors.", "f'(x) = 3(x-1)^2"],
+      ["Say why it is never negative.", x`(x-1)^2 \ge 0`],
+      ["Write the conclusion.", x`f'(x) \ge 0`],
+    ],
+    answer: "The function is increasing in $\\mathbf{R}$. (Proved)",
+    trap: "One flat point ($f' = 0$) does no harm. The function is still increasing.",
+    questions: [1, 2, 7, 9, 10, 15, 18],
+  },
+  {
+    name: "Find the intervals",
+    spot: [
+      "“Find the intervals in which the function is increasing or decreasing”",
+      "“Find the values of $x$ for which $y$ is increasing”",
+    ],
+    rule: x`f'(x) = 0\ \Rightarrow\ \text{cut the number line}`,
+    example: x`$f(x) = 2x^3-3x^2-36x+7$`,
+    steps: [
+      ["Differentiate.", "f'(x) = 6x^2-6x-36"],
+      ["Make factors.", "f'(x) = 6(x-3)(x+2)"],
+      ["Find the zeros. They cut the number line.", "x = -2,\\ \\ x = 3"],
+      [
+        "Test one easy number in each part.",
+        x`f'(-3) = 36,\ \ f'(0) = -36,\ \ f'(4) = 36`,
+      ],
+      ["Plus: increasing. Minus: decreasing.", x`+\ \ -\ \ +`],
+    ],
+    answer: x`Increasing in $(-\infty,-2)$ and $(3,\infty)$, decreasing in $(-2,3)$`,
+    trap: "Put the test number into $f'(x)$, **not** into $f(x)$.",
+    questions: [4, 5, 6, 8, 19],
+  },
+  {
+    name: "Functions with sin, cos, tan",
+    spot: [
+      "$\\sin x$, $\\cos x$, $\\tan x$, $\\log\\sin x$ with an interval like $\\left(0,\\dfrac{\\pi}{2}\\right)$",
+    ],
+    rule: x`(\sin x)' = \cos x,\quad (\cos x)' = -\sin x,\quad (\tan x)' = \sec^2x`,
+    example: x`$\cos 2x$ on $\left(0,\dfrac{\pi}{2}\right)$`,
+    steps: [
+      ["Differentiate. Do not forget the inside.", x`-2\sin 2x`],
+      ["Find the range of the angle.", x`0 < 2x < \pi`],
+      ["Which quadrant? Read the sign there.", x`\sin 2x > 0`],
+      ["Write the sign of the derivative.", x`-2\sin 2x < 0`],
+    ],
+    answer: x`$\cos 2x$ is decreasing on $\left(0,\dfrac{\pi}{2}\right)$`,
+    trap: "Look at the angle **inside**. For $\\cos 3x$ it goes up to $270^\\circ$, so the sign changes.",
+    questions: [3, 12, 13, 16, 17],
+  },
+  {
+    name: "Neither increasing nor decreasing",
+    spot: ["“neither increasing nor decreasing on $(-1,1)$”"],
+    rule: x`\begin{aligned}&f'(c) = 0\ \text{ with } c \text{ inside,}\\ &\text{and the sign changes at } c\end{aligned}`,
+    example: x`$f(x) = x^2-x+1$ on $(-1,1)$`,
+    steps: [
+      ["Differentiate and find the zero.", x`2x-1 = 0,\ \ x = \frac12`],
+      ["Is it inside the interval?", x`-1 < \frac12 < 1`],
+      ["Test a number on each side.", "f'(0) = -1,\\ \\ f'(0.8) = 0.6"],
+      ["Two different signs: neither.", x`-\ \text{ then }\ +`],
+    ],
+    answer: "Neither strictly increasing nor decreasing. (Proved)",
+    trap: "You must show **both** signs. The zero alone is not enough.",
+    questions: [3, 11],
+  },
+  {
+    name: "Unknown number a",
+    spot: ["“For what values of $a$ is the function increasing on $[1,2]$?”"],
+    rule: x`f'(x) > 0\ \text{ in the whole interval}`,
+    example: x`$f(x) = x^2+ax+1$ on $[1,2]$`,
+    steps: [
+      ["Differentiate. a is a fixed number.", "f'(x) = 2x+a"],
+      ["Write the condition.", "a > -2x"],
+      ["Take the hardest x of the interval.", "x = 1,\\ \\ -2x = -2"],
+    ],
+    answer: x`$a > -2$`,
+    trap: "Take the end that gives the **stricter** rule. Here it is $x = 1$, not $x = 2$.",
+    questions: [14],
+  },
+];
+
+export const patterns63: Pattern[] = [
+  {
+    name: "Read the largest or smallest value",
+    spot: [
+      "A square, an absolute value or a sine: $(2x-1)^2+3$, $|x+2|-1$, $\\sin 2x+5$",
+      "“maximum and minimum values, if any”",
+    ],
+    rule: x`(\ )^2 \ge 0,\quad |\ | \ge 0,\quad -1 \le \sin \le 1`,
+    example: x`$(2x-1)^2+3$`,
+    steps: [
+      ["Write what you know about the special part.", x`(2x-1)^2 \ge 0`],
+      ["Add or multiply the rest.", x`(2x-1)^2+3 \ge 3`],
+      ["Find where it is equal.", x`2x-1 = 0,\ \ x = \frac12`],
+    ],
+    answer: x`Minimum $3$, no maximum`,
+    trap: "A **minus** before the square turns it around: then you get a maximum.",
+    questions: [1, 2, 9],
+  },
+  {
+    name: "Local maximum and minimum",
+    spot: [
+      "“Find the **local** maxima and local minima”",
+      "No closed interval is given",
+    ],
+    rule: x`f'(x) = 0,\quad f'' < 0:\ \text{max},\quad f'' > 0:\ \text{min}`,
+    example: x`$f(x) = x^3-6x^2+9x+15$`,
+    steps: [
+      ["Differentiate and make factors.", "f'(x) = 3(x-1)(x-3)"],
+      ["Find the zeros.", "x = 1,\\ \\ x = 3"],
+      ["Put them into the second derivative.", "6-12 = -6,\\ \\ 18-12 = 6"],
+      [
+        "Minus: maximum. Plus: minimum.",
+        x`x = 1:\ \text{max},\ \ x = 3:\ \text{min}`,
+      ],
+      ["Find the values with f(x).", "1-6+9+15 = 19"],
+    ],
+    answer: x`Local maximum $19$ at $x = 1$, local minimum $15$ at $x = 3$`,
+    trap: "Put the numbers into $f(x)$ for the **value**, and into $f''(x)$ for the **test**.",
+    questions: [3, 6, 28],
+  },
+  {
+    name: "No maximum and no minimum",
+    spot: ["“Prove that the following functions do not have maxima or minima”"],
+    rule: x`f'(x) = 0\ \text{ has no solution}`,
+    example: x`$x^3+x^2+x+1$`,
+    steps: [
+      ["Differentiate.", "3x^2+2x+1"],
+      ["Try to solve f′(x) = 0.", x`2^2-4\times 3\times 1 = -8`],
+      ["No solution: no flat point.", x`-8 < 0`],
+    ],
+    answer: "There is no maximum and no minimum. (Proved)",
+    trap: "$e^x$ and $\\dfrac1x$ (for $x > 0$) are **never 0**. Write this as the reason.",
+    questions: [4],
+  },
+  {
+    name: "Closed interval: compare the values",
+    spot: ["“absolute maximum”, “on the interval $[0,3]$”, “in $[1,3]$”"],
+    rule: x`\text{test: flat points and both ends}`,
+    example: x`$2x^3-24x+107$ in $[1,3]$`,
+    steps: [
+      ["Solve f′(x) = 0. Keep only points inside.", x`6x^2-24 = 0,\ \ x = 2`],
+      ["Write the list with both ends.", "1,\\ 2,\\ 3"],
+      ["Calculate f at each one.", "85,\\ 75,\\ 89"],
+      ["Take the largest or the smallest.", "89"],
+    ],
+    answer: x`Maximum $89$ at $x = 3$`,
+    trap: "The best place is often an **end point**. Never leave the ends out.",
+    questions: [5, 7, 8, 10, 12, 29],
+  },
+  {
+    name: "Unknown number from a maximum",
+    spot: ["“at $x = 1$ the function attains its maximum value. Find $a$.”"],
+    rule: x`f'(\text{given place}) = 0`,
+    example: x`$x^4-62x^2+ax+9$, maximum at $x = 1$`,
+    steps: [
+      ["Differentiate.", "4x^3-124x+a"],
+      ["Put the given place and write = 0.", "4-124+a = 0"],
+      ["Solve.", "a = 120"],
+    ],
+    answer: x`$a = 120$`,
+    trap: "Use $f'(1) = 0$, **not** $f(1) = 0$.",
+    questions: [11],
+  },
+  {
+    name: "Two numbers with a fixed sum",
+    spot: [
+      "“two numbers whose sum is 24”",
+      "“product is as large as possible”",
+    ],
+    rule: x`y = \text{sum}-x`,
+    example: x`$x+y = 60$, $xy^3$ maximum`,
+    steps: [
+      ["Remove one letter with the sum.", "x = 60-y"],
+      ["Write the quantity with one letter.", "P = 60y^3-y^4"],
+      ["Differentiate and make factors.", "4y^2(45-y)"],
+      ["Solve. Take only positive numbers.", "y = 45,\\ \\ x = 15"],
+    ],
+    answer: x`$x = 15$, $y = 45$`,
+    trap: "Give **both** numbers as the answer.",
+    questions: [13, 14, 15, 16],
+  },
+  {
+    name: "Best shape: box, can, cone, wire",
+    spot: [
+      "“volume of the box is the maximum”, “minimum surface area”, “of given surface”",
+      "One quantity is fixed, another one must be best",
+    ],
+    rule: x`\begin{aligned}&\text{fixed} \to \text{remove a letter}\\ &\to \text{derivative} = 0\end{aligned}`,
+    example: x`Tin sheet of 18 cm, cut $x$ at each corner`,
+    steps: [
+      [
+        "Make a sketch and name the lengths.",
+        x`\text{base } 18-2x,\ \ \text{height } x`,
+      ],
+      ["Use the fixed quantity to keep one letter.", "V = x(18-2x)^2"],
+      ["Differentiate and make factors.", "(18-2x)(18-6x)"],
+      [
+        "Solve. Throw away what is impossible.",
+        x`x = 3\ \ (x = 9\text{ is impossible})`,
+      ],
+      ["Test with the second derivative.", x`24\times 3-144 = -72`],
+    ],
+    answer: "Cut squares of 3 cm",
+    trap: "If there is a root, work with the **square** of the quantity ($S^2$ or $V^2$). Both are best at the same place.",
+    questions: [17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+  },
+  {
+    name: "Nearest point",
+    spot: [
+      "“the point on the curve which is **nearest** to the point $(0,5)$”",
+    ],
+    rule: x`d^2 = (x-x_1)^2+(y-y_1)^2`,
+    example: x`$x^2 = 2y$ and $(0,5)$`,
+    steps: [
+      ["Write the square of the distance.", "d^2 = x^2+(y-5)^2"],
+      ["Use the curve to keep one letter.", "d^2 = y^2-8y+25"],
+      ["Derivative = 0.", x`2y-8 = 0,\ \ y = 4`],
+      ["Find the other coordinate.", x`x^2 = 8,\ \ x = \pm 2\sqrt2`],
+    ],
+    answer: x`$(2\sqrt2,\,4)$`,
+    trap: "Work with $d^2$, not with $d$. Then there is no root.",
+    questions: [27],
+  },
+];
+
+export const patternsMisc6: Pattern[] = [
+  {
+    name: "Show a maximum, or find all turning points",
+    spot: [
+      "“has maximum at $x = e$”",
+      "“local maxima, local minima, point of inflexion”",
+    ],
+    rule: x`\begin{aligned}&f'(x) = 0, \text{ then look at}\\ &\text{the sign on both sides}\end{aligned}`,
+    example: x`$f(x) = (x-2)^4(x+1)^3$`,
+    steps: [
+      ["Differentiate and take out common factors.", "(x-2)^3(x+1)^2(7x-2)"],
+      ["Find the zeros.", x`-1,\ \ \frac27,\ \ 2`],
+      ["Plus to minus: maximum.", x`x = \frac27`],
+      ["Minus to plus: minimum.", "x = 2"],
+      ["No change: point of inflexion.", "x = -1"],
+    ],
+    answer: x`Maximum at $\dfrac27$, minimum at $2$, inflexion at $-1$`,
+    trap: "A factor with an **even** power, like $(x+1)^2$, does not change the sign.",
+    questions: [1, 10],
+  },
+  {
+    name: "Rate of change",
+    spot: [
+      "“decreasing at the rate of 3 cm per second”",
+      "“filled at the rate of 314 m³ per hour”",
+    ],
+    rule: x`\frac{dV}{dt} = \frac{dV}{dh}\cdot\frac{dh}{dt}`,
+    example: x`Tank with $r = 10$ m, $\dfrac{dV}{dt} = 314$`,
+    steps: [
+      ["Write the formula with one letter.", x`V = 100\pi h`],
+      [
+        "Differentiate with the time.",
+        x`\frac{dV}{dt} = 100\pi\cdot\frac{dh}{dt}`,
+      ],
+      ["Put the numbers, π = 3.14.", x`314 = 314\cdot\frac{dh}{dt}`],
+    ],
+    answer: "1 m/h",
+    trap: "Decreasing means a **minus** sign. And put the special moment (like $s = b$) only at the end.",
+    questions: [2, 16],
+  },
+  {
+    name: "Intervals of increase and decrease",
+    spot: [
+      "“Find the intervals in which $f$ is (i) increasing (ii) decreasing”",
+    ],
+    rule: x`\text{sign of } f'(x)`,
+    example: x`$f(x) = x^3+\dfrac{1}{x^3}$`,
+    steps: [
+      ["Make the function short, then differentiate.", x`3x^2-\frac{3}{x^4}`],
+      ["Make one fraction.", x`\frac{3(x^6-1)}{x^4}`],
+      ["Find the part that decides the sign.", "x^6-1"],
+      ["Zeros and places without a value cut the line.", "-1,\\ 0,\\ 1"],
+    ],
+    answer: x`Increasing for $x < -1$ and $x > 1$, decreasing between them ($x \ne 0$)`,
+    trap: "A place where the function has **no value** (here $x = 0$) also cuts the number line.",
+    questions: [3, 4],
+  },
+  {
+    name: "Absolute maximum on a closed interval",
+    spot: ["“absolute maximum and minimum values, $x\\in[0,\\pi]$”"],
+    rule: x`\text{test: flat points and both ends}`,
+    example: x`$\cos^2x+\sin x$ on $[0,\pi]$`,
+    steps: [
+      ["Differentiate and make factors.", x`\cos x(1-2\sin x)`],
+      [
+        "Find all zeros in the interval.",
+        x`\frac{\pi}{6},\ \frac{\pi}{2},\ \frac{5\pi}{6}`,
+      ],
+      [
+        "Add the ends and calculate the values.",
+        x`1,\ \frac54,\ 1,\ \frac54,\ 1`,
+      ],
+      ["Compare.", x`\frac54\ \text{ and }\ 1`],
+    ],
+    answer: x`Maximum $\dfrac54$, minimum $1$`,
+    trap: "$\\sin x = \\dfrac12$ has **two** solutions between $0^\\circ$ and $180^\\circ$: $30^\\circ$ and $150^\\circ$.",
+    questions: [11],
+  },
+  {
+    name: "Best size or best cost",
+    spot: [
+      "“cost of least expensive tank”, “sum of their areas is least”, “admit maximum light”",
+      "“maximum area of a triangle inscribed in the ellipse”, “minimum length of the hypotenuse”",
+    ],
+    rule: x`\begin{aligned}&\text{fixed} \to \text{remove a letter}\\ &\to \text{derivative} = 0\end{aligned}`,
+    example: x`Open tank, depth 2 m, 8 m³, ₹ 70 and ₹ 45`,
+    steps: [
+      ["Use what is fixed to remove a letter.", x`2xy = 8,\ \ y = \frac4x`],
+      ["Write the quantity.", x`C = 280+180\left(x+\frac4x\right)`],
+      ["Derivative = 0.", x`1-\frac{4}{x^2} = 0,\ \ x = 2`],
+      ["Second derivative: plus means least.", x`\frac{1440}{x^3} > 0`],
+      ["Answer the question that was asked.", "280+720 = 1000"],
+    ],
+    answer: "₹ 1000",
+    trap: "Read what is asked: the length, the **cost** or the area? Do not stop at $x = 2$.",
+    questions: [5, 6, 7, 8, 9],
+  },
+  {
+    name: "Solid inside a sphere or a cone",
+    spot: ["“cone (cylinder) that can be inscribed in a sphere of radius $R$”"],
+    rule: x`\text{right triangle inside the solid}`,
+    example: x`Cylinder in a sphere of radius $R$`,
+    steps: [
+      ["Find the right triangle.", x`r^2+\frac{h^2}{4} = R^2`],
+      ["Write V with h only.", x`V = \pi\left(R^2h-\frac{h^3}{4}\right)`],
+      ["Derivative = 0.", x`R^2 = \frac{3h^2}{4}`],
+      ["Solve for h.", x`h = \frac{2R}{\sqrt3}`],
+      ["Put it back for the volume.", x`V = \frac{4\pi R^3}{3\sqrt3}`],
+    ],
+    answer: x`$h = \dfrac{2R}{\sqrt3}$, $V = \dfrac{4\pi R^3}{3\sqrt3}$`,
+    trap: "Remove $r^2$, not $h$. Then there is no root in the volume.",
+    questions: [12, 14, 15],
+  },
+  {
+    name: "Proof with the Mean Value Theorem",
+    spot: ["“$f'(x) > 0$ for all $x$. Then prove that $f$ is increasing”"],
+    rule: x`f'(c) = \frac{f(x_2)-f(x_1)}{x_2-x_1}`,
+    example: x`$f'(x) > 0$ on $(a,b)$`,
+    steps: [
+      ["Take any two places.", "x_1 < x_2"],
+      ["Write the theorem for them.", x`f'(c) = \frac{f(x_2)-f(x_1)}{x_2-x_1}`],
+      ["Left side and bottom are positive.", "f'(c) > 0,\\ \\ x_2-x_1 > 0"],
+      ["So the top is positive.", "f(x_2) > f(x_1)"],
+    ],
+    answer: "$f$ is increasing on $(a,b)$. (Proved)",
+    trap: "Say “for **any** two points”. One example is not a proof.",
+    questions: [13],
+  },
+];

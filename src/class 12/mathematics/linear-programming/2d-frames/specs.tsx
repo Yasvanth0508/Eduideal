@@ -1,7 +1,7 @@
 import React from "react";
 import { num } from "../../shared/frames";
 import type { PlainSpec } from "../../shared/plain-frame";
-import type { PlainLine } from "../../shared/plain-math";
+import type { PlainLine, TagSide } from "../../shared/plain-math";
 import { unicodeTex } from "../../shared/plain-text";
 import type { Vec } from "../../shared/space";
 import { problems } from "../problems";
@@ -27,6 +27,9 @@ function fraction(n: number) {
   return num(n);
 }
 const spotName = ([x, y]: Spot) => `(${fraction(x)}, ${fraction(y)})`;
+/** Corners on an axis have their label outside, where no line passes. */
+const outside = ([x, y]: Spot): TagSide | undefined =>
+  x && y ? undefined : x ? "d" : y ? "l" : "ld";
 const signed = (n: number, letter: string, first = false) => {
   const size = Math.abs(n) === 1 ? "" : num(Math.abs(n));
   const sign = n < 0 ? "−" : first ? "" : "+";
@@ -38,7 +41,7 @@ const objective = ({ p, q }: Problem) =>
 const round = (high: number, count: number) => {
   const rough = high / count;
   const ten = 10 ** Math.floor(Math.log10(rough));
-  const size = [1, 2, 5, 10].find((n) => n * ten >= rough)! * ten;
+  const size = [1, 2, 4, 5, 10].find((n) => n * ten >= rough)! * ten;
   return Array.from({ length: Math.floor((high * 0.94) / size) }, (_, i) =>
     Number(((i + 1) * size).toFixed(6)),
   );
@@ -81,16 +84,6 @@ function region(problem: Problem, look: Look): PlainSpec {
     const other = ends.reduce((m, s) => (far(s) > far(m) ? s : m));
     return far(other) > 1e-6 ? [ends[0], other] : null;
   };
-  /** A little longer than the paper, so that the line clearly goes on. */
-  const longer = ([a, b]: [Spot, Spot], by = 0.045): [Vec, Vec] => {
-    const [u, w] = [at(a), at(b)];
-    const long = Math.hypot(w[0] - u[0], w[1] - u[1]);
-    const k = (by * WIDE) / long;
-    return [
-      [u[0] - (w[0] - u[0]) * k, u[1] - (w[1] - u[1]) * k, 0],
-      [w[0] + (w[0] - u[0]) * k, w[1] + (w[1] - u[1]) * k, 0],
-    ];
-  };
   const near = (a: number, b: number) =>
     Math.abs(a - b) <= look.step * 0.6 + 1e-9;
   const goalOf = (z: number) =>
@@ -121,7 +114,7 @@ function region(problem: Problem, look: Look): PlainSpec {
     scene: (z) => {
       const now = line(p, q, z);
       const best = goalOf(z) !== undefined;
-      const ends = now && longer(now, 0.02);
+      const ends = now && (now.map(at) as [Vec, Vec]);
       return {
         faces: shape.length
           ? [{ points: shape.map(at), color: "#22C55E" }]
@@ -130,11 +123,11 @@ function region(problem: Problem, look: Look): PlainSpec {
           ...rules.flatMap(({ a, b, c }, i): PlainLine[] => {
             const seen = line(a, b, c);
             if (!seen) return [];
-            const [from, to] = longer(seen);
+            const [from, to] = seen.map(at);
             return [
               {
                 id: `rule${i}`,
-                kind: "line",
+                kind: "rod",
                 from,
                 to,
                 color: COLORS[i],
@@ -160,6 +153,7 @@ function region(problem: Problem, look: Look): PlainSpec {
           ...points.map((spot, i) => ({
             name: spotName(spot),
             at: at(spot),
+            side: outside(spot),
             color: near(values[i], z) ? "#B45309" : "#1E293B",
             strong: near(values[i], z),
           })),
@@ -185,8 +179,8 @@ function region(problem: Problem, look: Look): PlainSpec {
       if (!shape.length)
         return "No point is allowed by both rules. So there is no answer.";
       return meets(problem, z)
-        ? `The red line still crosses the green region, so Z = ${written(z)} is possible.`
-        : `The red line does not touch the green region, so Z = ${written(z)} is not possible.`;
+        ? `The red line still crosses the green region, so Z = ${written(z)} is possible.`
+        : `The red line does not touch the green region, so Z = ${written(z)} is not possible.`;
     },
     aside: (z) => (
       <div className="border-t border-[#E5E5E5] bg-white px-3 py-3">
@@ -324,7 +318,7 @@ export const region9 = region(problems.q9, {
 });
 export const region10 = region(problems.q10, {
   title: "Two half planes that never meet",
-  z: [0, 10],
+  z: [0, 9],
   step: 0.1,
   start: 4,
   best: {},

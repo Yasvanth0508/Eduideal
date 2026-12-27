@@ -1,14 +1,16 @@
-import { way, type Exercise } from "../shared/exercises";
+import { way, withDetails, type Exercise } from "../shared/exercises";
 import * as picture from "./2d-frames/regions";
 import * as models from "./3d-models/stories";
+import { details81, detailsMisc8 } from "./detailed-solutions";
 import { sheet81, sheetMisc } from "./formula-sheet";
+import { patterns81, patternsMisc8 } from "./patterns";
 
 const x = String.raw;
 const { PI } = Math;
 const STRIPS =
   "Cut the region into thin upright strips. One strip has the area $y\\,dx$. The integral adds them all.";
 
-export const integralsExercises: Exercise[] = [
+const book: Exercise[] = [
   {
     id: "8.1",
     title: "Exercise 8.1",
@@ -271,7 +273,8 @@ $$A = \int_1^5 x^4\,dx$$`,
                 ["Integrate", x`$$A = \left[\frac{x^5}{5}\right]_1^5$$`, 3.5],
                 [
                   "Put the limits",
-                  x`$$A = \frac{5^5-1^5}{5} = \frac{3125-1}{5} = \frac{3124}{5} = 624.8$$`,
+                  x`$$A = \frac{5^5-1^5}{5} = \frac{3125-1}{5}$$
+$$= \frac{3124}{5} = 624.8$$`,
                   5,
                 ],
               ),
@@ -348,7 +351,8 @@ $$A = \int_0^{\pi}\sin x\,dx+\left|\int_{\pi}^{2\pi}\sin x\,dx\right|$$`,
             ],
             [
               "First part",
-              x`$$\Big[-\cos x\Big]_0^{\pi} = -\cos\pi+\cos 0 = 1+1 = 2$$`,
+              x`$$\Big[-\cos x\Big]_0^{\pi} = -\cos\pi+\cos 0$$
+$$= 1+1 = 2$$`,
               PI,
             ],
             [
@@ -458,4 +462,8 @@ $$\left[\frac{x^3}{3}\right]_0^1 = \frac13$$`,
       },
     ],
   },
+];
+export const integralsExercises: Exercise[] = [
+  { ...withDetails(book[0], details81), patterns: patterns81 },
+  { ...withDetails(book[1], detailsMisc8), patterns: patternsMisc8 },
 ];

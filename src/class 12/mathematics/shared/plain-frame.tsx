@@ -12,6 +12,8 @@ import {
   placeTags,
   project,
   tagText,
+  hit,
+  type Box,
   type Device,
   type Flat,
   type PlainGrid,
@@ -176,6 +178,14 @@ function Picture({
   const labels = labelsOf(scene);
   const boxes = placeTags(labels, layout, font);
   const handle = spec.grab && P(spec.grab(v));
+  /** A number on an axis makes room for the label of a corner. */
+  const free = (at: Vec) => {
+    const [x, y] = P(at);
+    const box: Box = at[0]
+      ? [x - font, y + 8, x + font, y + font * 1.5]
+      : [x - font * 2.4, y - font * 0.6, x - 10, y + font * 0.6];
+    return !labels.some(({ side }, i) => side && hit(boxes[i], box, 2));
+  };
 
   const axisSet = (at: Flat, long: (d: Vec) => Flat, quiet: number) =>
     AXES.map(([d, letter, color]) => {
@@ -275,25 +285,29 @@ function Picture({
               thick={2}
             />
             {[
-              ...spec.grid.x.map(([at, name]) => {
-                const [x, y] = P([at, 0, 0]);
-                return [name, x, y + font * 1.25, "middle"] as const;
-              }),
-              ...spec.grid.y.map(([at, name]) => {
-                const [x, y] = P([0, at, 0]);
-                return [name, x - 7, y + font * 0.3, "end"] as const;
-              }),
+              ...spec.grid.x
+                .filter(([at]) => free([at, 0, 0]))
+                .map(([at, name]) => {
+                  const [x, y] = P([at, 0, 0]);
+                  return [name, x, y + font * 1.35, "middle"] as const;
+                }),
+              ...spec.grid.y
+                .filter(([at]) => free([0, at, 0]))
+                .map(([at, name]) => {
+                  const [x, y] = P([0, at, 0]);
+                  return [name, x - 11, y + font * 0.3, "end"] as const;
+                }),
               [
                 "x",
-                P([spec.grid.wide, 0, 0])[0] - 2,
-                origin[1] + font * 1.25,
+                P([spec.grid.wide, 0, 0])[0] + font * 0.7,
+                origin[1] + font * 0.3,
                 "middle",
               ] as const,
               [
                 "y",
-                origin[0] - 8,
-                P([0, spec.grid.high, 0])[1] + font * 0.6,
-                "end",
+                origin[0],
+                P([0, spec.grid.high, 0])[1] - font * 0.5,
+                "middle",
               ] as const,
             ].map(([name, x, y, anchor]) => (
               <Words
