@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import {
@@ -127,7 +128,7 @@ const pair = ({ id, symbol, start, end, gains, texts, takeaway }: Pair) =>
     },
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Which Ion Is More Stable?",
   badge: "5.5 · E° OF M³⁺/M²⁺",
   view: { position: [0.1, 3.3, 9.2], target: [0, 2.1, 0] },
@@ -241,5 +242,5 @@ const lab = processLab({
 });
 
 export default function IonStability() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ion-stability"]} />;
 }

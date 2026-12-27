@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, smooth, wrap, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "The Daniell Cell at Work",
   badge: "4.2 – 4.3 · GALVANIC CELL",
   view: { position: [0.6, 4.2, 12.2], target: [0, 2.35, 0] },
@@ -258,5 +259,5 @@ const lab: Lab = {
 };
 
 export default function DaniellCell() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["daniell-cell"]} />;
 }

@@ -44,6 +44,11 @@ const GROUPS: Record<string, Twig> = {
   "OCH₃": { text: "O", twigs: [CH3] },
   "OC₂H₅": { text: "O", twigs: [CH2(CH3)] },
   "SO₃H": { text: "S", twigs: [O2, O2, OH] },
+  "CH₃COOH": { text: "C", twigs: [H, H, H, { text: "C", twigs: [O2, OH] }] },
+  "CH₃COO": {
+    text: "C",
+    twigs: [H, H, H, { text: "C", twigs: [O2, { text: "O" }] }],
+  },
 };
 export const isGroup = (text: string) => text in GROUPS;
 
@@ -87,6 +92,21 @@ function places(
     if (many === 1) return [new THREE.Vector3(0.78, 0.62, 0)];
     if (many === 2)
       return [-1, 1].map((s) => new THREE.Vector3(s * 0.79, -0.61, 0));
+    if (many === 4) {
+      // Three atoms to the left, the fourth one to the right.
+      const back = turnAround(68);
+      return [
+        ...[0, 125, 235].map((angle) => {
+          const a = turnAround(angle);
+          return new THREE.Vector3(
+            -Math.cos(back),
+            Math.sin(back) * Math.cos(a),
+            Math.sin(back) * Math.sin(a),
+          );
+        }),
+        X.clone(),
+      ];
+    }
     return twigs.map((_, i) => {
       const angle = turnAround(90 + (i * 360) / many);
       return new THREE.Vector3(
@@ -229,4 +249,24 @@ export function group(
     set(branches, new THREE.Vector3(), bonds, follow);
   face();
   return { ball: core, face, radius: SIZE[root.text] * scale };
+}
+
+/** Molecule of acetic acid, or its ion with the charge on the oxygen side. */
+export function acetic(
+  kit: Kit,
+  ion: boolean,
+  scale: number,
+  parent?: THREE.Object3D,
+) {
+  const holder = kit.group([0, 0, 0], parent);
+  const { ball } = group(kit, ion ? "CH₃COO" : "CH₃COOH", {
+    parent: holder,
+    scale,
+  });
+  ball.position.x = -0.3 * scale;
+  if (ion) {
+    const sign = kit.ion("−", "#1D4ED8", 0.13 * scale, holder);
+    sign.position.set(0.72 * scale, 0.34 * scale, 0.1);
+  }
+  return holder;
 }

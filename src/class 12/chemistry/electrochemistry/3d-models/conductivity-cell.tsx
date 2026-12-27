@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
 
 const resistance = (v: Record<string, number>) => v.l / (v.k * v.a);
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Conductivity Cell",
   badge: "1.7 – 1.9 · RESISTANCE AND CELL CONSTANT",
   view: { position: [3.4, 4, 9.6], target: [0, 1.75, 0] },
@@ -149,14 +150,14 @@ const lab: Lab = {
         ruler,
       ),
     );
-    kit.label("l", [0, 0.02, 0.1], { parent: ruler, tone: COLORS.brand });
-    kit.label("A", [0.45, 0.1, 0], { parent: plates[1], tone: "#B8C2CC" });
+    kit.label("Distance l", [0, 0.02, 0.1], { parent: ruler, tone: COLORS.brand });
+    kit.label("Area A", [0.6, 0.1, 0], { parent: plates[1], tone: "#B8C2CC" });
     kit.label("Measured block of solution", [0, 0.95, 0], {
       parent: kit.group([0, 1.3, 0]),
       steps: [0, 3],
       tone: "#F2B84B",
     });
-    kit.label("Conductance", [0, 5.05, 0]);
+    kit.label("Conductance G", [-1.75, 4.72, 0]);
     kit.label("Platinum plate", [-0.4, 0.75, 0.3], {
       parent: plates[0],
       steps: [0, 3],
@@ -215,5 +216,5 @@ const lab: Lab = {
 };
 
 export default function ConductivityCell() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["conductivity-cell"]} />;
 }

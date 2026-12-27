@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";
@@ -89,7 +90,7 @@ const shape = ({
     },
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Shapes of Complexes",
   badge: "2.4, 6.3, 9.7 · COORDINATION POLYHEDRA",
   view: { position: [0.1, 3.1, 9], target: [0, 2.15, 0] },
@@ -167,5 +168,5 @@ const lab = processLab({
 });
 
 export default function CoordinationShapes() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["coordination-shapes"]} />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth } from "../../electrochemistry/3d-models/kit";
@@ -22,7 +23,7 @@ const RED = "#B3261E";
 const YELLOW = "#E8B90C";
 const BLUE = "#1F3FD0";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Chromyl Chloride and CrO₅ Tests",
   badge: "9.3, 9.4 · COLOUR TESTS",
   view: { position: [0.1, 3.3, 9], target: [0, 2.05, 0] },
@@ -324,5 +325,5 @@ const lab = processLab({
 });
 
 export default function ChromylChloride() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["chromyl-chloride"]} />;
 }

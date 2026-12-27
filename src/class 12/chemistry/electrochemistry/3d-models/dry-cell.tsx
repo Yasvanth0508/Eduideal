@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, smooth, wrap, type Kit, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
@@ -12,7 +13,7 @@ const cutView = {
   target: [0.45, 1.95, 0.3] as V3,
 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Inside a Dry Cell",
   badge: "9.2 · LECLANCHÉ CELL",
   view: { position: [3.2, 4.6, 10.6], target: [0.55, 2.2, 0] },
@@ -272,5 +273,5 @@ const lab: Lab = {
 };
 
 export default function DryCell() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["dry-cell"]} />;
 }

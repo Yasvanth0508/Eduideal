@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   complex,
@@ -38,7 +39,7 @@ const body = complex(
   { tilt: [0.42, 0.3] },
 );
 
-const lab = processLab({
+export const lab = processLab({
   title: "Ambidentate Ligands and Linkage Isomers",
   badge: "3.3, 8.3 · TWO DONOR ATOMS, ONE BOND",
   view: { position: [0.1, 3.1, 9], target: [0, 2.15, 0] },
@@ -152,5 +153,5 @@ const lab = processLab({
 });
 
 export default function AmbidentateLigands() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ambidentate-ligands"]} />;
 }

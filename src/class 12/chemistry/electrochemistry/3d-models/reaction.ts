@@ -407,19 +407,25 @@ export function processLab({
           light.scale.setScalar(1 + 0.06 * Math.sin(t * 3));
         };
       });
-      plan.labels?.forEach(([text, at, steps, tone]) => {
-        if (typeof at[0] === "string")
-          kit.label(text, [at[1], at[2], 0.2], {
-            steps,
-            tone,
-            parent: balls[at[0]],
-          });
-        else kit.label(text, at as V3, { steps, tone, parent: scene });
+      const names = (plan.labels ?? []).map(([text, at, steps, tone]) => {
+        const say =
+          typeof at[0] === "string"
+            ? kit.label(text, [at[1], at[2], 0.2], {
+                steps,
+                tone,
+                parent: balls[at[0]],
+              })
+            : kit.label(text, at as V3, { steps, tone, parent: scene });
+        // A name appears when the atoms have arrived, not before.
+        return (here: boolean) => say(here ? text : "");
       });
       const extra = plan.extra?.(kit, scene, balls);
       const run = pace(0.6);
       return (frame) => {
-        const u = run((frame.v.go / 100) * plan.final, frame.dt);
+        const goal = (frame.v.go / 100) * plan.final;
+        const u = run(goal, frame.dt);
+        const here = Math.abs(goal - u) < 0.35;
+        names.forEach((show) => show(here));
         const near = Math.round(u);
         update(u);
         pairs.forEach((show) => show(near));

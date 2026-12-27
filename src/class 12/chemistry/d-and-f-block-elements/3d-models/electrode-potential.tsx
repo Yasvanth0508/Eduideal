@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import {
@@ -55,7 +56,7 @@ const VOLTS: [string, number][] = [
   ["Zn", -0.76],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Electrode Potential Energy Cycle",
   badge: "5.1–5.3 · WHY COPPER IS DIFFERENT",
   view: { position: [0.1, 3.5, 9.6], target: [0, 2.1, 0] },
@@ -232,5 +233,5 @@ const lab = processLab({
 });
 
 export default function ElectrodePotential() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["electrode-potential"]} />;
 }

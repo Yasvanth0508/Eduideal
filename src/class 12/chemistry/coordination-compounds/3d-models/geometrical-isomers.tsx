@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { bond, grow } from "../../biomolecules/3d-models/mol";
@@ -80,7 +81,7 @@ const B: Tag = ["b", "#2E9E5B", 0.36];
 const C: Tag = ["c", "#E08A1E", 0.36];
 const D: Tag = ["d", "#C2557A", 0.36];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Geometrical Isomers: cis and trans",
   badge: "8.4 · SAME FORMULA, DIFFERENT POSITIONS",
   view: { position: [0.1, 3.3, 9.2], target: [0, 2, 0] },
@@ -293,5 +294,5 @@ const lab = processLab({
 });
 
 export default function GeometricalIsomers() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["geometrical-isomers"]} />;
 }

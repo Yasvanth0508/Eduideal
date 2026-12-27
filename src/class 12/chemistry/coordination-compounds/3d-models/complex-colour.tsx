@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import {
@@ -29,7 +30,7 @@ const WHEEL: [string, string][] = [
 ];
 const pick = (value: number) => WHEEL[((Math.round(value) % 6) + 6) % 6];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Colour of Complexes",
   badge: "10.8 · ABSORBED AND SEEN",
   view: { position: [0.1, 3.2, 9.2], target: [0, 2.1, 0] },
@@ -269,5 +270,5 @@ const lab = processLab({
 });
 
 export default function ComplexColour() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["complex-colour"]} />;
 }

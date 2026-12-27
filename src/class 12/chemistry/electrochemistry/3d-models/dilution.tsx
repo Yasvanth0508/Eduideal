@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, scientific, smooth, type V3 } from "./kit";
 import { Stage, type Lab, type Step } from "./stage";
+import { acetic } from "../../organic/3d-models/groups";
 
 const PAIRS = 6;
 const concentration = (v: Record<string, number>) => 0.1 / 10 ** v.d;
@@ -49,7 +51,7 @@ function steps(strong: boolean): Step[] {
   ];
 }
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "What Dilution Does",
   badge: "2.4 – 2.5 · κ AND Λₘ",
   view: { position: [2.6, 3.6, 10.6], target: [1.1, 1.95, 0] },
@@ -91,9 +93,9 @@ const lab: Lab = {
       label: "Weak electrolyte",
       steps: steps(false),
       legend: [
-        ["#CBD5E1", "Un-ionised acetic acid"],
+        ["#434B57", "Acetic acid CH₃COOH"],
         [COLORS.hydrogen, "H⁺ ion"],
-        [COLORS.chloride, "CH₃COO⁻ ion"],
+        ["#1D4ED8", "CH₃COO⁻ ion (with −)"],
         ["#2563EB", "κ column"],
         ["#D97706", "Λₘ column"],
       ],
@@ -201,21 +203,11 @@ const lab: Lab = {
           : kit.ion("H⁺", COLORS.hydrogen, 0.13),
       );
     const anions = cations.map(() =>
-      kit.ion(strong ? "Cl⁻" : "Ac⁻", COLORS.chloride, 0.17),
+      strong ? kit.ion("Cl⁻", COLORS.chloride, 0.17) : acetic(kit, true, 0.42),
     );
-    const molecules = cations.map(() => {
-      const group = kit.group();
-      if (strong) return group;
-      const grey = kit.material("#CBD5E1", { clearcoat: 0.5 });
-      kit.mesh(new THREE.SphereGeometry(0.17, 16, 12), grey, [0, 0, 0], group);
-      kit.mesh(
-        new THREE.SphereGeometry(0.11, 16, 12),
-        grey,
-        [0.21, 0.04, 0],
-        group,
-      );
-      return group;
-    });
+    const molecules = cations.map(() =>
+      strong ? kit.group() : acetic(kit, false, 0.42),
+    );
 
     return ({ t, v }) => {
       const level = 1.5 + 1.07 * v.d;
@@ -237,7 +229,7 @@ const lab: Lab = {
         const free = strong ? 1 : smooth(1 + v.d * 1.5 - i, 0, 1);
         const home = at(i * 2 + (i % 2));
         const away = at(i * 2 + 1 - (i % 2));
-        const near: V3 = [home[0] + 0.21, home[1] + 0.04, home[2]];
+        const near: V3 = [home[0] + 0.3, home[1] - 0.1, home[2]];
         cations[i].visible = anions[i].visible = free > 0.03;
         molecules[i].visible = !strong && free <= 0.03;
         molecules[i].position.set(...home);
@@ -253,5 +245,5 @@ const lab: Lab = {
 };
 
 export default function Dilution() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["dilution"]} />;
 }

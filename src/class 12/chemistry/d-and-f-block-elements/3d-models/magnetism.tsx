@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -26,7 +27,7 @@ const EXAMPLES = [
   "Fe³⁺, 3d⁵",
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Magnetic Properties",
   badge: "6.1–6.7 · UNPAIRED ELECTRONS",
   view: { position: [0.1, 3.3, 9], target: [0, 2.05, 0] },
@@ -349,5 +350,5 @@ const lab = processLab({
 });
 
 export default function Magnetism() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["magnetism"]} />;
 }

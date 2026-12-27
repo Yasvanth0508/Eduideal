@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, noise, smooth, wrap } from "./kit";
 import { Stage, type Lab } from "./stage";
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Hydrogen–Oxygen Fuel Cell",
   badge: "9.6 · CONTINUOUS SUPPLY",
   view: { position: [1.8, 4, 10.8], target: [0, 2.25, 0] },
@@ -254,5 +255,5 @@ const lab: Lab = {
 };
 
 export default function FuelCell() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["fuel-cell"]} />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, smooth, wrap, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
@@ -13,7 +14,7 @@ const voltage = (v: Record<string, number>) => (0.0591 / 2) * (v.c2 - v.c1);
 const volts = (e: number) =>
   `${e < -0.00005 ? "−" : ""}${Math.abs(e).toFixed(3)} V`;
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Zinc Concentration Cell",
   badge: "7.2 – 7.3 · VOLTAGE FROM CONCENTRATION",
   view: { position: [0.6, 4.2, 12.2], target: [0, 2.35, 0] },
@@ -233,5 +234,5 @@ const lab: Lab = {
 };
 
 export default function ConcentrationCell() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["concentration-cell"]} />;
 }

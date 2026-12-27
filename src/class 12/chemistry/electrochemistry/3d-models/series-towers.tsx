@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, smooth, wrap } from "./kit";
 import { Stage, type Lab } from "./stage";
@@ -29,7 +30,7 @@ const pick = (v: Record<string, number>) => {
   return { anode, cathode, volts: SERIES[cathode][2] - SERIES[anode][2] };
 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Electrochemical Series Towers",
   badge: "5.4 – 5.6 · STANDARD POTENTIALS",
   view: { position: [1, 4.2, 11.6], target: [0, 2.45, 0] },
@@ -197,5 +198,5 @@ const lab: Lab = {
 };
 
 export default function SeriesTowers() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["series-towers"]} />;
 }

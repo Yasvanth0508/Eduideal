@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -179,7 +180,7 @@ const field = (tetra: boolean) =>
     };
   };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Crystal Field Splitting",
   badge: "10.1–10.3, 10.7 · d ORBITALS AND LIGANDS",
   view: { position: [0.1, 3.2, 9.2], target: [0, 2.15, 0] },
@@ -325,5 +326,5 @@ const lab = processLab({
 });
 
 export default function CrystalField() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["crystal-field"]} />;
 }

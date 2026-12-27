@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
 import {
   Stage,
@@ -236,7 +237,7 @@ const single = (
   takeaway,
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Molecularity of a Reaction",
   badge: "5.1–5.5 · ELEMENTARY STEPS",
   view: { position: [0, 3, 9.2], target: [0, 2, 0] },
@@ -510,5 +511,5 @@ const lab: Lab = {
 };
 
 export default function Molecularity() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["molecularity"]} />;
 }

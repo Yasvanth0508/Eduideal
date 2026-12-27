@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -122,7 +123,7 @@ const series = (
   });
 
 const O = ATOM.O;
-const lab = processLab({
+export const lab = processLab({
   title: "Basic, Amphoteric and Acidic Oxides",
   badge: "8.4–8.7 · OXIDATION NUMBER DECIDES",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },
@@ -208,10 +209,10 @@ const lab = processLab({
         ],
         [
           "Same pattern as chromium",
-          "V₂O₅ is mainly acidic, though strong acid can also attack it slowly.",
+          "V₂O₅ is mainly acidic, but strong acid can also dissolve it. That is why the NCERT book calls it amphoteric.",
         ],
       ],
-      "Vanadium follows the same order: V₂O₃ basic, V₂O₄ amphoteric, V₂O₅ acidic.",
+      "Vanadium follows the same order: V₂O₃ basic, V₂O₄ amphoteric, V₂O₅ mainly acidic.",
     ),
     reaction({
       id: "basic",
@@ -405,5 +406,5 @@ const lab = processLab({
 });
 
 export default function OxideNature() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["oxide-nature"]} />;
 }

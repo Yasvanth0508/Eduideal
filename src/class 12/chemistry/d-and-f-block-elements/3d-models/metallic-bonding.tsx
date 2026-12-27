@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { noise, smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { gauge } from "../../chemical-kinetics/3d-models/parts";
@@ -21,7 +22,7 @@ const MELT = [1940, 2180, 2180, 1520, 1810, 1770, 1730, 1360, 690];
 const METALS = SERIES.slice(1);
 const SEA = "#FACC15";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Metallic Bonding and Melting Point",
   badge: "2.1–2.4 · UNPAIRED d ELECTRONS",
   view: { position: [1.5, 3.9, 8.6], target: [0, 1.75, 0] },
@@ -286,5 +287,5 @@ const lab = processLab({
 });
 
 export default function MetallicBonding() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["metallic-bonding"]} />;
 }

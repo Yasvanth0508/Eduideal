@@ -282,12 +282,17 @@ export function Stage({
       const { steps } = lab.modes.find((entry) => entry.id === id)!;
       return steps[index]?.view ?? fullView();
     };
+    /** The scene moves down a little, so the name does not cover it. */
+    const lower = () => {
+      const head = Number(layer.dataset.head ?? 0);
+      camera.setViewOffset(width, height, 0, -head * 0.55, width, height);
+    };
     const fit = () => {
       width = Math.max(1, host.clientWidth);
       height = Math.max(1, host.clientHeight);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.updateProjectionMatrix();
+      lower();
       aim(currentView(), true);
     };
     fit();
@@ -326,7 +331,10 @@ export function Stage({
       }
       // Labels stay below the name of the reaction.
       const head = String(signRef.current?.offsetHeight ?? 0);
-      if (layer.dataset.head !== head) layer.dataset.head = head;
+      if (layer.dataset.head !== head) {
+        layer.dataset.head = head;
+        lower();
+      }
       if (state.step !== shownStep) {
         shownStep = state.step;
         aim(currentView(), false);

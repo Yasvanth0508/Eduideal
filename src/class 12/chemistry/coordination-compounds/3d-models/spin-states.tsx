@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";
@@ -40,7 +41,7 @@ const SERIES: [string, string][] = [
   ["CO", "#434B57"],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "High Spin and Low Spin",
   badge: "10.3–10.6 · LIGAND FIELD STRENGTH",
   view: { position: [0.1, 3.2, 9.3], target: [0, 2.15, 0] },
@@ -259,5 +260,5 @@ const lab = processLab({
 });
 
 export default function SpinStates() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["spin-states"]} />;
 }

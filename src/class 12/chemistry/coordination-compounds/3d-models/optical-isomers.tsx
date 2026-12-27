@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { ARM, DIRS, LIG, M, model } from "../../inorganic/3d-models/complex";
@@ -98,7 +99,7 @@ const mirror = ({ id, label, ligands, rings, match, steps, takeaway }: Pair) =>
     },
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Optical Isomers of Complexes",
   badge: "8.4 · MIRROR IMAGES",
   view: { position: [0.1, 3.2, 9.4], target: [0, 2.15, 0] },
@@ -196,5 +197,5 @@ const lab = processLab({
 });
 
 export default function OpticalIsomers() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["optical-isomers"]} />;
 }

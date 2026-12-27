@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, noise, smooth, wrap, type V3 } from "./kit";
 import { Stage, type Lab, type Step } from "./stage";
@@ -92,7 +93,7 @@ function reactionSteps(kind: "zinc" | "silver"): Step[] {
   ];
 }
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Metal Displacement",
   badge: "5.6 · USING THE SERIES",
   view: { position: [1.6, 3.6, 8], target: [0, 1.7, 0] },
@@ -351,5 +352,5 @@ const lab: Lab = {
 };
 
 export default function MetalDisplacement() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["metal-displacement"]} />;
 }

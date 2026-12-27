@@ -1,3 +1,4 @@
+import { ABOUT } from "./about";
 import dynamic from "next/dynamic";
 import type { Model3DItem } from "../../aldehydes-ketones-acids/3d-models";
 
@@ -6,7 +7,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
     slug: "d-block-electron-visualizer",
     poster:
       "/3d-posters/d-and-f-block-elements/d-block-electron-visualizer.webp",
-    title: "d-Block Elements (3d Series)",
+    title: ABOUT["d-block-electron-visualizer"].title,
     category: "Electronic Configuration",
     formula: "(n−1)d¹⁻¹⁰ ns¹⁻²",
     description:
@@ -16,7 +17,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "transition-or-not",
     poster: "/3d-posters/d-and-f-block-elements/transition-or-not.webp",
-    title: "Is It a Transition Element?",
+    title: ABOUT["transition-or-not"].title,
     category: "Electrons and Position",
     formula: "Zn²⁺: 3d¹⁰",
     description:
@@ -26,7 +27,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "metallic-bonding",
     poster: "/3d-posters/d-and-f-block-elements/metallic-bonding.webp",
-    title: "Metallic Bonding and Melting Point",
+    title: ABOUT["metallic-bonding"].title,
     category: "Physical Properties",
     formula: "Cr, Mo, W: hardest",
     description:
@@ -36,7 +37,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "atomic-size",
     poster: "/3d-posters/d-and-f-block-elements/atomic-size.webp",
-    title: "Atomic and Ionic Size",
+    title: ABOUT["atomic-size"].title,
     category: "Size and Oxidation State",
     formula: "Z_eff = Z − σ",
     description:
@@ -46,7 +47,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "lanthanoid-contraction",
     poster: "/3d-posters/d-and-f-block-elements/lanthanoid-contraction.webp",
-    title: "Lanthanoid Contraction",
+    title: ABOUT["lanthanoid-contraction"].title,
     category: "Size and Oxidation State",
     formula: "Zr 160 pm ≈ Hf 159 pm",
     description:
@@ -56,7 +57,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "oxidation-states",
     poster: "/3d-posters/d-and-f-block-elements/oxidation-states.webp",
-    title: "Variable Oxidation States",
+    title: ABOUT["oxidation-states"].title,
     category: "Size and Oxidation State",
     formula: "Sc +3 → Mn +7 → Zn +2",
     description:
@@ -66,7 +67,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "ionic-to-covalent",
     poster: "/3d-posters/d-and-f-block-elements/ionic-to-covalent.webp",
-    title: "Ionic to Covalent: Fajans' Rule",
+    title: ABOUT["ionic-to-covalent"].title,
     category: "Size and Oxidation State",
     formula: "MnCl₂ → KMnO₄",
     description:
@@ -76,7 +77,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "ionisation-energy",
     poster: "/3d-posters/d-and-f-block-elements/ionisation-energy.webp",
-    title: "Ionisation Enthalpy",
+    title: ABOUT["ionisation-energy"].title,
     category: "Energy and Stability",
     formula: "M(g) → M⁺(g) + e⁻",
     description:
@@ -86,7 +87,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "electrode-potential",
     poster: "/3d-posters/d-and-f-block-elements/electrode-potential.webp",
-    title: "Electrode Potential Energy Cycle",
+    title: ABOUT["electrode-potential"].title,
     category: "Energy and Stability",
     formula: "ΔH = Δ_subH + IE + Δ_hydH",
     description:
@@ -96,7 +97,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "metal-in-acid",
     poster: "/3d-posters/d-and-f-block-elements/metal-in-acid.webp",
-    title: "Copper, Zinc and Their Ions",
+    title: ABOUT["metal-in-acid"].title,
     category: "Energy and Stability",
     formula: "Zn + 2H⁺ → Zn²⁺ + H₂",
     description:
@@ -106,7 +107,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "ion-stability",
     poster: "/3d-posters/d-and-f-block-elements/ion-stability.webp",
-    title: "Which Ion Is More Stable?",
+    title: ABOUT["ion-stability"].title,
     category: "Energy and Stability",
     formula: "E° (M³⁺/M²⁺)",
     description:
@@ -116,7 +117,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "magnetism",
     poster: "/3d-posters/d-and-f-block-elements/magnetism.webp",
-    title: "Magnetic Properties",
+    title: ABOUT["magnetism"].title,
     category: "Magnetism and Colour",
     formula: "μ = √n(n+2) BM",
     description:
@@ -126,7 +127,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "colour-of-ions",
     poster: "/3d-posters/d-and-f-block-elements/colour-of-ions.webp",
-    title: "Why Transition Metal Ions Are Coloured",
+    title: ABOUT["colour-of-ions"].title,
     category: "Magnetism and Colour",
     formula: "t₂g → e_g",
     description:
@@ -136,7 +137,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "complex-formation",
     poster: "/3d-posters/d-and-f-block-elements/complex-formation.webp",
-    title: "Formation of Complexes",
+    title: ABOUT["complex-formation"].title,
     category: "Complexes and Catalysis",
     formula: "Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺",
     description:
@@ -146,7 +147,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "catalysis",
     poster: "/3d-posters/d-and-f-block-elements/catalysis.webp",
-    title: "Transition Metals as Catalysts",
+    title: ABOUT["catalysis"].title,
     category: "Complexes and Catalysis",
     formula: "V₂O₅ · Fe · Pt",
     description:
@@ -156,7 +157,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "interstitials-alloys",
     poster: "/3d-posters/d-and-f-block-elements/interstitials-alloys.webp",
-    title: "Interstitial Compounds and Alloys",
+    title: ABOUT["interstitials-alloys"].title,
     category: "Complexes and Catalysis",
     formula: "TiC, TiH₁.₇, steel, brass",
     description:
@@ -166,7 +167,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "oxide-nature",
     poster: "/3d-posters/d-and-f-block-elements/oxide-nature.webp",
-    title: "Basic, Amphoteric and Acidic Oxides",
+    title: ABOUT["oxide-nature"].title,
     category: "Oxides and Oxoanions",
     formula: "CrO → Cr₂O₃ → CrO₃",
     description:
@@ -176,7 +177,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "permanganate-making",
     poster: "/3d-posters/d-and-f-block-elements/permanganate-making.webp",
-    title: "Making Potassium Permanganate",
+    title: ABOUT["permanganate-making"].title,
     category: "Oxides and Oxoanions",
     formula: "MnO₂ → K₂MnO₄ → KMnO₄",
     description:
@@ -186,7 +187,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "permanganate-oxidiser",
     poster: "/3d-posters/d-and-f-block-elements/permanganate-oxidiser.webp",
-    title: "KMnO₄ as an Oxidising Agent",
+    title: ABOUT["permanganate-oxidiser"].title,
     category: "Oxides and Oxoanions",
     formula: "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
     description:
@@ -196,7 +197,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "dichromate",
     poster: "/3d-posters/d-and-f-block-elements/dichromate.webp",
-    title: "Potassium Dichromate",
+    title: ABOUT["dichromate"].title,
     category: "Oxides and Oxoanions",
     formula: "2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O",
     description:
@@ -206,7 +207,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "chromyl-chloride",
     poster: "/3d-posters/d-and-f-block-elements/chromyl-chloride.webp",
-    title: "Chromyl Chloride and CrO₅ Tests",
+    title: ABOUT["chromyl-chloride"].title,
     category: "Oxides and Oxoanions",
     formula: "CrO₂Cl₂ · CrO₅",
     description:
@@ -217,7 +218,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
     slug: "f-block-electron-visualizer",
     poster:
       "/3d-posters/d-and-f-block-elements/f-block-electron-visualizer.webp",
-    title: "f-Block Elements (Lanthanoids & Actinoids)",
+    title: ABOUT["f-block-electron-visualizer"].title,
     category: "Electronic Configuration",
     formula: "(n−2)f¹⁻¹⁴ (n−1)d⁰⁻¹ ns²",
     description:
@@ -227,7 +228,7 @@ export const dAndFBlockElements3DModels: Model3DItem[] = [
   {
     slug: "f-block-behaviour",
     poster: "/3d-posters/d-and-f-block-elements/f-block-behaviour.webp",
-    title: "Lanthanoids and Actinoids in Action",
+    title: ABOUT["f-block-behaviour"].title,
     category: "f-Block Elements",
     formula: "Ce⁴⁺ + e⁻ → Ce³⁺",
     description:

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { noise, type V3 } from "../../electrochemistry/3d-models/kit";
 import { board, tube } from "../../chemical-kinetics/3d-models/parts";
@@ -48,7 +49,7 @@ const GROUPS: [string, number, string][][] = [
   ],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Lanthanoid Contraction",
   badge: "3.3, 10.1 · POOR 4f SCREENING",
   view: { position: [0.1, 3.4, 9.6], target: [0, 2.05, 0] },
@@ -263,5 +264,5 @@ const lab = processLab({
 });
 
 export default function LanthanoidContraction() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["lanthanoid-contraction"]} />;
 }

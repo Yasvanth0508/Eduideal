@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";
@@ -177,7 +178,7 @@ const CASES: Case[] = [
   },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Valence Bond Theory",
   badge: "9.2–9.8 · HYBRIDISATION AND SHAPE",
   view: { position: [0.1, 3.3, 9.8], target: [0, 2.35, 0] },
@@ -313,5 +314,5 @@ const lab = processLab({
 });
 
 export default function ValenceBond() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["valence-bond"]} />;
 }

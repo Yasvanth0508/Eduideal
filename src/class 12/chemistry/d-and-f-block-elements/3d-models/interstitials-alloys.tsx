@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { noise, smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
@@ -11,7 +12,7 @@ const none = { atoms: {}, links: [] };
 const IRON = "#8493A8";
 const CARBON = "#2B2F36";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Interstitial Compounds and Alloys",
   badge: "8.2, 8.3 · ATOMS IN A METAL",
   view: { position: [1.2, 3.9, 9], target: [0, 1.85, 0] },
@@ -192,5 +193,5 @@ const lab = processLab({
 });
 
 export default function InterstitialsAlloys() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["interstitials-alloys"]} />;
 }

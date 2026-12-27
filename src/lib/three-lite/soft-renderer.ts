@@ -46,6 +46,8 @@ export class SoftRenderer {
   private modelView = new THREE.Matrix4();
   private scaleX = 1;
   private scaleY = 1;
+  private middleX = 0;
+  private middleY = 0;
   private near = 0.1;
   private clear: string | null = null;
 
@@ -68,6 +70,9 @@ export class SoftRenderer {
     const projection = camera.projectionMatrix.elements;
     this.scaleX = (projection[0] * this.width) / 2;
     this.scaleY = (projection[5] * this.height) / 2;
+    // A shifted view moves the middle of the picture.
+    this.middleX = ((1 - projection[8]) * this.width) / 2;
+    this.middleY = ((1 + projection[9]) * this.height) / 2;
     this.near = (camera as THREE.PerspectiveCamera).near ?? 0.1;
     this.items.length = 0;
     this.collect(scene);
@@ -143,8 +148,8 @@ export class SoftRenderer {
   private project(p: THREE.Vector3): Point {
     const depth = Math.max(this.near, -p.z);
     return [
-      this.width / 2 + (p.x * this.scaleX) / depth,
-      this.height / 2 - (p.y * this.scaleY) / depth,
+      this.middleX + (p.x * this.scaleX) / depth,
+      this.middleY - (p.y * this.scaleY) / depth,
     ];
   }
 

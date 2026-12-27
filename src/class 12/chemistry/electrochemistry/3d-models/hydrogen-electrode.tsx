@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, smooth, wrap, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
@@ -14,7 +15,7 @@ const metalView = {
   target: [-1.95, 1.4, 0] as V3,
 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Standard Hydrogen Electrode",
   badge: "4.6 · 5.2 – 5.3 · MEASURING E°",
   view: { position: [0.6, 4.1, 12.2], target: [0, 2.35, 0] },
@@ -370,5 +371,5 @@ const lab: Lab = {
 };
 
 export default function HydrogenElectrode() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["hydrogen-electrode"]} />;
 }

@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, smooth, wrap, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Electrolysis of Molten NaCl",
   badge: "8.1 · 8.3 · ELECTROLYTIC CELL",
   view: { position: [0.8, 4.4, 11.4], target: [0, 2.65, 0] },
@@ -241,5 +242,5 @@ const lab: Lab = {
 };
 
 export default function MoltenNaCl() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["molten-nacl"]} />;
 }

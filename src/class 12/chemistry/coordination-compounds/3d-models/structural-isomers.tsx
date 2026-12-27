@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   complex,
@@ -29,7 +30,7 @@ const slot = spot(DIRS.octa[2], FAR, [-0.9, 0]);
 const outside = at(...RIGHT);
 const five = DIRS.octa.filter((_, i) => i !== 2);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Structural Isomers of Complexes",
   badge: "8.3 · SAME FORMULA, DIFFERENT BONDS",
   view: { position: [0.1, 3.1, 9.3], target: [0, 2.15, 0] },
@@ -229,5 +230,5 @@ const lab = processLab({
 });
 
 export default function StructuralIsomers() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["structural-isomers"]} />;
 }

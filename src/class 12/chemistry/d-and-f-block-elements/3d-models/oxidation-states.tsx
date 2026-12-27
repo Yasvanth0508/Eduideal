@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
 import { board } from "../../chemical-kinetics/3d-models/parts";
@@ -47,7 +48,7 @@ const RARE = "#8FB4E8";
 /** Colour of manganese in each oxidation state. */
 const PAINT = ["#A2788F", "#EBA9BC", "#6B4A34", "#1E8E4E", "#8E2390"];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Variable Oxidation States",
   badge: "3.5, 3.7, 5.6 · Sc TO Zn",
   view: { position: [0.1, 3.4, 9.7], target: [0, 2.05, 0] },
@@ -196,5 +197,5 @@ const lab = processLab({
 });
 
 export default function OxidationStates() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["oxidation-states"]} />;
 }

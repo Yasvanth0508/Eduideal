@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import {
@@ -30,7 +31,7 @@ const polar = (degrees: number, far: number): V3 => {
   return [Math.cos(angle) * far, 0, Math.sin(angle) * far];
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Complexes in Life and Industry",
   badge: "10.12 · BLOOD, METALS, MEDICINE",
   view: { position: [0.1, 3.3, 9.2], target: [0, 2.05, 0] },
@@ -470,5 +471,5 @@ const lab = processLab({
 });
 
 export default function ComplexesInUse() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["complexes-in-use"]} />;
 }

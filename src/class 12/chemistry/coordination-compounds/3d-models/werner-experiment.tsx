@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { smooth, wrap, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -48,7 +49,7 @@ const outer: Record<string, ReturnType<typeof a>> = {
   }),
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Werner's Experiment",
   badge: "5.1–5.3 · PRIMARY AND SECONDARY VALENCY",
   view: { position: [0.1, 3.7, 9.9], target: [0, 2.05, 0] },
@@ -211,5 +212,5 @@ const lab = processLab({
 });
 
 export default function WernerExperiment() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["werner-experiment"]} />;
 }

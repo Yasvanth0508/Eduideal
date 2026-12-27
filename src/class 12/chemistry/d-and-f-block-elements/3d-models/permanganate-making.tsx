@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, wrap } from "../../electrochemistry/3d-models/kit";
@@ -24,7 +25,7 @@ const DARK = "#2B2A2E";
 const oxygens = (size: number): V3[] =>
   TETRA.map(([x, y, z]) => at(x * size, y * size - 0.1, z * size));
 
-const lab = processLab({
+export const lab = processLab({
   title: "Making Potassium Permanganate",
   badge: "9.1 · BLACK → GREEN → PURPLE",
   view: { position: [0.1, 3.5, 9], target: [0, 1.95, 0] },
@@ -276,5 +277,5 @@ const lab = processLab({
 });
 
 export default function PermanganateMaking() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["permanganate-making"]} />;
 }
