@@ -1,4 +1,5 @@
 import type { Model3DItem } from "../chemistry/aldehydes-ketones-acids/3d-models";
+import { determinants3DModels } from "./determinants/3d-models";
 import { matrices3DModels } from "./matrices/3d-models";
 import { inverse3DModels } from "./inverse-trigonometric-functions/3d-models";
 import { relations3DModels } from "./relations-and-functions/3d-models";
@@ -9,6 +10,8 @@ import { programming3DModels } from "./linear-programming/3d-models";
 
 /** 3D models, by chapter slug and by chapter id. */
 export const mathematics3DModels: Record<string, Model3DItem[]> = {
+  determinants: determinants3DModels,
+  "math-c04": determinants3DModels,
   matrices: matrices3DModels,
   "math-c03": matrices3DModels,
   "inverse-trigonometric-functions": inverse3DModels,

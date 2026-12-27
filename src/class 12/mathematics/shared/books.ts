@@ -74,6 +74,20 @@ const books: Record<string, Book> = {
     miscellaneous: () =>
       import("../matrices/miscellaneous").then((m) => m.questionsMisc),
   }),
+  determinants: parted(() => import("../determinants/outline"), {
+    "4.1": () =>
+      import("../determinants/exercise-4-1").then((m) => m.questions41),
+    "4.2": () =>
+      import("../determinants/exercise-4-2").then((m) => m.questions42),
+    "4.3": () =>
+      import("../determinants/exercise-4-3").then((m) => m.questions43),
+    "4.4": () =>
+      import("../determinants/exercise-4-4").then((m) => m.questions44),
+    "4.5": () =>
+      import("../determinants/exercise-4-5").then((m) => m.questions45),
+    miscellaneous: () =>
+      import("../determinants/miscellaneous").then((m) => m.questionsMisc4),
+  }),
   "application-of-derivatives": whole(() =>
     import("../application-of-derivatives/exercises").then(
       (m) => m.derivativesExercises,

@@ -58,11 +58,20 @@ const matrices = {
   "operations-on-matrices": matricesLesson(2),
   "transpose-and-inverse": matricesLesson(3),
 };
+const determinantsLesson = (topic: number) =>
+  dynamic(() => import("./determinants/lesson").then((m) => m.topic(topic)));
+const determinants = {
+  "determinant-and-area": determinantsLesson(1),
+  "cofactors-and-inverse": determinantsLesson(2),
+  "systems-of-equations": determinantsLesson(3),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  determinants: determinants,
+  "math-c04": determinants,
   matrices: matrices,
   "math-c03": matrices,
   "inverse-trigonometric-functions": inverse,

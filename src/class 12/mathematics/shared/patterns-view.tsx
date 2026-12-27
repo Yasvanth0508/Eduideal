@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
 import { passage } from "../../physics/shared/lesson";
+import { MathRoom } from "./math-room";
 import { outlineOf } from "./books";
 import type { ExerciseInfo, Pattern } from "./exercises";
 
@@ -183,7 +184,7 @@ function Patterns({
           ))}
         </ol>
       </nav>
-      <div className="space-y-6 sm:space-y-8">
+      <MathRoom className="space-y-6 sm:space-y-8">
         {patterns.map((pattern, i) => (
           <PatternCard
             key={pattern.name}
@@ -192,7 +193,7 @@ function Patterns({
             link={(n) => `${base}/exercises?exercise=${id}&question=${n}`}
           />
         ))}
-      </div>
+      </MathRoom>
       <div className="mt-12 flex flex-col gap-3 border-t border-[#E5E5E5] pt-6 sm:flex-row sm:justify-between print:hidden">
         <button type="button" onClick={back} className={plain}>
           <ArrowLeft className="h-4 w-4 text-[#C0222E]" /> All Exercises

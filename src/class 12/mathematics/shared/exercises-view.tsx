@@ -24,6 +24,7 @@ import {
   type Part,
   type Question,
 } from "./exercises";
+import { MathRoom } from "./math-room";
 import { StoryFrame } from "./frames";
 
 const red =
@@ -143,7 +144,14 @@ function PartView({
   const list = useRef<HTMLOListElement>(null);
   const last = step === steps.length - 1;
   const done = full || last;
-  const show = (at?: number) => at !== undefined && setValue(at);
+  /** A model may have its own slider. Then both sliders move together. */
+  const place = (at: number, model = space) => {
+    if (!model || !solid || solid.control === story.control) return at;
+    const [from, to] = [story.control, solid.control];
+    const part = (at - from.min) / (from.max - from.min);
+    return to.min + part * (to.max - to.min);
+  };
+  const show = (at?: number) => at !== undefined && setValue(place(at));
   const open = (to: number) => {
     setStep(to);
     show(steps[to].at);
@@ -167,7 +175,7 @@ function PartView({
     show(stepsOf(wayAt, to)[0].at);
   };
   const look = (at: number) => {
-    setValue(at);
+    setValue(place(at));
     picture.current?.scrollIntoView({ block: "center", behavior: "smooth" });
   };
   const showAll = () => {
@@ -180,9 +188,9 @@ function PartView({
   return (
     <>
       {label && ask && (
-        <div className="mt-4 text-center text-lg font-semibold leading-9 text-neutral-900">
+        <MathRoom className="mt-4 text-center text-lg font-semibold leading-9 text-neutral-900">
           {passage(ask)}
-        </div>
+        </MathRoom>
       )}
       <div
         ref={picture}
@@ -195,9 +203,8 @@ function PartView({
               value={space}
               onChange={(to) => {
                 setSpace(to);
-                // A model with its own slider starts at its own place.
-                if (to && solid.control !== story.control)
-                  setValue(solid.control.initial);
+                if (solid.control !== story.control)
+                  setValue(place(steps[step].at ?? story.control.initial, to));
               }}
               items={[
                 [
@@ -223,7 +230,7 @@ function PartView({
           onChange={setValue}
         />
       </div>
-      <div className="mt-8">
+      <MathRoom className="mt-8">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-lg font-bold text-black">Solution</h2>
           <button
@@ -343,7 +350,7 @@ function PartView({
             )}
           </div>
         )}
-      </div>
+      </MathRoom>
     </>
   );
 }
@@ -402,12 +409,12 @@ function QuestionPage({
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C0222E] text-sm font-bold text-white">
             {n}
           </span>
-          <div className="min-w-0 flex-1 space-y-2 text-base font-medium leading-8 text-neutral-900 max-sm:[&_.katex-display_.katex]:!text-[14px] [&_table]:!min-w-0 max-sm:[&_table]:!text-[12px] max-sm:[&_td]:!px-1.5 max-sm:[&_th]:!px-1.5 sm:text-[17px]">
+          <MathRoom className="min-w-0 flex-1 space-y-2 text-base font-medium leading-8 text-neutral-900 max-sm:[&_.katex-display_.katex]:!text-[14px] [&_table]:!min-w-0 max-sm:[&_table]:!text-[12px] max-sm:[&_td]:!px-1.5 max-sm:[&_th]:!px-1.5 sm:text-[17px]">
             {passage(ask)}
-          </div>
+          </MathRoom>
         </div>
         {options && (
-          <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:pl-[52px] lg:grid-cols-4">
+          <MathRoom className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:pl-[52px] lg:grid-cols-4">
             {options.map((option, i) => {
               const known = done || chosen !== null;
               const tone =
@@ -428,7 +435,7 @@ function QuestionPage({
                 </button>
               );
             })}
-          </div>
+          </MathRoom>
         )}
         {patterns.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E5E5E5] pt-3.5 sm:ml-[52px]">

@@ -32,6 +32,8 @@ export interface Story {
   scene?: (props: { v: number }) => ReactNode;
   /** Part of the drawing for a phone, and how much larger its texts are. */
   phone?: { view: [number, number, number, number]; text?: number };
+  /** How long the picture plays. */
+  seconds?: number;
   /** One easy sentence that tells what happens now. */
   caption?: (v: number) => string;
   /** What a calm picture shows and where its cards stand, for the test. */
@@ -109,6 +111,7 @@ export function StoryFrame({
     plain: Plain,
     model: Model,
     caption,
+    seconds = PLAY_SECONDS,
     phone = { view: [0, 0, 640, 380] },
   } = story;
   const [playing, setPlaying] = useState(false);
@@ -138,7 +141,7 @@ export function StoryFrame({
     let at = live.current.value;
     if (at > max - (max - min) * 0.02) at = min;
     const move = (time: number) => {
-      at += ((max - min) * Math.min(0.05, (time - last) / 1000)) / PLAY_SECONDS;
+      at += ((max - min) * Math.min(0.05, (time - last) / 1000)) / seconds;
       last = time;
       live.current.onChange(Math.min(max, at));
       if (at < max) frame = requestAnimationFrame(move);
@@ -146,7 +149,7 @@ export function StoryFrame({
     };
     frame = requestAnimationFrame(move);
     return () => cancelAnimationFrame(frame);
-  }, [playing, control]);
+  }, [playing, control, seconds]);
   // A narrow place gets the drawing for phones.
   const box = useRef<HTMLDivElement>(null);
   const [narrow, setNarrow] = useState(false);

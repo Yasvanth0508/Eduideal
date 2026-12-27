@@ -4,6 +4,7 @@ import { ClipboardList, PencilRuler, Shapes } from "lucide-react";
 import type { Experiment } from "../../chemistry/chemical-kinetics/formulas";
 import { makeTopics, type ModelLinks } from "../../physics/shared/lesson";
 import { LessonFrame, type Story } from "./frames";
+import { MathRoom } from "./math-room";
 import { PATTERN_CHAPTERS } from "./pattern-chapters";
 
 const button =
@@ -77,10 +78,13 @@ export function mathsLesson({
     const Topic = make(number);
     return function MathsTopic() {
       return (
-        // Tables and long formulas must fit on a phone.
-        <div className="max-sm:[&_.katex-display_.katex]:!text-[15px] max-sm:[&_table]:!min-w-0 max-sm:[&_table]:!text-[13px] max-sm:[&_td]:!px-2 max-sm:[&_th]:!px-2">
+        // Tables and long formulas fit on a phone.
+        <MathRoom
+          still
+          className="max-sm:[&_.katex-display_.katex]:!text-[15px] max-sm:[&_table]:!min-w-0 max-sm:[&_table]:!text-[13px] max-sm:[&_td]:!px-2 max-sm:[&_th]:!px-2"
+        >
           <Topic />
-        </div>
+        </MathRoom>
       );
     };
   };

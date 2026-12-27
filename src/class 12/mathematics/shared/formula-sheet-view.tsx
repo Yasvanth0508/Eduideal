@@ -11,6 +11,7 @@ import {
   Printer,
 } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
+import { MathRoom } from "./math-room";
 import { outlineOf } from "./books";
 import type { ExerciseInfo, SheetGroup } from "./exercises";
 
@@ -88,7 +89,7 @@ function Sheet({
         </h1>
         <p className="mt-2 text-lg text-neutral-800">{about}</p>
       </header>
-      <div className="space-y-12 sm:space-y-16">
+      <MathRoom className="space-y-12 sm:space-y-16">
         {sheet.map((group, i) => (
           <section key={group.title}>
             <h2 className="mb-5 flex items-center gap-3.5 text-xl font-bold text-black sm:mb-6 sm:text-2xl">
@@ -104,7 +105,7 @@ function Sheet({
             </ul>
           </section>
         ))}
-      </div>
+      </MathRoom>
       <div className="mt-12 flex flex-col gap-3 border-t border-[#E5E5E5] pt-6 sm:flex-row sm:justify-between print:hidden">
         <button type="button" onClick={back} className={plain}>
           <ArrowLeft className="h-4 w-4 text-[#C0222E]" /> All Exercises

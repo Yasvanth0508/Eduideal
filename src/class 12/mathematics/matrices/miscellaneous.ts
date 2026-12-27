@@ -1,5 +1,5 @@
-import { detail, solve, type Line, type Question } from "../shared/exercises";
-import { blend, product, unit, type Matrix } from "../shared/matrix";
+import { detail, solve, type Question } from "../shared/exercises";
+import { product, unit, type Matrix } from "../shared/matrix";
 import * as board from "./2d-frames/boards";
 import * as school from "./2d-frames/school";
 import * as data from "./data";

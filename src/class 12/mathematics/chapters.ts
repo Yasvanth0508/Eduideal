@@ -84,6 +84,39 @@ export const mathematicsChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "math-c04",
+    slug: "determinants",
+    title: "Determinants",
+    order: 4,
+    description: "Unit - 04: Determinants",
+    topics: [
+      {
+        id: "math-c04-t01",
+        slug: "determinant-and-area",
+        title: "Determinants and Area",
+        order: 1,
+        description:
+          "Find the value of a determinant and use it for the area of a triangle",
+      },
+      {
+        id: "math-c04-t02",
+        slug: "cofactors-and-inverse",
+        title: "Cofactors, Adjoint and Inverse",
+        order: 2,
+        description:
+          "Minors, cofactors, the adjoint and the inverse of a matrix",
+      },
+      {
+        id: "math-c04-t03",
+        slug: "systems-of-equations",
+        title: "Systems of Linear Equations",
+        order: 3,
+        description:
+          "Solve equations with the inverse matrix and see when there is no solution",
+      },
+    ],
+  },
+  {
     id: "math-c06",
     slug: "application-of-derivatives",
     title: "Application of Derivatives",

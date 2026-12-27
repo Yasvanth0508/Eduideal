@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, type ReactNode } from "react";
+import React, { useId } from "react";
 import { useLook } from "./device";
 import { px, type Story } from "./frames";
 import {
@@ -15,21 +15,30 @@ import {
   type Matrix,
 } from "./matrix";
 import { Kid, type Spot } from "./people";
+import {
+  DeterminantStage,
+  determinantPlaces,
+  isDeterminantStage,
+  type DetStage,
+} from "./determinant-stages";
+import {
+  cap,
+  CHALK,
+  COLUMN,
+  DONE,
+  GOLD,
+  Name,
+  ROW,
+  Tiles,
+  type Labels,
+  type Look,
+} from "./tiles";
 
 /* A blackboard with number tiles. It adds, multiplies, turns and compares
    matrices, one place after the other. */
 
-const CHALK = "#F8FAFC";
-const ROW = "#38BDF8";
-const COLUMN = "#F472B6";
-const DONE = "#4ADE80";
-const GOLD = "#FACC15";
-
-export interface Labels {
-  rows?: string[];
-  cols?: string[];
-}
 export type Stage =
+  | DetStage
   | {
       kind: "product";
       a: Matrix;
@@ -46,6 +55,8 @@ export type Stage =
       name: string;
       out?: Matrix;
       work?: string[][];
+      /** Sentence below the picture. */
+      say?: string;
     }
   | { kind: "turn"; m: Matrix; name: string }
   | {
@@ -76,11 +87,13 @@ interface Ready {
   places: [number, number][];
   text: (at: number) => string;
   title: string;
+  /** Sentence below the picture. */
+  say?: (at: number) => string;
 }
 const all = (m: Matrix) =>
   m.flatMap((row, i) => row.map((_, j): [number, number] => [i, j]));
 
-export const outOf = (stage: Stage): Matrix => {
+export const outOf = (stage: Exclude<Stage, DetStage>): Matrix => {
   switch (stage.kind) {
     case "product":
       return stage.out ?? product(stage.a, stage.b);
@@ -98,6 +111,7 @@ export const outOf = (stage: Stage): Matrix => {
   }
 };
 function prepare(stage: Stage): Ready {
+  if (isDeterminantStage(stage)) return { stage, ...determinantPlaces(stage) };
   const out = outOf(stage);
   if (stage.kind === "product")
     return {
@@ -174,134 +188,6 @@ function prepare(stage: Stage): Ready {
   };
 }
 
-interface Look {
-  /** Colour of a tile. */
-  paint?: (i: number, j: number) => string | undefined;
-  /** 0: hidden, 1: visible. */
-  seen?: (i: number, j: number) => number;
-  /** Other text than the entry. */
-  labels?: Labels;
-}
-/** One matrix made of tiles, with chalk brackets. */
-function Tiles({
-  m,
-  at: [x, y],
-  cell: [w, h],
-  name,
-  phone,
-  paint,
-  seen,
-  labels,
-}: {
-  m: Matrix;
-  at: Spot;
-  cell: [number, number];
-  name?: ReactNode;
-  phone: boolean;
-} & Look) {
-  const [rows, cols] = [m.length, m[0].length];
-  const [W, H] = [cols * w, rows * h];
-  const bracket = (left: number, s: 1 | -1) =>
-    `M${px(left + s * 7)} ${px(y - 3)}H${px(left)}V${px(y + H + 3)}H${px(left + s * 7)}`;
-  return (
-    <g>
-      <g fill="none" stroke={CHALK} strokeWidth="2.6" strokeLinejoin="round">
-        <path d={bracket(x - 5, 1)} />
-        <path d={bracket(x + W + 5, -1)} />
-      </g>
-      {m.map((row, i) =>
-        row.map((entry, j) => {
-          const color = paint?.(i, j);
-          const share = seen?.(i, j) ?? 1;
-          const text = show(entry);
-          const size = Math.min(
-            h * 0.44,
-            25,
-            (w - 9) / (Math.max(1, text.length) * 0.56),
-          );
-          const [cx, cy] = [x + (j + 0.5) * w, y + (i + 0.5) * h];
-          return (
-            <g key={`${i}-${j}`}>
-              <rect
-                x={px(cx - w / 2 + 2)}
-                y={px(cy - h / 2 + 2)}
-                width={px(w - 4)}
-                height={px(h - 4)}
-                rx={px(Math.min(9, h * 0.2))}
-                fill={share > 0 ? (color ?? "#FFFFFF") : "#0F3D2E"}
-                fillOpacity={share > 0 ? 1 : 0.55}
-                stroke={share > 0 ? "#0F172A" : "#6EE7B7"}
-                strokeOpacity={share > 0 ? 0.25 : 0.5}
-                strokeDasharray={share > 0 ? undefined : "4 4"}
-              />
-              {share > 0 && (
-                <text
-                  x={px(cx)}
-                  y={px(cy + size * 0.36)}
-                  textAnchor="middle"
-                  fontSize={px(size * Math.min(1, 0.4 + share * 0.6))}
-                  fontWeight="800"
-                  fill="#0F172A"
-                >
-                  {text}
-                </text>
-              )}
-            </g>
-          );
-        }),
-      )}
-      {name}
-      {labels?.rows?.map((text, i) => (
-        <text
-          key={text}
-          x={px(x - 13)}
-          y={px(y + (i + 0.5) * h + 4.5)}
-          textAnchor="end"
-          fontSize={phone ? 11 : 13}
-          fontWeight="700"
-          fill="#FEF3C7"
-        >
-          {text}
-        </text>
-      ))}
-      {labels?.cols?.map((text, j) => (
-        <text
-          key={text}
-          x={px(x + (j + 0.5) * w)}
-          y={px(y - 10)}
-          textAnchor="middle"
-          fontSize={phone ? 10.5 : 13}
-          fontWeight="700"
-          fill="#FEF3C7"
-        >
-          {text}
-        </text>
-      ))}
-    </g>
-  );
-}
-const Name = ({
-  at: [x, y],
-  children,
-  size = 19,
-}: {
-  at: Spot;
-  children: string;
-  size?: number;
-}) => (
-  <text
-    x={px(x)}
-    y={px(y)}
-    textAnchor="middle"
-    fontSize={size}
-    fontWeight="800"
-    fill={GOLD}
-    fontStyle="italic"
-  >
-    {children}
-  </text>
-);
-
 /** Room for a sign or a number in front of a matrix. */
 const roomFor = (before: string) => 34 + Math.max(0, before.length - 1) * 8;
 /** Finds how many rows of matrices fit best. */
@@ -355,12 +241,20 @@ function StageView({
 }) {
   const { phone } = useLook();
   const { stage, places } = ready;
+  if (isDeterminantStage(stage))
+    return (
+      <DeterminantStage
+        stage={stage}
+        at={at}
+        share={share}
+        box={[left, top, W, H]}
+      />
+    );
   const [ai, aj] = places[at];
   const done = (i: number, j: number) => {
     const n = places.findIndex(([p, q]) => p === i && q === j);
     return n < at ? 1 : n === at ? Math.max(0, (share - 0.45) / 0.4) : 0;
   };
-  const cap = (v: number) => Math.min(1, v);
   if (stage.kind === "product") {
     const { a, b, names, labels } = stage;
     const out = outOf(stage);
@@ -606,7 +500,7 @@ function StageView({
     Math.max(...row.map((i) => items[i].m.length * h)),
   );
   const whole = highs.reduce((a, b) => a + b, 0) + rows.length * 34;
-  let y = top + (H - whole) / 2 + 6;
+  const first = top + (H - whole) / 2 + 6;
   return (
     <g>
       {rows.map((row, r) => {
@@ -617,8 +511,8 @@ function StageView({
             0,
           ) - 10;
         let x = left + (W - wide) / 2;
-        const line = y;
-        y += highs[r] + 34;
+        const line =
+          first + highs.slice(0, r).reduce((sum, high) => sum + high + 34, 0);
         return row.map((i) => {
           const { m, name, before, look } = items[i];
           x += roomFor(before) - 8;
@@ -711,6 +605,7 @@ export function blackboard(spec: BoardSpec): Story {
       ];
     },
     phone: { view: [0, 0, 360, 470] },
+    seconds: Math.max(7, total * 1.3),
     scene: function Board({ v }) {
       const { phone } = useLook();
       const id = useId().replaceAll(":", "");
@@ -795,11 +690,15 @@ export function blackboard(spec: BoardSpec): Story {
       if (v > total - 0.12) return end;
       const { s, at } = find(v);
       const { stage, places, title } = ready[s];
+      if (isDeterminantStage(stage)) return ready[s].say?.(at) ?? title;
       const [i, j] = places[at];
       if (stage.kind === "product")
         return `Row ${i + 1} of ${stage.names[0]} times column ${j + 1} of ${stage.names[1]}.`;
       if (stage.kind === "sum")
-        return `Row ${i + 1}, column ${j + 1}: take the numbers from the same place.`;
+        return (
+          stage.say ??
+          `Row ${i + 1}, column ${j + 1}: take the numbers from the same place.`
+        );
       if (stage.kind === "turn") return `Row ${i + 1} becomes column ${i + 1}.`;
       if (stage.kind === "fill")
         return `Put i = ${i + 1} and j = ${j + 1} into the rule.`;
