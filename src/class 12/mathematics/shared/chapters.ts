@@ -1,5 +1,6 @@
 import { derivativesExercises } from "../application-of-derivatives/exercises";
 import { integralsExercises } from "../application-of-integrals/exercises";
+import { geometryExercises } from "../three-dimensional-geometry/exercises";
 import type { Exercise } from "./exercises";
 
 export interface MathsChapter {
@@ -18,6 +19,11 @@ export const mathsChapters: MathsChapter[] = [
     slug: "application-of-integrals",
     name: "Application of Integrals",
     exercises: integralsExercises,
+  },
+  {
+    slug: "three-dimensional-geometry",
+    name: "Three Dimensional Geometry",
+    exercises: geometryExercises,
   },
 ];
 export const findChapter = (slug: string) =>

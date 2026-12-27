@@ -347,3 +347,75 @@ describe("Application of Integrals, answers", () => {
     );
   });
 });
+
+type V = [number, number, number];
+const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: V, b: V): V => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+const size = (a: V) => sqrt(dot(a, a));
+const minus = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cosine = (a: V, b: V) => abs(dot(a, b)) / (size(a) * size(b));
+/** Smallest distance, found by moving both points step by step. */
+function gap(a1: V, b1: V, a2: V, b2: V) {
+  let [s, t] = [0, 0];
+  const at = (a: V, b: V, n: number): V => [
+    a[0] + n * b[0],
+    a[1] + n * b[1],
+    a[2] + n * b[2],
+  ];
+  for (let i = 0; i < 20000; i++) {
+    s = dot(minus(at(a2, b2, t), a1), b1) / dot(b1, b1);
+    t = dot(minus(at(a1, b1, s), a2), b2) / dot(b2, b2);
+  }
+  return size(minus(at(a2, b2, t), at(a1, b1, s)));
+}
+describe("Three Dimensional Geometry, answers", () => {
+  it("Exercise 11.1", () => {
+    near(cos(PI / 2) ** 2 + cos((3 * PI) / 4) ** 2 + cos(PI / 4) ** 2, 1);
+    near(3 * (1 / sqrt(3)) ** 2, 1);
+    near(size([-18, 12, -4]), 22);
+    near(size([-9 / 11, 6 / 11, -2 / 11]), 1);
+    near(size(cross([-3, -5, -3], [6, 10, 6])), 0);
+    near(size(minus([-1, 1, 2], [3, 5, -4])), 2 * sqrt(17));
+    near(size(minus([-5, -5, -2], [-1, 1, 2])), 2 * sqrt(17));
+    near(size(minus([3, 5, -4], [-5, -5, -2])), 2 * sqrt(42));
+  });
+  it("Exercise 11.2", () => {
+    const three: V[] = [
+      [12, -3, -4],
+      [4, 12, 3],
+      [3, -4, 12],
+    ];
+    near(dot(three[0], three[1]), 0);
+    near(dot(three[1], three[2]), 0);
+    near(dot(three[2], three[0]), 0);
+    near(dot(minus([3, 4, -2], [1, -1, 2]), minus([3, 5, 6], [0, 3, 2])), 0);
+    near(
+      size(cross(minus([2, 3, 4], [4, 7, 8]), minus([1, 2, 5], [-1, -2, 1]))),
+      0,
+    );
+    near(cosine([3, 2, 6], [1, 2, 2]), 19 / 21);
+    near(cosine([1, -1, -2], [3, -5, -4]), 8 / (5 * sqrt(3)));
+    near(cosine([2, 5, -3], [-1, 8, 4]), 26 / (9 * sqrt(38)));
+    near(cosine([2, 2, 1], [4, 1, 8]), 2 / 3);
+    const p = 70 / 11;
+    near(dot([-3, (2 * p) / 7, 2], [(-3 * p) / 7, 1, -5]), 0);
+    near(dot([7, -5, 1], [1, 2, 3]), 0);
+    near(gap([1, 2, 1], [1, -1, 1], [2, -1, -1], [2, 1, 2]), (3 * sqrt(2)) / 2);
+    near(gap([-1, -1, -1], [7, -6, 1], [3, 5, 7], [1, -2, 1]), 2 * sqrt(29));
+    near(gap([1, 2, 3], [1, -3, 2], [4, 5, 6], [2, 3, 1]), 3 / sqrt(19));
+    near(gap([1, -2, 3], [-1, 1, -2], [1, -1, -1], [1, 2, -2]), 8 / sqrt(29));
+  });
+  it("Miscellaneous Exercise 11", () => {
+    const [m, n, q] = [2.3, -1.7, 5.1];
+    near(dot([m, n, q], [n - q, q - m, m - n]), 0);
+    const k = -10 / 7;
+    near(dot([-3, 2 * k, 2], [3 * k, 1, -5]), 0);
+    near(gap([6, 2, 2], [1, -2, 2], [-4, 0, -1], [3, -2, -2]), 9);
+    near(dot([2, 3, 6], [3, -16, 7]), 0);
+    near(dot([2, 3, 6], [3, 8, -5]), 0);
+  });
+});

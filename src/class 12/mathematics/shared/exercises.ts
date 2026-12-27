@@ -60,11 +60,14 @@ export interface Exercise {
 export const solid = (
   story: Story,
   load: () => Promise<ComponentType<{ value: number }>>,
+  /** Other words or numbers, if the model shows more than the frame. */
+  change: Partial<Pick<Story, "control" | "readouts">> = {},
 ): Story => ({
   title: `3D: ${story.title}`,
   control: story.control,
   readouts: story.readouts,
   model: dynamic(load),
+  ...change,
 });
 
 type Entry = readonly [name: string, tex: string, use: string, studio?: string];

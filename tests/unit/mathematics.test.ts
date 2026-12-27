@@ -13,6 +13,9 @@ import { modelLinks as derivativesModels } from "../../src/class 12/mathematics/
 import * as integrals from "../../src/class 12/mathematics/application-of-integrals/formulas.js";
 import integralsNotes from "../../src/class 12/mathematics/application-of-integrals/notes.js";
 import { modelLinks as integralsModels } from "../../src/class 12/mathematics/application-of-integrals/3d-models/links.js";
+import * as geometry from "../../src/class 12/mathematics/three-dimensional-geometry/formulas.js";
+import geometryNotes from "../../src/class 12/mathematics/three-dimensional-geometry/notes.js";
+import { modelLinks as geometryModels } from "../../src/class 12/mathematics/three-dimensional-geometry/3d-models/links.js";
 import { getChapterFormulas } from "../../src/class 12/formula-resolver.js";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { getTopicPageComponent } from "../../src/class 12/topic-resolver.js";
@@ -39,6 +42,12 @@ const lessons: Record<
     studio: integrals,
     links: integralsModels,
     counts: [4, 5],
+  },
+  "three-dimensional-geometry": {
+    notes: geometryNotes,
+    studio: geometry,
+    links: geometryModels,
+    counts: [5, 15, 5],
   },
 };
 const typeset = (tex: string) =>

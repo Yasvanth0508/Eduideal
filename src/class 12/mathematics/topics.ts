@@ -18,6 +18,14 @@ const integrals = {
   "area-under-simple-curves": integralsLesson(1),
   "curves-that-cross-the-axis": integralsLesson(2),
 };
+const geometryLesson = (topic: number) =>
+  dynamic(() =>
+    import("./three-dimensional-geometry/lesson").then((m) => m.topic(topic)),
+  );
+const geometry = {
+  "direction-cosines-and-direction-ratios": geometryLesson(1),
+  "lines-in-space": geometryLesson(2),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
@@ -27,4 +35,6 @@ export const mathematicsTopicPages: Record<
   "math-c06": derivatives,
   "application-of-integrals": integrals,
   "math-c08": integrals,
+  "three-dimensional-geometry": geometry,
+  "math-c11": geometry,
 };

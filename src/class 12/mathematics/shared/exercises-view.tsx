@@ -116,7 +116,12 @@ function PartView({
             <Tabs
               label="Picture"
               value={space}
-              onChange={setSpace}
+              onChange={(to) => {
+                setSpace(to);
+                // A model with its own slider starts at its own place.
+                if (to && solid.control !== story.control)
+                  setValue(solid.control.initial);
+              }}
               items={[
                 [
                   false,

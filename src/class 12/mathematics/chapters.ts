@@ -59,6 +59,30 @@ export const mathematicsChapters: ChapterItem[] = [
       },
     ],
   },
+  {
+    id: "math-c11",
+    slug: "three-dimensional-geometry",
+    title: "Three Dimensional Geometry",
+    order: 11,
+    description: "Unit - 11: Three Dimensional Geometry",
+    topics: [
+      {
+        id: "math-c11-t01",
+        slug: "direction-cosines-and-direction-ratios",
+        title: "Direction Cosines and Direction Ratios",
+        order: 1,
+        description: "For Exercise 11.1: where a line points in space.",
+      },
+      {
+        id: "math-c11-t02",
+        slug: "lines-in-space",
+        title: "Lines in Space",
+        order: 2,
+        description:
+          "For Exercise 11.2 and the Miscellaneous Exercise: equations, angles and the shortest distance.",
+      },
+    ],
+  },
 ];
 
 export default mathematicsChapters;
