@@ -35,7 +35,7 @@ const bullet = /^( *)(-|\d+\.) /;
 const math = /^\$\$(.+)\$\$$/;
 
 /** Turns the lesson notes, a small part of Markdown, into page elements. */
-function passage(source: string): ReactNode[] {
+export function passage(source: string): ReactNode[] {
   const lines = source.split("\n").filter((line) => line.trim());
   const blocks: ReactNode[] = [];
   let at = 0;
@@ -151,6 +151,17 @@ export function makeTopics(
   notes: string,
   experiments: Experiment[],
   models: ModelLinks = {},
+  {
+    subjectSlug = "physics",
+    extras = {},
+    end,
+  }: {
+    subjectSlug?: string;
+    /** Shown after the text of a section, for example a moving picture. */
+    extras?: Record<string, ReactNode>;
+    /** Shown once below the last section. */
+    end?: ReactNode;
+  } = {},
 ) {
   const sections = notes
     .split(/^### /m)
@@ -161,7 +172,7 @@ export function makeTopics(
       const [topic, n] = id.split(".").map(Number);
       return { id, topic, n, title: title.join(" "), body: body.join("\n") };
     });
-  const link = { subjectSlug: "physics", chapterSlug };
+  const link = { subjectSlug, chapterSlug };
   return (number: number) =>
     function PhysicsTopic() {
       return (
@@ -177,6 +188,7 @@ export function makeTopics(
                 title={inline(title)}
               >
                 {passage(body)}
+                {extras[id]}
                 {models[id] && (
                   <div className="flex flex-wrap gap-x-2">
                     {models[id].map(({ slug, mode, label }) => (
@@ -225,6 +237,7 @@ export function makeTopics(
                   })}
               </Section>
             ))}
+          {end}
         </article>
       );
     };

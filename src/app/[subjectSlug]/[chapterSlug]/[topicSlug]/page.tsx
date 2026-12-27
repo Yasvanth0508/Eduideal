@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getChapterWithTopics, getTopicBySlug } from "@/features/subjects/queries";
 import { TopicDetailView } from "@/features/subjects/components/topic-detail-view";
 import { ChapterWorkspaceView } from "@/features/subjects/components/chapter-workspace-view";
-import { CHAPTER_MODULES } from "@/features/subjects/components/chapter-workspace-grid";
+import { modulesFor } from "@/features/subjects/components/chapter-workspace-grid";
 import { requireSubjectAccess } from "@/server/authorization/session";
 import { getChapterProgressStats } from "@/features/practice-arena/queries";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({
   params,
 }: DynamicTopicPageProps): Promise<Metadata> {
   const { subjectSlug, chapterSlug, topicSlug } = await params;
-  const workspaceModule = CHAPTER_MODULES.find((m) => m.slug === topicSlug);
+  const workspaceModule = modulesFor(subjectSlug).find((m) => m.slug === topicSlug);
 
   if (workspaceModule) {
     const chapterData = await getChapterWithTopics(subjectSlug, chapterSlug);
@@ -47,7 +47,7 @@ export async function generateMetadata({
 
 export default async function DynamicTopicPage({ params }: DynamicTopicPageProps) {
   const { subjectSlug, chapterSlug, topicSlug } = await params;
-  const workspaceModule = CHAPTER_MODULES.find((m) => m.slug === topicSlug);
+  const workspaceModule = modulesFor(subjectSlug).find((m) => m.slug === topicSlug);
 
   if (workspaceModule) {
     const [user, chapterData] = await Promise.all([

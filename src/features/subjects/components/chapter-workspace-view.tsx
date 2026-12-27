@@ -27,7 +27,7 @@ import {
   CaptionText,
 } from "@/components/ui/typography";
 import { BrandSpinner } from "@/components/ui/loading-skeleton";
-import { CHAPTER_MODULES } from "./chapter-workspace-grid";
+import { modulesFor } from "./chapter-workspace-grid";
 import { physicsStudyPlans } from "@/class 12/physics/study-plans";
 import { TopicListItem } from "@/features/subjects/types";
 import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
@@ -119,6 +119,15 @@ const FormulaStudioView = dynamic(
 const ThreeDModelsView = dynamic(
   () => import("@/features/3d-models").then((m) => m.ThreeDModelsView),
   { loading: () => <BrandSpinner label="Loading 3D Models..." /> }
+);
+
+const ExercisesView = dynamic(
+  () => import("@/class 12/mathematics/shared/exercises-view").then((m) => m.ExercisesView),
+  { loading: () => <BrandSpinner label="Loading Exercises..." /> }
+);
+const FormulaSheetView = dynamic(
+  () => import("@/class 12/mathematics/shared/formula-sheet-view").then((m) => m.FormulaSheetView),
+  { loading: () => <BrandSpinner label="Loading Formula Sheet..." /> }
 );
 
 export type ChapterProgress = ChapterProgressStats;
@@ -274,8 +283,9 @@ export function ChapterWorkspaceView({
   const searchParams = useSearchParams();
   const initialModelSlug = searchParams.get("model");
   const initialFormulaSlug = searchParams.get("formula");
+  const modules = modulesFor(subjectSlug);
   const currentModule =
-    CHAPTER_MODULES.find((m) => m.slug === moduleSlug) || CHAPTER_MODULES[0];
+    modules.find((m) => m.slug === moduleSlug) || modules[0];
 
   // Progress calculations based on questions answered correctly
   const totalQuestions = Math.max(0, progress.totalQuestions);
@@ -346,7 +356,7 @@ export function ChapterWorkspaceView({
 
           {/* Module Switcher Tabs (Filter) */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
-            {CHAPTER_MODULES.map((mod) => {
+            {modules.map((mod) => {
               const isActive = mod.slug === moduleSlug;
               const ModIcon = mod.icon;
 
@@ -421,6 +431,10 @@ export function ChapterWorkspaceView({
             initialFormulaSlug={initialFormulaSlug}
           />
         </div>
+      ) : moduleSlug === "exercises" ? (
+        <ExercisesView chapterSlug={chapterSlug} chapterName={chapterName} />
+      ) : moduleSlug === "formula-sheet" ? (
+        <FormulaSheetView chapterSlug={chapterSlug} chapterName={chapterName} />
       ) : moduleSlug === "notes" ? (
         <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
           <NotesNotebookView

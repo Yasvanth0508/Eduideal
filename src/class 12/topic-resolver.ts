@@ -2,6 +2,7 @@ import { haloTopicPages, alcoholsTopicPages } from "./chemistry/organic";
 import { electrochemistryTopicPages } from "./chemistry/electrochemistry";
 import { aminesTopicPages } from "./chemistry/amines";
 import { biomoleculesTopicPages } from "./chemistry/biomolecules";
+import { mathematicsTopicPages } from "./mathematics/topics";
 import { physicsTopicPages } from "./physics/topics";
 import React from "react";
 import { contentRegistry } from "@/content/registry";
@@ -52,6 +53,7 @@ const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.Compone
     "chem-c08": aldehydesKetonesAcidsTopicPages,
   },
   physics: physicsTopicPages,
+  mathematics: mathematicsTopicPages,
 };
 
 /**

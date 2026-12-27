@@ -10,6 +10,8 @@ import {
   Zap,
   Calendar,
   ArrowRight,
+  PencilRuler,
+  ClipboardList,
 } from "lucide-react";
 
 export interface ChapterModuleDefinition {
@@ -196,6 +198,36 @@ export const CHAPTER_MODULES: ChapterModuleDefinition[] = [
   },
 ];
 
+const [hub, models, studio, ...others] = CHAPTER_MODULES;
+const arena = others.find(({ id }) => id === "practice-arena")!;
+/** Mathematics also has its exercises and a sheet with all formulas. */
+const MATHS_MODULES: ChapterModuleDefinition[] = [
+  hub,
+  {
+    id: "exercises",
+    slug: "exercises",
+    title: "Exercises",
+    description: "Every NCERT question with a picture you can move and a step by step solution.",
+    icon: PencilRuler,
+    color: arena.color,
+  },
+  studio,
+  {
+    id: "formula-sheet",
+    slug: "formula-sheet",
+    title: "Formula Sheet",
+    description: "All formulas of the exercise on one page for a quick recap.",
+    icon: ClipboardList,
+    color: studio.color,
+  },
+  models,
+  ...others,
+];
+export const modulesFor = (subjectSlug: string) =>
+  subjectSlug.toLowerCase().trim() === "mathematics"
+    ? MATHS_MODULES
+    : CHAPTER_MODULES;
+
 export interface ChapterWorkspaceGridProps {
   subjectSlug: string;
   chapterSlug: string;
@@ -216,7 +248,7 @@ export function ChapterWorkspaceGrid({
       className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 ${className}`}
       data-testid="chapter-workspace-grid"
     >
-      {CHAPTER_MODULES.map((module) => {
+      {modulesFor(subjectSlug).map((module) => {
         const IconComponent = module.icon;
         const targetHref = `/${subjectSlug}/${chapterSlug}/${module.slug}`;
         const { color } = module;

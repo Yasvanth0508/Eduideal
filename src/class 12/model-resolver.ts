@@ -1,3 +1,4 @@
+import { mathematics3DModels } from "./mathematics/models";
 import { physics3DModels } from "./physics/models";
 import React from "react";
 import {
@@ -63,6 +64,7 @@ const CHAPTER_3D_MODEL_REGISTRY: Record<
     "chem-c08": aldehydesKetonesAcids3DModels,
   },
   physics: physics3DModels,
+  mathematics: mathematics3DModels,
 };
 
 /**

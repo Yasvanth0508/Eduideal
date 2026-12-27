@@ -54,6 +54,8 @@ export interface Lab {
   readouts?: (values: Values, mode: string) => [label: string, value: string][];
   /** Dark room where light can glow. A name chooses the room of a chapter. */
   night?: boolean | ThemeName;
+  /** Bright background for a day scene, as a CSS value. */
+  sky?: string;
   /** Builds the scene and returns the per-frame update. */
   build: (kit: Kit, mode: string) => (frame: Frame) => void;
 }
@@ -104,20 +106,27 @@ function makeBench(theme?: ThemeName) {
   return bench;
 }
 
-export function Stage({ lab }: { lab: Lab }) {
+/** Shows only the picture. The page around it owns the slider. */
+export interface Embed {
+  mode: string;
+  values: Values;
+  className?: string;
+}
+export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
   const search = useSearchParams();
   const [modeId, setModeId] = useState(() => {
-    const wanted = search.get("mode");
+    const wanted = embed?.mode ?? search.get("mode");
     return lab.modes.some(({ id }) => id === wanted)
       ? wanted!
       : lab.modes[0].id;
   });
   const mode = lab.modes.find(({ id }) => id === modeId)!;
   const [step, setStep] = useState(0);
-  const [values, setValues] = useState<Values>(() => ({
+  const [own, setValues] = useState<Values>(() => ({
     ...Object.fromEntries((lab.controls ?? []).map((c) => [c.id, c.initial])),
     ...mode.steps[0].set,
   }));
+  const values = embed ? { ...own, ...embed.values } : own;
   const [playing, setPlaying] = useState(true);
   const [labels, setLabels] = useState(true);
   const [tour, setTour] = useState(false);
@@ -155,7 +164,7 @@ export function Stage({ lab }: { lab: Lab }) {
     });
     host.style.position = "relative";
     const theme = lab.night === true ? "lab" : lab.night || undefined;
-    host.style.background = theme ? THEMES[theme].sky() : "";
+    host.style.background = theme ? THEMES[theme].sky() : (lab.sky ?? "");
     const lights = theme && THEMES[theme].lights?.();
     const twinkle = document.createElement("div");
     if (lights) {
@@ -303,6 +312,8 @@ export function Stage({ lab }: { lab: Lab }) {
       viewRef.current = null;
     };
   }, [lab]);
+
+  if (embed) return <div ref={mountRef} className={embed.className} />;
 
   const go = (index: number, steps = mode.steps) => {
     setTour(false);
