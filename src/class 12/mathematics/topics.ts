@@ -84,11 +84,22 @@ const integration = {
   "partial-fractions-and-parts": integrationLesson(3),
   "definite-integrals": integrationLesson(4),
 };
+const equationsLesson = (topic: number) =>
+  dynamic(() =>
+    import("./differential-equations/lesson").then((m) => m.topic(topic)),
+  );
+const equations = {
+  "order-degree-and-solutions": equationsLesson(1),
+  "separable-equations": equationsLesson(2),
+  "homogeneous-and-linear-equations": equationsLesson(3),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  "differential-equations": equations,
+  "math-c09": equations,
   integrals: integration,
   "math-c07": integration,
   "continuity-and-differentiability": continuity,

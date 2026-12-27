@@ -1,4 +1,5 @@
 import type { FormulaItem } from "../chemistry/chemical-kinetics/formulas";
+import { equationFormulas } from "./differential-equations/formulas";
 import { integrationFormulas } from "./integrals/formulas";
 import { continuityFormulas } from "./continuity-and-differentiability/formulas";
 import { determinantsFormulas } from "./determinants/formulas";
@@ -12,6 +13,8 @@ import { programmingFormulas } from "./linear-programming/formulas";
 
 /** Calculators, by chapter slug and by chapter id. */
 export const mathematicsFormulas: Record<string, FormulaItem[]> = {
+  "differential-equations": equationFormulas,
+  "math-c09": equationFormulas,
   integrals: integrationFormulas,
   "math-c07": integrationFormulas,
   "continuity-and-differentiability": continuityFormulas,

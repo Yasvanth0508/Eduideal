@@ -8,6 +8,7 @@ export const PATTERN_CHAPTERS = [
   "application-of-derivatives",
   "integrals",
   "application-of-integrals",
+  "differential-equations",
   "three-dimensional-geometry",
   "linear-programming",
 ];

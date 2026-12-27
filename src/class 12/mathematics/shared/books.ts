@@ -150,6 +150,35 @@ const books: Record<string, Book> = {
       (m) => m.integralsExercises,
     ),
   ),
+  "differential-equations": parted(
+    () => import("../differential-equations/outline"),
+    {
+      "9.1": () =>
+        import("../differential-equations/exercise-9-1").then(
+          (m) => m.questions91,
+        ),
+      "9.2": () =>
+        import("../differential-equations/exercise-9-2").then(
+          (m) => m.questions92,
+        ),
+      "9.3": () =>
+        import("../differential-equations/exercise-9-3").then(
+          (m) => m.questions93,
+        ),
+      "9.4": () =>
+        import("../differential-equations/exercise-9-4").then(
+          (m) => m.questions94,
+        ),
+      "9.5": () =>
+        import("../differential-equations/exercise-9-5").then(
+          (m) => m.questions95,
+        ),
+      miscellaneous: () =>
+        import("../differential-equations/miscellaneous").then(
+          (m) => m.questionsMisc9,
+        ),
+    },
+  ),
   "three-dimensional-geometry": whole(() =>
     import("../three-dimensional-geometry/exercises").then(
       (m) => m.geometryExercises,

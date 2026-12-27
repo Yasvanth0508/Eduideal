@@ -10,6 +10,7 @@ import type { Story } from "../shared/frames";
 import type { Panel } from "../shared/hill";
 import { cut, display, inline, widthOf } from "../shared/long-tex";
 import { say } from "../shared/say";
+import { spread } from "../shared/spread";
 import { tank, type TankSpec } from "../shared/tank";
 import { INT, type Pair } from "./table";
 
@@ -424,29 +425,6 @@ export const free = (
   ),
   panel,
 });
-
-/** Gives every step a place on the slider. */
-export function spread(story: Story, ways: Way[]): Way[] {
-  const { min, max } = story.control;
-  const put = <S extends { at?: number }>(list: S[]): S[] =>
-    list.map((step, i) => ({
-      ...step,
-      at:
-        step.at ??
-        Number(
-          (
-            min +
-            (max - min) *
-              (list.length > 1 ? 0.15 + (0.7 * i) / (list.length - 1) : 0.5)
-          ).toFixed(3),
-        ),
-    }));
-  return ways.map((way) => ({
-    ...way,
-    steps: put(way.steps),
-    detail: way.detail && { ...way.detail, steps: put(way.detail.steps) },
-  }));
-}
 
 type Look = Pick<RoadSpec, "x"> &
   Partial<Pick<RoadSpec, "first" | "heights" | "slopes" | "rest">>;

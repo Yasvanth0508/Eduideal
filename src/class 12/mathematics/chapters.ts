@@ -249,6 +249,39 @@ export const mathematicsChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "math-c09",
+    slug: "differential-equations",
+    title: "Differential Equations",
+    order: 9,
+    description: "Unit - 09: Differential Equations",
+    topics: [
+      {
+        id: "math-c09-t01",
+        slug: "order-degree-and-solutions",
+        title: "Order, Degree and Solutions",
+        order: 1,
+        description:
+          "Find order and degree, test a solution, and see general and particular solutions",
+      },
+      {
+        id: "math-c09-t02",
+        slug: "separable-equations",
+        title: "Separate the Variables",
+        order: 2,
+        description:
+          "Bring x and y to different sides, and solve questions about growth",
+      },
+      {
+        id: "math-c09-t03",
+        slug: "homogeneous-and-linear-equations",
+        title: "Homogeneous and Linear Equations",
+        order: 3,
+        description:
+          "Put y = vx, use the integrating factor, and choose the right method",
+      },
+    ],
+  },
+  {
     id: "math-c11",
     slug: "three-dimensional-geometry",
     title: "Three Dimensional Geometry",
