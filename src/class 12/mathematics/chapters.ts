@@ -83,6 +83,23 @@ export const mathematicsChapters: ChapterItem[] = [
       },
     ],
   },
+  {
+    id: "math-c12",
+    slug: "linear-programming",
+    title: "Linear Programming",
+    order: 12,
+    description: "Unit - 12: Linear Programming",
+    topics: [
+      {
+        id: "math-c12-t01",
+        slug: "linear-programming-with-graphs",
+        title: "Linear Programming with Graphs",
+        order: 1,
+        description:
+          "For Exercise 12.1: feasible region, corner points and special cases.",
+      },
+    ],
+  },
 ];
 
 export default mathematicsChapters;

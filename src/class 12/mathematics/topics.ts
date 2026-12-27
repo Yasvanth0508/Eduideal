@@ -26,6 +26,13 @@ const geometry = {
   "direction-cosines-and-direction-ratios": geometryLesson(1),
   "lines-in-space": geometryLesson(2),
 };
+const programmingLesson = (topic: number) =>
+  dynamic(() =>
+    import("./linear-programming/lesson").then((m) => m.topic(topic)),
+  );
+const programming = {
+  "linear-programming-with-graphs": programmingLesson(1),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
@@ -37,4 +44,6 @@ export const mathematicsTopicPages: Record<
   "math-c08": integrals,
   "three-dimensional-geometry": geometry,
   "math-c11": geometry,
+  "linear-programming": programming,
+  "math-c12": programming,
 };

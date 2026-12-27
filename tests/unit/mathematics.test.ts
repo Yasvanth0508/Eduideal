@@ -16,6 +16,9 @@ import { modelLinks as integralsModels } from "../../src/class 12/mathematics/ap
 import * as geometry from "../../src/class 12/mathematics/three-dimensional-geometry/formulas.js";
 import geometryNotes from "../../src/class 12/mathematics/three-dimensional-geometry/notes.js";
 import { modelLinks as geometryModels } from "../../src/class 12/mathematics/three-dimensional-geometry/3d-models/links.js";
+import * as programming from "../../src/class 12/mathematics/linear-programming/formulas.js";
+import programmingNotes from "../../src/class 12/mathematics/linear-programming/notes.js";
+import { modelLinks as programmingModels } from "../../src/class 12/mathematics/linear-programming/3d-models/links.js";
 import { getChapterFormulas } from "../../src/class 12/formula-resolver.js";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { getTopicPageComponent } from "../../src/class 12/topic-resolver.js";
@@ -48,6 +51,12 @@ const lessons: Record<
     studio: geometry,
     links: geometryModels,
     counts: [5, 15, 5],
+  },
+  "linear-programming": {
+    notes: programmingNotes,
+    studio: programming,
+    links: programmingModels,
+    counts: [10],
   },
 };
 const typeset = (tex: string) =>

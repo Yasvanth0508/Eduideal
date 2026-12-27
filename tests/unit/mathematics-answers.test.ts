@@ -419,3 +419,97 @@ describe("Three Dimensional Geometry, answers", () => {
     near(dot([2, 3, 6], [3, 8, -5]), 0);
   });
 });
+
+describe("Linear Programming, answers", () => {
+  type Test = (x: number, y: number) => boolean;
+  /** Tries every point of a fine net, and also far away from the origin. */
+  function search(ok: Test, z: (x: number, y: number) => number, far: number) {
+    let [low, high] = [Infinity, -Infinity];
+    const n = 600;
+    for (let i = 0; i <= n; i++)
+      for (let j = 0; j <= n; j++) {
+        const [x, y] = [(i * far) / n, (j * far) / n];
+        if (!ok(x, y)) continue;
+        low = Math.min(low, z(x, y));
+        high = Math.max(high, z(x, y));
+      }
+    return [low, high];
+  }
+  const e = 1e-9;
+  it("Exercise 12.1", () => {
+    near(
+      search(
+        (x, y) => x + y <= 4 + e,
+        (x, y) => 3 * x + 4 * y,
+        6,
+      )[1],
+      16,
+    );
+    near(
+      search(
+        (x, y) => x + 2 * y <= 8 + e && 3 * x + 2 * y <= 12 + e,
+        (x, y) => -3 * x + 4 * y,
+        6,
+      )[0],
+      -12,
+    );
+    near(
+      search(
+        (x, y) => 3 * x + 5 * y <= 15 + e && 5 * x + 2 * y <= 10 + e,
+        (x, y) => 5 * x + 3 * y,
+        (600 * 5) / 950,
+      )[1],
+      235 / 19,
+    );
+    near(
+      search(
+        (x, y) => x + 3 * y >= 3 - e && x + y >= 2 - e,
+        (x, y) => 3 * x + 5 * y,
+        6,
+      )[0],
+      7,
+    );
+    near(
+      search(
+        (x, y) => x + 2 * y <= 10 + e && 3 * x + y <= 15 + e,
+        (x, y) => 3 * x + 2 * y,
+        6,
+      )[1],
+      18,
+    );
+    near(
+      search(
+        (x, y) => 2 * x + y >= 3 - e && x + 2 * y >= 6 - e,
+        (x, y) => x + 2 * y,
+        12,
+      )[0],
+      6,
+    );
+    const seven = search(
+      (x, y) => x + 2 * y <= 120 + e && x + y >= 60 - e && x - 2 * y >= -e,
+      (x, y) => 5 * x + 10 * y,
+      120,
+    );
+    near(seven[0], 300);
+    near(seven[1], 600);
+    const eight = search(
+      (x, y) => x + 2 * y >= 100 - e && 2 * x - y <= e && 2 * x + y <= 200 + e,
+      (x, y) => x + 2 * y,
+      300,
+    );
+    near(eight[0], 100);
+    near(eight[1], 400);
+    const nine: Test = (x, y) => x >= 3 && x + y >= 5 - e && x + 2 * y >= 6 - e;
+    const grow = (x: number, y: number) => -x + 2 * y;
+    // The larger the part we look at, the larger Z gets: no maximum.
+    assert.ok(search(nine, grow, 60)[1] > search(nine, grow, 30)[1] + 10);
+    assert.equal(
+      search(
+        (x, y) => x - y <= -1 && -x + y <= 0,
+        (x, y) => x + y,
+        30,
+      )[1],
+      -Infinity,
+    );
+  });
+});

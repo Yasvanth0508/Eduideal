@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
-import { Pause, Play } from "lucide-react";
+import { Maximize2, Minimize2, Pause, Play } from "lucide-react";
 import { Slider } from "../../chemistry/chemical-kinetics/formulas/formula-ui";
 
 /** The one slider of a picture. */
@@ -84,6 +84,19 @@ export function StoryFrame({
 }) {
   const { control, scene: Scene, model: Model } = story;
   const [playing, setPlaying] = useState(false);
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    if (!wide) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setWide(false);
+    };
+    window.addEventListener("keydown", close);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", close);
+      document.body.style.overflow = "";
+    };
+  }, [wide]);
   const shown = useGlide(value);
   const live = useRef({ value, onChange });
   useEffect(() => {
@@ -108,16 +121,22 @@ export function StoryFrame({
   }, [playing, control]);
   const digits = Math.max(0, Math.ceil(-Math.log10(control.step)));
   return (
-    <figure className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white shadow-xs">
+    <figure
+      className={
+        wide
+          ? "fixed inset-0 z-[90] flex flex-col bg-white"
+          : "overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white shadow-xs"
+      }
+    >
       {Model ? (
-        <div className="h-[300px] sm:h-[380px]">
+        <div className={wide ? "min-h-0 flex-1" : "h-[300px] sm:h-[380px]"}>
           <Model value={value} />
         </div>
       ) : (
         Scene && (
           <svg
             viewBox="0 0 640 380"
-            className="block w-full select-none"
+            className={`block w-full select-none ${wide ? "min-h-0 flex-1" : ""}`}
             role="img"
             aria-label={story.title}
             fontFamily="inherit"
@@ -126,7 +145,9 @@ export function StoryFrame({
           </svg>
         )
       )}
-      <figcaption className="border-t border-[#E5E5E5] p-4">
+      <figcaption
+        className={`border-t border-[#E5E5E5] p-4 ${wide ? "mx-auto w-full max-w-4xl shrink-0" : ""}`}
+      >
         <div className="flex items-center gap-4">
           <button
             type="button"
@@ -155,8 +176,22 @@ export function StoryFrame({
               }}
             />
           </div>
+          <button
+            type="button"
+            onClick={() => setWide(!wide)}
+            aria-label={
+              wide ? "Make the picture small" : "Make the picture large"
+            }
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-black transition-colors hover:border-black"
+          >
+            {wide ? (
+              <Minimize2 className="h-4 w-4" />
+            ) : (
+              <Maximize2 className="h-4 w-4" />
+            )}
+          </button>
         </div>
-        <dl className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <dl className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-3 [@media(max-height:480px)]:hidden">
           {story.readouts(value).map(([label, text]) => (
             <div key={label} className="rounded-lg bg-neutral-50 px-3 py-2">
               <dt className="text-[11px] leading-4 text-neutral-600">
