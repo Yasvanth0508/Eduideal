@@ -817,6 +817,7 @@ function gapStory({
   axes,
   d,
   lines = [line(a1, b1), line(a2, b2, "\\mu")],
+  eye = [1, 0.62, 0.52],
 }: {
   title: string;
   a1: Vec;
@@ -830,15 +831,17 @@ function gapStory({
   /** Shortest distance in TeX. */
   d: string;
   lines?: [string, string];
+  /** Place of the eye in the first view. */
+  eye?: Vec;
 }): Story {
   const [p, q] = feet(a1, b1, a2, b2);
   const gap = less(q, p);
-  const look: Vec =
-    dot(b1, [1, 0.62, 0.52]) < 0 ? [-b1[0], -b1[1], -b1[2]] : b1;
+  const look: Vec = dot(b1, eye) < 0 ? [-b1[0], -b1[1], -b1[2]] : b1;
   return spaceStory({
     title,
     reach,
     axes,
+    eye,
     look,
     up: Math.abs(dot(unit(gap), unit(b1))) < 0.9 ? gap : undefined,
     things: [
@@ -889,7 +892,7 @@ function gapStory({
     strip: "The green piece is at right angles to both lines",
     hint: "Seen along line 1: it is a point, and d has its true length",
     readouts: (v) => [
-      ["Length of d, seen now", num(seen(look, v, gap).length(gap))],
+      ["Length of d, seen now", num(seen(look, v, gap, eye).length(gap))],
       ["Shortest distance", answer],
       ["Angles at both ends", "90°"],
     ],
@@ -908,6 +911,7 @@ export const gap12 = gapStory({
     [-0.5, 2.4],
   ],
   axes: 3.6,
+  eye: [0.8, 1.6, 0.9],
   d: "\\frac{3\\sqrt2}{2}",
 });
 export const gap13 = gapStory({
