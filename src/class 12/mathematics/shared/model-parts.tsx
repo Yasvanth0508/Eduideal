@@ -8,8 +8,8 @@ import {
   type Kit,
   type Lab,
   type V3,
-} from "../../../physics/shared/lab";
-import type { Story } from "../../shared/frames";
+} from "../../physics/shared/lab";
+import type { Story } from "./frames";
 
 /** Gives each mode of a model the slider and the numbers of its 2D frame. */
 export function connect(

@@ -3,8 +3,14 @@
 import React from "react";
 import { num, Stage, type Lab } from "../../../physics/shared/lab";
 import { drink, tin } from "../2d-frames/optimum";
-import { connect, drum, gauge, measure, pictureOf } from "./parts";
-import { SKY } from "./sky";
+import {
+  connect,
+  drum,
+  gauge,
+  measure,
+  pictureOf,
+} from "../../shared/model-parts";
+import { SKY } from "../../shared/sky";
 
 const PI = Math.PI;
 const BEST = Math.cbrt(50 / PI);

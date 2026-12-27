@@ -1354,7 +1354,9 @@ So it is a maximum. The box is $12\times 12\times 3$ cm and holds 432 cm³.`,
           [
             "Name the lengths",
             x`Let the side of each cut square be $x$ cm. Then the box has
-$$\text{length } 45-2x,\quad \text{breadth } 24-2x,\quad \text{height } x$$`,
+$$\text{length} = 45-2x$$
+$$\text{breadth} = 24-2x$$
+$$\text{height} = x$$`,
             1.5,
           ],
           [
@@ -1419,7 +1421,8 @@ So it is a maximum.`,
           [
             "Compare the sides",
             x`At $\theta = \dfrac{\pi}{4}$:
-$$\text{length} = 2r\cdot\frac{1}{\sqrt2} = \sqrt2\,r,\qquad \text{breadth} = \sqrt2\,r$$
+$$\text{length} = 2r\cdot\frac{1}{\sqrt2} = \sqrt2\,r$$
+$$\text{breadth} = 2r\cdot\frac{1}{\sqrt2} = \sqrt2\,r$$
 Both are equal. So the rectangle is a square.`,
             45,
           ],
@@ -1837,15 +1840,17 @@ Option (A) is the nearest.`,
         slope(
           [
             "Differentiate with the quotient rule",
-            x`$$f'(x) = \frac{(1+x+x^2)(-1+2x)-(1-x+x^2)(1+2x)}{(1+x+x^2)^2}$$`,
+            x`Let the top be $u = 1-x+x^2$ and the bottom $v = 1+x+x^2$.
+$$u' = 2x-1,\qquad v' = 2x+1$$
+$$f'(x) = \frac{v\,(2x-1)-u\,(2x+1)}{v^2}$$`,
             -3,
           ],
           [
             "Simplify the top",
-            x`$$(1+x+x^2)(2x-1) = 2x^3+x^2+x-1$$
-$$(1-x+x^2)(2x+1) = 2x^3-x^2+x+1$$
+            x`$$v\,(2x-1) = 2x^3+x^2+x-1$$
+$$u\,(2x+1) = 2x^3-x^2+x+1$$
 Subtract the second line from the first one.
-$$f'(x) = \frac{2x^2-2}{(1+x+x^2)^2} = \frac{2(x-1)(x+1)}{(1+x+x^2)^2}$$`,
+$$f'(x) = \frac{2x^2-2}{v^2} = \frac{2(x-1)(x+1)}{(1+x+x^2)^2}$$`,
             0,
           ],
           [

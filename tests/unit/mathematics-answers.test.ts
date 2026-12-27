@@ -299,3 +299,51 @@ describe("Application of Derivatives, answers", () => {
     near(314 / (3.14 * 100), 1);
   });
 });
+
+/** Integral of f, added up from many thin strips. */
+function total(f: Fn, from: number, to: number, n = 200000) {
+  const d = (to - from) / n;
+  let sum = 0;
+  for (let i = 0; i < n; i++) sum += f(from + (i + 0.5) * d) * d;
+  return sum;
+}
+describe("Application of Integrals, answers", () => {
+  it("Exercise 8.1", () => {
+    near(4 * total((x) => 3 * sqrt(1 - (x * x) / 16), 0, 4), 12 * PI);
+    near(4 * total((x) => 3 * sqrt(1 - (x * x) / 4), 0, 2), 6 * PI);
+    near(
+      total((x) => sqrt(4 - x * x), 0, 2),
+      PI,
+    );
+    near(
+      total((y) => (y * y) / 4, 0, 3),
+      9 / 4,
+    );
+  });
+  it("Miscellaneous Exercise 8", () => {
+    near(
+      total((x) => x ** 2, 1, 2),
+      7 / 3,
+    );
+    near(
+      total((x) => x ** 4, 1, 5),
+      624.8,
+    );
+    near(
+      total((x) => abs(x + 3), -6, 0),
+      9,
+    );
+    near(
+      total((x) => abs(sin(x)), 0, 2 * PI),
+      4,
+    );
+    near(
+      total((x) => abs(x ** 3), -2, 1),
+      17 / 4,
+    );
+    near(
+      total((x) => abs(x * abs(x)), -1, 1),
+      2 / 3,
+    );
+  });
+});

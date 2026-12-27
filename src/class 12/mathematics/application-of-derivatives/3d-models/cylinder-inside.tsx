@@ -4,8 +4,16 @@ import React from "react";
 import * as THREE from "three";
 import { num, rod, Stage, type Lab } from "../../../physics/shared/lab";
 import { canInBall, canInCone } from "../2d-frames/optimum";
-import { ball, connect, drum, gauge, hat, measure, pictureOf } from "./parts";
-import { SKY } from "./sky";
+import {
+  ball,
+  connect,
+  drum,
+  gauge,
+  hat,
+  measure,
+  pictureOf,
+} from "../../shared/model-parts";
+import { SKY } from "../../shared/sky";
 
 const PI = Math.PI;
 export const lab: Lab = {

@@ -1,3 +1,5 @@
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
 import type { Story } from "./frames";
 
 export interface Step {
@@ -53,6 +55,17 @@ export interface Exercise {
   /** Formulas that this exercise needs. */
   sheet: SheetGroup[];
 }
+
+/** A 2D frame turned into a 3D picture with the same slider and numbers. */
+export const solid = (
+  story: Story,
+  load: () => Promise<ComponentType<{ value: number }>>,
+): Story => ({
+  title: `3D: ${story.title}`,
+  control: story.control,
+  readouts: story.readouts,
+  model: dynamic(load),
+});
 
 type Entry = readonly [name: string, tex: string, use: string, studio?: string];
 /** Formula sheet written as a table: group, then its formulas. */

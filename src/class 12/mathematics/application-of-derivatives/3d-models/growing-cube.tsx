@@ -9,7 +9,7 @@ import {
   type V3,
 } from "../../../physics/shared/lab";
 import { cube, cubeRows } from "./controls";
-import { SKY } from "./sky";
+import { SKY } from "../../shared/sky";
 
 const FACES: [color: string, turn: V3][] = [
   ["#EF4444", [0, 0, 0]],

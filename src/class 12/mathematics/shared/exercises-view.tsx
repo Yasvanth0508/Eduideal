@@ -187,7 +187,7 @@ function PartView({
                   </button>
                 )}
               </div>
-              <div className="mt-2.5 space-y-2.5 text-[15px] leading-7 text-neutral-700 [&_table]:!min-w-0 max-sm:[&_table]:!text-[13px] max-sm:[&_td]:!px-2 max-sm:[&_th]:!px-2">
+              <div className="mt-2.5 space-y-2.5 text-[15px] leading-7 text-neutral-700 [&_table]:!min-w-0 max-sm:[&_.katex-display_.katex]:!text-[15px] max-sm:[&_.overflow-x-auto]:!px-2 max-sm:[&_table]:!text-[13px] max-sm:[&_td]:!px-2 max-sm:[&_th]:!px-2">
                 {passage(item.text)}
               </div>
             </li>

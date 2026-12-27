@@ -4,8 +4,8 @@ import React from "react";
 import * as THREE from "three";
 import { noise, num, Stage, wrap, type Lab } from "../../../physics/shared/lab";
 import { wheat } from "../2d-frames/miscellaneous";
-import { connect, drum, measure, pictureOf } from "./parts";
-import { SKY } from "./sky";
+import { connect, drum, measure, pictureOf } from "../../shared/model-parts";
+import { SKY } from "../../shared/sky";
 
 export const lab: Lab = {
   title: "The Wheat Tank",

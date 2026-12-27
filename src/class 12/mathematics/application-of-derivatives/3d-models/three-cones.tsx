@@ -4,8 +4,15 @@ import React from "react";
 import * as THREE from "three";
 import { num, rod, Stage, type Lab } from "../../../physics/shared/lab";
 import { slant, surface, tent } from "../2d-frames/optimum";
-import { connect, drum, gauge, hat, measure, pictureOf } from "./parts";
-import { SKY } from "./sky";
+import {
+  connect,
+  drum,
+  gauge,
+  hat,
+  measure,
+  pictureOf,
+} from "../../shared/model-parts";
+import { SKY } from "../../shared/sky";
 
 const PI = Math.PI;
 const HOLD = 125 * Math.SQRT2;

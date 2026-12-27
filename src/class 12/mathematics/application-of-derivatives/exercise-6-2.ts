@@ -407,7 +407,8 @@ $$f'(x) = -9-2x$$`,
             test(
               [
                 "Differentiate with the product rule",
-                x`$$f'(x) = 3(x+1)^2(x-3)^3+(x+1)^3\cdot 3(x-3)^2$$`,
+                x`$$f'(x) = 3(x+1)^2(x-3)^3$$
+$$\qquad\quad+\,(x+1)^3\cdot 3(x-3)^2$$`,
                 -1.7,
               ],
               [
@@ -447,7 +448,8 @@ $$= 6(x+1)^2(x-3)^2(x-1)$$`,
             "Differentiate each part",
             x`For the fraction use the quotient rule.
 $$\frac{d}{dx}\log(1+x) = \frac{1}{1+x}$$
-$$\frac{d}{dx}\left(\frac{2x}{2+x}\right) = \frac{(2+x)\cdot 2-2x\cdot 1}{(2+x)^2} = \frac{4}{(2+x)^2}$$`,
+$$\frac{d}{dx}\left(\frac{2x}{2+x}\right) = \frac{(2+x)\cdot 2-2x\cdot 1}{(2+x)^2}$$
+$$= \frac{4}{(2+x)^2}$$`,
             -0.6,
           ],
           [
@@ -523,7 +525,8 @@ They make four intervals.`,
         test(
           [
             "Differentiate with the quotient rule",
-            x`$$\frac{dy}{d\theta} = \frac{(2+\cos\theta)\cdot 4\cos\theta-4\sin\theta\cdot(-\sin\theta)}{(2+\cos\theta)^2}-1$$
+            x`$\dfrac{dy}{d\theta}$ is the derivative of the fraction minus the derivative of $\theta$, which is 1.
+$$\frac{(2+\cos\theta)\cdot 4\cos\theta-4\sin\theta\,(-\sin\theta)}{(2+\cos\theta)^2}-1$$
 $$= \frac{8\cos\theta+4\cos^2\theta+4\sin^2\theta}{(2+\cos\theta)^2}-1$$`,
             0.2,
           ],

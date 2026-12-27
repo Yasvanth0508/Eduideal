@@ -34,6 +34,31 @@ export const mathematicsChapters: ChapterItem[] = [
       },
     ],
   },
+  {
+    id: "math-c08",
+    slug: "application-of-integrals",
+    title: "Application of Integrals",
+    order: 8,
+    description: "Unit - 08: Application of Integrals",
+    topics: [
+      {
+        id: "math-c08-t01",
+        slug: "area-under-simple-curves",
+        title: "Area under Simple Curves",
+        order: 1,
+        description:
+          "For Exercise 8.1: upright strips, flat strips, circle and ellipse.",
+      },
+      {
+        id: "math-c08-t02",
+        slug: "curves-that-cross-the-axis",
+        title: "Curves that Cross the Axis",
+        order: 2,
+        description:
+          "For the Miscellaneous Exercise: parts below the axis and curves with a modulus.",
+      },
+    ],
+  },
 ];
 
 export default mathematicsChapters;

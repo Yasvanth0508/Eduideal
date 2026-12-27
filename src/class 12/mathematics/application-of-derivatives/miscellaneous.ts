@@ -432,7 +432,8 @@ $$= \left(a^{\frac23}+b^{\frac23}\right)^{\frac32}$$`,
           "Find where the derivative is zero. If its sign changes, it is a maximum or a minimum. If the sign stays the same, it is a point of inflexion.",
           [
             "Differentiate",
-            x`$$f'(x) = 4(x-2)^3(x+1)^3+3(x-2)^4(x+1)^2$$
+            x`$$f'(x) = 4(x-2)^3(x+1)^3$$
+$$\qquad\quad+\,3(x-2)^4(x+1)^2$$
 $$= (x-2)^3(x+1)^2\,[4(x+1)+3(x-2)]$$
 $$= (x-2)^3(x+1)^2(7x-2)$$`,
             -1.4,

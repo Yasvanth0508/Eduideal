@@ -482,7 +482,8 @@ $$= 4\pi\times 100 = 400\pi$$`,
             {
               title: "What is given",
               text: x`Let the foot of the ladder be $x$ from the wall, and the top at the height $y$.
-$$\text{ladder} = 5\ \text{m},\qquad \frac{dx}{dt} = 2\ \text{cm/s},\qquad x = 4\ \text{m}$$
+The ladder is 5 m long.
+$$\frac{dx}{dt} = 2\ \text{cm/s},\qquad x = 4\ \text{m}$$
 We need $\dfrac{dy}{dt}$.`,
               at: 2,
             },

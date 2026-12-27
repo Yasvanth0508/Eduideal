@@ -3,8 +3,8 @@
 import React from "react";
 import { num, Stage, type Lab, type V3 } from "../../../physics/shared/lab";
 import { box18, box45 } from "../2d-frames/optimum";
-import { connect, gauge, measure, pictureOf } from "./parts";
-import { SKY } from "./sky";
+import { connect, gauge, measure, pictureOf } from "../../shared/model-parts";
+import { SKY } from "../../shared/sky";
 
 const SHEETS = {
   square: { long: 18, wide: 18, best: 3, most: 432, k: 0.19 },

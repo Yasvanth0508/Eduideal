@@ -24,6 +24,13 @@ export interface Story {
   scene?: (props: { v: number }) => ReactNode;
   /** Or a 3D model that is moved by the same slider. */
   model?: React.ComponentType<{ value: number }>;
+  /** Area behind the picture, so that a test can check it. */
+  area?: {
+    f: (x: number) => number;
+    range: [number, number];
+    /** Area from the beginning up to v. */
+    upTo: (v: number) => number;
+  };
   /** Function behind the picture, so that a test can check it. */
   curve?: {
     f: (x: number) => number;
@@ -35,7 +42,9 @@ export interface Story {
 
 /** Short number with a real minus sign. */
 export const num = (value: number, digits = 2) =>
-  Number(value.toFixed(digits)).toLocaleString("en-IN").replace("-", "−");
+  (Number(value.toFixed(digits)) || 0)
+    .toLocaleString("en-IN")
+    .replace("-", "−");
 /** Server and browser must write the same digits. */
 export const px = (value: number) => Math.round(value * 100) / 100;
 

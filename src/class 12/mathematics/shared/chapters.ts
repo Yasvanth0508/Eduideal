@@ -1,4 +1,5 @@
 import { derivativesExercises } from "../application-of-derivatives/exercises";
+import { integralsExercises } from "../application-of-integrals/exercises";
 import type { Exercise } from "./exercises";
 
 export interface MathsChapter {
@@ -12,6 +13,11 @@ export const mathsChapters: MathsChapter[] = [
     slug: "application-of-derivatives",
     name: "Application of Derivatives",
     exercises: derivativesExercises,
+  },
+  {
+    slug: "application-of-integrals",
+    name: "Application of Integrals",
+    exercises: integralsExercises,
   },
 ];
 export const findChapter = (slug: string) =>

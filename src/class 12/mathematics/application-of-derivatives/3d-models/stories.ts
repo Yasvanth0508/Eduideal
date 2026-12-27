@@ -1,5 +1,5 @@
 import dynamic from "next/dynamic";
-import type React from "react";
+import { solid } from "../../shared/exercises";
 import type { Story } from "../../shared/frames";
 import * as mixed from "../2d-frames/miscellaneous";
 import * as shape from "../2d-frames/optimum";
@@ -56,16 +56,6 @@ export const sand: Story = {
   model: dynamic(() => import("./sand-cone").then((m) => m.Sand)),
 };
 
-/** A 2D frame turned into a 3D picture with the same slider and numbers. */
-const solid = (
-  story: Story,
-  load: () => Promise<React.ComponentType<{ value: number }>>,
-): Story => ({
-  title: `3D: ${story.title}`,
-  control: story.control,
-  readouts: story.readouts,
-  model: dynamic(load),
-});
 export const box18 = solid(shape.box18, () =>
   import("./open-box").then((m) => m.Square),
 );

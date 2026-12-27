@@ -11,7 +11,7 @@ import {
   type Lab,
 } from "../../../physics/shared/lab";
 import { cone, coneRows } from "./controls";
-import { SKY } from "./sky";
+import { SKY } from "../../shared/sky";
 
 const SCALE = 0.088;
 export const lab: Lab = {

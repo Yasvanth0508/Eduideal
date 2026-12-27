@@ -3,8 +3,14 @@
 import React from "react";
 import { num, Stage, type Lab } from "../../../physics/shared/lab";
 import { tank } from "../2d-frames/miscellaneous";
-import { connect, drum, gauge, measure, pictureOf } from "./parts";
-import { SKY } from "./sky";
+import {
+  connect,
+  drum,
+  gauge,
+  measure,
+  pictureOf,
+} from "../../shared/model-parts";
+import { SKY } from "../../shared/sky";
 
 export const lab: Lab = {
   title: "The Cheapest Tank",

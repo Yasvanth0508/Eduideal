@@ -10,6 +10,9 @@ import { mathematicsChapters } from "../../src/class 12/mathematics/chapters.js"
 import * as derivatives from "../../src/class 12/mathematics/application-of-derivatives/formulas.js";
 import derivativesNotes from "../../src/class 12/mathematics/application-of-derivatives/notes.js";
 import { modelLinks as derivativesModels } from "../../src/class 12/mathematics/application-of-derivatives/3d-models/links.js";
+import * as integrals from "../../src/class 12/mathematics/application-of-integrals/formulas.js";
+import integralsNotes from "../../src/class 12/mathematics/application-of-integrals/notes.js";
+import { modelLinks as integralsModels } from "../../src/class 12/mathematics/application-of-integrals/3d-models/links.js";
 import { getChapterFormulas } from "../../src/class 12/formula-resolver.js";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { getTopicPageComponent } from "../../src/class 12/topic-resolver.js";
@@ -30,6 +33,12 @@ const lessons: Record<
     studio: derivatives,
     links: derivativesModels,
     counts: [18, 19, 29, 16],
+  },
+  "application-of-integrals": {
+    notes: integralsNotes,
+    studio: integrals,
+    links: integralsModels,
+    counts: [4, 5],
   },
 };
 const typeset = (tex: string) =>
@@ -181,6 +190,25 @@ for (const { slug, exercises } of mathsChapters) {
                 Math.abs(valueOf(shown) - f(x)) < 1e-9,
                 `${place}: ${tag}, but f(${x}) = ${f(x)}`,
               );
+          }
+        }
+    });
+    it("measures exact areas", () => {
+      for (const { at: place, parts } of questions)
+        for (const { story } of parts) {
+          if (!story.area) continue;
+          const { f, range, upTo } = story.area;
+          const [from, to] = range;
+          for (const v of [from + (to - from) * 0.37, to]) {
+            const n = 60000;
+            let total = 0;
+            for (let i = 0; i < n; i++)
+              total += Math.abs(f(from + ((i + 0.5) * (v - from)) / n));
+            total *= (v - from) / n;
+            assert.ok(
+              Math.abs(total - upTo(v)) <= 1e-4 * Math.max(1, total),
+              `${place}: ${total}, not ${upTo(v)}`,
+            );
           }
         }
     });

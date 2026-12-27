@@ -13,7 +13,7 @@ import {
   type V3,
 } from "../../../physics/shared/lab";
 import { balloon, balloonRows } from "./controls";
-import { SKY } from "./sky";
+import { SKY } from "../../shared/sky";
 
 const ID = { pump: "r", skin: "s", bubble: "b", stretch: "x" } as const;
 type ModeId = keyof typeof ID;
