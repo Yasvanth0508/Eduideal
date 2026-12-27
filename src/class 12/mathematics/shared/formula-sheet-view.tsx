@@ -27,7 +27,7 @@ function Formula({
 }) {
   const parts = tex.split(/,\\quad\s*/);
   // A very long formula gets a slightly smaller size, so that it stays whole.
-  const long = Math.max(...parts.map(({ length }) => length)) > 48;
+  const long = Math.max(...parts.map(({ length }) => length)) > 44;
   return (
     <li className="flex min-w-0 break-inside-avoid flex-col rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 lg:last:odd:col-span-2">
       <h3 className="text-base font-bold leading-6 text-neutral-900 sm:text-lg">
