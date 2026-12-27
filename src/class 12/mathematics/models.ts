@@ -1,4 +1,5 @@
 import type { Model3DItem } from "../chemistry/aldehydes-ketones-acids/3d-models";
+import { relations3DModels } from "./relations-and-functions/3d-models";
 import { derivatives3DModels } from "./application-of-derivatives/3d-models";
 import { integrals3DModels } from "./application-of-integrals/3d-models";
 import { geometry3DModels } from "./three-dimensional-geometry/3d-models";
@@ -6,6 +7,8 @@ import { programming3DModels } from "./linear-programming/3d-models";
 
 /** 3D models, by chapter slug and by chapter id. */
 export const mathematics3DModels: Record<string, Model3DItem[]> = {
+  "relations-and-functions": relations3DModels,
+  "math-c01": relations3DModels,
   "application-of-derivatives": derivatives3DModels,
   "math-c06": derivatives3DModels,
   "application-of-integrals": integrals3DModels,

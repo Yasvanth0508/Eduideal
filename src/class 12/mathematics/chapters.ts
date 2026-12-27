@@ -2,6 +2,31 @@ import type { ChapterItem } from "../physics/chapters";
 
 export const mathematicsChapters: ChapterItem[] = [
   {
+    id: "math-c01",
+    slug: "relations-and-functions",
+    title: "Relations and Functions",
+    order: 1,
+    description: "Unit - 01: Relations and Functions",
+    topics: [
+      {
+        id: "math-c01-t01",
+        slug: "types-of-relations",
+        title: "Types of Relations",
+        order: 1,
+        description:
+          "For Exercise 1.1: reflexive, symmetric, transitive and equivalence relations.",
+      },
+      {
+        id: "math-c01-t02",
+        slug: "types-of-functions",
+        title: "Types of Functions",
+        order: 2,
+        description:
+          "For Exercise 1.2 and the Miscellaneous Exercise: one-one, onto and bijective functions.",
+      },
+    ],
+  },
+  {
     id: "math-c06",
     slug: "application-of-derivatives",
     title: "Application of Derivatives",

@@ -84,6 +84,9 @@ export interface Exercise {
   patterns?: Pattern[];
 }
 
+/** Everything about an exercise without its questions. */
+export type ExerciseInfo = Omit<Exercise, "questions"> & { count: number };
+
 /** A 2D frame turned into a 3D picture with the same slider and numbers. */
 export const solid = (
   story: Story,
@@ -150,6 +153,27 @@ export function withDetails(exercise: Exercise, book: Details): Exercise {
     ),
   };
 }
+/** A way together with its detailed solution. */
+export const solve = (
+  name: string,
+  idea: string,
+  short: Line[],
+  long: Detail,
+): Way => ({ ...way(name, idea, ...short), detail: long });
+/** Adds 3D models: "9 (i)" → model. */
+export const withModels = (
+  questions: Question[],
+  models: Record<string, Story>,
+): Question[] =>
+  questions.map((question) => {
+    const add = (part: Part): Part => {
+      const model = models[partKey(question.n, part)];
+      return model ? { ...part, solid: model } : part;
+    };
+    return "parts" in question
+      ? { ...question, parts: question.parts.map(add) }
+      : { ...question, ...add(question) };
+  });
 /** Short way to write a way. */
 export const way = (name: string, idea: string, ...lines: Line[]): Way => ({
   name,

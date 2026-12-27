@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { use } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
 import { passage } from "../../physics/shared/lesson";
-import { findChapter } from "./chapters";
-import type { Exercise, Pattern } from "./exercises";
+import { outlineOf } from "./books";
+import type { ExerciseInfo, Pattern } from "./exercises";
 
 const plain =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:border-black";
@@ -133,7 +133,7 @@ function Patterns({
   base,
   back,
 }: {
-  exercise: Exercise;
+  exercise: ExerciseInfo;
   base: string;
   back: () => void;
 }) {
@@ -217,9 +217,9 @@ export function PatternsView({
   chapterName: string;
 }) {
   const wanted = useSearchParams().get("exercise");
-  const chapter = findChapter(chapterSlug);
-  if (!chapter) return null;
-  const exercises = chapter.exercises.filter(({ patterns }) => patterns);
+  const outline = use(outlineOf(chapterSlug));
+  if (!outline) return null;
+  const exercises = outline.filter(({ patterns }) => patterns);
   const exercise = exercises.find(({ id }) => id === wanted);
   // The address keeps the exercise, so the back button of the browser works.
   const visit = (to: string) => {
@@ -245,7 +245,7 @@ export function PatternsView({
         </p>
       </header>
       <ul className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-        {exercises.map(({ id, title, about, patterns = [], questions }) => (
+        {exercises.map(({ id, title, about, patterns = [], count }) => (
           <li key={id}>
             <a
               href={`?exercise=${id}`}
@@ -264,7 +264,7 @@ export function PatternsView({
                   {about}
                 </span>
                 <span className="mt-3 block text-sm font-semibold text-[#C0222E]">
-                  {patterns.length} patterns for {questions.length} questions
+                  {patterns.length} patterns for {count} questions
                 </span>
               </span>
               <ArrowRight className="h-6 w-6 shrink-0 text-[#C0222E] transition-transform group-hover:translate-x-1" />

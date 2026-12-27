@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { use } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -11,8 +11,8 @@ import {
   Printer,
 } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
-import { findChapter } from "./chapters";
-import type { Exercise, SheetGroup } from "./exercises";
+import { outlineOf } from "./books";
+import type { ExerciseInfo, SheetGroup } from "./exercises";
 
 const plain =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:border-black";
@@ -64,7 +64,7 @@ function Sheet({
   base,
   back,
 }: {
-  exercise: Exercise;
+  exercise: ExerciseInfo;
   base: string;
   back: () => void;
 }) {
@@ -129,9 +129,9 @@ export function FormulaSheetView({
   chapterName: string;
 }) {
   const wanted = useSearchParams().get("exercise");
-  const chapter = findChapter(chapterSlug);
-  if (!chapter) return null;
-  const exercise = chapter.exercises.find(({ id }) => id === wanted);
+  const outline = use(outlineOf(chapterSlug));
+  if (!outline) return null;
+  const exercise = outline.find(({ id }) => id === wanted);
   // The address keeps the exercise, so the back button of the browser works.
   const visit = (to: string) => {
     window.history.pushState(null, "", to);
@@ -156,7 +156,7 @@ export function FormulaSheetView({
         </p>
       </header>
       <ul className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-        {chapter.exercises.map(({ id, title, about }) => (
+        {outline.map(({ id, title, about }) => (
           <li key={id}>
             <a
               href={`?exercise=${id}`}

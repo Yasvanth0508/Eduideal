@@ -4,62 +4,29 @@ import { describe, it } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import katex from "katex";
-import { mathsChapters } from "../../src/class 12/mathematics/shared/chapters.js";
+import {
+  bookSlugs,
+  exerciseOf,
+  outlineOf,
+} from "../../src/class 12/mathematics/shared/books.js";
 import { partsOf } from "../../src/class 12/mathematics/shared/exercises.js";
 import { PATTERN_CHAPTERS } from "../../src/class 12/mathematics/shared/pattern-chapters.js";
 import { mathematicsChapters } from "../../src/class 12/mathematics/chapters.js";
-import * as derivatives from "../../src/class 12/mathematics/application-of-derivatives/formulas.js";
-import derivativesNotes from "../../src/class 12/mathematics/application-of-derivatives/notes.js";
-import { modelLinks as derivativesModels } from "../../src/class 12/mathematics/application-of-derivatives/3d-models/links.js";
-import * as integrals from "../../src/class 12/mathematics/application-of-integrals/formulas.js";
-import integralsNotes from "../../src/class 12/mathematics/application-of-integrals/notes.js";
-import { modelLinks as integralsModels } from "../../src/class 12/mathematics/application-of-integrals/3d-models/links.js";
-import * as geometry from "../../src/class 12/mathematics/three-dimensional-geometry/formulas.js";
-import geometryNotes from "../../src/class 12/mathematics/three-dimensional-geometry/notes.js";
-import { modelLinks as geometryModels } from "../../src/class 12/mathematics/three-dimensional-geometry/3d-models/links.js";
-import * as programming from "../../src/class 12/mathematics/linear-programming/formulas.js";
-import programmingNotes from "../../src/class 12/mathematics/linear-programming/notes.js";
-import { modelLinks as programmingModels } from "../../src/class 12/mathematics/linear-programming/3d-models/links.js";
+import type { ModelLinks } from "../../src/class 12/physics/shared/lesson.js";
+import type { studio as makeStudio } from "../../src/class 12/physics/shared/studio.js";
 import { getChapterFormulas } from "../../src/class 12/formula-resolver.js";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { getTopicPageComponent } from "../../src/class 12/topic-resolver.js";
 import { touching } from "../../src/class 12/mathematics/shared/plain-check.js";
 import { modulesFor } from "../../src/features/subjects/components/chapter-workspace-grid.js";
 
-const lessons: Record<
-  string,
-  {
-    notes: string;
-    studio: Pick<typeof derivatives, "experiments" | "modes">;
-    links: typeof derivativesModels;
-    /** Questions of each exercise in the book. */
-    counts: number[];
-  }
-> = {
-  "application-of-derivatives": {
-    notes: derivativesNotes,
-    studio: derivatives,
-    links: derivativesModels,
-    counts: [18, 19, 29, 16],
-  },
-  "application-of-integrals": {
-    notes: integralsNotes,
-    studio: integrals,
-    links: integralsModels,
-    counts: [4, 5],
-  },
-  "three-dimensional-geometry": {
-    notes: geometryNotes,
-    studio: geometry,
-    links: geometryModels,
-    counts: [5, 15, 5],
-  },
-  "linear-programming": {
-    notes: programmingNotes,
-    studio: programming,
-    links: programmingModels,
-    counts: [10],
-  },
+/** Questions of each exercise in the book. */
+const COUNTS: Record<string, number[]> = {
+  "relations-and-functions": [16, 12, 7],
+  "application-of-derivatives": [18, 19, 29, 16],
+  "application-of-integrals": [4, 5],
+  "three-dimensional-geometry": [5, 15, 5],
+  "linear-programming": [10],
 };
 const typeset = (tex: string) =>
   katex.renderToString(tex, { throwOnError: true, displayMode: true });
@@ -85,6 +52,8 @@ const valueOf = (text: string) => {
 const calculate = (tex: string) => {
   if (/[A-Zπ]/.test(tex) || /\\(pi|text|theta|alpha)/.test(tex)) return null;
   let code = tex
+    // The greatest integer: [1.9] is 1.
+    .replace(/\[(-?\d+\.\d+)\]/g, (_, n) => String(Math.floor(Number(n))))
     .replace(/\\(left|right|d(?=frac)|,|;| )/g, (_, word) =>
       word === "d" ? "\\" : " ",
     )
@@ -121,30 +90,46 @@ const calculate = (tex: string) => {
   }
 };
 
-for (const { slug, exercises } of mathsChapters) {
-  const { notes, studio, links, counts } = lessons[slug];
-  const questions = exercises.flatMap(({ title, questions: list }) =>
-    list.map((question) => ({
-      at: `${title}, question ${question.n}`,
-      question,
-      parts: partsOf(question),
-    })),
-  );
-  const steps = questions.flatMap(({ at, parts }) =>
-    parts.flatMap(({ ways, label = "" }) =>
-      ways.flatMap((way) =>
-        [...way.steps, ...(way.detail?.steps ?? [])].map((step) => ({
-          ...step,
-          at: step.at,
-          place: `${at} ${label}`,
-        })),
+for (const slug of bookSlugs)
+  describe(`Mathematics: ${slug}`, async () => {
+    const counts = COUNTS[slug];
+    const folder = `../../src/class 12/mathematics/${slug}`;
+    const notes: string = (await import(`${folder}/notes.js`)).default;
+    const studio: Pick<
+      ReturnType<typeof makeStudio>,
+      "experiments" | "modes"
+    > = await import(`${folder}/formulas.js`);
+    const links: ModelLinks = (await import(`${folder}/3d-models/links.js`))
+      .modelLinks;
+    const outline = (await outlineOf(slug))!;
+    const exercises = await Promise.all(
+      outline.map(async ({ id, count }) => {
+        const exercise = (await exerciseOf(slug, id))!;
+        assert.equal(exercise.questions.length, count, `${slug} ${id}`);
+        return exercise;
+      }),
+    );
+    const questions = exercises.flatMap(({ title, questions: list }) =>
+      list.map((question) => ({
+        at: `${title}, question ${question.n}`,
+        question,
+        parts: partsOf(question),
+      })),
+    );
+    const steps = questions.flatMap(({ at, parts }) =>
+      parts.flatMap(({ ways, label = "" }) =>
+        ways.flatMap((way) =>
+          [...way.steps, ...(way.detail?.steps ?? [])].map((step) => ({
+            ...step,
+            at: step.at,
+            place: `${at} ${label}`,
+          })),
+        ),
       ),
-    ),
-  );
+    );
 
-  const patterns = exercises.flatMap((exercise) => exercise.patterns ?? []);
+    const patterns = exercises.flatMap((exercise) => exercise.patterns ?? []);
 
-  describe(`Mathematics: ${slug}`, () => {
     if (PATTERN_CHAPTERS.includes(slug)) {
       it("has a detailed solution for every approach", () => {
         for (const { at, parts } of questions)
@@ -415,7 +400,6 @@ for (const { slug, exercises } of mathsChapters) {
         assert.ok(existsSync(`public${poster}`), poster);
     });
   });
-}
 describe("Mathematics modules", () => {
   it("has exercises and a formula sheet only in mathematics", () => {
     const names = modulesFor("mathematics").map((m) => m.slug);

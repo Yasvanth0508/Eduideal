@@ -1,0 +1,87 @@
+import type { Exercise, ExerciseInfo, Question } from "./exercises";
+
+interface Book {
+  /** Titles, formula sheets and core patterns of all exercises. */
+  outline: () => Promise<ExerciseInfo[]>;
+  /** The questions of one exercise. Only this one is loaded. */
+  exercise: (id: string) => Promise<Exercise>;
+}
+/** A chapter that lies in one file. */
+const whole = (load: () => Promise<Exercise[]>): Book => ({
+  outline: () =>
+    load().then((list) =>
+      list.map((one) => ({ ...one, count: one.questions.length })),
+    ),
+  exercise: (id) =>
+    load().then((list) => list.find((one) => one.id === id) ?? list[0]),
+});
+
+/** A chapter with one file for each exercise. */
+const parted = (
+  outline: () => Promise<{ outline: ExerciseInfo[] }>,
+  files: Record<string, () => Promise<Question[]>>,
+): Book => ({
+  outline: () => outline().then((m) => m.outline),
+  exercise: async (id) => {
+    const [{ outline: list }, questions] = await Promise.all([
+      outline(),
+      files[id](),
+    ]);
+    return { ...list.find((one) => one.id === id)!, questions };
+  },
+});
+
+const books: Record<string, Book> = {
+  "relations-and-functions": parted(
+    () => import("../relations-and-functions/outline"),
+    {
+      "1.1": () =>
+        import("../relations-and-functions/exercise-1-1").then(
+          (m) => m.questions11,
+        ),
+      "1.2": () =>
+        import("../relations-and-functions/exercise-1-2").then(
+          (m) => m.questions12,
+        ),
+      miscellaneous: () =>
+        import("../relations-and-functions/miscellaneous").then(
+          (m) => m.questionsMisc,
+        ),
+    },
+  ),
+  "application-of-derivatives": whole(() =>
+    import("../application-of-derivatives/exercises").then(
+      (m) => m.derivativesExercises,
+    ),
+  ),
+  "application-of-integrals": whole(() =>
+    import("../application-of-integrals/exercises").then(
+      (m) => m.integralsExercises,
+    ),
+  ),
+  "three-dimensional-geometry": whole(() =>
+    import("../three-dimensional-geometry/exercises").then(
+      (m) => m.geometryExercises,
+    ),
+  ),
+  "linear-programming": whole(() =>
+    import("../linear-programming/exercises").then(
+      (m) => m.programmingExercises,
+    ),
+  ),
+};
+
+/** React needs the same promise each time, so every one is kept. */
+const kept = new Map<string, Promise<unknown>>();
+function keep<T>(key: string, load: () => Promise<T>) {
+  if (!kept.has(key)) kept.set(key, load());
+  return kept.get(key) as Promise<T>;
+}
+const none: Promise<null> = Promise.resolve(null);
+
+/** Chapters that are finished, in book order. */
+export const bookSlugs = Object.keys(books);
+export const outlineOf = (slug: string) =>
+  books[slug] ? keep(slug, books[slug].outline) : none;
+export const exerciseOf = (slug: string, id: string) =>
+  books[slug] ? keep(`${slug}/${id}`, () => books[slug].exercise(id)) : none;

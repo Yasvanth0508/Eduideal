@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { use, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
@@ -16,7 +16,7 @@ import {
 import Link from "next/link";
 import { MathFormula } from "@/components/ui/math-formula";
 import { passage } from "../../physics/shared/lesson";
-import { findChapter } from "./chapters";
+import { exerciseOf, outlineOf } from "./books";
 import {
   partsOf,
   type Detail,
@@ -513,11 +513,13 @@ export function ExercisesView({
   const search = useSearchParams();
   // The chosen type of solution stays for the next questions.
   const [deep, setDeep] = useState(false);
-  const chapter = findChapter(chapterSlug);
-  if (!chapter) return null;
-  const exercise: Exercise =
-    chapter.exercises.find(({ id }) => id === search.get("exercise")) ??
-    chapter.exercises[0];
+  const outline = use(outlineOf(chapterSlug));
+  const wantedId = search.get("exercise");
+  const info = outline?.find(({ id }) => id === wantedId) ?? outline?.[0];
+  const exercise: Exercise | null = use(
+    exerciseOf(chapterSlug, info?.id ?? ""),
+  );
+  if (!outline || !exercise) return null;
   const { id, questions } = exercise;
   const wanted = Number(search.get("question"));
   const active = questions.find(({ n }) => n === wanted);
@@ -578,7 +580,7 @@ export function ExercisesView({
           label="Exercises"
           value={id}
           onChange={(to) => visit(`?exercise=${to}`)}
-          items={chapter.exercises.map((e) => [e.id, e.title])}
+          items={outline.map((e) => [e.id, e.title])}
         />
       </div>
       <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">

@@ -1,6 +1,14 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
+const relationsLesson = (topic: number) =>
+  dynamic(() =>
+    import("./relations-and-functions/lesson").then((m) => m.topic(topic)),
+  );
+const relations = {
+  "types-of-relations": relationsLesson(1),
+  "types-of-functions": relationsLesson(2),
+};
 const lesson = (topic: number) =>
   dynamic(() =>
     import("./application-of-derivatives/lesson").then((m) => m.topic(topic)),
@@ -38,6 +46,8 @@ export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  "relations-and-functions": relations,
+  "math-c01": relations,
   "application-of-derivatives": derivatives,
   "math-c06": derivatives,
   "application-of-integrals": integrals,
