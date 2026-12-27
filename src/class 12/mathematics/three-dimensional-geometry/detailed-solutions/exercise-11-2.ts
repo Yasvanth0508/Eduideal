@@ -90,9 +90,9 @@ export const details112: Details = {
         "Three lines give three pairs: line 1 with line 2, line 2 with line 3, and line 3 with line 1. So we do the same test three times.",
         0.2,
       ],
-      pairLine(0, 1, 1),
-      pairLine(1, 2, 0.6),
-      pairLine(2, 0, 0.3),
+      pairLine(0, 1, 0),
+      pairLine(1, 2, 0.5),
+      pairLine(2, 0, 1),
       [
         "Say the result",
         "All three sums are $0$. So every pair of lines makes a right angle. The three lines are mutually perpendicular.",
@@ -333,7 +333,7 @@ $$z-(-5) = z+5$$`,
       [
         "What do we need?",
         x`For the vector form $\vec r = \vec a+\lambda\vec b$ we need the point $\vec a$ and the direction $\vec b$. Both are hidden in the given equation.`,
-        -1,
+        -0.8,
       ],
       [
         "Find the point (above)",

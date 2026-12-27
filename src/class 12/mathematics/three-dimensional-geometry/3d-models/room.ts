@@ -1,9 +1,26 @@
 import * as THREE from "three";
 import { rod, vector, type Kit, type V3 } from "../../../physics/shared/lab";
-import { add, angle, dot, unit, type Vec } from "../../shared/space";
+import { add, angle, cross, dot, unit, type Vec } from "../../shared/space";
 
 /** Every line and every vector has the same thickness. */
 export const LINE = 0.045;
+
+/** The clear view of the 2D picture, at this distance. */
+export function viewOf(
+  { right, up }: { right: readonly number[]; up: readonly number[] },
+  target: V3,
+  distance: number,
+) {
+  const [x, y, z] = cross(right as Vec, up as Vec);
+  return {
+    target,
+    position: [
+      target[0] + y * distance,
+      target[1] + z * distance,
+      target[2] + x * distance,
+    ] as V3,
+  };
+}
 
 /** The z-axis of the book points upwards. x comes to the front, y goes right. */
 export function room(kit: Kit, k: number, origin: V3 = [0, 1.7, 0]) {
@@ -15,6 +32,23 @@ export function room(kit: Kit, k: number, origin: V3 = [0, 1.7, 0]) {
   const ball = new THREE.SphereGeometry(0.1, 20, 14);
   return {
     at,
+    /** Small axes at a free place, for pictures where the origin is far away. */
+    corner(place: V3) {
+      const names: [V3, string, string][] = [
+        [[0, 0, 1], "x", "#DC2626"],
+        [[1, 0, 0], "y", "#16A34A"],
+        [[0, 1, 0], "z", "#2563EB"],
+      ];
+      for (const [d, name, color] of names) {
+        const end = (k: number): V3 => [
+          place[0] + d[0] * k,
+          place[1] + d[1] * k,
+          place[2] + d[2] * k,
+        ];
+        vector(kit, color, 0.022)(place, end(0.55));
+        kit.label(name, end(0.75), { tone: color });
+      }
+    },
     /** Three axes with their names. */
     axes(long: number) {
       const names: [Vec, string, string][] = [

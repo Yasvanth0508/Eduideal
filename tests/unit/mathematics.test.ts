@@ -23,6 +23,7 @@ import { modelLinks as programmingModels } from "../../src/class 12/mathematics/
 import { getChapterFormulas } from "../../src/class 12/formula-resolver.js";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { getTopicPageComponent } from "../../src/class 12/topic-resolver.js";
+import { touching } from "../../src/class 12/mathematics/shared/plain-check.js";
 import { modulesFor } from "../../src/features/subjects/components/chapter-workspace-grid.js";
 
 const lessons: Record<
@@ -250,7 +251,7 @@ for (const { slug, exercises } of mathsChapters) {
               (detail?.formulas ?? []).map(([tex]) => tex),
             ),
             ...[story.control.min, story.control.max].flatMap((v) =>
-              (story.labels?.(v) ?? []).map(({ tex }) => tex),
+              (story.spec?.scene(v).lines ?? []).map(({ tex = "" }) => tex),
             ),
           ]),
         ),
@@ -274,7 +275,7 @@ for (const { slug, exercises } of mathsChapters) {
           ]))
             if (at !== undefined)
               assert.ok(at >= min && at <= max, `${place}: ${at}`);
-          assert.ok(story.scene, `${place} has a 2D frame`);
+          assert.ok(story.scene ?? story.plain, `${place} has a 2D frame`);
           assert.ok(!solid || solid.model, `${place} has a 3D model`);
           for (let i = 0; i <= 10; i++) {
             const v = min + ((max - min) * i) / 10;
@@ -284,11 +285,17 @@ for (const { slug, exercises } of mathsChapters) {
               place,
             );
             const html = renderToStaticMarkup(
-              React.createElement(
-                "svg",
-                null,
-                React.createElement(story.scene, { v }),
-              ),
+              story.plain
+                ? React.createElement(story.plain, {
+                    v,
+                    full: false,
+                    onMove: () => undefined,
+                  })
+                : React.createElement(
+                    "svg",
+                    null,
+                    React.createElement(story.scene!, { v }),
+                  ),
             );
             assert.doesNotMatch(
               html,
@@ -296,6 +303,19 @@ for (const { slug, exercises } of mathsChapters) {
               `${place}, ${v}`,
             );
           }
+        }
+    });
+    it("lets nothing touch in the pictures of lines", () => {
+      for (const { at: place, parts } of questions)
+        for (const { story, label = "" } of parts) {
+          const { spec, layouts, control } = story;
+          if (!spec || !layouts) continue;
+          for (const device of ["desktop", "phone"] as const)
+            for (let i = 0; i <= 40; i++) {
+              const v = control.min + ((control.max - control.min) * i) / 40;
+              const faults = touching(spec.scene(v), layouts[device], device);
+              assert.deepEqual(faults, [], `${place}${label}, ${device}, ${v}`);
+            }
         }
     });
     it("draws exact slopes and turning points", () => {

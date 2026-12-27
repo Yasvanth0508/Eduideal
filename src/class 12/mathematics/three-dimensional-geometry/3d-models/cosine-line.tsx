@@ -2,13 +2,14 @@
 
 import React from "react";
 import { rod, Stage, vector, type Lab } from "../../../physics/shared/lab";
-import { typeset } from "../../shared/callouts";
+import { typeset } from "../../shared/plain-text";
 import { connect, pictureOf } from "../../shared/model-parts";
 import { SKY } from "../../shared/sky";
 import { add, unit, type Vec } from "../../shared/space";
+import { layouts } from "../2d-frames/layouts";
 import { ijk, line } from "../tex";
 import { cosines } from "./controls";
-import { LINE, room } from "./room";
+import { LINE, room, viewOf } from "./room";
 
 const O: Vec = [0, 0, 0];
 const AXES: [Vec, string][] = [
@@ -28,7 +29,7 @@ export const lab: Lab = {
   title: "Angles with the Three Axes",
   badge: "l = cos α,  m = cos β,  n = cos γ",
   sky: SKY,
-  view: { position: [5.3, 3.95, 8.6], target: [0, 1.95, 0] },
+  view: viewOf(layouts.threeAngles.desktop, [0, 1.95, 0], 10),
   ...connect(cosines),
   modes: [
     {
@@ -60,6 +61,7 @@ export const lab: Lab = {
     {
       id: "equalAngles",
       label: "Equal angles",
+      view: viewOf(layouts.equalAngles.desktop, [0, 2.1, 0], 10),
       steps: [
         {
           title: "Diagonal of a cube",
@@ -77,7 +79,7 @@ export const lab: Lab = {
     {
       id: "fromRatios",
       label: "Ratios −18, 12, −4",
-      view: { position: [8.1, 3.7, 4.7], target: [0, 1.95, 0] },
+      view: viewOf(layouts.fromRatios.desktop, [0, 1.95, 0], 10),
       steps: [
         {
           title: "Walk along the axes",
@@ -161,10 +163,11 @@ export const lab: Lab = {
       space.fan(color, 0.52 * (1 - i * 0.16)),
     );
     return ({ v }) => {
-      const open = Math.max(0.02, v[mode]);
-      fans.forEach((fan, i) =>
-        fan(O, AXES[i][0], d, open, open > 0.95 ? names[i] : ""),
-      );
+      fans.forEach((fan, i) => {
+        // The angles open one after the other, as in the 2D frame.
+        const open = Math.min(1, Math.max(0.002, v[mode] * 3 - i));
+        fan(O, AXES[i][0], d, open, open > 0.9 ? names[i] : "");
+      });
     };
   },
 };

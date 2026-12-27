@@ -81,7 +81,7 @@ $$\gamma = 45^\circ$$`,
         "Find l",
         x`$$l = \cos\alpha = \cos 90^\circ = 0$$
 The line is at a right angle to the $x$-axis. So it does not go along $x$ at all. That is why the number is $0$.`,
-        0.4,
+        0.34,
       ],
       [
         "Find m",
@@ -89,9 +89,9 @@ The line is at a right angle to the $x$-axis. So it does not go along $x$ at all
 $$135^\circ = 180^\circ-45^\circ$$
 $$\cos 135^\circ = -\cos 45^\circ$$
 $$m = -\frac{1}{\sqrt2}$$`,
-        0.6,
+        0.67,
       ],
-      ["Find n", x`$$n = \cos\gamma = \cos 45^\circ = \frac{1}{\sqrt2}$$`, 0.8],
+      ["Find n", x`$$n = \cos\gamma = \cos 45^\circ = \frac{1}{\sqrt2}$$`, 1],
       [
         "Check the answer",
         x`Square each number.

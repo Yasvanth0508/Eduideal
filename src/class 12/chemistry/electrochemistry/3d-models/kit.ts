@@ -38,19 +38,21 @@ export const COLORS = {
   water: "#7CC4F5",
 };
 
-/** Equation box at the edge of the picture. A thin arrow leads to its line. */
+/** Equation box above or below the model. A thin arrow leads to its line. */
 interface CalloutEntry {
   box: HTMLDivElement;
   formula: HTMLSpanElement;
   arrow: SVGGElement;
-  corner: Corner;
+  row: Row;
   from: THREE.Vector3;
   to: THREE.Vector3;
-  /** Part of the line where the arrow ends. */
-  t: number;
+  /** Left edge of the box. It slides with its line. */
+  left?: number;
+  /** Place of the arrow inside the box, from 0 to 1. */
+  place?: number;
   html: string;
 }
-export type Corner = "top" | "top left" | "top right" | "left" | "right";
+export type Row = "top" | "bottom";
 type Point = [x: number, y: number];
 const crossing = (a: Point, b: Point, c: Point, d: Point) => {
   const side = (p: Point, q: Point, r: Point) =>
@@ -59,7 +61,7 @@ const crossing = (a: Point, b: Point, c: Point, d: Point) => {
     side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0
   );
 };
-const TIPS = [0.12, 0.25, 0.4, 0.6, 0.75, 0.88];
+const PLACES = [0.08, 0.2, 0.35, 0.5, 0.65, 0.8, 0.92];
 
 const ease = (x: number) => {
   const c = Math.min(1, Math.max(0, x));
@@ -104,6 +106,10 @@ export class Kit {
   private finishes = new Map<Finish, THREE.Texture>();
   private callouts: CalloutEntry[] = [];
   private board?: HTMLDivElement;
+  /** Room below the lower boxes. */
+  private get foot() {
+    return 8 + Number(this.layer.dataset.foot ?? 0);
+  }
 
   constructor(private layer: HTMLElement) {}
 
@@ -749,11 +755,11 @@ export class Kit {
   }
 
   /**
-   * Name and equation of a line in a box beside the picture. All boxes have one
-   * size. "left" and "right" stand at the bottom. Returns a function that moves
-   * the line and can change the equation.
+   * Name and equation of a line in a box above or below the model. All boxes
+   * have one size. Returns a function that moves the line and can change the
+   * equation.
    */
-  callout(corner: Corner, name: string, tone: string) {
+  callout(row: Row, name: string, tone: string) {
     const svg = "http://www.w3.org/2000/svg";
     if (!this.board) {
       this.board = document.createElement("div");
@@ -774,38 +780,32 @@ export class Kit {
     this.board.firstElementChild!.append(arrow);
     const box = document.createElement("div");
     box.className =
-      "absolute flex flex-col items-center justify-center overflow-hidden rounded-lg border border-slate-300 bg-white text-center text-slate-900";
-    const [top, middle, left] = [
-      corner.startsWith("top"),
-      corner === "top",
-      corner.endsWith("left"),
-    ];
+      "absolute left-0 flex flex-col items-center justify-center overflow-hidden rounded-lg bg-white text-center text-slate-900";
     Object.assign(box.style, {
-      [top ? "top" : "bottom"]: "8px",
-      [middle || left ? "left" : "right"]: middle ? "50%" : "8px",
-      transform: middle ? "translateX(-50%)" : "",
-      width: "min(47.5%, 304px)",
-      height: "clamp(42px, 10.4cqw, 64px)",
-      borderLeft: `4px solid ${tone}`,
+      [row]: `${row === "top" ? 8 : this.foot}px`,
+      width: "min(48%, 262px)",
+      height: "clamp(46px, 10.4cqw, 60px)",
+      boxShadow: `inset 0 4px 0 ${tone}, inset 0 0 0 1px #CBD5E1`,
+      paddingTop: "3px",
     });
     const title = document.createElement("span");
-    title.className = "font-semibold leading-tight text-slate-600";
-    title.style.fontSize = "clamp(9.5px, 1.95cqw, 12.5px)";
+    title.className = "font-bold leading-tight";
+    title.style.fontSize = "clamp(9.5px, 1.95cqw, 13px)";
+    title.style.color = tone;
     title.textContent = name;
     const formula = document.createElement("span");
     formula.className =
-      "mt-[0.8cqw] whitespace-nowrap leading-tight [&_.katex]:!text-[1em]";
-    formula.style.fontSize = "min(16px, max(min(11px, 2.8cqw), 2.5cqw))";
+      "whitespace-nowrap leading-tight [&_.katex]:!text-[1em]";
+    formula.style.fontSize = "min(15px, max(min(11px, 2.8cqw), 2.2cqw))";
     box.append(title, formula);
     this.board.append(box);
     const entry: CalloutEntry = {
       box,
       formula,
       arrow,
-      corner,
+      row,
       from: new THREE.Vector3(),
       to: new THREE.Vector3(),
-      t: -1,
       html: "",
     };
     this.callouts.push(entry);
@@ -818,67 +818,101 @@ export class Kit {
     };
   }
 
-  /** Leads each box with a straight arrow to a free place on its line. */
+  /** Slides each box over its line and draws a vertical arrow to it. */
   private point(camera: THREE.Camera, width: number, height: number) {
-    const place = new THREE.Vector3();
+    const spot = new THREE.Vector3();
     const flat = (from: THREE.Vector3): Point => {
-      place.copy(from);
-      this.root.localToWorld(place).project(camera);
-      return [((place.x + 1) / 2) * width, ((1 - place.y) / 2) * height];
+      spot.copy(from);
+      this.root.localToWorld(spot).project(camera);
+      return [((spot.x + 1) / 2) * width, ((1 - spot.y) / 2) * height];
     };
     const ends = this.callouts.map(({ from, to }) => [flat(from), flat(to)]);
-    const ways: [Point, Point][] = [];
-    this.callouts.forEach((entry, i) => {
-      const { box, corner, arrow } = entry;
-      const [wide, high] = [box.offsetWidth, box.offsetHeight];
-      const left = corner.endsWith("left")
-        ? 8
-        : corner === "top"
-          ? (width - wide) / 2
-          : width - 8 - wide;
-      const top = corner.startsWith("top");
-      const [a, b] = ends[i];
-      const way = (t: number): [Point, Point] => {
-        const x = a[0] + (b[0] - a[0]) * t;
-        const y = a[1] + (b[1] - a[1]) * t;
-        return [
-          [
-            Math.min(left + wide - 18, Math.max(left + 18, x)),
-            top ? 8 + high : height - 8 - high,
-          ],
-          [x, y],
-        ];
-      };
-      const cost = (t: number) => {
-        const [start, tip] = way(t);
-        let sum = Math.hypot(tip[0] - start[0], tip[1] - start[1]);
-        ends.forEach(([c, d], j) => {
-          if (j !== i && crossing(start, tip, c, d)) sum += width * 0.4;
-        });
-        for (const [c, d] of ways)
-          if (crossing(start, tip, c, d)) sum += width * 0.8;
-        return sum;
-      };
-      const best = TIPS.reduce((t, next) => (cost(next) < cost(t) ? next : t));
-      // Stay at the old place as long as it is nearly as good. No jumping.
-      if (entry.t < 0 || cost(best) < cost(entry.t) * 0.75) entry.t = best;
-      const [start, tip] = way(entry.t);
-      ways.push([start, tip]);
-      const far = Math.hypot(tip[0] - start[0], tip[1] - start[1]) || 1;
-      const [ux, uy] = [(tip[0] - start[0]) / far, (tip[1] - start[1]) / far];
-      const [x, y] = [tip[0] - ux * 4, tip[1] - uy * 4];
-      const [bx, by] = [x - ux * 9, y - uy * 9];
-      const [line, head] = arrow.children;
-      line.setAttribute("x1", start[0].toFixed(1));
-      line.setAttribute("y1", start[1].toFixed(1));
-      line.setAttribute("x2", bx.toFixed(1));
-      line.setAttribute("y2", by.toFixed(1));
-      line.setAttribute("stroke-width", "1.4");
-      head.setAttribute(
-        "d",
-        `M${x.toFixed(1)} ${y.toFixed(1)}L${(bx - uy * 3.6).toFixed(1)} ${(by + ux * 3.6).toFixed(1)}L${(bx + uy * 3.6).toFixed(1)} ${(by - ux * 3.6).toFixed(1)}Z`,
+    const keep = (x: number, low: number, high: number) =>
+      Math.min(Math.max(low, high), Math.max(low, x));
+    for (const row of ["top", "bottom"] as const) {
+      const items = this.callouts
+        .map((entry, i) => ({ entry, i, wide: entry.box.offsetWidth }))
+        .filter(({ entry }) => entry.row === row)
+        .map((item) => {
+          const [[x0], [x1]] = ends[item.i];
+          return { ...item, middle: (x0 + x1) / 2 };
+        })
+        .sort((a, b) => a.middle - b.middle);
+      // Each box wants to stand in the middle of its line, next to the others.
+      const lefts = items.map(({ middle, wide }) =>
+        keep(middle - wide / 2, 8, width - 8 - wide),
       );
-    });
+      for (let n = 1; n < items.length; n++) {
+        const over = lefts[n - 1] + items[n - 1].wide + 8 - lefts[n];
+        if (over <= 0) continue;
+        lefts[n - 1] = Math.max(8, lefts[n - 1] - over / 2);
+        lefts[n] = lefts[n - 1] + items[n - 1].wide + 8;
+        const out = lefts[n] + items[n].wide + 8 - width;
+        if (out > 0) {
+          lefts[n] -= out;
+          lefts[n - 1] -= out;
+        }
+      }
+      items.forEach(({ entry, i, wide }, n) => {
+        const gap = lefts[n] - (entry.left ?? lefts[n]);
+        entry.left = Math.abs(gap) < 0.5 ? lefts[n] : lefts[n] - gap * 0.8;
+        const { left, box, arrow } = entry;
+        box.style.transform = `translateX(${left.toFixed(1)}px)`;
+        const [a, b] = ends[i];
+        const high = box.offsetHeight;
+        const y0 = row === "top" ? 8 + high : height - this.foot - high;
+        /** Vertical way from the box to the line, if there is one. */
+        const way = (place: number): [Point, Point] | null => {
+          const x = left + wide * place;
+          const t = (x - a[0]) / (b[0] - a[0] || 1e-9);
+          if (t < 0.03 || t > 0.97) return null;
+          const y = a[1] + (b[1] - a[1]) * t;
+          if ((row === "top" ? y - y0 : y0 - y) < 14) return null;
+          return [
+            [x, y0],
+            [x, y],
+          ];
+        };
+        const cost = (place: number) => {
+          const line = way(place);
+          if (!line) return Infinity;
+          let sum = Math.abs(line[1][1] - y0);
+          ends.forEach(([c, d], j) => {
+            if (j !== i && crossing(line[0], line[1], c, d))
+              sum += height * 0.8;
+          });
+          return sum;
+        };
+        // The best place on a line that is short in this view.
+        const own = [0.25, 0.5, 0.75].map(
+          (t) => (a[0] + (b[0] - a[0]) * t - left) / wide,
+        );
+        const places = [...PLACES, ...own.filter((p) => p > 0.05 && p < 0.95)];
+        const best = places.reduce((p, q) => (cost(q) < cost(p) ? q : p));
+        // Stay at the old place while it is nearly as good. No jumping.
+        if (
+          entry.place === undefined ||
+          !(cost(entry.place) < cost(best) * 1.35 + 8)
+        )
+          entry.place = best;
+        const line = way(entry.place);
+        arrow.style.display = line ? "" : "none";
+        if (!line) return;
+        const [x, tip] = line[1];
+        const s = row === "top" ? 1 : -1;
+        const end = tip - s * 4;
+        const [stem, head] = arrow.children;
+        stem.setAttribute("x1", x.toFixed(1));
+        stem.setAttribute("x2", x.toFixed(1));
+        stem.setAttribute("y1", y0.toFixed(1));
+        stem.setAttribute("y2", (end - s * 8).toFixed(1));
+        stem.setAttribute("stroke-width", "1.4");
+        head.setAttribute(
+          "d",
+          `M${x.toFixed(1)} ${end.toFixed(1)}l-4 ${-s * 10}h8Z`,
+        );
+      });
+    }
   }
 
   /** Runs after the scene update: faces text to the viewer and places labels. */

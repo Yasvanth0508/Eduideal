@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { Maximize2, Minimize2, Pause, Play } from "lucide-react";
-import { Callouts, type Callout } from "./callouts";
+import type { PlainLayouts, PlainSpec } from "./plain-frame";
 import { Slider } from "../../chemistry/chemical-kinetics/formulas/formula-ui";
 
 /** The one slider of a picture. */
@@ -25,8 +25,9 @@ export interface Story {
   scene?: (props: { v: number }) => ReactNode;
   /** Height of the picture, if it is not 380. */
   height?: number;
-  /** Equations beside the picture, each with an arrow to its line. */
-  labels?: (v: number) => Callout[];
+  /** What a calm picture shows and where its cards stand, for the test. */
+  spec?: PlainSpec;
+  layouts?: PlainLayouts;
   /** A calm picture with its own layout for computers and phones. */
   plain?: React.ComponentType<{
     v: number;
@@ -146,7 +147,7 @@ export function StoryFrame({
       }
     >
       {Model ? (
-        <div className={wide ? "min-h-0 flex-1" : "h-[300px] sm:h-[380px]"}>
+        <div className={wide ? "min-h-0 flex-1" : "h-[350px] sm:h-[430px]"}>
           <Model value={value} />
         </div>
       ) : Plain ? (
@@ -191,9 +192,6 @@ export function StoryFrame({
               >
                 <Scene v={shown} />
               </svg>
-              {story.labels && (
-                <Callouts items={story.labels(shown)} height={height} />
-              )}
             </div>
           </div>
         )

@@ -177,6 +177,8 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
     host.append(renderer.domElement);
     const layer = document.createElement("div");
     layer.className = "pointer-events-none absolute inset-0 overflow-hidden";
+    // The full page has a line of help at the bottom.
+    if (!embed) layer.dataset.foot = "36";
     if (theme) {
       layer.dataset.night = "true";
       const [fill, edge] = THEMES[theme].label;
@@ -311,6 +313,8 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
       twinkle.remove();
       viewRef.current = null;
     };
+    // The place of a model never changes, so `embed` is only read once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lab]);
 
   if (embed) return <div ref={mountRef} className={embed.className} />;

@@ -1,18 +1,35 @@
 "use client";
 
 import React from "react";
-import { num, rod, Stage, type Lab } from "../../../physics/shared/lab";
-import { typeset } from "../../shared/callouts";
+import {
+  num,
+  rod,
+  Stage,
+  type Lab,
+  type V3,
+} from "../../../physics/shared/lab";
+import { typeset } from "../../shared/plain-text";
 import { connect, pictureOf } from "../../shared/model-parts";
 import { SKY } from "../../shared/sky";
 import { add, less, size, type Vec } from "../../shared/space";
+import { layouts } from "../2d-frames/layouts";
 import { line as equation } from "../tex";
 import { ends, gaps, PAIRS } from "./controls";
-import { LINE, room } from "./room";
+import { LINE, room, viewOf } from "./room";
 
 const VIEWS = {
-  gap12: { k: 0.62, move: [-1.3, 1.5, -0.8], spans: [-0.6, 3, -0.4, 2] },
-  gapM4: { k: 0.26, move: [0.2, 1.7, -0.3], spans: [-1.6, 2.2, -0.8, 2.2] },
+  gap12: {
+    k: 0.62,
+    move: [-1.3, 1.5, -0.8],
+    spans: [-0.6, 3, -0.4, 2],
+    corner: [2.5, 0.6, 0.6] as V3,
+  },
+  gapM4: {
+    k: 0.26,
+    move: [0.2, 1.7, -0.3],
+    spans: [-1.6, 2.2, -0.8, 2.2],
+    corner: [-2.7, 1.1, 0] as V3,
+  },
 } as const;
 const steps = (id: string, cross: string, answer: string) => [
   {
@@ -42,7 +59,7 @@ export const lab: Lab = {
   title: "Shortest Distance of Two Lines",
   badge: "d = |(b₁ × b₂) · (a₂ − a₁)| / |b₁ × b₂|",
   sky: SKY,
-  view: { position: [6.9, 4.4, 9.3], target: [0, 2.15, 0] },
+  view: viewOf(layouts.gap12.desktop, [-0.5, 1.8, -0.4], 9),
   ...connect(gaps),
   modes: [
     {
@@ -55,7 +72,7 @@ export const lab: Lab = {
     {
       id: "gapM4",
       label: "Miscellaneous, question 4",
-      view: { position: [-5.8, 4.3, 8.9], target: [0, 1.65, 0] },
+      view: viewOf(layouts.gapM4.desktop, [0, 1.9, 0], 10.4),
       steps: steps("gapM4", "(8, 8, 4)", "9"),
       legend,
       takeaway: "The shortest way is at right angles to both lines.",
@@ -64,19 +81,17 @@ export const lab: Lab = {
   build(kit, mode) {
     const id = mode === "gapM4" ? "gapM4" : "gap12";
     const { a1, b1, a2, b2 } = PAIRS[id];
-    const { k, move, spans } = VIEWS[id];
+    const { k, move, spans, corner } = VIEWS[id];
     const space = room(kit, k, [...move]);
-    space.axes(1.15 / k);
+    space.corner(corner);
     kit.shadow(0, 0, 6, 5);
     const line = (a: Vec, b: Vec, from: number, to: number, color: string) => {
       const [start, end] = [space.at(add(a, b, from)), space.at(add(a, b, to))];
       rod(kit, color, LINE)(start, end);
       return [start, end] as const;
     };
-    // Each box stands on the side of its line, so the arrows do not cross.
-    const turned = id === "gapM4";
     kit.callout(
-      turned ? "top right" : "top left",
+      "top",
       "Line 1",
       "#C0222E",
     )(
@@ -84,14 +99,15 @@ export const lab: Lab = {
       typeset(equation(a1, b1)),
     );
     kit.callout(
-      turned ? "top left" : "top right",
+      "bottom",
       "Line 2",
       "#2563EB",
     )(
       ...line(a2, b2, spans[2], spans[3], "#2563EB"),
       typeset(equation(a2, b2, "\\mu")),
     );
-    const label = kit.callout("left", "Way from P to Q", "#16A34A");
+    const middle = kit.group();
+    const label = kit.label("", [0, 0, 0], { parent: middle, tone: "#16A34A" });
     const [p3, q3] = [space.point("#C0222E"), space.point("#2563EB")];
     const way = rod(kit, "#16A34A", LINE);
     // Small square at each end when the way is shortest.
@@ -104,7 +120,8 @@ export const lab: Lab = {
       way(space.at(p), space.at(q));
       const gap = less(q, p);
       const d = size(gap);
-      label(space.at(p), space.at(q), typeset(`PQ = ${num(d)}`));
+      middle.position.set(...space.at(add(p, gap, 0.5)));
+      label(`PQ = ${num(d)}`);
       const done = share > 0.985;
       const s = 0.2 / k;
       [

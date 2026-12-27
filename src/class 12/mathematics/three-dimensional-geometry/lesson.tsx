@@ -18,12 +18,15 @@ export const topic = mathsLesson({
   experiments,
   models: modelLinks,
   frames: {
-    "1.1": [threeAngles, "Turn the picture until you look along the x-axis."],
-    "1.2": [fromRatios, "Turn the picture. When do you see the true length?"],
-    "1.3": [collinear, "Look along AB. Three points become one."],
-    "2.1": [run4, "Change λ. The point P runs along the line."],
-    "2.2": [angle8a, "Turn the picture until you see the true angle."],
-    "2.3": [gap12, "Look along line 1. Then d has its true length."],
+    "1.1": [threeAngles, "Open the angles one after the other."],
+    "1.2": [
+      fromRatios,
+      "Walk along the axes. The arrow shows the straight way.",
+    ],
+    "1.3": [collinear, "Stretch the arrow AB until it is as long as BC."],
+    "2.1": [run4, "Pull the green point P along the line."],
+    "2.2": [angle8a, "Open the angle from line 1 to line 2."],
+    "2.3": [gap12, "Move P and Q. When is the bridge shortest?"],
   },
   exercises: [["11.1"], ["11.2", "miscellaneous"]],
 });

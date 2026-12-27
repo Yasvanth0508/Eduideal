@@ -2,7 +2,7 @@
 
 import React from "react";
 import { num, Stage, vector, type Lab } from "../../../physics/shared/lab";
-import { typeset } from "../../shared/callouts";
+import { typeset } from "../../shared/plain-text";
 import { connect, pictureOf } from "../../shared/model-parts";
 import { SKY } from "../../shared/sky";
 import { add, angle, unit, type Vec } from "../../shared/space";
@@ -15,7 +15,7 @@ export const lab: Lab = {
   title: "Angle Between Two Lines",
   badge: "cos θ = |b₁ · b₂| / (|b₁| |b₂|)",
   sky: SKY,
-  view: { position: [5.3, 3.75, 8.9], target: [0, 1.85, 0] },
+  view: { position: [0, 6.2, -8.6], target: [0, 1.85, 0] },
   ...connect(angles),
   modes: [
     {
@@ -46,6 +46,7 @@ export const lab: Lab = {
     {
       id: "searchP",
       label: "Question 10, find p",
+      view: { position: [8.6, 4, 4.6], target: [0, 1.85, 0] },
       steps: [
         {
           title: "p turns both lines",
@@ -78,11 +79,9 @@ export const lab: Lab = {
     ];
     const [one, two] = [make("#C0222E"), make("#2563EB")];
     const search = mode === "searchP";
-    // Each box stands on the side of its line, so the arrows do not cross.
-    const corners = ["top left", "top right"] as const;
-    const boxes = [0, 1].map((i) =>
+    const boxes = (["top", "bottom"] as const).map((row, i) =>
       kit.callout(
-        corners[search ? 1 - i : i],
+        row,
         search ? `Line ${i + 1}` : `Direction of line ${i + 1}`,
         ["#C0222E", "#2563EB"][i],
       ),
