@@ -8,11 +8,13 @@ import {
   Tag,
   type Story,
 } from "../../shared/frames";
+import { useLook } from "../../shared/device";
 
 const PI = Math.PI;
 
 /** A stone falls into a lake. */
 function Pond({ v: r }: { v: number }) {
+  const { phone } = useLook();
   const [cx, cy, k, tilt] = [392, 262, 15, 0.42];
   const far = r * k;
   const rings = Array.from({ length: 6 }, (_, i) => far - i * 27).filter(
@@ -84,14 +86,16 @@ function Pond({ v: r }: { v: number }) {
           <Tag x={cx + far / 2} y={cy + 24}>{`r = ${num(r, 1)} cm`}</Tag>
         </g>
       )}
-      <Person
-        x={92}
-        y={352}
-        size={1.12}
-        shirt="#2563EB"
-        left={25}
-        right={118}
-      />
+      {!phone && (
+        <Person
+          x={92}
+          y={352}
+          size={1.12}
+          shirt="#2563EB"
+          left={25}
+          right={118}
+        />
+      )}
       <Bubble
         x={10}
         y={62}
@@ -120,6 +124,11 @@ export const pond: Story = {
     ["dA/dt = 2πr × 5", `${num(10 * r, 0)}π cm²/s`],
   ],
   scene: Pond,
+  phone: { view: [150, 96, 484, 284], text: 1.35 },
+  caption: (r) =>
+    r < 0.5
+      ? "The stone falls into the water."
+      : `The yellow ring comes next. It is as long as the wave: 2πr = ${num(2 * r, 1)}π cm.`,
 };
 
 /** Ring of width dr around a disc. It is the area that comes next. */
@@ -286,6 +295,9 @@ export const chapati: Story = {
     ["dA/dr = 2πr", `${num(2 * r, 1)}π cm²/cm`],
   ],
   scene: Chapati,
+  phone: { view: [222, 14, 376, 362] },
+  caption: (r) =>
+    `Each time she rolls, a thin ring is added. The ring is 2πr = ${num(2 * r, 1)}π cm long.`,
 };
 
 function Pizza({ v: r }: { v: number }) {
@@ -381,6 +393,9 @@ export const pizza: Story = {
     ["dA/dr = 2πr", `${num(2 * r, 1)}π cm²/cm`],
   ],
   scene: Pizza,
+  phone: { view: [226, 14, 368, 362] },
+  caption: (r) =>
+    `A little more radius adds the red ring. It is 2πr = ${num(2 * r, 1)}π cm long.`,
 };
 
 function Paint({ v: r }: { v: number }) {
@@ -470,10 +485,14 @@ export const paint: Story = {
     ["dA/dt = 2πr × 3", `${num(6 * r, 1)}π cm²/s`],
   ],
   scene: Paint,
+  phone: { view: [212, 4, 384, 372] },
+  caption: (r) =>
+    `The radius always grows 3 cm per second, but the red ring gets longer: 2πr = ${num(2 * r, 1)}π cm.`,
 };
 
 const BULBS = ["#FACC15", "#EF4444", "#22C55E", "#38BDF8", "#F472B6"];
 function Lights({ v: r }: { v: number }) {
+  const { phone } = useLook();
   const [cx, cy, k] = [420, 142, 10];
   const far = r * k;
   const long = 2 * PI * r * 6;
@@ -543,15 +562,17 @@ function Lights({ v: r }: { v: number }) {
         y={306}
         color="#F59E0B"
       >{`the ring laid out: C = ${num(2 * PI * r, 1)} cm`}</Tag>
-      <Person
-        x={84}
-        y={350}
-        size={1.2}
-        girl
-        shirt="#22C55E"
-        right={84}
-        left={16}
-      />
+      {!phone && (
+        <Person
+          x={84}
+          y={350}
+          size={1.2}
+          girl
+          shirt="#22C55E"
+          right={84}
+          left={16}
+        />
+      )}
       <Bubble
         x={12}
         y={52}
@@ -579,4 +600,7 @@ export const lights: Story = {
     ["dC/dt = 2π × 0.7", "1.4π cm/s"],
   ],
   scene: Lights,
+  phone: { view: [140, 8, 494, 364], text: 1.3 },
+  caption: () =>
+    "The string of lights below is the ring laid out straight. It grows by the same length each second.",
 };

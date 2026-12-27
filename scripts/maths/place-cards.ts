@@ -33,17 +33,29 @@ import {
   camera,
   type Vec,
 } from "../../src/class 12/mathematics/shared/space";
-import * as specs from "../../src/class 12/mathematics/three-dimensional-geometry/2d-frames/specs";
+import * as geometry from "../../src/class 12/mathematics/three-dimensional-geometry/2d-frames/specs";
+import * as programming from "../../src/class 12/mathematics/linear-programming/2d-frames/specs";
 
-const FILE =
-  "src/class 12/mathematics/three-dimensional-geometry/2d-frames/layouts.ts";
+const BOOK = "src/class 12/mathematics";
+const isSpec = (value: unknown): value is PlainSpec =>
+  typeof value === "object" && value !== null && "scene" in value;
+const only = (all: object): Record<string, PlainSpec> =>
+  Object.fromEntries(Object.entries(all).filter(([, value]) => isSpec(value)));
+const FILES: [file: string, specs: Record<string, PlainSpec>][] = [
+  [`${BOOK}/three-dimensional-geometry/2d-frames/layouts.ts`, only(geometry)],
+  [`${BOOK}/linear-programming/2d-frames/layouts.ts`, only(programming)],
+];
+const specs = Object.assign({}, ...FILES.map(([, all]) => all)) as Record<
+  string,
+  PlainSpec
+>;
 const SIDES: TagSide[] = ["l", "r", "ld", "rd", "lu", "ru", "u", "d"];
 const ZERO: Vec = [0, 0, 0];
 
 function run(spec: PlainSpec, device: Device): [number, PlainLayout] {
   const { width: W, height: usual, font } = DEVICES[device];
   const { min, max } = spec.control;
-  const count = spec.grab ? 14 : 8;
+  const count = spec.grab ? 14 : spec.grid ? 9 : 8;
   const moments = Array.from({ length: count + 1 }, (_, i) => {
     const f = i / count;
     const v = min + (max - min) * f;
@@ -71,7 +83,8 @@ function run(spec: PlainSpec, device: Device): [number, PlainLayout] {
     };
   });
   const views: { right: Vec; up: Vec; cost: number }[] = [];
-  if (spec.flat)
+  if (spec.grid) views.push({ right: [1, 0, 0], up: [0, 1, 0], cost: 0 });
+  else if (spec.flat)
     for (let roll = -80; roll <= 180; roll += 10) {
       const [c, s] = [Math.cos, Math.sin].map((f) => f((roll * Math.PI) / 180));
       for (const flip of [1, -1])
@@ -89,8 +102,9 @@ function run(spec: PlainSpec, device: Device): [number, PlainLayout] {
         const common = az > 4 && az < 86;
         views.push({ right, up, cost: common ? 0 : spec.axes ? 160 : 60 });
       }
-  const margins =
-    device === "desktop"
+  const margins = spec.grid
+    ? gridMargins(device)
+    : device === "desktop"
       ? [
           [60, 28, 60, 28],
           [215, 28, 215, 28],
@@ -111,7 +125,12 @@ function run(spec: PlainSpec, device: Device): [number, PlainLayout] {
 
   const trials: { cost: number; layout: PlainLayout }[] = [];
   // A phone picture may be a little higher, if the cards need the room.
-  const heights = device === "phone" ? [usual, usual + 80] : [usual];
+  const heights =
+    device === "phone"
+      ? spec.grid
+        ? [usual, usual + 70, usual + 130]
+        : [usual, usual + 80]
+      : [usual];
   for (const view of views)
     for (const [H, [ml, mt, mr, mb]] of heights.flatMap((h) =>
       margins.map((m) => [h, m] as const),
@@ -131,6 +150,8 @@ function run(spec: PlainSpec, device: Device): [number, PlainLayout] {
         ...scene.lines.flatMap(({ from, to }) => [raw(from), raw(to)]),
         ...(scene.points ?? []).map(({ at }) => raw(at)),
       ]);
+      if (spec.grid)
+        all.push(raw([0, 0, 0]), raw([spec.grid.wide, spec.grid.high, 0]));
       if (spec.axes)
         for (const i of [0, 1, 2]) {
           const end: Vec = [0, 0, 0];
@@ -166,7 +187,7 @@ function run(spec: PlainSpec, device: Device): [number, PlainLayout] {
   let best: [number, PlainLayout] = [Infinity, trials[0].layout];
   for (const { cost, layout } of trials.slice(
     0,
-    device === "phone" ? 260 : 90,
+    spec.grid ? 60 : device === "phone" ? 260 : 90,
   )) {
     if (cost >= best[0]) break;
     const done = cards(
@@ -181,6 +202,25 @@ function run(spec: PlainSpec, device: Device): [number, PlainLayout] {
     if (done && cost + done[0] < best[0]) best = [cost + done[0], done[1]];
   }
   return best;
+}
+/** An upright graph cannot turn, so it tries more places. */
+function gridMargins(device: Device) {
+  const list: number[][] = [];
+  const [sides, ends] =
+    device === "desktop"
+      ? [
+          [48, 130, 210, 290],
+          [24, 60, 105],
+        ]
+      : [
+          [36, 60, 90],
+          [18, 78, 146],
+        ];
+  for (const ml of sides)
+    for (const mr of device === "desktop" ? [24, 110, 200, 280] : [14, 40, 70])
+      for (const mt of ends)
+        for (const mb of ends) list.push([ml, mt, mr, Math.max(34, mb)]);
+  return list;
 }
 type Moments = { v: number; scene: ReturnType<PlainSpec["scene"]> }[];
 
@@ -338,7 +378,23 @@ function cards(
         end[i] = spec.axes! * 1.07;
         return piece(ZERO, end);
       })
-    : [];
+    : spec.grid
+      ? [
+          piece(ZERO, [spec.grid.wide, 0, 0]),
+          piece(ZERO, [0, spec.grid.high, 0]),
+        ]
+      : [];
+  /** Numbers beside the axes. Nothing may cover them. */
+  const numbers: Box[] = [];
+  if (spec.grid) {
+    const [ox, oy] = P(ZERO);
+    const [ex] = P([spec.grid.wide, 0, 0]);
+    const [, ey] = P([0, spec.grid.high, 0]);
+    numbers.push(
+      [ox - 8, oy + 3, ex + 8, oy + font * 1.6],
+      [ox - font * 2.5, ey - 4, ox - 3, oy + 4],
+    );
+  }
   const frames = moments.map(({ scene }) => ({
     lines: scene.lines.map((line) => ({
       ...line,
@@ -371,6 +427,7 @@ function cards(
         for (const { piece: p, thin } of lines)
           if (meets(p, box, 2)) sum += thin ? 6 : 34;
         for (const p of axes) if (meets(p, box, 1)) sum += 9;
+        for (const b of numbers) if (hit(b, box)) sum += 14;
         for (const [x, y] of dots)
           if (
             hit([x - 8, y - 8, x + 8, y + 8], box) &&
@@ -392,6 +449,14 @@ function cards(
   }
   const layout: PlainLayout = { ...start, tags };
   const boxes = frames.map(({ labels }) => placeTags(labels, layout, font));
+  /** Every place of a line that sweeps over the picture. */
+  const { min, max } = spec.control;
+  const sweeps = Array.from({ length: 61 }, (_, i) =>
+    spec
+      .scene(min + ((max - min) * i) / 60)
+      .lines.filter((line) => line.sweeps)
+      .map(({ from, to }) => piece(from, to)),
+  ).flat();
   /* Then all free places of every card. */
   const sides: Side[] = ["down", "up", "right", "left"];
   const free = named.map(({ id }, n) => {
@@ -423,7 +488,10 @@ function cards(
             dots.some(([x, y]) => hit([x - 10, y - 10, x + 10, y + 10], box)) ||
             boxes[k].some((b) => hit(b, box, 5)),
         );
-        if (blocked || axes.some((p) => meets(p, box, 12))) continue;
+        if (blocked || axes.some((p) => meets(p, box, spec.grid ? 4 : 12)))
+          continue;
+        if (numbers.some((b) => hit(b, box, 3))) continue;
+        if (sweeps.some((p) => meets(p, box, 12))) continue;
         for (const side of sides) {
           const flat = side === "left" || side === "right";
           const places = flat
@@ -466,8 +534,8 @@ function cards(
               for (const line of lines) {
                 if (line.id === id) continue;
                 if (crossing(way, line.piece)) {
-                  if (!line.thin) ok = false;
-                  else sum += 7;
+                  if (!line.thin && !line.sweeps) ok = false;
+                  else sum += line.sweeps ? 3 : 7;
                 }
                 const d = far(way[1], line.piece);
                 if (d < 13) sum += (13 - d) * (line.thin ? 0.4 : 2.4);
@@ -498,7 +566,7 @@ function cards(
     // Different places, not forty times nearly the same one.
     const kept: typeof found = [];
     for (const one of found) {
-      if (kept.length >= 70) break;
+      if (kept.length >= (spec.grid ? 30 : 70)) break;
       if (
         kept.filter(
           (k) =>
@@ -552,7 +620,7 @@ function cards(
     chosen.map(({ card }, i) => [named[i].id, card]),
   );
   /* Small axes go into a free corner. */
-  if (!spec.axes && !spec.flat) {
+  if (!spec.axes && !spec.flat && !spec.grid) {
     const r = device === "phone" ? 34 : 52;
     const spots: Flat[] = [];
     for (let y = H - r; y >= r; y -= 20)
@@ -602,22 +670,80 @@ const short = (value: unknown): unknown =>
         : value;
 const [command] = process.argv.slice(2);
 if (command === "names") console.log(Object.keys(specs).join(" "));
-else if (command === "join") {
-  const all = Object.fromEntries(
-    Object.keys(specs).map((name) => [
-      name,
-      JSON.parse(readFileSync(`${PARTS}/${name}.json`, "utf8")),
-    ]),
-  );
-  writeFileSync(
-    FILE,
-    `/* Made by scripts/maths/place-cards.ts. Do not edit by hand. */
+const joined = (name: string) => {
+  const { desktop, phone } = JSON.parse(
+    readFileSync(`${PARTS}/${name}.json`, "utf8"),
+  ) as Record<Device, PlainLayout>;
+  return short({ desktop, phone: trim(name, phone) });
+};
+/** Takes away empty room above and below a phone picture. */
+function trim(name: string, layout: PlainLayout): PlainLayout {
+  if (approved[name]) return layout;
+  const spec = specs[name];
+  const { font } = DEVICES.phone;
+  const P = project(layout);
+  const { min, max } = spec.control;
+  const ys: number[] = [];
+  for (let i = 0; i <= 40; i++) {
+    const scene = spec.scene(min + ((max - min) * i) / 40);
+    for (const { from, to } of scene.lines) ys.push(P(from)[1], P(to)[1]);
+    for (const { points } of scene.faces ?? [])
+      ys.push(...points.map((p) => P(p)[1]));
+    for (const box of placeTags(labelsOf(scene), layout, font))
+      ys.push(box[1], box[3]);
+    for (const { id, tex } of scene.lines) {
+      const card = layout.cards[id];
+      if (card) ys.push(card.top, card.top + cardHeight("phone", tex));
+    }
+  }
+  if (spec.axes)
+    for (const i of [0, 1, 2]) {
+      const end: Vec = [0, 0, 0];
+      end[i] = spec.axes * 1.1;
+      ys.push(P(end)[1] - font, P(end)[1] + font);
+    }
+  if (spec.grid)
+    ys.push(P(ZERO)[1] + font * 1.8, P([0, spec.grid.high, 0])[1] - font);
+  if (layout.corner) ys.push(layout.corner[1] - 34, layout.corner[1] + 34);
+  const [low, high] = [Math.min(...ys) - 8, Math.max(...ys) + 8];
+  // Never shorter than a square.
+  const height = Math.round(Math.max(330, high - low));
+  const up = low - (height - (high - low)) / 2;
+  return {
+    ...layout,
+    height,
+    origin: [layout.origin[0], layout.origin[1] - up],
+    corner: layout.corner && [layout.corner[0], layout.corner[1] - up],
+    cards: Object.fromEntries(
+      Object.entries(layout.cards).map(([id, card]) => [
+        id,
+        {
+          ...card,
+          top: card.top - up,
+          place:
+            card.side === "left" || card.side === "right"
+              ? card.place - up
+              : card.place,
+        },
+      ]),
+    ),
+  };
+}
+if (command === "join") {
+  for (const [file, some] of FILES) {
+    const all = Object.fromEntries(
+      Object.keys(some).map((name) => [name, joined(name)]),
+    );
+    writeFileSync(
+      file,
+      `/* Made by scripts/maths/place-cards.ts. Do not edit by hand. */
 import type { PlainLayouts } from "../../shared/plain-frame";
 
 export const layouts = ${JSON.stringify(all)} satisfies Record<string, PlainLayouts>;
 `,
-  );
-} else
+    );
+  }
+} else if (command !== "names")
   for (const name of process.argv.slice(2)) {
     if (approved[name]) {
       // The author has chosen this layout. It stays as it is.

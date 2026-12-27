@@ -1,13 +1,14 @@
 import React from "react";
+import { chartStory } from "../../shared/chart-frame";
 import { num, Outdoors, px, Tag, type Story } from "../../shared/frames";
-import { Bench, Can, Measure } from "../../shared/bench";
+import { Bench, BENCH, Can, Measure } from "../../shared/bench";
+import { Split } from "../../shared/device";
 import {
   BLUE,
   curveStory,
   GREEN,
   MiniGraph,
   RED,
-  scale,
   trace,
   Words,
 } from "../../shared/graph";
@@ -203,6 +204,11 @@ export const isosceles: Story = {
     ["dA/dt", `−${num((3 * BASE * s) / (4 * heightOf(s)))} cm²/s`],
   ],
   scene: Isosceles,
+  phone: BENCH,
+  caption: (s) =>
+    Math.abs(s - BASE) < 0.06
+      ? "Now the equal sides are as long as the base. The area shrinks b√3 cm² each second."
+      : "The base stays. Both equal sides get 3 cm shorter each second, so the top comes down.",
 };
 
 /* ---------- Triangle in an ellipse ---------- */
@@ -255,9 +261,16 @@ function InEllipse({ v: t }: { v: number }) {
         (−a, 0)
       </Words>
       <circle cx={px(cx + w)} cy={px(cy - h)} r="7" fill="#C0222E" />
+      {/* The name stands above, with a vertical arrow to its point. */}
+      <path
+        d={`M${px(cx + w)} 44V${px(cy - h - 18)}`}
+        stroke="#0F172A"
+        strokeWidth="1.5"
+      />
+      <path d={`M${px(cx + w)} ${px(cy - h - 10)}l-4 -9h8Z`} fill="#0F172A" />
       <Words
-        x={Math.min(300, Math.max(80, cx + w))}
-        y={cy - h - 16}
+        x={Math.min(296, Math.max(84, cx + w))}
+        y={36}
         color="#C0222E"
         size={15}
       >
@@ -292,6 +305,13 @@ export const inEllipse: Story = {
     ],
   ],
   scene: InEllipse,
+  phone: BENCH,
+  caption: (t) =>
+    Math.abs(t - 60) < 0.6
+      ? "This is the largest triangle: θ = 60°."
+      : t < 60
+        ? "The triangle is long but thin. Make θ larger."
+        : "The triangle is wide but short. Make θ smaller.",
 };
 
 /* ---------- Open tank ---------- */
@@ -398,6 +418,11 @@ export const tank: Story = {
     ["Total cost", `₹ ${num(cost(x), 0)}`],
   ],
   scene: Tank,
+  phone: BENCH,
+  caption: (x) =>
+    Math.abs(x - 2) < 0.03
+      ? "The base is a square of 2 m × 2 m. This tank is the cheapest."
+      : "All these tanks hold 8 m³. A long, narrow tank needs more wall, so it costs more.",
 };
 
 /* ---------- Circle and square with a fixed total perimeter ---------- */
@@ -481,6 +506,11 @@ export const pair: Story = {
     ["Sum of the areas (k = 40)", num(bothAreas(r), 1)],
   ],
   scene: Pair,
+  phone: BENCH,
+  caption: (r) =>
+    Math.abs(r - bestR) < 0.03
+      ? "The side of the square is as long as the diameter: x = 2r. The area is least."
+      : "The wire has a fixed length. More wire for the circle means less wire for the square.",
 };
 
 /* ---------- Window ---------- */
@@ -576,6 +606,11 @@ export const windowStory: Story = {
     ["Area of the window", `${num(light(x))} m²`],
   ],
   scene: Window,
+  phone: BENCH,
+  caption: (x) =>
+    Math.abs(x - bestWindow) < 0.03
+      ? "This window lets in the most light."
+      : "The frame is always 10 m long. A wider window must be lower.",
 };
 
 /* ---------- Shortest hypotenuse ---------- */
@@ -688,108 +723,37 @@ export const hypotenuse: Story = {
     ["Hypotenuse", num(hyp(t), 3)],
   ],
   scene: Hypotenuse,
+  phone: BENCH,
+  caption: (t) =>
+    Math.abs(t - bestSlope) < 0.5
+      ? "This is the shortest hypotenuse through P."
+      : "P never moves. The red line turns around P. Look for its shortest length.",
 };
 
 /* ---------- Mean value theorem ---------- */
 
 const hill = (x: number) => 0.06 * x ** 3 - 0.2 * x * x + 0.9 * x + 1;
 // Its slope is 0.18x² − 0.4x + 0.9, which is positive everywhere.
-function Proof({ v: x2 }: { v: number }) {
-  const x1 = 1;
-  const across: [number, number] = [-0.7, 6.6];
-  const up: [number, number] = [-1.4, 11];
-  const { X, Y } = scale(across, up, [18, 12, 604, 350]);
-  const chord = (hill(x2) - hill(x1)) / (x2 - x1);
-  // Point between x1 and x2 whose tangent has the slope of the chord.
-  const c = (0.4 + sqrt(Math.max(0, 0.16 - 0.72 * (0.9 - chord)))) / 0.36;
-  const line = (x: number, reach: number) =>
-    `M${X(x - reach)} ${Y(hill(x) - chord * reach)}L${X(x + reach)} ${Y(hill(x) + chord * reach)}`;
-  return (
-    <>
-      <rect width="640" height="380" fill="#EFF8FF" />
-      <rect
-        x={X(0.3)}
-        y="12"
-        width={X(6.2) - X(0.3)}
-        height="350"
-        fill="#DCFCE7"
-      />
-      <path
-        d={`M12 ${Y(0)}H628M${X(0)} 8V368`}
-        stroke="#1E293B"
-        strokeWidth="2.5"
-      />
-      <path
-        d={trace(hill, [0.3, 6.2], X, Y, up)}
-        fill="none"
-        stroke={GREEN}
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <path
-        d={`M${X(x1)} ${Y(hill(x1))}L${X(x2)} ${Y(hill(x2))}`}
-        stroke={BLUE}
-        strokeWidth="4"
-      />
-      <path
-        d={line(c, 1.1)}
-        stroke="#C0222E"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      {(
-        [
-          [x1, "x₁", BLUE],
-          [x2, "x₂", BLUE],
-          [c, "c", "#C0222E"],
-        ] as const
-      ).map(([x, name, color]) => (
-        <g key={name}>
-          <line
-            x1={X(x)}
-            x2={X(x)}
-            y1={Y(hill(x))}
-            y2={Y(0)}
-            stroke={color}
-            strokeWidth="2.5"
-            strokeDasharray="6 5"
-          />
-          <circle
-            cx={X(x)}
-            cy={Y(hill(x))}
-            r="8"
-            fill={color}
-            stroke="#fff"
-            strokeWidth="2.5"
-          />
-          <Words x={X(x)} y={Y(0) + 24} color={color} size={18}>
-            {name}
-          </Words>
-        </g>
-      ))}
-      <Words x={X(0.3)} y={Y(0) + 24} size={17}>
-        a
-      </Words>
-      <Words x={X(6.2)} y={Y(0) + 24} size={17}>
-        b
-      </Words>
-      <Words x={X(x1) - 12} y={Y(hill(x1)) - 14} anchor="end" color={BLUE}>
-        f(x₁)
-      </Words>
-      <Words x={X(x2) - 14} y={Y(hill(x2)) - 14} anchor="end" color={BLUE}>
-        f(x₂)
-      </Words>
-      <Tag x={190} y={40} color="#C0222E">
-        {`tangent at c: f′(c) = ${num(chord)} > 0`}
-      </Tag>
-      <Tag x={190} y={74} color={BLUE}>
-        {`line x₁ to x₂: slope ${num(chord)}`}
-      </Tag>
-    </>
-  );
-}
-export const proof: Story = {
+/** Slope from x₁ to x₂, and the place c where the tangent has this slope. */
+const between = (x2: number) => {
+  const slope = (hill(x2) - hill(1)) / (x2 - 1);
+  return {
+    slope,
+    c: (0.4 + sqrt(Math.max(0, 0.16 - 0.72 * (0.9 - slope)))) / 0.36,
+  };
+};
+export const proof: Story = chartStory({
   title: "The tangent at c is parallel to the line between two points",
+  x: [0, 6.6],
+  y: [-0.6, 12.6],
+  yMarks: [],
+  xMarks: (x2) => [
+    [0.3, "a"],
+    [1, "x₁", true],
+    [between(x2).c, "c", true],
+    [x2, "x₂", true],
+    [6.2, "b"],
+  ],
   control: {
     id: "x",
     label: "Second point x₂",
@@ -804,8 +768,89 @@ export const proof: Story = {
     ["f(x₂)", num(hill(x))],
     ["Is f(x₂) larger?", hill(x) > hill(1) ? "Yes" : "No"],
   ],
-  scene: Proof,
-};
+  cards: (x2) => [
+    {
+      name: "Blue line from x₁ to x₂",
+      text: `slope ${num(between(x2).slope)}`,
+      color: BLUE,
+    },
+    {
+      name: "Red tangent at c",
+      text: `f′(c) = ${num(between(x2).slope)} > 0`,
+      color: "#C0222E",
+    },
+  ],
+  caption: () =>
+    "Both lines are parallel. The tangent climbs, because f′ > 0. So the blue line climbs too: f(x₂) > f(x₁).",
+  draw: (x2, { X, Y, thick, pin }) => {
+    const { slope, c } = between(x2);
+    const reach = 1.1;
+    return (
+      <>
+        <path
+          d={trace(hill, [0.3, 6.2], X, Y, [-0.6, 12.6])}
+          fill="none"
+          stroke={GREEN}
+          strokeWidth={thick}
+          strokeLinecap="round"
+        />
+        <path
+          d={`M${X(1)} ${Y(hill(1))}L${X(x2)} ${Y(hill(x2))}`}
+          stroke={BLUE}
+          strokeWidth={thick * 0.8}
+        />
+        <path
+          d={`M${X(c - reach)} ${Y(hill(c) - slope * reach)}L${X(c + reach)} ${Y(hill(c) + slope * reach)}`}
+          stroke="#C0222E"
+          strokeWidth={thick * 0.8}
+          strokeLinecap="round"
+        />
+        {(
+          [
+            [1, BLUE],
+            [x2, BLUE],
+            [c, "#C0222E"],
+          ] as const
+        ).map(([x, color]) => (
+          <g key={x}>
+            <line
+              x1={X(x)}
+              x2={X(x)}
+              y1={Y(hill(x))}
+              y2={Y(-0.6)}
+              stroke={color}
+              strokeWidth="1.8"
+              strokeDasharray="6 5"
+            />
+            <circle
+              cx={X(x)}
+              cy={Y(hill(x))}
+              r="7"
+              fill={color}
+              stroke="#fff"
+              strokeWidth="2.4"
+            />
+          </g>
+        ))}
+        {pin({
+          x: 1,
+          y: hill(1),
+          text: `f(x₁) = ${num(hill(1))}`,
+          color: BLUE,
+          side: "up",
+        })}
+        {pin({
+          x: x2,
+          y: hill(x2),
+          text: `f(x₂) = ${num(hill(x2))}`,
+          color: BLUE,
+          side: "up",
+          lean: -1,
+        })}
+      </>
+    );
+  },
+});
 
 /* ---------- Wheat tank ---------- */
 
@@ -816,69 +861,80 @@ function Wheat({ v: t }: { v: number }) {
   const r = 10 * k;
   const high = depth * 25;
   return (
-    <>
-      <Outdoors ground={300} id="wheat" />
-      <Can
-        id="wheat-fill"
-        cx={cx}
-        base={base}
-        r={r}
-        h={high}
-        fill="#F59E0B"
-        edge="#92400E"
-        top="#FCD34D"
-      />
-      <Can
-        id="wheat-tank"
-        cx={cx}
-        base={base}
-        r={r + 4}
-        h={225}
-        fill="#CBD5E1"
-        edge="#475569"
-        top="#F1F5F9"
-        opacity={0.38}
-      />
-      <path d={`M${cx - 10} 20h20v66h-20Z`} fill="#475569" />
-      <rect
-        x={cx - 6}
-        y="84"
-        width="12"
-        height={px(base - high - 84)}
-        fill="#FBBF24"
-      />
-      <path d={`M${cx - 26} 0h52l-14 26h-24Z`} fill="#334155" />
-      <Measure
-        from={[cx - r - 24, base]}
-        to={[cx - r - 24, base - Math.max(6, high)]}
-        away={-8}
-        color="#92400E"
-      >
-        h
-      </Measure>
-      <Measure
-        from={[cx, base - high]}
-        to={[cx + r, base - high]}
-        away={-14}
-        color={RED}
-      >
-        10 m
-      </Measure>
-      <MiniGraph
-        box={[424, 100, 204, 176]}
-        f={(x) => (314 * x) / (PI * 100)}
-        x={[0, 8]}
-        y={[0, 8]}
-        v={t}
-        names={["t (h)", "Depth h (m)"]}
-      />
-      <Tag x={526} y={310} color="#92400E">
-        {`h = ${num(depth)} m after ${num(t, 1)} h`}
-      </Tag>
-      <Tag x={526} y={346} color="#C0222E">
-        dh/dt = 314/(100π) = 1 m/h
-      </Tag>
-    </>
+    <Split
+      from={56}
+      to={[424, 100]}
+      below={[74, 392]}
+      left={
+        <>
+          <Outdoors ground={300} id="wheat" />
+          <Can
+            id="wheat-fill"
+            cx={cx}
+            base={base}
+            r={r}
+            h={high}
+            fill="#F59E0B"
+            edge="#92400E"
+            top="#FCD34D"
+          />
+          <Can
+            id="wheat-tank"
+            cx={cx}
+            base={base}
+            r={r + 4}
+            h={225}
+            fill="#CBD5E1"
+            edge="#475569"
+            top="#F1F5F9"
+            opacity={0.38}
+          />
+          <path d={`M${cx - 10} 20h20v66h-20Z`} fill="#475569" />
+          <rect
+            x={cx - 6}
+            y="84"
+            width="12"
+            height={px(base - high - 84)}
+            fill="#FBBF24"
+          />
+          <path d={`M${cx - 26} 0h52l-14 26h-24Z`} fill="#334155" />
+          <Measure
+            from={[cx - r - 24, base]}
+            to={[cx - r - 24, base - Math.max(6, high)]}
+            away={-8}
+            color="#92400E"
+          >
+            h
+          </Measure>
+          <Measure
+            from={[cx, base - high]}
+            to={[cx + r, base - high]}
+            away={-14}
+            color={RED}
+          >
+            10 m
+          </Measure>
+        </>
+      }
+      right={
+        <>
+          <MiniGraph
+            box={[424, 100, 204, 176]}
+            f={(x) => (314 * x) / (PI * 100)}
+            x={[0, 8]}
+            y={[0, 8]}
+            v={t}
+            names={["t (h)", "Depth h (m)"]}
+          />
+          <Tag x={526} y={310} color="#92400E">
+            {`h = ${num(depth)} m after ${num(t, 1)} h`}
+          </Tag>
+          <Tag x={526} y={346} color="#C0222E">
+            dh/dt = 314/(100π) = 1 m/h
+          </Tag>
+        </>
+      }
+    />
   );
 }
 export const wheat: Story = {
@@ -898,4 +954,7 @@ export const wheat: Story = {
     ["Depth grows", "1 m/h"],
   ],
   scene: Wheat,
+  phone: { view: [0, 0, 352, 666] },
+  caption: (t) =>
+    `The tank is equally wide everywhere, so the wheat rises 1 m each hour. After ${num(t, 1)} h it is ${num((314 * t) / (PI * 100), 1)} m deep.`,
 };

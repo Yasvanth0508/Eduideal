@@ -2,7 +2,7 @@
 
 import React, { useId, useRef, useState } from "react";
 import { px, type Story } from "./frames";
-import { Words } from "./graph";
+import { Words } from "./graph-math";
 import {
   arcPath,
   cardHeight,
@@ -14,6 +14,7 @@ import {
   tagText,
   type Device,
   type Flat,
+  type PlainGrid,
   type PlainLayout,
   type PlainScene,
 } from "./plain-math";
@@ -29,11 +30,15 @@ export interface PlainSpec {
   axes?: number;
   /** A flat drawing has no axes at all. */
   flat?: boolean;
+  /** A graph with numbers on its axes. It is never turned. */
+  grid?: PlainGrid;
   scene: (v: number) => PlainScene;
   /** The point that the student can move, for each value of the slider. */
   grab?: (v: number) => Vec;
   /** One sentence that tells what happens now. */
   caption: (v: number) => string;
+  /** Something below the picture, for example a table. */
+  aside?: (v: number) => React.ReactNode;
   control: Story["control"];
   readouts: Story["readouts"];
 }
@@ -217,6 +222,34 @@ function Picture({
           </linearGradient>
         </defs>
         <rect width={width} height={height} fill={`url(#${id}-sky)`} />
+        {spec.grid && (
+          <g stroke="#DCE8F3">
+            {spec.grid.x.map(([at]) => {
+              const [x] = P([at, 0, 0]);
+              return (
+                <line
+                  key={at}
+                  x1={px(x)}
+                  x2={px(x)}
+                  y1={px(P([0, spec.grid!.high, 0])[1])}
+                  y2={px(origin[1])}
+                />
+              );
+            })}
+            {spec.grid.y.map(([at]) => {
+              const [, y] = P([0, at, 0]);
+              return (
+                <line
+                  key={at}
+                  x1={px(origin[0])}
+                  x2={px(P([spec.grid!.wide, 0, 0])[0])}
+                  y1={px(y)}
+                  y2={px(y)}
+                />
+              );
+            })}
+          </g>
+        )}
         {faces.map(({ points: list, color }, i) => (
           <path
             key={i}
@@ -227,6 +260,56 @@ function Picture({
             strokeOpacity="0.35"
           />
         ))}
+        {spec.grid && (
+          <g>
+            <Stroke
+              from={origin}
+              to={P([spec.grid.wide, 0, 0])}
+              color="#1E293B"
+              thick={2}
+            />
+            <Stroke
+              from={origin}
+              to={P([0, spec.grid.high, 0])}
+              color="#1E293B"
+              thick={2}
+            />
+            {[
+              ...spec.grid.x.map(([at, name]) => {
+                const [x, y] = P([at, 0, 0]);
+                return [name, x, y + font * 1.25, "middle"] as const;
+              }),
+              ...spec.grid.y.map(([at, name]) => {
+                const [x, y] = P([0, at, 0]);
+                return [name, x - 7, y + font * 0.3, "end"] as const;
+              }),
+              [
+                "x",
+                P([spec.grid.wide, 0, 0])[0] - 2,
+                origin[1] + font * 1.25,
+                "middle",
+              ] as const,
+              [
+                "y",
+                origin[0] - 8,
+                P([0, spec.grid.high, 0])[1] + font * 0.6,
+                "end",
+              ] as const,
+            ].map(([name, x, y, anchor]) => (
+              <Words
+                key={name + anchor}
+                x={x}
+                y={y}
+                size={font * 0.88}
+                weight={600}
+                color="#475569"
+                anchor={anchor}
+              >
+                {name}
+              </Words>
+            ))}
+          </g>
+        )}
         {spec.axes && axisSet(origin, (d) => P(add(ZERO, d, spec.axes)), 0.75)}
         {corner &&
           axisSet(
@@ -454,6 +537,7 @@ export function plainStory(spec: PlainSpec, layouts: PlainLayouts): Story {
           <p className="border-t border-[#E5E5E5] bg-white px-4 py-3 text-center text-[15px] font-semibold leading-6 text-neutral-900">
             {spec.caption(props.v)}
           </p>
+          {spec.aside?.(props.v)}
         </div>
       );
     },

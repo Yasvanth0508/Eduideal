@@ -1,14 +1,7 @@
 import React from "react";
-import { num, Tag, type Story } from "../../shared/frames";
-import {
-  BLUE,
-  curveStory,
-  GREEN,
-  scale,
-  steps,
-  trace,
-  Words,
-} from "../../shared/graph";
+import { chartStory } from "../../shared/chart-frame";
+import { num, type Story } from "../../shared/frames";
+import { BLUE, curveStory, GREEN, trace } from "../../shared/graph";
 
 const { sin, cos, exp, log, abs, sqrt, cbrt, sign, PI } = Math;
 /** Slope of |x|. It has no value at the corner. */
@@ -421,108 +414,28 @@ export const cubeRoot = curveStory({
   digits: 3,
 });
 
-/** The slider changes a. The top of the curve moves along the interval. */
-function FindTop({ v: a }: { v: number }) {
-  const across: [number, number] = [-0.35, 2.35];
-  const up: [number, number] = [-150, 185];
-  const { X, Y } = scale(across, up, [18, 12, 604, 352]);
-  const f = (x: number) => x ** 4 - 62 * x * x + a * x + 9;
-  // Top of the curve: 4x³ − 124x + a = 0, found by halving.
+/** Top of x⁴ − 62x² + ax + 9: 4x³ − 124x + a = 0, found by halving. */
+function topOf(a: number) {
   let [low, high] = [0, 2];
   for (let i = 0; i < 40; i++) {
     const mid = (low + high) / 2;
     if (4 * mid ** 3 - 124 * mid + a > 0) low = mid;
     else high = mid;
   }
-  const top = (low + high) / 2;
-  const good = abs(top - 1) < 0.01;
-  return (
-    <>
-      <rect width="640" height="380" fill="#EFF8FF" />
-      <g stroke="#C7DDEE">
-        {steps(across, 6).map(([x]) => (
-          <line key={x} x1={X(x)} x2={X(x)} y1="12" y2="364" />
-        ))}
-        {steps(up, 6).map(([y]) => (
-          <line key={y} x1="18" x2="622" y1={Y(y)} y2={Y(y)} />
-        ))}
-      </g>
-      <rect width={X(0)} height="380" fill="#64748B" opacity="0.13" />
-      <rect
-        x={X(2)}
-        width={640 - X(2)}
-        height="380"
-        fill="#64748B"
-        opacity="0.13"
-      />
-      <line
-        x1={X(1)}
-        x2={X(1)}
-        y1="12"
-        y2="364"
-        stroke={GREEN}
-        strokeWidth="3"
-        strokeDasharray="7 6"
-      />
-      <g stroke="#1E293B" strokeWidth="2">
-        <line x1="12" x2="630" y1={Y(0)} y2={Y(0)} />
-        <line x1={X(0)} x2={X(0)} y1="8" y2="368" />
-      </g>
-      {[1, 2].map((x) => (
-        <Words key={x} x={X(x) + 12} y={Y(0) + 20} size={16} color="#475569">
-          {num(x)}
-        </Words>
-      ))}
-      {[-100, -50, 50, 100].map((y) => (
-        <Words
-          key={y}
-          x={X(0) - 8}
-          y={Y(y) + 5}
-          size={14}
-          anchor="end"
-          color="#475569"
-        >
-          {num(y)}
-        </Words>
-      ))}
-      <clipPath id="find-top">
-        <rect x="18" y="12" width="604" height="352" />
-      </clipPath>
-      <path
-        d={trace(f, [0, 2], X, Y, up)}
-        fill="none"
-        stroke={BLUE}
-        strokeWidth="5"
-        strokeLinecap="round"
-        clipPath="url(#find-top)"
-      />
-      <path
-        d={`M${X(top) - 48} ${Y(f(top))}h96`}
-        stroke={good ? GREEN : "#C0222E"}
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      <circle
-        cx={X(top)}
-        cy={Y(f(top))}
-        r="8"
-        fill={good ? GREEN : "#C0222E"}
-        stroke="#fff"
-        strokeWidth="2.5"
-      />
-      <Tag
-        x={X(top)}
-        y={Y(f(top)) - 28}
-        color={good ? GREEN : "#C0222E"}
-      >{`highest at x = ${num(top)}`}</Tag>
-      <Words x={320} y={352} size={17}>
-        {`f(x) = x⁴ − 62x² + ${num(a, 0)}x + 9`}
-      </Words>
-    </>
-  );
+  return (low + high) / 2;
 }
-export const findTop: Story = {
+/** The slider changes a. The top of the curve moves along the interval. */
+export const findTop: Story = chartStory({
   title: "The number a moves the highest point of the curve",
+  x: [-0.3, 2.3],
+  y: [-155, 215],
+  xMarks: [
+    [0, "0"],
+    [0.5, "0.5"],
+    [1, "1", true],
+    [1.5, "1.5"],
+    [2, "2"],
+  ],
   control: {
     id: "a",
     label: "Value of a",
@@ -535,5 +448,84 @@ export const findTop: Story = {
     ["Slope at x = 1: a − 120", num(a - 120, 0)],
     ["f(1) = a − 52", num(a - 52, 0)],
   ],
-  scene: FindTop,
-};
+  cards: (a) => [
+    {
+      name: "The function now",
+      tex: `f(x) = x^4-62x^2+${num(a, 0)}x+9`,
+      color: "#1D4ED8",
+    },
+    {
+      name: "Slope at x = 1",
+      tex: `f'(1) = a-120 = ${num(a - 120, 0).replace("−", "-")}`,
+      color: abs(topOf(a) - 1) < 0.01 ? "#15803D" : "#C0222E",
+    },
+  ],
+  caption: (a) => {
+    const top = topOf(a);
+    return abs(top - 1) < 0.01
+      ? "Now the top stands exactly at x = 1, and the slope there is 0. So a = 120."
+      : `The top is ${top < 1 ? "left" : "right"} of x = 1. Make a ${top < 1 ? "larger" : "smaller"}.`;
+  },
+  draw: (a, { X, Y, thick, plot, pin }) => {
+    const f = (x: number) => x ** 4 - 62 * x * x + a * x + 9;
+    const top = topOf(a);
+    const good = abs(top - 1) < 0.01;
+    return (
+      <>
+        <rect
+          x={plot.left}
+          y={plot.top}
+          width={X(0) - plot.left}
+          height={plot.floor - plot.top}
+          fill="#64748B"
+          opacity="0.1"
+        />
+        <rect
+          x={X(2)}
+          y={plot.top}
+          width={plot.right - X(2)}
+          height={plot.floor - plot.top}
+          fill="#64748B"
+          opacity="0.1"
+        />
+        <line
+          x1={X(1)}
+          x2={X(1)}
+          y1={plot.top}
+          y2={plot.floor}
+          stroke={GREEN}
+          strokeWidth="2.4"
+          strokeDasharray="7 6"
+        />
+        <path
+          d={trace(f, [0, 2], X, Y, [-155, 215])}
+          fill="none"
+          stroke={BLUE}
+          strokeWidth={thick}
+          strokeLinecap="round"
+        />
+        <path
+          d={`M${X(top) - 40} ${Y(f(top))}h80`}
+          stroke={good ? GREEN : "#C0222E"}
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <circle
+          cx={X(top)}
+          cy={Y(f(top))}
+          r="7"
+          fill={good ? GREEN : "#C0222E"}
+          stroke="#fff"
+          strokeWidth="2.4"
+        />
+        {pin({
+          x: top,
+          y: f(top),
+          text: `highest at x = ${num(top)}`,
+          color: good ? GREEN : "#C0222E",
+          side: "up",
+        })}
+      </>
+    );
+  },
+});

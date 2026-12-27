@@ -1,7 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState, type ReactNode } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Maximize2, Minimize2, Pause, Play } from "lucide-react";
+import { DeviceLook, useLook } from "./device";
 import type { PlainLayouts, PlainSpec } from "./plain-frame";
 import { Slider } from "../../chemistry/chemical-kinetics/formulas/formula-ui";
 
@@ -23,8 +30,10 @@ export interface Story {
   readouts: (value: number) => [label: string, value: string][];
   /** Drawing inside a 640 × 380 picture. */
   scene?: (props: { v: number }) => ReactNode;
-  /** Height of the picture, if it is not 380. */
-  height?: number;
+  /** Part of the drawing for a phone, and how much larger its texts are. */
+  phone?: { view: [number, number, number, number]; text?: number };
+  /** One easy sentence that tells what happens now. */
+  caption?: (v: number) => string;
   /** What a calm picture shows and where its cards stand, for the test. */
   spec?: PlainSpec;
   layouts?: PlainLayouts;
@@ -99,7 +108,8 @@ export function StoryFrame({
     scene: Scene,
     plain: Plain,
     model: Model,
-    height = 380,
+    caption,
+    phone = { view: [0, 0, 640, 380] },
   } = story;
   const [playing, setPlaying] = useState(false);
   const [wide, setWide] = useState(false);
@@ -137,6 +147,19 @@ export function StoryFrame({
     frame = requestAnimationFrame(move);
     return () => cancelAnimationFrame(frame);
   }, [playing, control]);
+  // A narrow place gets the drawing for phones.
+  const box = useRef<HTMLDivElement>(null);
+  const [narrow, setNarrow] = useState(false);
+  useLayoutEffect(() => {
+    const host = box.current;
+    if (!host) return;
+    const measure = () => setNarrow(host.clientWidth < 520);
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(host);
+    return () => resize.disconnect();
+  }, []);
+  const view = narrow ? phone.view : [0, 0, 640, 380];
   const digits = Math.max(0, Math.ceil(-Math.log10(control.step)));
   return (
     <figure
@@ -168,32 +191,42 @@ export function StoryFrame({
         </div>
       ) : (
         Scene && (
-          <div
-            className={
-              wide ? "flex min-h-0 flex-1 items-center justify-center" : ""
-            }
-            style={wide ? { containerType: "size" } : undefined}
-          >
+          <>
             <div
-              className="relative [container-type:inline-size]"
-              style={{
-                aspectRatio: `640 / ${height}`,
-                width: wide
-                  ? `min(100cqw, ${(100 * 640) / height}cqh)`
-                  : "100%",
-              }}
+              ref={box}
+              className={
+                wide ? "flex min-h-0 flex-1 items-center justify-center" : ""
+              }
+              style={wide ? { containerType: "size" } : undefined}
             >
               <svg
-                viewBox={`0 0 640 ${height}`}
-                className="block h-full w-full select-none"
+                viewBox={view.join(" ")}
+                className="mx-auto block select-none"
+                style={{
+                  width: wide
+                    ? `min(100cqw, ${((100 * view[2]) / view[3]).toFixed(2)}cqh)`
+                    : "100%",
+                }}
                 role="img"
                 aria-label={story.title}
                 fontFamily="inherit"
               >
-                <Scene v={shown} />
+                <DeviceLook
+                  value={{
+                    phone: narrow,
+                    text: narrow ? (phone.text ?? 1) : 1,
+                  }}
+                >
+                  <Scene v={shown} />
+                </DeviceLook>
               </svg>
             </div>
-          </div>
+            {caption && (
+              <p className="border-t border-[#E5E5E5] bg-white px-4 py-3 text-center text-[15px] font-semibold leading-6 text-neutral-900">
+                {caption(shown)}
+              </p>
+            )}
+          </>
         )
       )}
       <figcaption
@@ -371,11 +404,14 @@ export function Bubble({
   lines: string[];
   to: [number, number];
 }) {
+  // A phone shows the sentence below the picture instead.
+  const { phone } = useLook();
   const wide = Math.max(...lines.map(({ length }) => length)) * 7.4 + 24;
   const high = lines.length * 18 + 16;
   const [tx, ty] = to;
   const root = Math.min(x + wide - 26, Math.max(x + 12, tx - 7));
   const base = ty > y ? y + high - 1 : y + 1;
+  if (phone) return null;
   return (
     <g>
       <path
@@ -428,10 +464,14 @@ export function Tag({
   children: string;
   color?: string;
 }) {
+  const { text } = useLook();
   const wide = children.length * 7.6 + 18;
-  const at = Math.min(636 - wide / 2, Math.max(4 + wide / 2, x));
+  const at = Math.min(
+    636 - (wide * text) / 2,
+    Math.max(4 + (wide * text) / 2, x),
+  );
   return (
-    <g transform={`translate(${px(at)} ${px(y)})`}>
+    <g transform={`translate(${px(at)} ${px(y)}) scale(${text})`}>
       <rect
         x={-wide / 2}
         y="-13"

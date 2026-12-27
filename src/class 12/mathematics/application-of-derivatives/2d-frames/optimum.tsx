@@ -1,6 +1,6 @@
 import React from "react";
 import { num, px, Tag, type Story } from "../../shared/frames";
-import { Bench, Can, Cone, Measure } from "../../shared/bench";
+import { Bench, BENCH, Can, Cone, Measure } from "../../shared/bench";
 import { BLUE, GREEN, RED, trace, Words } from "../../shared/graph";
 
 const { sin, cos, tan, sqrt, cbrt, hypot, PI } = Math;
@@ -252,6 +252,11 @@ function shareStory(spec: Share): Story {
       [spec.goal, num(f(x), 0)],
     ],
     scene: Scene,
+    phone: BENCH,
+    caption: (x) =>
+      Math.abs(x - best[0]) < sum * 0.006
+        ? `Here is the ${spec.lowest ? "lowest" : "highest"} point of the curve: x = ${best[1]}, y = ${sum - best[0]}.`
+        : `The stick has the length ${sum}. If x gets longer, y gets shorter. Look for the ${spec.lowest ? "lowest" : "highest"} point.`,
   };
 }
 export const product24 = shareStory({
@@ -481,6 +486,13 @@ function boxStory(
       ["Volume", `${num(volume(x), 0)} cm³`],
     ],
     scene: Scene,
+    phone: BENCH,
+    caption: (x) =>
+      Math.abs(x - best) < 0.06
+        ? `Cutting ${best} cm gives the largest box.`
+        : x < best
+          ? "Small squares: the box has a large base but low walls."
+          : "Large squares: the walls are high but the base is small.",
   };
 }
 export const box18 = boxStory(18, 18, 3, 8.5, 1);
@@ -584,6 +596,11 @@ export const inCircle: Story = {
     ["Area", `${num(2 * sin(2 * t * deg))} r²`],
   ],
   scene: InCircle,
+  phone: BENCH,
+  caption: (t) =>
+    ready(t, 45, 0.6)
+      ? "At 45° the rectangle is a square. Its area is the largest."
+      : "The corners stay on the circle, and the diagonal is always 2r. Only the shape changes.",
 };
 
 /* ---------- Cylinders ---------- */
@@ -660,6 +677,13 @@ export const tin: Story = {
     ["Volume", `${num(PI * (75 * r - r ** 3), 0)} cm³`],
   ],
   scene: Tin,
+  phone: BENCH,
+  caption: (r) =>
+    ready(r, 5, 0.07)
+      ? "Height = diameter: this cylinder holds the most."
+      : r < 5
+        ? "The cylinder is thin and high. It needs the same metal but holds less."
+        : "The cylinder is wide and low. It needs the same metal but holds less.",
 };
 
 const bestCan = cbrt(50 / PI);
@@ -739,6 +763,11 @@ export const drink: Story = {
     ["Surface area", `${num(2 * PI * r * r + 200 / r, 1)} cm²`],
   ],
   scene: Drink,
+  phone: BENCH,
+  caption: (r) =>
+    ready(r, bestCan, 0.03)
+      ? "Height = diameter: this can needs the least metal."
+      : "Every can holds 100 cm³. Look how the metal changes with the shape.",
 };
 
 /* ---------- Wire ---------- */
@@ -815,7 +844,11 @@ function Wire({ v: x }: { v: number }) {
       >
         {`x/4 = ${num(side)}`}
       </Words>
-      <Words x={364 - r * k} y={358 - r * k} size={15}>
+      <Words
+        x={r * k < 40 ? 340 : 364 - r * k}
+        y={r * k < 40 ? 340 - 2 * r * k : 358 - r * k}
+        size={15}
+      >
         {`r = ${num(r)}`}
       </Words>
     </Bench>
@@ -839,6 +872,11 @@ export const wire: Story = {
     ["Total area", `${num((x / 4) ** 2 + (28 - x) ** 2 / (4 * PI))} m²`],
   ],
   scene: Wire,
+  phone: BENCH,
+  caption: (x) =>
+    ready(x, bestWire, 0.06)
+      ? "Here the two areas together are smallest."
+      : "The blue piece makes the square, the orange piece makes the circle.",
 };
 
 /* ---------- Solids inside a sphere ---------- */
@@ -914,7 +952,7 @@ function ConeInBall({ v: h }: { v: number }) {
       <Words x={cx - 10} y={(cy + base) / 2 + 6} anchor="end" color="#C0222E">
         h − R
       </Words>
-      <Measure from={[24, base]} to={[24, cy - R]} color={BLUE} away={12}>
+      <Measure from={[13, base]} to={[13, cy - R]} color={BLUE} away={12}>
         h
       </Measure>
     </Bench>
@@ -938,6 +976,11 @@ export const coneInBall: Story = {
     ["Part of the sphere (8/27 = 0.296)", num(share(h), 3)],
   ],
   scene: ConeInBall,
+  phone: BENCH,
+  caption: (h) =>
+    ready(h, 4 / 3, 0.012)
+      ? "h = 4R/3: this cone fills 8/27 of the sphere. No cone fills more."
+      : "The sphere stays. A higher cone gets a smaller base. Find the largest cone.",
 };
 
 const tallest = 2 / sqrt(3);
@@ -1010,8 +1053,8 @@ function CanInBall({ v: h }: { v: number }) {
         h/2
       </Words>
       <Measure
-        from={[24, cy + (h * R) / 2]}
-        to={[24, cy - (h * R) / 2]}
+        from={[13, cy + (h * R) / 2]}
+        to={[13, cy - (h * R) / 2]}
         color={BLUE}
         away={12}
       >
@@ -1038,6 +1081,11 @@ export const canInBall: Story = {
     ["Greatest: 4πR³/(3√3)", `${num((4 * PI) / (3 * sqrt(3)))} R³`],
   ],
   scene: CanInBall,
+  phone: BENCH,
+  caption: (h) =>
+    ready(h, tallest, 0.012)
+      ? "h = 2R/√3: this is the largest cylinder in the sphere."
+      : "The sphere stays. A higher cylinder must be thinner.",
 };
 
 function CanInCone({ v: y }: { v: number }) {
@@ -1137,6 +1185,11 @@ export const canInCone: Story = {
     ["Volume (4/27 = 0.148)", `${num(x * (1 - x) ** 2, 3)} πh³tan²α`],
   ],
   scene: CanInCone,
+  phone: BENCH,
+  caption: (x) =>
+    ready(x, 1 / 3, 0.006)
+      ? "The cylinder is one third as high as the cone. Now its volume is largest."
+      : "The cone stays. A higher cylinder must be thinner.",
 };
 
 /* ---------- One cone, three conditions ---------- */
@@ -1229,6 +1282,11 @@ function coneStory(spec: ConeSpec): Story {
       return spec.readouts(v, r, h, hypot(r, h));
     },
     scene: Scene,
+    phone: BENCH,
+    caption: (v) =>
+      ready(v, spec.graph.best![0], spec.room)
+        ? `This is the best cone. ${spec.note[1]}.`
+        : `${spec.note[0]}. Look for the ${spec.graph.lowest ? "lowest" : "highest"} point of the curve.`,
   };
 }
 // Volume 125√2 π/3, so that the best radius is 5.
@@ -1455,4 +1513,9 @@ export const nearestPoint: Story = {
     ["Least distance", "3"],
   ],
   scene: Nearest,
+  phone: BENCH,
+  caption: (x) =>
+    ready(Math.abs(x), nearest, 0.03)
+      ? "This point of the parabola is nearest to (0, 5)."
+      : "P runs along the parabola. The dashed line is its distance from (0, 5).",
 };

@@ -23,3 +23,28 @@ export function texWidth(tex: string) {
   const signs = (flat.match(/[=+−-]/g) ?? []).length;
   return flat.length * 0.47 + signs * 0.62 + 0.6;
 }
+
+const RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣ";
+const PLAIN = "0123456789-x";
+/** Turns "f(x) = 2x³ − √(1 − x)" into TeX. */
+export const unicodeTex = (text: string) =>
+  text
+    .replace(
+      /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣ]+/g,
+      (raised) =>
+        `^{${[...raised].map((c) => PLAIN[RAISED.indexOf(c)]).join("")}}`,
+    )
+    .replace(/\^\(([^)]*)\)/g, "^{$1}")
+    .replace(/√\(([^)]*)\)/g, "\\sqrt{$1}")
+    .replace(/√(\d+|[a-z])/g, "\\sqrt{$1}")
+    .replace(/(?<![a-z\\])(sin|cos|tan|cot|sec|cosec|log)(?![a-z])/g, (word) =>
+      word === "cosec" ? "\\operatorname{cosec} " : `\\${word} `,
+    )
+    .replace(/−/g, "-")
+    .replace(/×/g, "\\times ")
+    .replace(/·/g, "\\cdot ")
+    .replace(/≤/g, "\\le ")
+    .replace(/≥/g, "\\ge ")
+    .replace(/π/g, "\\pi ")
+    .replace(/θ/g, "\\theta ")
+    .replace(/α/g, "\\alpha ");

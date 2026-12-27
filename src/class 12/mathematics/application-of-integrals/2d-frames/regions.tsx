@@ -1,4 +1,5 @@
 import React from "react";
+import { Split } from "../../shared/device";
 import { num, px, type Story } from "../../shared/frames";
 import { areaStory } from "../../shared/area";
 import { MiniGraph, scale, steps, trace, Words } from "../../shared/graph";
@@ -61,12 +62,10 @@ export const sideways = areaStory({
   lying: true,
   total: "9/4 = 2.25",
   ends: ["", "y = 3"],
-  card: [500, 226],
 });
 export const square = areaStory({
   title: "Area under y = x² from 1 to 2",
   name: "y = x²",
-  card: [170, 16],
   f: (x) => x * x,
   upTo: (x) => (x ** 3 - 1) / 3,
   x: [-0.6, 2.9],
@@ -79,7 +78,6 @@ export const square = areaStory({
 export const fourth = areaStory({
   title: "Area under y = x⁴ from 1 to 5",
   name: "y = x⁴",
-  card: [200, 16],
   f: (x) => x ** 4,
   upTo: (x) => (x ** 5 - 1) / 5,
   x: [-0.7, 6],
@@ -92,7 +90,6 @@ export const fourth = areaStory({
 export const modulus = areaStory({
   title: "The graph of |x + 3| makes two equal triangles",
   name: "y = |x + 3|",
-  card: [246, 14],
   f: (x) => abs(x + 3),
   upTo: (x) => (x <= -3 ? (9 - (x + 3) ** 2) / 2 : 4.5 + (x + 3) ** 2 / 2),
   x: [-7.4, 1.6],
@@ -117,7 +114,6 @@ export const sineWave = areaStory({
 export const cubeCurve = areaStory({
   title: "Area between y = x³ and the x-axis from −2 to 1",
   name: "y = x³",
-  card: [180, 16],
   f: (x) => x ** 3,
   upTo: (x) => (x <= 0 ? 4 - x ** 4 / 4 : 4 + x ** 4 / 4),
   x: [-2.7, 2.1],
@@ -130,7 +126,6 @@ export const cubeCurve = areaStory({
 export const signedSquare = areaStory({
   title: "y = x|x| is below the axis on the left and above it on the right",
   name: "y = x|x|",
-  card: [170, 16],
   f: (x) => x * abs(x),
   upTo: (x) => (x <= 0 ? (1 - abs(x) ** 3) / 3 : (1 + x ** 3) / 3),
   x: [-1.9, 1.9],
@@ -157,78 +152,89 @@ function Strips({ v }: { v: number }) {
   const { X, Y } = scale([-0.4, 3.5], [-0.8, 6.4], [14, 10, 380, 352]);
   const d = 3 / n;
   return (
-    <>
-      <rect width="640" height="380" fill="#F0F9FF" />
-      <g stroke="#D3E6F2">
-        {steps([-0.4, 3.5], 4).map(([x]) => (
-          <line key={x} x1={X(x)} x2={X(x)} y1="10" y2="362" />
-        ))}
-        {steps([-0.8, 6.4], 6).map(([y]) => (
-          <line key={y} x1="14" x2="394" y1={Y(y)} y2={Y(y)} />
-        ))}
-      </g>
-      {Array.from({ length: n }, (_, i) => (
-        <rect
-          key={i}
-          x={X(i * d)}
-          y={Y(hill(i * d))}
-          width={px((X(1) - X(0)) * d)}
-          height={px(Y(0) - Y(hill(i * d)))}
-          fill={i % 2 ? "#60A5FA" : "#93C5FD"}
-          stroke="#fff"
-          strokeWidth={n > 24 ? 0.5 : 1.5}
-        />
-      ))}
-      <path
-        d={trace(hill, [0, 3], X, Y, [-0.8, 6.4])}
-        fill="none"
-        stroke="#1E3A8A"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <path
-        d={`M12 ${Y(0)}H396M${X(0)} 8V366`}
-        stroke="#1E293B"
-        strokeWidth="2.4"
-      />
-      <Words x={X(0) - 10} y={Y(0) + 20}>
-        a
-      </Words>
-      <Words x={X(3)} y={Y(0) + 20}>
-        b
-      </Words>
-      <Words x={X(1.55)} y={Y(4.6)} size={17} color="#1E3A8A">
-        y = f(x)
-      </Words>
-      <MiniGraph
-        box={[408, 12, 220, 210]}
-        f={(u) => 3 + (9 * (u - 1) * (2 * u - 1)) / (4 * u * u)}
-        x={[1, 40]}
-        y={[2, 8.4]}
-        v={v}
-        names={["strips", "Sum of the strips"]}
-      />
-      <rect
-        x="408"
-        y="234"
-        width="220"
-        height="130"
-        rx="14"
-        fill="#fff"
-        stroke="#CBD5E1"
-        strokeWidth="1.5"
-      />
-      {[
-        `${n} strips`,
-        `sum = ${num(sum(n), 3)}`,
-        `exact area = ${num(whole, 3)}`,
-        `gap = ${num(whole - sum(n), 3)}`,
-      ].map((line, i) => (
-        <Words key={line} x={518} y={262 + i * 27} size={16} halo={false}>
-          {line}
-        </Words>
-      ))}
-    </>
+    <Split
+      from={0}
+      to={[408, 12]}
+      below={[90, 392]}
+      left={
+        <>
+          <rect width="640" height="380" fill="#F0F9FF" />
+          <g stroke="#D3E6F2">
+            {steps([-0.4, 3.5], 4).map(([x]) => (
+              <line key={x} x1={X(x)} x2={X(x)} y1="10" y2="362" />
+            ))}
+            {steps([-0.8, 6.4], 6).map(([y]) => (
+              <line key={y} x1="14" x2="394" y1={Y(y)} y2={Y(y)} />
+            ))}
+          </g>
+          {Array.from({ length: n }, (_, i) => (
+            <rect
+              key={i}
+              x={X(i * d)}
+              y={Y(hill(i * d))}
+              width={px((X(1) - X(0)) * d)}
+              height={px(Y(0) - Y(hill(i * d)))}
+              fill={i % 2 ? "#60A5FA" : "#93C5FD"}
+              stroke="#fff"
+              strokeWidth={n > 24 ? 0.5 : 1.5}
+            />
+          ))}
+          <path
+            d={trace(hill, [0, 3], X, Y, [-0.8, 6.4])}
+            fill="none"
+            stroke="#1E3A8A"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path
+            d={`M12 ${Y(0)}H396M${X(0)} 8V366`}
+            stroke="#1E293B"
+            strokeWidth="2.4"
+          />
+          <Words x={X(0) - 10} y={Y(0) + 20}>
+            a
+          </Words>
+          <Words x={X(3)} y={Y(0) + 20}>
+            b
+          </Words>
+          <Words x={X(1.55)} y={Y(4.6)} size={17} color="#1E3A8A">
+            y = f(x)
+          </Words>
+        </>
+      }
+      right={
+        <>
+          <MiniGraph
+            box={[408, 12, 220, 210]}
+            f={(u) => 3 + (9 * (u - 1) * (2 * u - 1)) / (4 * u * u)}
+            x={[1, 40]}
+            y={[2, 8.4]}
+            v={v}
+            names={["strips", "Sum of the strips"]}
+          />
+          <rect
+            x="408"
+            y="234"
+            width="220"
+            height="130"
+            rx="14"
+            fill="#fff"
+            stroke="#CBD5E1"
+            strokeWidth="1.5"
+          />
+          {[
+            `${n} strips`,
+            `sum = ${num(sum(n), 3)}`,
+            `exact area = ${num(whole, 3)}`,
+            `gap = ${num(whole - sum(n), 3)}`,
+          ].map((line, i) => (
+            <Words key={line} x={518} y={262 + i * 27} size={16} halo={false}>
+              {line}
+            </Words>
+          ))}
+        </>
+      }
+    />
   );
 }
 export const strips: Story = {
@@ -247,4 +253,9 @@ export const strips: Story = {
     ["Exact area", num(whole, 3)],
   ],
   scene: Strips,
+  phone: { view: [0, 0, 400, 760] },
+  caption: (n) =>
+    n < 10
+      ? "The strips leave gaps below the curve. Take more strips."
+      : "Many thin strips: the gaps nearly disappear. The sum comes close to the exact area.",
 };

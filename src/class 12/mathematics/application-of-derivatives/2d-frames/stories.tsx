@@ -9,11 +9,13 @@ import {
   Tag,
   type Story,
 } from "../../shared/frames";
+import { Split, useLook } from "../../shared/device";
 
 /* ---------- Rectangle ---------- */
 
 /** Length x shrinks 5 cm per minute, width y grows 4 cm per minute. */
 function Screen({ v: t }: { v: number }) {
+  const { phone } = useLook();
   const k = 25;
   const [x0, y0] = [186, 336];
   const [x, y] = [8 - 5 * t, 6 + 4 * t];
@@ -94,7 +96,9 @@ function Screen({ v: t }: { v: number }) {
         left={70}
       />
       <Arrow from={[x0 + w + 62, 358]} to={[x0 + w + 8, 358]} color="#EF4444" />
-      <Person x={62} y={336} girl shirt="#16A34A" left={14} right={40} />
+      {!phone && (
+        <Person x={62} y={336} girl shirt="#16A34A" left={14} right={40} />
+      )}
       <Bubble
         x={10}
         y={86}
@@ -131,6 +135,11 @@ export const screen: Story = {
     ];
   },
   scene: Screen,
+  phone: { view: [80, 26, 552, 354], text: 1.4 },
+  caption: (t) => {
+    const [won, lost] = [4 * (8 - 5 * t), 5 * (6 + 4 * t)];
+    return `Green comes in on top: ${num(won, 1)} cm² per minute. Red goes away at the side: ${num(lost, 1)} cm² per minute.`;
+  },
 };
 
 /* ---------- Ladder ---------- */
@@ -287,12 +296,18 @@ export const ladder: Story = {
     ];
   },
   scene: Ladder,
+  phone: { view: [60, 60, 512, 320], text: 1.35 },
+  caption: (x) =>
+    x < 3
+      ? "He pulls the foot 2 cm each second. The top still moves down slowly."
+      : "The foot moves as before, but now the top falls much faster.",
 };
 
 /* ---------- Roller coaster on y = (x³ + 2)/6 ---------- */
 
 const height = (x: number) => (x ** 3 + 2) / 6;
 function Coaster({ v: x }: { v: number }) {
+  const { text } = useLook();
   const X = (a: number) => 330 + a * 54;
   const Y = (b: number) => 196 - b * 7.6;
   const y = height(x);
@@ -385,7 +400,7 @@ function Coaster({ v: x }: { v: number }) {
       </g>
       <Tag
         x={X(x) + (x > 2.6 ? -70 : 66)}
-        y={Y(y) - 52}
+        y={Y(y) - 52 * (text > 1 ? 1.35 : 1)}
       >{`(${num(x, 1)}, ${num(y, 1)})`}</Tag>
       <Bubble
         x={18}
@@ -415,6 +430,11 @@ export const coaster: Story = {
     ["dy/dt ÷ dx/dt = x²/2", num((x * x) / 2, 2)],
   ],
   scene: Coaster,
+  phone: { view: [30, 14, 600, 360], text: 1.6 },
+  caption: (x) =>
+    Math.abs(Math.abs(x) - 4) < 0.08
+      ? "Here y changes exactly 8 times as fast as x. This is the point we look for."
+      : `Blue: one step along x. Green: how much y changes. Here y changes ${num((x * x) / 2, 1)} times as fast as x.`,
 };
 
 /* ---------- Cost and revenue ---------- */
@@ -449,147 +469,190 @@ function money({
     const reach = most * 0.24;
     const curve = Array.from({ length: 41 }, (_, i) => (most * i) / 40);
     return (
-      <>
-        <rect width="640" height="380" fill={factory ? "#E0F2FE" : "#FEF3C7"} />
-        <rect
-          y="318"
-          width="640"
-          height="62"
-          fill={factory ? "#64748B" : "#D9A05B"}
-        />
-        {factory ? (
-          <g>
-            <path
-              d="M0 70L60 36V70L120 36V70L180 36V70L240 36V70L300 36V70H346V96H0Z"
-              fill="#94A3B8"
+      <Split
+        from={0}
+        to={[358, 42]}
+        below={[40, 394]}
+        left={
+          <>
+            <rect
+              width="640"
+              height="380"
+              fill={factory ? "#E0F2FE" : "#FEF3C7"}
             />
             <rect
-              x="8"
-              y="252"
-              width="332"
-              height="22"
-              rx="11"
-              fill="#334155"
+              y="318"
+              width="640"
+              height="62"
+              fill={factory ? "#64748B" : "#D9A05B"}
             />
-            {Array.from({ length: 11 }, (_, i) => (
-              <circle key={i} cx={24 + i * 30} cy="263" r="7" fill="#94A3B8" />
-            ))}
+            {factory ? (
+              <g>
+                <path
+                  d="M0 70L60 36V70L120 36V70L180 36V70L240 36V70L300 36V70H346V96H0Z"
+                  fill="#94A3B8"
+                />
+                <rect
+                  x="8"
+                  y="252"
+                  width="332"
+                  height="22"
+                  rx="11"
+                  fill="#334155"
+                />
+                {Array.from({ length: 11 }, (_, i) => (
+                  <circle
+                    key={i}
+                    cx={24 + i * 30}
+                    cy="263"
+                    r="7"
+                    fill="#94A3B8"
+                  />
+                ))}
+                <path
+                  d="M22 274V320M326 274V320"
+                  stroke="#475569"
+                  strokeWidth="10"
+                />
+              </g>
+            ) : (
+              <g>
+                <path d="M0 26H346V66H0Z" fill="#C0222E" />
+                {Array.from({ length: 6 }, (_, i) => (
+                  <path
+                    key={i}
+                    d={`M${i * 58} 66h58q-29 34 -58 0Z`}
+                    fill={i % 2 ? "#fff" : "#EF4444"}
+                  />
+                ))}
+                <rect
+                  x="8"
+                  y="252"
+                  width="332"
+                  height="70"
+                  rx="6"
+                  fill="#92400E"
+                />
+                <rect
+                  x="8"
+                  y="244"
+                  width="332"
+                  height="14"
+                  rx="6"
+                  fill="#B45309"
+                />
+              </g>
+            )}
+            {/* Every unit is one toy box. */}
+            {Array.from({ length: units }, (_, i) => {
+              const [c, r] = [i % 5, Math.floor(i / 5)];
+              return (
+                <g
+                  key={i}
+                  transform={`translate(${141 + c * 40} ${(factory ? 218 : 210) - r * 35})`}
+                >
+                  <rect
+                    width="34"
+                    height="32"
+                    rx="4"
+                    fill={TOYS[(c + r) % 5]}
+                    stroke="#1E293B"
+                    strokeOpacity="0.25"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M17 0V32M0 13H34"
+                    stroke="#fff"
+                    strokeWidth="4"
+                    opacity="0.85"
+                  />
+                </g>
+              );
+            })}
+            <Person
+              x={66}
+              y={344}
+              size={1.12}
+              girl={!factory}
+              shirt={factory ? "#F59E0B" : "#2563EB"}
+              right={74}
+              left={20}
+            />
+            <Tag x={232} y={300}>{`x = ${num(x, 1)} units`}</Tag>
+            <Bubble
+              x={14}
+              y={104}
+              to={[64, 190]}
+              lines={["One more unit:", `about ₹ ${num(slope, 2)}`]}
+            />
+          </>
+        }
+        right={
+          <>
+            <rect
+              x="358"
+              y="42"
+              width="272"
+              height="286"
+              rx="14"
+              fill="#fff"
+              stroke="#CBD5E1"
+              strokeWidth="2"
+            />
             <path
-              d="M22 274V320M326 274V320"
+              d={`M${left} ${top - 6}V${floor}H${right + 6}`}
+              fill="none"
               stroke="#475569"
-              strokeWidth="10"
+              strokeWidth="2.5"
             />
-          </g>
-        ) : (
-          <g>
-            <path d="M0 26H346V66H0Z" fill="#C0222E" />
-            {Array.from({ length: 6 }, (_, i) => (
-              <path
-                key={i}
-                d={`M${i * 58} 66h58q-29 34 -58 0Z`}
-                fill={i % 2 ? "#fff" : "#EF4444"}
-              />
-            ))}
-            <rect x="8" y="252" width="332" height="70" rx="6" fill="#92400E" />
-            <rect x="8" y="244" width="332" height="14" rx="6" fill="#B45309" />
-          </g>
-        )}
-        {/* Every unit is one toy box. */}
-        {Array.from({ length: units }, (_, i) => {
-          const [c, r] = [i % 5, Math.floor(i / 5)];
-          return (
-            <g
-              key={i}
-              transform={`translate(${132 + c * 40} ${(factory ? 218 : 210) - r * 35})`}
+            <polyline
+              points={curve
+                .map((a) => `${px(X(a))},${px(Y(total(a)))}`)
+                .join(" ")}
+              fill="none"
+              stroke="#2563EB"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <line
+              x1={px(X(x - reach))}
+              y1={px(Y(total(x) - slope * reach))}
+              x2={px(X(x + reach))}
+              y2={px(Y(total(x) + slope * reach))}
+              stroke="#C0222E"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <circle
+              cx={px(X(x))}
+              cy={px(Y(total(x)))}
+              r="8"
+              fill="#FACC15"
+              stroke="#1E293B"
+              strokeWidth="2.5"
+            />
+            <text
+              x={left - 6}
+              y="62"
+              fontSize="13"
+              fontWeight="700"
+              fill="#334155"
             >
-              <rect
-                width="34"
-                height="32"
-                rx="4"
-                fill={TOYS[(c + r) % 5]}
-                stroke="#1E293B"
-                strokeOpacity="0.25"
-                strokeWidth="2"
-              />
-              <path
-                d="M17 0V32M0 13H34"
-                stroke="#fff"
-                strokeWidth="4"
-                opacity="0.85"
-              />
-            </g>
-          );
-        })}
-        <Person
-          x={66}
-          y={344}
-          size={1.12}
-          girl={!factory}
-          shirt={factory ? "#F59E0B" : "#2563EB"}
-          right={74}
-          left={20}
-        />
-        <Tag x={232} y={300}>{`x = ${num(x, 1)} units`}</Tag>
-        <rect
-          x="358"
-          y="42"
-          width="272"
-          height="286"
-          rx="14"
-          fill="#fff"
-          stroke="#CBD5E1"
-          strokeWidth="2"
-        />
-        <path
-          d={`M${left} ${top - 6}V${floor}H${right + 6}`}
-          fill="none"
-          stroke="#475569"
-          strokeWidth="2.5"
-        />
-        <polyline
-          points={curve.map((a) => `${px(X(a))},${px(Y(total(a)))}`).join(" ")}
-          fill="none"
-          stroke="#2563EB"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <line
-          x1={px(X(x - reach))}
-          y1={px(Y(total(x) - slope * reach))}
-          x2={px(X(x + reach))}
-          y2={px(Y(total(x) + slope * reach))}
-          stroke="#C0222E"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-        <circle
-          cx={px(X(x))}
-          cy={px(Y(total(x)))}
-          r="8"
-          fill="#FACC15"
-          stroke="#1E293B"
-          strokeWidth="2.5"
-        />
-        <text x={left - 6} y="62" fontSize="13" fontWeight="700" fill="#334155">
-          {name}(x) in ₹
-        </text>
-        <text
-          x={right}
-          y={floor + 18}
-          textAnchor="end"
-          fontSize="13"
-          fontWeight="700"
-          fill="#334155"
-        >
-          units x
-        </text>
-        <Bubble
-          x={14}
-          y={factory ? 104 : 104}
-          to={[64, 190]}
-          lines={["One more unit:", `about ₹ ${num(slope, 2)}`]}
-        />
-      </>
+              {name}(x) in ₹
+            </text>
+            <text
+              x={right}
+              y={floor + 18}
+              textAnchor="end"
+              fontSize="13"
+              fontWeight="700"
+              fill="#334155"
+            >
+              units x
+            </text>
+          </>
+        }
+      />
     );
   }
   Shop.displayName = id;
@@ -614,6 +677,9 @@ function money({
       ],
     ],
     scene: Shop,
+    phone: { view: [0, 0, 352, 692] },
+    caption: (x) =>
+      `Red line: at ${num(x, 0)} units, one more unit ${factory ? "costs" : "brings in"} about ₹ ${num(rate(x), 2)} more.`,
   };
 }
 export const factory = money({

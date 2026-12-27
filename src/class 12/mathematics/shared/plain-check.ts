@@ -52,7 +52,7 @@ export function touching(
       faults.push(`card ${id} is outside`);
     for (const line of lines) {
       if (meets(line.piece, box)) faults.push(`card ${id} on line ${line.id}`);
-      if (way && line.id !== id && crossing(way, line.piece))
+      if (way && line.id !== id && !line.sweeps && crossing(way, line.piece))
         faults.push(`arrow of ${id} crosses ${line.id}`);
     }
     boxes.slice(i + 1).forEach((other) => {

@@ -21,6 +21,8 @@ export interface PlainLine {
   about?: string;
   /** Helping line: thin and dashed. */
   thin?: boolean;
+  /** It sweeps over the whole picture, so it may pass an arrow. */
+  sweeps?: boolean;
 }
 export interface PlainPoint {
   name: string;
@@ -34,6 +36,8 @@ export interface PlainPoint {
   bare?: boolean;
   /** Name in the layout, if the text itself changes. */
   key?: string;
+  /** The label stands on this line, where there is room. */
+  slide?: [Vec, Vec];
 }
 export interface PlainArc {
   at: Vec;
@@ -52,6 +56,13 @@ export interface PlainScene {
   faces?: { points: Vec[]; color: string }[];
   /** Only these lines stay bright. */
   focus?: string[];
+}
+/** Axes with numbers, for a graph that stands upright. */
+export interface PlainGrid {
+  wide: number;
+  high: number;
+  x: [at: number, name: string][];
+  y: [at: number, name: string][];
 }
 export type Side = "right" | "left" | "down" | "up";
 /** Place of a card, and the arrow that leaves it at `place`. */
@@ -125,16 +136,54 @@ export const hit = (a: Box, b: Box, room = 0) =>
   a[1] < b[3] + room &&
   b[1] < a[3] + room;
 
-/** Labels of all points. If two meet, the second one moves up or down. */
+/** Labels of all points. If two meet, the second one makes room. */
 export function placeTags(
   points: PlainPoint[],
   layout: PlainLayout,
   font: number,
 ): Box[] {
   const P = project(layout);
+  const device: Device = layout.width > 500 ? "desktop" : "phone";
+  const cards = Object.values(layout.cards).map(({ left, top, width }): Box => [
+    left,
+    top,
+    left + width,
+    top + DEVICES[device].card,
+  ]);
   const boxes: Box[] = [];
   for (const point of points) {
     const at = P(point.at);
+    if (point.slide) {
+      const [a, b] = point.slide.map(P);
+      const wide = tagText(point).length * font * 0.5 + font * 1.3;
+      const high = font * 1.7;
+      const long = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const side: Flat = [(a[1] - b[1]) / long, (b[0] - a[0]) / long];
+      // On the line if there is room, or else beside it.
+      const spots = [0, 1, -1, 2, -2].flatMap((off) =>
+        [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9, 0, 1].map((t) => {
+          const away =
+            off *
+            ((Math.abs(side[0]) * wide + Math.abs(side[1]) * high) / 2 + 6);
+          const x = a[0] + (b[0] - a[0]) * t + side[0] * away;
+          const y = a[1] + (b[1] - a[1]) * t + side[1] * away;
+          const box: Box = [
+            x - wide / 2,
+            y - high / 2,
+            x + wide / 2,
+            y + high / 2,
+          ];
+          const bad =
+            boxes.filter((other) => hit(box, other, 3)).length * 10 +
+            cards.filter((other) => hit(box, other, 3)).length * 10 +
+            (box[0] < 3 || box[2] > layout.width - 3 ? 20 : 0) +
+            (box[1] < 3 || box[3] > layout.height - 3 ? 20 : 0);
+          return { box, bad };
+        }),
+      );
+      boxes.push(spots.reduce((m, s) => (s.bad < m.bad ? s : m)).box);
+      continue;
+    }
     let box = tagBox(
       point,
       at,

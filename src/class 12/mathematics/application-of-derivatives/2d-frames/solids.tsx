@@ -1,6 +1,6 @@
 import React from "react";
 import { num, Person, px, Tag, type Story } from "../../shared/frames";
-import { Bench, Cone, Measure } from "../../shared/bench";
+import { Bench, BENCH, Cone, Measure } from "../../shared/bench";
 import { BLUE, RED, Words } from "../../shared/graph";
 import {
   balloon,
@@ -155,6 +155,9 @@ export const edgeCube: Story = {
   control: cube.edge,
   readouts: cubeRows.edge,
   scene: EdgeCube,
+  phone: BENCH,
+  caption: (x) =>
+    `Yellow is the new layer on three faces. Each face has x² = ${num(x * x, 1)} cm², so a larger cube grows faster.`,
 };
 function VolumeCube({ v: x }: { v: number }) {
   return (
@@ -186,6 +189,9 @@ export const volumeCube: Story = {
   control: cube.volume,
   readouts: cubeRows.volume,
   scene: VolumeCube,
+  phone: BENCH,
+  caption: () =>
+    "Each second brings the same volume. On a large cube it is spread over large faces, so the yellow layer is thin.",
 };
 
 /* ---------- Balloon ---------- */
@@ -296,6 +302,11 @@ export const pumping: Story = {
   control: balloon.pump,
   readouts: balloonRows.pump,
   scene: Pumping,
+  phone: BENCH,
+  caption: (r) =>
+    r < 8
+      ? "The balloon is small: the same gas makes the radius grow fast."
+      : "The balloon is large: the same gas is spread over a large surface, so the radius grows slowly.",
 };
 
 function Skin({ v: r }: { v: number }) {
@@ -346,6 +357,9 @@ export const thinSkin: Story = {
   control: balloon.skin,
   readouts: balloonRows.skin,
   scene: Skin,
+  phone: BENCH,
+  caption: (r) =>
+    `The orange skin covers the whole surface 4πr² = ${num(4 * r * r, 0)}π cm². That is why dV/dr = 4πr².`,
 };
 
 function Fish({
@@ -435,6 +449,9 @@ export const airBubble: Story = {
   control: balloon.bubble,
   readouts: balloonRows.bubble,
   scene: AirBubble,
+  phone: BENCH,
+  caption: () =>
+    "The radius grows evenly, ½ cm each second. But a large bubble has a large surface, so its volume grows faster.",
 };
 
 function Stretch({ v: x }: { v: number }) {
@@ -490,6 +507,9 @@ export const stretching: Story = {
   control: balloon.stretch,
   readouts: balloonRows.stretch,
   scene: Stretch,
+  phone: BENCH,
+  caption: (x) =>
+    `For x = ${num(x)} the diameter is 3(2x + 1)/2 = ${num(1.5 * (2 * x + 1))}. A larger x makes a larger balloon.`,
 };
 
 /* ---------- Sand cone ---------- */
@@ -549,4 +569,7 @@ export const sandCone: Story = {
   control: cone,
   readouts: coneRows,
   scene: Sand,
+  phone: BENCH,
+  caption: () =>
+    "The cone always has the same shape: r = 6h. A larger cone needs more sand to grow, so the height rises slowly.",
 };

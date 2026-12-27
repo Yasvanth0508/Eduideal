@@ -1,15 +1,8 @@
 import React from "react";
-import { num, px, Tag, type Story } from "../../shared/frames";
-import {
-  BLUE,
-  curveStory,
-  GREEN,
-  RED,
-  scale,
-  steps,
-  trace,
-  Words,
-} from "../../shared/graph";
+import { chartStory } from "../../shared/chart-frame";
+import { num, type Story } from "../../shared/frames";
+import { unicodeTex } from "../../shared/plain-text";
+import { BLUE, curveStory, GREEN, RED, trace } from "../../shared/graph";
 
 const { sin, cos, tan, exp, log, abs, PI } = Math;
 
@@ -331,101 +324,21 @@ export const bump19 = curveStory({
 });
 
 /** The slider changes a. The interval from 1 to 2 stays. */
-function FindA({ v: a }: { v: number }) {
-  const across: [number, number] = [-1.2, 4];
-  const up: [number, number] = [-6.5, 9];
-  const { X, Y } = scale(across, up, [18, 12, 604, 344]);
-  const f = (x: number) => x * x + a * x + 1;
-  const low = -a / 2;
-  const good = a >= -2;
-  const cut = Math.min(2, Math.max(1, low));
-  return (
-    <>
-      <rect width="640" height="380" fill="#EFF8FF" />
-      <rect
-        x={X(1)}
-        y="12"
-        width={X(2) - X(1)}
-        height="344"
-        fill={good ? "#BBF7D0" : "#FECACA"}
-        opacity="0.65"
-      />
-      <g stroke="#C7DDEE">
-        {steps(across, 6).map(([x]) => (
-          <line key={x} x1={X(x)} x2={X(x)} y1="12" y2="356" />
-        ))}
-        {steps(up, 6).map(([y]) => (
-          <line key={y} x1="18" x2="622" y1={Y(y)} y2={Y(y)} />
-        ))}
-      </g>
-      <g stroke="#1E293B" strokeWidth="2">
-        <line x1="12" x2="630" y1={Y(0)} y2={Y(0)} />
-        <line x1={X(0)} x2={X(0)} y1="8" y2="362" />
-      </g>
-      {[-1, 1, 2, 3].map((x) => (
-        <Words key={x} x={X(x)} y={Y(0) + 19} size={15} color="#475569">
-          {num(x)}
-        </Words>
-      ))}
-      <clipPath id="find-a">
-        <rect x="18" y="12" width="604" height="344" />
-      </clipPath>
-      <g clipPath="url(#find-a)" fill="none" strokeLinecap="round">
-        <path d={trace(f, across, X, Y, up)} stroke="#94A3B8" strokeWidth="4" />
-        {cut > 1 && (
-          <path
-            d={trace(f, [1, cut], X, Y, up, 40)}
-            stroke={RED}
-            strokeWidth="7"
-          />
-        )}
-        {cut < 2 && (
-          <path
-            d={trace(f, [cut, 2], X, Y, up, 40)}
-            stroke={GREEN}
-            strokeWidth="7"
-          />
-        )}
-      </g>
-      <circle
-        cx={X(low)}
-        cy={Y(f(low))}
-        r="8"
-        fill={BLUE}
-        stroke="#fff"
-        strokeWidth="2.5"
-      />
-      <Tag
-        x={X(low)}
-        y={px(Math.min(352, Y(f(low)) + 28))}
-        color={BLUE}
-      >{`lowest at x = ${num(low)}`}</Tag>
-      <Words x={24} y={318} anchor="start" size={18}>
-        {abs(a) < 0.005
-          ? "f(x) = x² + 1"
-          : `f(x) = x² ${a < 0 ? "−" : "+"} ${num(abs(a))}x + 1`}
-      </Words>
-      <Words
-        x={24}
-        y={344}
-        anchor="start"
-        size={16}
-        color={good ? "#15803D" : "#B91C1C"}
-      >
-        {good
-          ? "increasing on all of [1, 2]"
-          : low >= 2
-            ? "falls on all of [1, 2]"
-            : "falls first inside [1, 2]"}
-      </Words>
-      <Words x={(X(1) + X(2)) / 2} y={32} size={15}>
-        [1, 2]
-      </Words>
-    </>
-  );
-}
-export const findA: Story = {
+const withA = (a: number) =>
+  abs(a) < 0.005
+    ? "f(x) = x² + 1"
+    : `f(x) = x² ${a < 0 ? "−" : "+"} ${abs(a) === 1 ? "" : num(abs(a))}x + 1`;
+export const findA: Story = chartStory({
   title: "The number a moves the parabola to the left and to the right",
+  x: [-1.2, 4],
+  y: [-10, 9],
+  xMarks: [
+    [-1, "−1"],
+    [0, "0"],
+    [1, "1", true],
+    [2, "2", true],
+    [3, "3"],
+  ],
   control: {
     id: "a",
     label: "Value of a",
@@ -439,5 +352,76 @@ export const findA: Story = {
     ["Slope at x = 1: 2 + a", num(2 + a)],
     ["Slope at x = 2: 4 + a", num(4 + a)],
   ],
-  scene: FindA,
-};
+  cards: (a) => [
+    { name: "The function now", tex: unicodeTex(withA(a)), color: "#1D4ED8" },
+    a >= -2
+      ? {
+          name: "Between 1 and 2",
+          text: "only green: increasing",
+          color: "#15803D",
+        }
+      : {
+          name: "Between 1 and 2",
+          text: a <= -4 ? "only red: decreasing" : "red, then green",
+          color: "#B91C1C",
+        },
+  ],
+  caption: (a) =>
+    a >= -2
+      ? "The lowest point is not to the right of 1. So the curve only climbs between 1 and 2."
+      : "The lowest point is to the right of 1. So the curve still falls after 1. Make a larger.",
+  draw: (a, { X, Y, thick, plot, pin }) => {
+    const f = (x: number) => x * x + a * x + 1;
+    const low = -a / 2;
+    const cut = Math.min(2, Math.max(1, low));
+    const up: [number, number] = [-10, 9];
+    return (
+      <>
+        <rect
+          x={X(1)}
+          y={plot.top}
+          width={X(2) - X(1)}
+          height={plot.floor - plot.top}
+          fill={a >= -2 ? "#BBF7D0" : "#FECACA"}
+          opacity="0.5"
+        />
+        <g fill="none" strokeLinecap="round">
+          <path
+            d={trace(f, [-1.2, 4], X, Y, up)}
+            stroke="#94A3B8"
+            strokeWidth={thick * 0.7}
+          />
+          {cut > 1 && (
+            <path
+              d={trace(f, [1, cut], X, Y, up, 40)}
+              stroke={RED}
+              strokeWidth={thick * 1.3}
+            />
+          )}
+          {cut < 2 && (
+            <path
+              d={trace(f, [cut, 2], X, Y, up, 40)}
+              stroke={GREEN}
+              strokeWidth={thick * 1.3}
+            />
+          )}
+        </g>
+        <circle
+          cx={X(low)}
+          cy={Y(f(low))}
+          r="7"
+          fill={BLUE}
+          stroke="#fff"
+          strokeWidth="2.4"
+        />
+        {pin({
+          x: low,
+          y: f(low),
+          text: `lowest at x = ${num(low)}`,
+          color: BLUE,
+          side: "down",
+        })}
+      </>
+    );
+  },
+});

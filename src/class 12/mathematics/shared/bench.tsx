@@ -1,6 +1,12 @@
 import React, { type ReactNode } from "react";
 import { px } from "./frames";
-import { MiniGraph, Words } from "./graph";
+import { useLook } from "./device";
+import { MiniGraph, Panel, Words } from "./graph";
+
+/** What a phone shows of a bench: drawing, graph and working in one column. */
+export const BENCH = {
+  view: [0, 0, 384, 722] as [number, number, number, number],
+};
 
 /** Drawing on the left, graph and live working on the right. */
 export function Bench({
@@ -17,8 +23,11 @@ export function Bench({
   lines: string[];
   children: ReactNode;
 }) {
-  const high = lines.length * 25 + 16;
-  const top = 368 - high;
+  const { phone } = useLook();
+  const high = lines.length * 24 + 40;
+  const [left, wide] = phone ? [10, 364] : [392, 238];
+  const top = phone ? 714 - high : 370 - high;
+  const graphTop = phone ? 390 : 10;
   return (
     <>
       <defs>
@@ -26,22 +35,32 @@ export function Bench({
           <stop offset="0" stopColor={tint[0]} />
           <stop offset="1" stopColor={tint[1]} />
         </linearGradient>
+        <clipPath id={`${id}-art`}>
+          <rect width="384" height="380" />
+        </clipPath>
       </defs>
-      <rect width="640" height="380" fill={`url(#${id}-back)`} />
-      {children}
-      <MiniGraph {...graph} box={[388, 12, 240, top - 22]} />
-      <rect
-        x="388"
-        y={top}
-        width="240"
-        height={high}
-        rx="14"
-        fill="#fff"
-        stroke="#CBD5E1"
-        strokeWidth="1.5"
-      />
+      <rect width="640" height="730" fill="#F5F9FE" />
+      <rect width="384" height="380" fill={`url(#${id}-back)`} />
+      <g clipPath={`url(#${id}-art)`}>{children}</g>
+      <MiniGraph {...graph} box={[left, graphTop, wide, top - graphTop - 10]} />
+      <Panel box={[left, top, wide, high]} color="#C0222E" />
+      <Words
+        x={left + wide / 2}
+        y={top + 22}
+        size={13}
+        color="#C0222E"
+        halo={false}
+      >
+        Right now
+      </Words>
       {lines.map((line, i) => (
-        <Words key={i} x={508} y={top + 27 + i * 25} size={15.5} halo={false}>
+        <Words
+          key={i}
+          x={left + wide / 2}
+          y={top + 44 + i * 24}
+          size={Math.min(15.5, (wide - 16) / (line.length * 0.52))}
+          halo={false}
+        >
           {line}
         </Words>
       ))}
@@ -73,10 +92,17 @@ export function Measure({
   const head = ([x, y]: [number, number], s: 1 | -1) =>
     `M${px(x + s * ux * tip - uy * tip * 0.55)} ${px(y + s * uy * tip + ux * tip * 0.55)}L${px(x)} ${px(y)}L${px(x + s * ux * tip + uy * tip * 0.55)} ${px(y + s * uy * tip - ux * tip * 0.55)}`;
   const upright = Math.abs(uy) > 0.7;
+  // A name that stands on the line gets its own gap.
+  const room = Math.abs(away) < 4 ? children.length * size * 0.3 + 5 : 0;
+  const gap = far > 2 * room + 16 ? room : 0;
+  const [mx, my] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+  const line = gap
+    ? `M${px(from[0])} ${px(from[1])}L${px(mx - ux * gap)} ${px(my - uy * gap)}M${px(mx + ux * gap)} ${px(my + uy * gap)}L${px(to[0])} ${px(to[1])}`
+    : `M${px(from[0])} ${px(from[1])}L${px(to[0])} ${px(to[1])}`;
   return (
     <g>
       <path
-        d={`M${px(from[0])} ${px(from[1])}L${px(to[0])} ${px(to[1])}${head(from, 1)}${head(to, -1)}`}
+        d={`${line}${head(from, 1)}${head(to, -1)}`}
         fill="none"
         stroke={color}
         strokeWidth="3"
