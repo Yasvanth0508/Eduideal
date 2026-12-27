@@ -282,6 +282,31 @@ export const mathematicsChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "math-c10",
+    slug: "vector-algebra",
+    title: "Vector Algebra",
+    order: 10,
+    description: "Unit - 10: Vector Algebra",
+    topics: [
+      {
+        id: "math-c10-t01",
+        slug: "vectors-and-their-parts",
+        title: "Vectors and Their Parts",
+        order: 1,
+        description:
+          "Arrows with length and direction: parts, sum, unit vector and points on a line",
+      },
+      {
+        id: "math-c10-t02",
+        slug: "products-of-vectors",
+        title: "Products of Vectors",
+        order: 2,
+        description:
+          "Dot product as a shadow and cross product as the area of a field",
+      },
+    ],
+  },
+  {
     id: "math-c11",
     slug: "three-dimensional-geometry",
     title: "Three Dimensional Geometry",

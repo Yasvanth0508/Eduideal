@@ -47,8 +47,11 @@ export function Ground({
   numbers = step,
   size = 12,
   tone = "#DDF3CF",
+  lines: withAxes = true,
 }: {
   map: Plan;
+  /** Draw both axes. */
+  lines?: boolean;
   step?: number;
   /** Distance of the numbers. 0: no numbers. */
   numbers?: number;
@@ -69,7 +72,7 @@ export function Ground({
     <g>
       <rect x={left} y={top} width={wide} height={high} fill={tone} />
       <path d={lines} stroke="#fff" strokeWidth={s > 12 ? 1.6 : 1} />
-      <path d={axes} stroke="#475569" strokeWidth="1.6" />
+      {withAxes && <path d={axes} stroke="#475569" strokeWidth="1.6" />}
       <g
         fontSize={size}
         fontWeight="600"

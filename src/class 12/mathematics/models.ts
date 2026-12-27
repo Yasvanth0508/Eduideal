@@ -1,4 +1,5 @@
 import type { Model3DItem } from "../chemistry/aldehydes-ketones-acids/3d-models";
+import { vector3DModels } from "./vector-algebra/3d-models";
 import { equation3DModels } from "./differential-equations/3d-models";
 import { integration3DModels } from "./integrals/3d-models";
 import { continuity3DModels } from "./continuity-and-differentiability/3d-models";
@@ -13,6 +14,8 @@ import { programming3DModels } from "./linear-programming/3d-models";
 
 /** 3D models, by chapter slug and by chapter id. */
 export const mathematics3DModels: Record<string, Model3DItem[]> = {
+  "vector-algebra": vector3DModels,
+  "math-c10": vector3DModels,
   "differential-equations": equation3DModels,
   "math-c09": equation3DModels,
   integrals: integration3DModels,

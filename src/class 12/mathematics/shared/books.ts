@@ -179,6 +179,18 @@ const books: Record<string, Book> = {
         ),
     },
   ),
+  "vector-algebra": parted(() => import("../vector-algebra/outline"), {
+    "10.1": () =>
+      import("../vector-algebra/exercise-10-1").then((m) => m.questions101),
+    "10.2": () =>
+      import("../vector-algebra/exercise-10-2").then((m) => m.questions102),
+    "10.3": () =>
+      import("../vector-algebra/exercise-10-3").then((m) => m.questions103),
+    "10.4": () =>
+      import("../vector-algebra/exercise-10-4").then((m) => m.questions104),
+    miscellaneous: () =>
+      import("../vector-algebra/miscellaneous").then((m) => m.questionsMisc10),
+  }),
   "three-dimensional-geometry": whole(() =>
     import("../three-dimensional-geometry/exercises").then(
       (m) => m.geometryExercises,

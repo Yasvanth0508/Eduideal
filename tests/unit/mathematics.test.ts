@@ -31,6 +31,7 @@ const COUNTS: Record<string, number[]> = {
   integrals: [22, 39, 24, 25, 23, 24, 11, 22, 10, 21, 40],
   "application-of-integrals": [4, 5],
   "differential-equations": [12, 12, 23, 17, 19, 15],
+  "vector-algebra": [5, 19, 18, 12, 19],
   "three-dimensional-geometry": [5, 15, 5],
   "linear-programming": [10],
 };

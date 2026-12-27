@@ -93,11 +93,19 @@ const equations = {
   "separable-equations": equationsLesson(2),
   "homogeneous-and-linear-equations": equationsLesson(3),
 };
+const vectorsLesson = (topic: number) =>
+  dynamic(() => import("./vector-algebra/lesson").then((m) => m.topic(topic)));
+const vectors = {
+  "vectors-and-their-parts": vectorsLesson(1),
+  "products-of-vectors": vectorsLesson(2),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  "vector-algebra": vectors,
+  "math-c10": vectors,
   "differential-equations": equations,
   "math-c09": equations,
   integrals: integration,
