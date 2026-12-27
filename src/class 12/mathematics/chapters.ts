@@ -52,6 +52,38 @@ export const mathematicsChapters: ChapterItem[] = [
     ],
   },
   {
+    id: "math-c03",
+    slug: "matrices",
+    title: "Matrices",
+    order: 3,
+    description: "Unit - 03: Matrices",
+    topics: [
+      {
+        id: "math-c03-t01",
+        slug: "order-and-equality",
+        title: "Order and Equality",
+        order: 1,
+        description:
+          "For Exercise 3.1: rows, columns, special matrices and equal matrices.",
+      },
+      {
+        id: "math-c03-t02",
+        slug: "operations-on-matrices",
+        title: "Operations on Matrices",
+        order: 2,
+        description: "For Exercise 3.2: add, subtract and multiply matrices.",
+      },
+      {
+        id: "math-c03-t03",
+        slug: "transpose-and-inverse",
+        title: "Transpose and Inverse",
+        order: 3,
+        description:
+          "For Exercises 3.3, 3.4 and the Miscellaneous Exercise: transpose, symmetric matrices and the inverse.",
+      },
+    ],
+  },
+  {
     id: "math-c06",
     slug: "application-of-derivatives",
     title: "Application of Derivatives",

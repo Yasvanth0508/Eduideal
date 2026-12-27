@@ -402,7 +402,7 @@ function QuestionPage({
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C0222E] text-sm font-bold text-white">
             {n}
           </span>
-          <div className="min-w-0 flex-1 space-y-2 text-base font-medium leading-8 text-neutral-900 max-sm:[&_.katex-display_.katex]:!text-[14px] sm:text-[17px]">
+          <div className="min-w-0 flex-1 space-y-2 text-base font-medium leading-8 text-neutral-900 max-sm:[&_.katex-display_.katex]:!text-[14px] [&_table]:!min-w-0 max-sm:[&_table]:!text-[12px] max-sm:[&_td]:!px-1.5 max-sm:[&_th]:!px-1.5 sm:text-[17px]">
             {passage(ask)}
           </div>
         </div>

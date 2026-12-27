@@ -66,6 +66,14 @@ const books: Record<string, Book> = {
         ),
     },
   ),
+  matrices: parted(() => import("../matrices/outline"), {
+    "3.1": () => import("../matrices/exercise-3-1").then((m) => m.questions31),
+    "3.2": () => import("../matrices/exercise-3-2").then((m) => m.questions32),
+    "3.3": () => import("../matrices/exercise-3-3").then((m) => m.questions33),
+    "3.4": () => import("../matrices/exercise-3-3").then((m) => m.questions34),
+    miscellaneous: () =>
+      import("../matrices/miscellaneous").then((m) => m.questionsMisc),
+  }),
   "application-of-derivatives": whole(() =>
     import("../application-of-derivatives/exercises").then(
       (m) => m.derivativesExercises,

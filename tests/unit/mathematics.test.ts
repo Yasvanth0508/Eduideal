@@ -24,6 +24,7 @@ import { modulesFor } from "../../src/features/subjects/components/chapter-works
 const COUNTS: Record<string, number[]> = {
   "relations-and-functions": [16, 12, 7],
   "inverse-trigonometric-functions": [14, 15, 14],
+  matrices: [10, 22, 12, 1, 11],
   "application-of-derivatives": [18, 19, 29, 16],
   "application-of-integrals": [4, 5],
   "three-dimensional-geometry": [5, 15, 5],

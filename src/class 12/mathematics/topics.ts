@@ -51,11 +51,20 @@ const inverse = {
   "principal-values": inverseLesson(1),
   "properties-of-inverse-functions": inverseLesson(2),
 };
+const matricesLesson = (topic: number) =>
+  dynamic(() => import("./matrices/lesson").then((m) => m.topic(topic)));
+const matrices = {
+  "order-and-equality": matricesLesson(1),
+  "operations-on-matrices": matricesLesson(2),
+  "transpose-and-inverse": matricesLesson(3),
+};
 /** Topic pages, by chapter slug and by chapter id. */
 export const mathematicsTopicPages: Record<
   string,
   Record<string, ComponentType>
 > = {
+  matrices: matrices,
+  "math-c03": matrices,
   "inverse-trigonometric-functions": inverse,
   "math-c02": inverse,
   "relations-and-functions": relations,

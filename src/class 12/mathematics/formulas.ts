@@ -1,4 +1,5 @@
 import type { FormulaItem } from "../chemistry/chemical-kinetics/formulas";
+import { matricesFormulas } from "./matrices/formulas";
 import { inverseFormulas } from "./inverse-trigonometric-functions/formulas";
 import { relationsFormulas } from "./relations-and-functions/formulas";
 import { derivativesFormulas } from "./application-of-derivatives/formulas";
@@ -8,6 +9,8 @@ import { programmingFormulas } from "./linear-programming/formulas";
 
 /** Calculators, by chapter slug and by chapter id. */
 export const mathematicsFormulas: Record<string, FormulaItem[]> = {
+  matrices: matricesFormulas,
+  "math-c03": matricesFormulas,
   "inverse-trigonometric-functions": inverseFormulas,
   "math-c02": inverseFormulas,
   "relations-and-functions": relationsFormulas,

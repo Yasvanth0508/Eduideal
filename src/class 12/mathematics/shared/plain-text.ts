@@ -47,4 +47,9 @@ export const unicodeTex = (text: string) =>
     .replace(/≥/g, "\\ge ")
     .replace(/π/g, "\\pi ")
     .replace(/θ/g, "\\theta ")
-    .replace(/α/g, "\\alpha ");
+    .replace(/α/g, "\\alpha ")
+    .replace(/β/g, "\\beta ")
+    .replace(/γ/g, "\\gamma ")
+    .replace(/λ/g, "\\lambda ")
+    .replace(/±/g, "\\pm ")
+    .replace(/′/g, "'");
