@@ -1,136 +1,22 @@
 import React from "react";
-import css from "./art.module.css";
+import {
+  Arrow,
+  Ball,
+  Beaker,
+  DARK,
+  EDGE,
+  Flame,
+  GLASS,
+  motion as css,
+  move,
+  Scene,
+  show,
+  Tag,
+  Word,
+  type Props,
+} from "@/components/flash-cards/deck/kit";
 
-/* Drawings of the Solutions cards. They share one kit of glass, liquid and
-   particles. `on` moves each drawing from the question to its answer. */
-
-const GLASS = "rgb(255 255 255 / 0.2)";
-const EDGE = "rgb(255 255 255 / 0.92)";
-const DARK = "#1B1B24";
-
-type Props = { on: boolean };
-/** Moves a part when the card opens. It waits until the cover has turned. */
-const move = (on: boolean, from: string, to: string, wait = 0.5) =>
-  ({
-    transform: on ? to : from,
-    transition: `transform 1.1s cubic-bezier(.3,.7,.2,1) ${on ? wait : 0}s`,
-  }) as const;
-const show = (on: boolean, wait = 0.9) =>
-  ({
-    opacity: on ? 1 : 0,
-    transition: `opacity .5s ease ${on ? wait : 0}s`,
-  }) as const;
-
-function Scene({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <svg
-      viewBox="0 0 360 300"
-      className="block h-full w-full"
-      role="img"
-      aria-label={label}
-      fontFamily="inherit"
-    >
-      {children}
-    </svg>
-  );
-}
-/** Short word on a pill. */
-function Tag({
-  x,
-  y,
-  children,
-  wide = 88,
-  dark = false,
-}: {
-  x: number;
-  y: number;
-  children: string;
-  wide?: number;
-  dark?: boolean;
-}) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect
-        x={-wide / 2}
-        y={-17}
-        width={wide}
-        height={34}
-        rx={17}
-        fill={dark ? DARK : "#fff"}
-      />
-      <text
-        y={7}
-        textAnchor="middle"
-        fontSize={19}
-        fontWeight={800}
-        fill={dark ? "#fff" : DARK}
-      >
-        {children}
-      </text>
-    </g>
-  );
-}
-function Flame({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${size})`}>
-      <path
-        className={css.flame}
-        d="M0 0C-20 0-24-17-14-29C-13-20-8-20-7-27C-5-40 4-46 5-54C16-42 25-27 21-13C18-4 10 0 0 0Z"
-        fill="#FFB31A"
-      />
-      <path
-        className={css.flame}
-        d="M1 0C-9 0-11-9-5-16C-2-20 1-22 2-28C9-20 13-13 11-7C9-2 6 0 1 0Z"
-        fill="#FFF0B8"
-        style={{ animationDelay: "-.2s" }}
-      />
-    </g>
-  );
-}
-/** Straight glass with a liquid of any level. */
-function Beaker({
-  x,
-  y,
-  w,
-  h,
-  liquid,
-  level,
-  children,
-}: {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  liquid: string;
-  /** Height of the liquid. */
-  level: number;
-  children?: React.ReactNode;
-}) {
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={14} fill={GLASS} />
-      <path
-        d={`M${x + 5} ${y + h - level}H${x + w - 5}V${y + h - 16}Q${x + w - 5} ${y + h - 5} ${x + w - 16} ${y + h - 5}H${x + 16}Q${x + 5} ${y + h - 5} ${x + 5} ${y + h - 16}Z`}
-        fill={liquid}
-      />
-      {children}
-      <path
-        d={`M${x - 7} ${y}H${x}V${y + h - 16}Q${x} ${y + h} ${x + 16} ${y + h}H${x + w - 16}Q${x + w} ${y + h} ${x + w} ${y + h - 16}V${y}H${x + w + 7}`}
-        fill="none"
-        stroke={EDGE}
-        strokeWidth={6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </g>
-  );
-}
+/* Drawings of the Solutions cards. */
 
 /** 1. A warm flask: the volume grows past the mark, the mass does not. */
 export function WarmFlask({ on }: Props) {
@@ -1049,6 +935,599 @@ export function SplitAndPair({ on }: Props) {
         strokeDasharray="2 13"
         strokeLinecap="round"
       />
+    </Scene>
+  );
+}
+
+/** Salt water has one phase. Oil stays apart. */
+export function OnePhase({ on }: Props) {
+  const mixed = [
+    [58, 172],
+    [88, 206],
+    [122, 180],
+    [64, 236],
+    [104, 246],
+    [134, 226],
+    [92, 152],
+  ];
+  return (
+    <Scene label="Salt spreads evenly in the left glass. Oil floats on water in the right glass.">
+      <Beaker x={34} y={78} w={122} h={196} liquid="#8FD3FF" level={138}>
+        {mixed.map(([x, y], i) => (
+          <Ball
+            key={i}
+            x={x}
+            y={y}
+            r={8}
+            fill="#fff"
+            style={move(
+              on,
+              `translate(${(94 - x) * 0.72}px,${(250 - y) * 0.9}px)`,
+              "none",
+            )}
+          />
+        ))}
+      </Beaker>
+      <Beaker x={204} y={78} w={122} h={196} liquid="#8FD3FF" level={138}>
+        <rect x={209} y={136} width={112} height={48} fill="#FFC83D" />
+        {[232, 262, 294].map((x, i) => (
+          <circle
+            key={x}
+            cx={x}
+            cy={198 + i * 9}
+            r={9 - i * 2}
+            fill="#FFC83D"
+          />
+        ))}
+      </Beaker>
+      <g style={show(on, 1.1)}>
+        <Tag x={95} y={48} wide={104}>
+          1 phase
+        </Tag>
+        <Tag x={265} y={48} wide={112} dark>
+          2 phases
+        </Tag>
+      </g>
+    </Scene>
+  );
+}
+
+/** Gold with some copper atoms in it. */
+export function GoldRing({ on }: Props) {
+  return (
+    <Scene label="A gold ring. A magnifier shows copper atoms among the gold atoms.">
+      <circle
+        cx={132}
+        cy={184}
+        r={70}
+        fill="none"
+        stroke="#FFC83D"
+        strokeWidth={26}
+      />
+      <circle
+        cx={132}
+        cy={184}
+        r={78}
+        fill="none"
+        stroke="#FFE59A"
+        strokeWidth={5}
+      />
+      <path d="M100 92L132 62L164 92L132 122Z" fill="#BDEBFF" />
+      <path d="M100 92H164L132 122Z" fill="#7FD0F5" />
+      <g
+        style={{
+          ...move(on, "scale(0)", "scale(1)"),
+          transformOrigin: "198px 176px",
+        }}
+      >
+        <path
+          d="M205 172L240 140"
+          stroke="#fff"
+          strokeWidth={6}
+          strokeLinecap="round"
+        />
+        <circle cx={266} cy={112} r={74} fill="#fff" />
+        {[-1, 0, 1, 2].map((row) =>
+          [-1, 0, 1, 2].map((col) => {
+            const x = 251 + col * 29 + (row % 2 ? 8 : 0);
+            const y = 98 + row * 28;
+            const far = Math.hypot(x - 266, y - 112);
+            const copper = (row + 2 * col + 6) % 5 === 0;
+            return far < 58 ? (
+              <circle
+                key={`${row}${col}`}
+                cx={x}
+                cy={y}
+                r={14}
+                fill={copper ? "#C4622D" : "#FFC83D"}
+              />
+            ) : null;
+          }),
+        )}
+      </g>
+      <g style={show(on, 1.2)}>
+        <Tag x={280} y={222} wide={136}>
+          gold + copper
+        </Tag>
+      </g>
+    </Scene>
+  );
+}
+
+/** A scale with 5 g of salt and 95 g of water. */
+export function Scale({ on }: Props) {
+  return (
+    <Scene label="A beaker stands on a scale. When five grams of salt are added to ninety five grams of water, the scale shows one hundred grams.">
+      <Beaker
+        x={118}
+        y={62}
+        w={124}
+        h={128}
+        liquid="#3FA9E8"
+        level={84}
+        edge={DARK}
+      />
+      <g style={move(on, "translateY(-14px)", "translateY(104px)", 0.4)}>
+        {[
+          [164, 46],
+          [182, 40],
+          [198, 48],
+          [174, 58],
+          [190, 60],
+        ].map(([x, y], i) => (
+          <rect
+            key={i}
+            x={x - 7}
+            y={y - 7}
+            width={14}
+            height={14}
+            rx={3}
+            fill="#fff"
+            stroke={DARK}
+            strokeWidth={3}
+          />
+        ))}
+      </g>
+      <rect x={78} y={194} width={204} height={16} rx={8} fill={DARK} />
+      <path d="M100 210H260L276 276H84Z" fill="#2B4B12" />
+      <rect x={122} y={226} width={116} height={36} rx={8} fill="#D9FF9F" />
+      <Word x={180} y={252} size={24} fill={DARK} style={{ ...show(!on, 0) }}>
+        95 g
+      </Word>
+      <Word x={180} y={252} size={24} fill={DARK} style={show(on, 1.1)}>
+        100 g
+      </Word>
+      <g style={show(on, 1.4)}>
+        <Tag x={302} y={112} wide={78} dark>
+          5 %
+        </Tag>
+      </g>
+      <Tag x={66} y={56} wide={96}>
+        5 g salt
+      </Tag>
+    </Scene>
+  );
+}
+
+/** One red drop in a field of many. */
+export function OneInMillion({ on }: Props) {
+  return (
+    <Scene label="A field of many pale dots. A lens finds the single red one.">
+      {Array.from({ length: 11 }, (_, row) =>
+        Array.from({ length: 15 }, (_, col) => (
+          <circle
+            key={`${row}-${col}`}
+            cx={26 + col * 22}
+            cy={38 + row * 22}
+            r={6}
+            fill={row === 6 && col === 9 ? "#FF4D4D" : "#5FA8E8"}
+          />
+        )),
+      )}
+      <g style={move(on, "translate(-150px,-96px)", "none", 0.4)}>
+        <path
+          d="M252 198L294 244"
+          stroke="#fff"
+          strokeWidth={15}
+          strokeLinecap="round"
+        />
+        <circle
+          cx={224}
+          cy={170}
+          r={46}
+          fill="#0A4A8F"
+          stroke="#fff"
+          strokeWidth={9}
+        />
+        <g style={show(on, 1.1)}>
+          <circle cx={224} cy={170} r={19} fill="#FF4D4D" />
+        </g>
+      </g>
+      <g style={show(on, 1.4)}>
+        <Tag x={86} y={262} wide={132}>
+          1 mg in 1 kg
+        </Tag>
+      </g>
+    </Scene>
+  );
+}
+
+/** Ten balls: three of A and seven of B. */
+export function TenBalls({ on }: Props) {
+  const mixed = [
+    [96, 84],
+    [146, 72],
+    [204, 88],
+    [258, 78],
+    [120, 138],
+    [178, 132],
+    [238, 140],
+    [92, 192],
+    [160, 194],
+    [222, 200],
+  ];
+  const isA = (i: number) => i === 2 || i === 4 || i === 9;
+  let a = 0;
+  let b = 0;
+  return (
+    <Scene label="Ten balls lie mixed. They sort into three of kind A and seven of kind B.">
+      {mixed.map(([x, y], i) => {
+        const first = isA(i);
+        const k = first ? a++ : b++;
+        const tx = first ? 72 : 152 + (k % 4) * 46;
+        const ty = first ? 72 + k * 50 : 96 + Math.floor(k / 4) * 50;
+        return (
+          <Ball
+            key={i}
+            x={x}
+            y={y}
+            r={21}
+            fill={first ? "#FFC83D" : "#fff"}
+            ink={DARK}
+            style={move(on, "none", `translate(${tx - x}px,${ty - y}px)`)}
+          >
+            {first ? "A" : "B"}
+          </Ball>
+        );
+      })}
+      <g style={show(on, 1.2)}>
+        <path
+          d="M112 46V206"
+          stroke="#fff"
+          strokeOpacity={0.5}
+          strokeWidth={4}
+          strokeDasharray="2 12"
+          strokeLinecap="round"
+        />
+        <Tag x={72} y={244} wide={76} dark>
+          0.3
+        </Tag>
+        <Tag x={221} y={244} wide={76}>
+          0.7
+        </Tag>
+        <Word x={146} y={252} size={28}>
+          +
+        </Word>
+        <Word x={302} y={252} size={28}>
+          = 1
+        </Word>
+      </g>
+    </Scene>
+  );
+}
+
+/** Sulphuric acid lets two protons go. */
+export function TwoProtons({ on }: Props) {
+  return (
+    <Scene label="One sulphuric acid particle gives away two protons.">
+      <path
+        d="M116 150H244"
+        stroke={DARK}
+        strokeWidth={9}
+        strokeLinecap="round"
+        style={{
+          opacity: on ? 0 : 1,
+          transition: `opacity .3s ease ${on ? 0.5 : 0}s`,
+        }}
+      />
+      <Ball x={180} y={150} r={54} fill="#FFD23F" ink={DARK}>
+        SO₄
+      </Ball>
+      <Ball
+        x={102}
+        y={150}
+        r={29}
+        fill="#fff"
+        ink={DARK}
+        style={move(on, "none", "translate(-46px,-78px)")}
+      >
+        H
+      </Ball>
+      <Ball
+        x={258}
+        y={150}
+        r={29}
+        fill="#fff"
+        ink={DARK}
+        style={move(on, "none", "translate(46px,-78px)")}
+      >
+        H
+      </Ball>
+      <g style={show(on, 1.2)}>
+        <Ball x={82} y={48} r={13} fill="#C0222E">
+          +
+        </Ball>
+        <Ball x={330} y={48} r={13} fill="#C0222E">
+          +
+        </Ball>
+        <Ball x={222} y={108} r={17} fill="#1D4ED8">
+          2−
+        </Ball>
+        <Tag x={180} y={248} wide={140} dark>
+          1 M = 2 N
+        </Tag>
+      </g>
+    </Scene>
+  );
+}
+
+/** Crystals at the bottom: some leave, some come back. */
+export function Balance({ on }: Props) {
+  const cubes = [
+    [120, 246],
+    [146, 250],
+    [172, 246],
+    [198, 250],
+    [224, 246],
+    [158, 226],
+    [186, 228],
+  ];
+  return (
+    <Scene label="Crystals lie at the bottom of a full solution. One arrow goes up and one arrow of the same size goes down.">
+      <Beaker
+        x={84}
+        y={42}
+        w={192}
+        h={228}
+        liquid="#1FA99A"
+        level={184}
+        edge={DARK}
+      >
+        {[
+          [112, 132],
+          [150, 112],
+          [214, 122],
+          [246, 154],
+          [108, 180],
+          [250, 200],
+        ].map(([x, y], i) => (
+          <Ball key={i} x={x} y={y} r={8} fill="#fff" className={css.bob} />
+        ))}
+        {cubes.map(([x, y], i) => (
+          <rect
+            key={i}
+            x={x - 12}
+            y={y - 10}
+            width={24}
+            height={20}
+            rx={4}
+            fill="#fff"
+            stroke="#0B5B54"
+            strokeWidth={3}
+          />
+        ))}
+        <g style={show(on, 0.7)}>
+          <Arrow from={[156, 206]} to={[156, 142]} size={9} />
+          <Arrow from={[204, 142]} to={[204, 206]} color={DARK} size={9} />
+        </g>
+      </Beaker>
+      <g style={show(on, 1.2)}>
+        <Tag x={180} y={36} wide={128} dark>
+          same speed
+        </Tag>
+      </g>
+    </Scene>
+  );
+}
+
+/** Hot tea takes sugar. A dissolving that gives heat out does the opposite. */
+export function HotTea({ on }: Props) {
+  return (
+    <Scene label="Sugar falls into a hot cup of tea. Two arrows show that solubility goes up when heat is taken in and down when heat is given out.">
+      <path
+        d="M96 132H246V190Q246 244 196 244H146Q96 244 96 190Z"
+        fill="#fff"
+      />
+      <path
+        d="M246 150H262Q286 150 286 176T258 204H244"
+        fill="none"
+        stroke="#fff"
+        strokeWidth={13}
+        strokeLinecap="round"
+      />
+      <ellipse cx={171} cy={134} rx={74} ry={15} fill="#C9742B" />
+      <path
+        d="M70 262H272"
+        stroke="#FFD9A8"
+        strokeWidth={12}
+        strokeLinecap="round"
+      />
+      <g
+        style={{
+          opacity: on ? 0 : 1,
+          transition: `opacity .4s ease ${on ? 0.4 : 0}s`,
+        }}
+      >
+        <g transform="rotate(12 170 62)">
+          <rect x={150} y={44} width={38} height={38} rx={7} fill="#fff" />
+        </g>
+        {[120, 222].map((x, i) => (
+          <path
+            key={x}
+            d={`M${x} 104q-10-12 0-24t0-24`}
+            fill="none"
+            stroke="#fff"
+            strokeWidth={7}
+            strokeLinecap="round"
+            className={css.vapour}
+            style={{ animationDelay: `${-i * 1.2}s` }}
+          />
+        ))}
+      </g>
+      <g style={show(on, 0.8)}>
+        <Tag x={92} y={36} wide={132}>
+          takes heat in
+        </Tag>
+        <Arrow from={[92, 106]} to={[92, 64]} color="#8CF0A8" size={9} />
+        <Tag x={262} y={36} wide={142} dark>
+          gives heat out
+        </Tag>
+        <Arrow from={[262, 64]} to={[262, 106]} color="#FF9C8F" size={9} />
+      </g>
+    </Scene>
+  );
+}
+
+/** A diver goes up, and bubbles form. */
+export function Diver({ on }: Props) {
+  return (
+    <Scene label="A diver rises quickly to the surface and gas bubbles appear.">
+      <path
+        d="M-360 58q22-14 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0V620H-360Z"
+        fill="#0E6E96"
+      />
+      <path
+        d="M-360 200q30-14 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V620H-360Z"
+        fill="#0A4E70"
+      />
+      <path
+        d="M30 300q8-34-4-58M44 300q-6-26 8-46"
+        fill="none"
+        stroke="#2FB68A"
+        strokeWidth={9}
+        strokeLinecap="round"
+      />
+      <g style={move(on, "translateY(62px)", "translateY(-34px)", 0.4)}>
+        <g transform="translate(180 150) rotate(-24)">
+          <rect x={-40} y={-32} width={56} height={18} rx={9} fill="#FFC83D" />
+          <rect x={-46} y={-14} width={86} height={32} rx={16} fill="#1B1B24" />
+          <circle cx={56} cy={0} r={21} fill="#FFD9BF" />
+          <rect
+            x={52}
+            y={-11}
+            width={26}
+            height={17}
+            rx={7}
+            fill="#7FE3FF"
+            stroke="#1B1B24"
+            strokeWidth={4}
+          />
+          <path
+            d="M-44-2L-92-14L-86 8L-44 8M-44 10L-90 24L-78 36L-38 18"
+            fill="#F0423C"
+          />
+          <path
+            d="M14 14L36 42"
+            stroke="#1B1B24"
+            strokeWidth={13}
+            strokeLinecap="round"
+          />
+        </g>
+        <g style={show(on, 0.9)}>
+          {[
+            [142, 156, 7],
+            [160, 144, 6],
+            [178, 160, 8],
+            [194, 140, 6],
+            [168, 166, 5],
+          ].map(([x, y, r], i) => (
+            <circle
+              key={i}
+              cx={x}
+              cy={y}
+              r={r}
+              fill="#fff"
+              className={css.bob}
+              style={{ animationDelay: `${-i * 0.7}s` }}
+            />
+          ))}
+        </g>
+      </g>
+      <g style={show(on, 1.4)}>
+        <Tag x={284} y={236} wide={122}>
+          N₂ bubbles
+        </Tag>
+      </g>
+    </Scene>
+  );
+}
+
+/** Two drops: acetone is gone first. */
+export function TwoDrops({ on }: Props) {
+  const drop = "M0-46C24-16 36 2 36 20A36 36 0 0 1-36 20C-36 2-24-16 0-46Z";
+  return (
+    <Scene label="A drop of acetone disappears quickly. The drop of water stays.">
+      <g transform="translate(98 158)">
+        <g
+          style={{
+            ...move(on, "scale(1)", "scale(.32)", 0.7),
+            transformOrigin: "0px 56px",
+          }}
+        >
+          <path d={drop} fill="#E4572E" />
+        </g>
+      </g>
+      <g transform="translate(262 158)">
+        <path d={drop} fill="#1C7ED6" />
+        <path
+          d="M-18 22A18 18 0 0 0-2 38"
+          fill="none"
+          stroke="#fff"
+          strokeWidth={6}
+          strokeLinecap="round"
+        />
+      </g>
+      <path
+        d="M36 222H324"
+        stroke={DARK}
+        strokeWidth={8}
+        strokeLinecap="round"
+      />
+      <g style={show(on, 0.7)}>
+        {[
+          [62, 128],
+          [92, 98],
+          [124, 130],
+          [76, 68],
+          [118, 62],
+          [100, 154],
+        ].map(([x, y], i) => (
+          <circle
+            key={i}
+            cx={x}
+            cy={y}
+            r={9}
+            fill="#E4572E"
+            className={css.vapour}
+            style={{ animationDelay: `${-i * 0.5}s` }}
+          />
+        ))}
+        <circle cx={262} cy={84} r={9} fill="#1C7ED6" className={css.vapour} />
+      </g>
+      <Word x={98} y={256} fill={DARK}>
+        acetone
+      </Word>
+      <Word x={262} y={256} fill={DARK}>
+        water
+      </Word>
+      <g style={show(on, 1.4)}>
+        <Tag x={98} y={28} wide={92} dark>
+          high p
+        </Tag>
+        <Tag x={262} y={28} wide={84}>
+          low p
+        </Tag>
+      </g>
     </Scene>
   );
 }

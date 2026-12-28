@@ -5,6 +5,7 @@ import {
   getFlashCardPageComponent,
   getChapterFlashCardsComponent,
 } from "../../src/class 12/flash-card-resolver.js";
+import { electrochemistryDeck } from "../../src/class 12/chemistry/electrochemistry/flash-cards/deck.js";
 import { solutionsDeck } from "../../src/class 12/chemistry/solutions/flash-cards/deck.js";
 import {
   parseProgress,
@@ -119,42 +120,48 @@ describe("Flash Cards Architecture & Flow Contract", () => {
 });
 
 describe("Illustrated revision deck", () => {
-  const { cards } = solutionsDeck;
+  for (const [chapter, { cards }] of Object.entries({
+    solutions: solutionsDeck,
+    electrochemistry: electrochemistryDeck,
+  })) {
+    it(`has twenty different cards with complete notes: ${chapter}`, () => {
+      assert.equal(cards.length, 20);
+      for (const field of ["id", "question", "ground", "Art"] as const)
+        assert.equal(new Set(cards.map((card) => card[field])).size, 20, field);
+      for (const card of cards) {
+        assert.ok(card.notes.length >= 2 && card.notes.length <= 3, card.id);
+        assert.ok(card.answer && card.hint, card.id);
+      }
+    });
 
-  it("has at most ten different cards with complete notes", () => {
-    assert.ok(cards.length <= 10);
-    for (const field of ["id", "question", "ground", "Art"] as const)
-      assert.equal(
-        new Set(cards.map((card) => card[field])).size,
-        cards.length,
-      );
-    for (const card of cards) {
-      assert.ok(card.notes.length >= 2 && card.notes.length <= 3, card.id);
-      assert.ok(card.answer && card.hint, card.id);
-    }
-  });
+    it(`writes every formula correctly: ${chapter}`, () => {
+      for (const { formula, answer, hint, notes } of cards) {
+        const math = [answer, hint, ...notes.map(({ text }) => text)].flatMap(
+          (text) => [...text.matchAll(/\$([^$]+)\$/g)].map(([, tex]) => tex),
+        );
+        for (const tex of [formula, ...math])
+          assert.doesNotThrow(() => katex.renderToString(tex), tex);
+      }
+    });
 
-  it("writes every formula correctly", () => {
-    for (const { formula, answer, hint, notes } of cards) {
-      const math = [answer, hint, ...notes.map(({ text }) => text)].flatMap(
-        (text) => [...text.matchAll(/\$([^$]+)\$/g)].map(([, tex]) => tex),
-      );
-      for (const tex of [formula, ...math])
-        assert.doesNotThrow(() => katex.renderToString(tex), tex);
-    }
-  });
-
-  it("links to modules that exist", () => {
-    const folder = "src/class 12/chemistry/solutions";
-    const formulas = readFileSync(`${folder}/formulas/index.ts`, "utf8");
-    for (const { link } of cards) {
-      const query = new URL(link.href, "http://x").searchParams;
-      const model = query.get("model");
-      if (model)
-        assert.ok(existsSync(`${folder}/3d-models/${model}.tsx`), model);
-      else assert.ok(formulas.includes(`"${query.get("formula")}"`), link.href);
-    }
-  });
+    it(`links to modules that exist: ${chapter}`, () => {
+      const folder = `src/class 12/chemistry/${chapter}`;
+      const list = [`${folder}/formulas/index.ts`, `${folder}/formulas.ts`];
+      const formulas = readFileSync(list.find(existsSync)!, "utf8");
+      for (const { link } of cards) {
+        const url = new URL(link.href, "http://x");
+        const model = url.searchParams.get("model");
+        assert.ok(url.pathname.startsWith(`/chemistry/${chapter}/`));
+        if (model)
+          assert.ok(existsSync(`${folder}/3d-models/${model}.tsx`), model);
+        else
+          assert.ok(
+            formulas.includes(`"${url.searchParams.get("formula")}"`),
+            link.href,
+          );
+      }
+    });
+  }
 
   it("brings unknown cards back and counts finished rounds", () => {
     let now = parseProgress(null, ["a", "b", "c"]);

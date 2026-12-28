@@ -358,12 +358,12 @@ export function RevisionDeck({ deck }: { deck: Deck }) {
   }, [open, wide]);
 
   const rack = (
-    <ol className="flex items-end justify-center gap-1 sm:gap-1.5">
+    <ol className="mx-auto grid grid-cols-10 justify-items-center gap-x-1 gap-y-1 sm:flex sm:items-end sm:justify-center sm:gap-1">
       {deck.cards.map((one, i) => (
         <li key={one.id}>
           <button
             type="button"
-            className={`${css.token} block h-9 w-[22px] cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-black sm:w-6`}
+            className={`${css.token} block h-7 w-[26px] cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-black sm:h-8 sm:w-[21px]`}
             aria-current={one.id === card?.id}
             aria-label={`Card ${i + 1}, ${one.topic}${progress.known.includes(one.id) ? ", known" : ""}`}
             title={one.topic}

@@ -18,6 +18,25 @@
 .cross {
   animation: cross 2.8s ease-in-out infinite;
 }
+/* Electrons that walk along a wire. */
+.flow {
+  stroke-dasharray: 0.1 21.9;
+  stroke-linecap: round;
+  animation: flow 900ms linear infinite;
+}
+.glow {
+  animation: glow 1.4s ease-in-out infinite alternate;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes glow {
+  from {
+    opacity: 0.55;
+  }
+}
 @keyframes rise {
   0% {
     transform: translateY(0);
@@ -76,7 +95,9 @@
   .flame,
   .bob,
   .wave,
-  .cross {
+  .cross,
+  .flow,
+  .glow {
     animation: none;
   }
 }
