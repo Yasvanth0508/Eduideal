@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
@@ -116,7 +117,7 @@ const attack = (para: boolean) => {
   });
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Why Aryl Halides Resist Nucleophiles",
   badge: "9.1–9.2 · HALOARENES",
   view: { position: [0.2, 3, 8.6], target: [0, 2.15, 0] },
@@ -225,5 +226,5 @@ const lab = processLab({
 });
 
 export default function ArylNucleophile() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["aryl-nucleophile"]} />;
 }

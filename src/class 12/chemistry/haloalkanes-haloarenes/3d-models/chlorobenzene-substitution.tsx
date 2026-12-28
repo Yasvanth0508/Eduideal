@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   ATOM,
@@ -46,7 +47,7 @@ const make = (
       "The −I effect makes the ring slower than benzene. Resonance decides where: ortho and para.",
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Electrophiles on Chlorobenzene",
   badge: "9.3 · SLOW, BUT ORTHO AND PARA",
   view: { position: [0.1, 3.3, 10], target: [0, 2.05, 0] },
@@ -119,5 +120,5 @@ const lab = processLab({
 });
 
 export default function ChlorobenzeneSubstitution() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["chlorobenzene-substitution"]} />;
 }

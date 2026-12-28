@@ -8,7 +8,7 @@ import {
 } from "../../electrochemistry/3d-models/reaction";
 import { ATOM, at, GOLD, L, NEW } from "./bits";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Reducing C–N Compounds",
   badge: "3.2, 3.3 & 3.7 · ADDING HYDROGEN",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.2, 0] },

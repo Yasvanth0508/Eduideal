@@ -16,7 +16,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Replacing –OH in Carboxylic Acids",
   badge: "10.4 · ANHYDRIDE, CHLORIDE, AMIDE",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },

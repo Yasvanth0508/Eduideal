@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
@@ -191,8 +192,8 @@ export const replacements = (badge: string) =>
     ],
   });
 
-const lab = replacements("3.1–3.3 · ALCOHOL TO HALIDE");
+export const lab = replacements("3.1–3.3 · ALCOHOL TO HALIDE");
 
 export default function AlcoholToHalide() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["alcohol-to-halide"]} />;
 }

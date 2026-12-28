@@ -29,7 +29,7 @@ const q = (x: number, y: number, z = 0): [number, number, number] => [
   z,
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Preparing Carboxylic Acids",
   badge: "9.5 · FIVE ROUTES TO –COOH",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },

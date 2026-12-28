@@ -23,7 +23,7 @@ import {
   umbrella,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Making Ethers",
   badge: "10.1 · DEHYDRATION AND WILLIAMSON",
   view: { position: [0.2, 3.2, 9.7], target: [0, 2.1, 0] },

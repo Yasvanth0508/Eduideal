@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
@@ -31,7 +32,7 @@ const kinds = [
   ["Aryl halide", "sp²"],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Where Does the Halogen Sit?",
   badge: "1.1–1.3 · CLASSIFICATION",
   view: { position: [0.3, 2.9, 7.2], target: [0.2, 2.15, 0] },
@@ -163,5 +164,5 @@ const lab = processLab({
 });
 
 export default function HalideClasses() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["halide-classes"]} />;
 }

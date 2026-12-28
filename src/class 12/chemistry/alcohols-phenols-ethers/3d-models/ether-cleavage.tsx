@@ -19,7 +19,7 @@ import {
 
 const ring = { at: at(-2.4, 0), size: 0.86 };
 const edge = hexagon(ring.at, ring.size);
-const lab = processLab({
+export const lab = processLab({
   title: "Breaking Ethers with HI",
   badge: "10.3 · C–O BOND BREAKS",
   view: { position: [0.1, 3.1, 8.8], target: [0, 2.1, 0] },

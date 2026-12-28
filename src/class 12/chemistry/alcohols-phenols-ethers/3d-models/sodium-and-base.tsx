@@ -16,7 +16,7 @@ import {
 
 const ring = { at: at(-2.1, 0.1), size: 0.85 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Alcohols and Phenols Give Up H⁺",
   badge: "6.1 & 6.3 · O–H BOND BREAKS",
   view: { position: [0.1, 3.1, 8.8], target: [0, 2.05, 0] },

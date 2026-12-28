@@ -116,7 +116,7 @@ const SWAPS: Swap[] = [
   },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "What a Diazonium Salt Can Become",
   badge: "10.4–10.5 · N₂ LEAVES",
   view: { position: [0.1, 3.3, 9.2], target: [0, 2.2, 0] },

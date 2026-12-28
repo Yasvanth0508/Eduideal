@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { board, climb, hill } from "../../chemical-kinetics/3d-models/parts";
 import {
@@ -73,7 +74,7 @@ const face = (id: string, x: number, side: -1 | 1) => {
   };
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "SN1: First Leave, Then Join",
   badge: "6.4, 6.5 & 6.8 · CARBOCATION",
   view: { position: [0.5, 3.2, 8.8], target: [0, 2.05, 0] },
@@ -263,5 +264,5 @@ const lab = processLab({
 });
 
 export default function Sn1Mechanism() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["sn1-mechanism"]} />;
 }

@@ -35,7 +35,7 @@ function shares(excess: number) {
   return made.map((part) => part / total);
 }
 
-const lab = processLab({
+export const lab = processLab({
   title: "Ammonolysis Step by Step",
   badge: "3.4, 7.1 & 7.2 · ALKYLATION",
   view: { position: [0.3, 3, 9.2], target: [0.1, 2.1, 0] },

@@ -15,7 +15,7 @@ const FREE = ATOM.N;
 const SALT = "#8B3FD9";
 const OTHER = "#F0A020";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Amines as Bases",
   badge: "5.1–5.3 · SALT AND SEPARATION",
   view: { position: [0, 3, 9.2], target: [0, 2.05, 0] },

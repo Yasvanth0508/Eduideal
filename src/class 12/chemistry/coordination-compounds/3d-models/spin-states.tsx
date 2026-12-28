@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
 import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
@@ -125,7 +126,7 @@ export const lab = processLab({
         kit.ion(...(["Co", M.Co[1], 0.44, body] as const));
         const weak = DIRS.octa.map(() => kit.ion("F", LIG.F[1], 0.3, body));
         const strong = DIRS.octa.map(() =>
-          kit.ion("CN", LIG.CN[1], 0.32, body),
+          ligand(kit, "CN", LIG.CN[1], 0.32, body),
         );
         const sticks = DIRS.octa.map(() => bond(kit, body));
         const size = 0.62;

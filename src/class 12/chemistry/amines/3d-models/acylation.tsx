@@ -74,7 +74,7 @@ const texts = (first: string, equation: string) => [
   },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Acylation and Benzoylation",
   badge: "7.3–7.4 · AMIDE FORMATION",
   view: { position: [0.2, 3, 8.6], target: [0.1, 2.05, 0] },

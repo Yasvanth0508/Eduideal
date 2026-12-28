@@ -30,7 +30,7 @@ const POINTS = [
 ];
 const BRIDGE = "#22A7C9";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Boiling Points and Hydrogen Bonds",
   badge: "5.2, 5.3, 10.1 · FORCES BETWEEN MOLECULES",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },

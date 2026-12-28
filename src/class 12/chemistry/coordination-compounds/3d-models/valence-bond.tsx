@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ligand as coordinated } from "../../organic/3d-models/groups";
 import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -287,7 +288,9 @@ export const lab = processLab({
         const run = spins(kit, [...list, ...gifts], size / 0.62);
         const body = kit.group([0, 1.62, 0]);
         kit.ion(metal[0], metal[1], 0.42, body);
-        const balls = dirs.map(() => kit.ion(ligand[0], ligand[1], 0.3, body));
+        const balls = dirs.map(() =>
+          coordinated(kit, ligand[0], ligand[1], 0.3, body),
+        );
         const sticks = dirs.map(() => bond(kit, body, GIFT, 0.06));
         kit.label(formula, [2.75, 1.25, 0.2], { steps: [3], tone: metal[1] });
         return ({ t }, u) => {

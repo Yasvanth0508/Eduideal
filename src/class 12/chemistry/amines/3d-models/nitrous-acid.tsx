@@ -99,7 +99,7 @@ const labels: [string, V3 | ["Nb", number, number], number[], string?][] = [
   ["2 H₂O", at(3.35, 0.4), [1, 2], ATOM.water],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Amines and Nitrous Acid",
   badge: "8.2 & 10.2–10.3 · DIAZOTISATION",
   view: { position: [0.2, 3.3, 9.4], target: [0.1, 2, 0] },

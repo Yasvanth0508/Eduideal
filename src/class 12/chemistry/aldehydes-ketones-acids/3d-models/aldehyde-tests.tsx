@@ -23,7 +23,7 @@ import {
 const SILVER = "#AEB9C6";
 const BRICK = "#B23A20";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Tollens' and Fehling's Tests",
   badge: "7.3–7.5 · ALDEHYDES ARE EASILY OXIDISED",
   view: { position: [0.1, 3.3, 9], target: [0, 1.95, 0] },

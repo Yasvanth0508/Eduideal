@@ -114,7 +114,7 @@ const meta = ({
 const CHO: Tag = ["CHO", ATOM.O, 0.46];
 const COOH: Tag = ["COOH", "#C2557A", 0.5];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Meta Substitution on the Ring",
   badge: "8.5, 10.6 · –CHO AND –COOH",
   view: { position: [0.1, 3.2, 9.4], target: [0, 2.2, 0] },

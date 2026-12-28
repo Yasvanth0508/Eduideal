@@ -71,7 +71,7 @@ function precipitate(kit: Kit) {
   };
 }
 
-const lab = processLab({
+export const lab = processLab({
   title: "Bromination of Aniline",
   badge: "9.1–9.3 · ORTHO AND PARA",
   view: { position: [0.4, 3.2, 9.9], target: [0.2, 2.1, 0] },
@@ -82,6 +82,7 @@ const lab = processLab({
   modes: [
     reaction({
       id: "direct",
+      names: { "1:CH2N": "2,4,6-Tribromoaniline" },
       label: "Bromine water",
       final: 1,
       rings: [RING],

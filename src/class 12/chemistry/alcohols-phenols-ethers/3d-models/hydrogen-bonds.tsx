@@ -161,7 +161,7 @@ const compare = (
     },
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Hydrogen Bonds and Boiling Points",
   badge: "5.1, 5.2 & 10.2 · PHYSICAL PROPERTIES",
   view: { position: [0.2, 3.1, 8.8], target: [0.1, 2.05, 0] },

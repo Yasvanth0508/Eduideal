@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
@@ -27,7 +28,7 @@ const seat = corner(0, 1.95);
 const side = { at: at(-1.9, 0), size: 0.86 };
 const edge = hexagon(side.at, side.size);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Making Haloarenes",
   badge: "4.1–4.3 · RING HALOGENATION",
   view: { position: [0.2, 3, 8.8], target: [0.1, 2.1, 0] },
@@ -226,5 +227,5 @@ const lab = processLab({
 });
 
 export default function HaloareneMaking() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["haloarene-making"]} />;
 }

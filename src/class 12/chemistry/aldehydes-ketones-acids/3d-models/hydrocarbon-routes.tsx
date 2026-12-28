@@ -13,7 +13,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Carbonyls from Alkenes and Alkynes",
   badge: "4.3, 4.4 · OZONE AND WATER",
   view: { position: [0.1, 3.1, 9], target: [0, 2.15, 0] },

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
 import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
@@ -231,7 +232,7 @@ export const lab = processLab({
         const ion = kit.group([1.9, 2.4, 0]);
         kit.ion("Cu", M.Cu[1], 0.5, ion);
         const water = DIRS.square.map(() =>
-          kit.ion("H₂O", LIG.H2O[1], 0.36, ion),
+          ligand(kit, "H₂O", LIG.H2O[1], 0.36, ion),
         );
         const sticks = DIRS.square.map(() => bond(kit, ion));
         kit.label("Cu²⁺ with water", [1.9, 0.75, 0.4], {

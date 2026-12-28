@@ -45,7 +45,7 @@ const swaps: [string, string, string, string?][] = [];
   );
 });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Electrophiles on Phenol",
   badge: "8.1 · NITRATION AND BROMINATION",
   view: { position: [0.2, 3.3, 9.8], target: [0, 2.05, 0] },

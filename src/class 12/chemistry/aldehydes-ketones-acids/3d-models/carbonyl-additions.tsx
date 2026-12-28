@@ -15,7 +15,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Adding HCN, NaHSO₃ and Water",
   badge: "6.3, 6.4, 6.8 · ADDITION PRODUCTS",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.15, 0] },

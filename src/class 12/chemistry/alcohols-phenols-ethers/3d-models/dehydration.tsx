@@ -26,7 +26,7 @@ const EASE = [
     color: "#C0222E",
   },
 ];
-const lab = processLab({
+export const lab = processLab({
   title: "Dehydration to an Alkene",
   badge: "7.4 · WATER IS REMOVED",
   view: { position: [0.1, 3.1, 8.8], target: [0, 2.05, 0] },

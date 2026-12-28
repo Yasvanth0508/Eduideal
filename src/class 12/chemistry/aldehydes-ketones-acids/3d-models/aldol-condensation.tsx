@@ -22,7 +22,7 @@ const ALPHA = "#E08A1E";
 const ring = hexagon(at(-2.45, -0.05), 0.72);
 const [bx, by] = ring(0, 2.15);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Aldol Reaction and Condensation",
   badge: "8.1–8.3 · α-HYDROGEN AT WORK",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },

@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { ATOM, grow, mix } from "../../biomolecules/3d-models/mol";
 import { group, isGroup } from "../../organic/3d-models/groups";
+import { formulaIn } from "../../organic/3d-models/formula";
+import { namedAt, type Named } from "../../organic/3d-models/names";
 import { smooth, type Frame, type Kit, type V3 } from "./kit";
 import type { Control, Lab, Step, View } from "./stage";
 
@@ -83,6 +85,7 @@ export function morph<Name extends string>(
       const built = group(kit, text, {
         parent,
         color: carbon ? color : undefined,
+        first: /^(H₂O|OH₂)$/.test(text) ? (color ?? tint(text)) : undefined,
         scale: Math.min(1.12, Math.max(0.86, size / 0.38)),
       });
       balls[name] = built.ball;
@@ -98,7 +101,16 @@ export function morph<Name extends string>(
       );
     if (charge) {
       const badge = (sign: string, tone: string) => {
-        const ball = kit.ion(sign, tone, kit.studio ? 0.13 : 0.17, balls[name]);
+        const ball = kit.ion(
+          kit.studio ? "" : sign,
+          tone,
+          kit.studio ? 0.155 : 0.17,
+          balls[name],
+        );
+        if (kit.studio)
+          // A large sign, so the charge can be read on a phone too.
+          kit.text(sign, 0.66, "#ffffff", [0, 0, 0], ball).plane.position.z =
+            0.17;
         const out = kit.studio ? reach + 0.02 : reach * 0.78;
         ball.position.set(out, out, reach * 0.6);
         return ball;
@@ -342,6 +354,8 @@ export interface Process<Name extends string = string> {
   glow?: [NoInfer<Name>, string][];
   /** Text, place, tour steps, colour. A place can ride on an atom. */
   labels?: [string, Spot<NoInfer<Name>>, number[], string?][];
+  /** Names of molecules by formula, where the common list is not enough. */
+  names?: Record<string, string>;
   /** Extra apparatus. Returns its own update. */
   extra?: (
     kit: Kit,
@@ -353,13 +367,62 @@ export interface Process<Name extends string = string> {
 export const reaction = <Name extends string>(value: Process<Name>) =>
   value as unknown as Process;
 
+/** Prints the name of every molecule below it, in each step. */
+function nameplates(
+  kit: Kit,
+  plan: Process,
+  scene: THREE.Object3D,
+  balls: Record<string, THREE.Object3D>,
+) {
+  const steps = plan.steps.map(({ f }, i) => {
+    const told = (plan.labels ?? [])
+      .filter(([, , shown]) => shown.includes(i))
+      .map(([text]) => text);
+    // The scene may already carry this name or the formula.
+    const known = ({ name, formula }: Named) =>
+      told.some(
+        (text) =>
+          text.toLowerCase().includes(name.toLowerCase()) ||
+          formulaIn(text) === formula ||
+          (formula === "NaCl" && text.startsWith("NaCl")),
+      );
+    return Number.isInteger(f)
+      ? namedAt(plan, f).filter((one) => !known(one))
+      : [];
+  });
+  const most = Math.max(0, ...steps.map((list) => list.length));
+  const plates = Array.from({ length: most }, () => {
+    const place = kit.group([0, 0, 0], scene);
+    return { place, say: kit.label("", [0, 0, 0], { parent: place }) };
+  });
+  return (step: number, here: boolean) =>
+    plates.forEach(({ place, say }, i) => {
+      const one = here ? steps[step]?.[i] : undefined;
+      if (one) {
+        let [left, right, low, front] = [Infinity, -Infinity, Infinity, 0];
+        for (const atom of one.atoms) {
+          const { x, y, z } = balls[atom].position;
+          left = Math.min(left, x);
+          right = Math.max(right, x);
+          low = Math.min(low, y);
+          front = Math.max(front, z);
+        }
+        place.position.set((left + right) / 2, low - 0.62, front);
+      }
+      say(one?.name ?? "");
+    });
+}
+
 export function processLab({
   modes,
   controls = [],
   ...lab
-}: Omit<Lab, "modes" | "build"> & { modes: Process[] }): Lab {
+}: Omit<Lab, "modes" | "build"> & { modes: Process[] }): Lab & {
+  plans: Process[];
+} {
   return {
     ...lab,
+    plans: modes,
     controls: [
       {
         ...GO,
@@ -419,6 +482,7 @@ export function processLab({
         // A name appears when the atoms have arrived, not before.
         return (here: boolean) => say(here ? text : "");
       });
+      const tell = kit.studio ? nameplates(kit, plan, scene, balls) : null;
       const extra = plan.extra?.(kit, scene, balls);
       const run = pace(0.6);
       return (frame) => {
@@ -426,6 +490,7 @@ export function processLab({
         const u = run(goal, frame.dt);
         const here = Math.abs(goal - u) < 0.35;
         names.forEach((show) => show(here));
+        tell?.(frame.step, here);
         const near = Math.round(u);
         update(u);
         pairs.forEach((show) => show(near));

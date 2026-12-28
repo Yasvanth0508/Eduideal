@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -78,9 +80,17 @@ const mirror = (id: string, label: string, groups: Tag[], chiral: boolean) =>
         SLOTS.forEach(([x, y, z], i) => {
           const [text, color, r] = groups[i];
           const place: V3 = [x * flip, y, z];
-          kit
-            .ion(text, color, r, group, text === "H" ? "#334155" : "#ffffff")
-            .position.set(...place);
+          const part =
+            text === "H" || text === "Cl"
+              ? kit.ion(
+                  text,
+                  color,
+                  r,
+                  group,
+                  text === "H" ? "#334155" : "#ffffff",
+                )
+              : ligand(kit, text, color, r ?? 0.36, group);
+          part.position.set(...place);
           bond(kit, group).set([0, 0, 0], place);
         });
         kit.shadow(-X * flip, 0, 3.4, 2.6);
@@ -125,7 +135,7 @@ const mirror = (id: string, label: string, groups: Tag[], chiral: boolean) =>
     },
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Mirror-Image Molecules",
   badge: "6.6–6.8 · CHIRALITY",
   view: { position: [0.6, 3.9, 9], target: [0, 1.95, 0] },
@@ -288,5 +298,5 @@ const lab = processLab({
 });
 
 export default function Chirality() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["chirality"]} />;
 }

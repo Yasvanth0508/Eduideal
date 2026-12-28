@@ -51,7 +51,7 @@ const bent = (
   });
 const O = a("O", [at(0.4, 0.35)], { r: 0.42 });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Shape Around the Oxygen",
   badge: "1.3 & 2.4 · ANGLES AND LENGTHS",
   view: { position: [0.3, 2.7, 6.8], target: [0, 2.15, 0] },

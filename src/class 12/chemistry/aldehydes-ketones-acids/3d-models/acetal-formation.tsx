@@ -16,7 +16,7 @@ import {
 
 const FIRST = "#C2557A";
 const SECOND = "#8B3FD9";
-const lab = processLab({
+export const lab = processLab({
   title: "Hemiacetals and Acetals",
   badge: "6.6 · ALCOHOLS ADD TO C=O",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },

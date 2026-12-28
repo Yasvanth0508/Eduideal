@@ -8,7 +8,7 @@ import {
 } from "../../electrochemistry/3d-models/reaction";
 import { ATOM, at, GOLD, L, NEW, R } from "./bits";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Hofmann Bromamide Reaction",
   badge: "3.5 · ONE CARBON LESS",
   view: { position: [0.2, 3, 8.6], target: [0.1, 2.1, 0] },

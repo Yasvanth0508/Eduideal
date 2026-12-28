@@ -18,7 +18,7 @@ import {
 
 const corner = hexagon(at(-2.3, 0), 0.86);
 const seat = corner(0, 2);
-const lab = processLab({
+export const lab = processLab({
   title: "The Cumene Process",
   badge: "4.4 & 4.6 · PHENOL AND ACETONE",
   view: { position: [0.2, 3, 9], target: [0.1, 2.1, 0] },

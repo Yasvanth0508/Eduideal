@@ -59,9 +59,7 @@ type Point = [x: number, y: number];
 const crossing = (a: Point, b: Point, c: Point, d: Point) => {
   const side = (p: Point, q: Point, r: Point) =>
     (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
-  return (
-    side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0
-  );
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
 };
 const PLACES = [0.08, 0.2, 0.35, 0.5, 0.65, 0.8, 0.92];
 
@@ -115,6 +113,8 @@ export class Kit {
 
   private finishes = new Map<Finish, THREE.Texture>();
   private callouts: CalloutEntry[] = [];
+  /** Run before every picture, for parts that follow other parts. */
+  readonly before: (() => void)[] = [];
   private board?: HTMLDivElement;
   /** Room below the lower boxes. */
   private get foot() {
@@ -965,6 +965,7 @@ export class Kit {
   ) {
     // Turn each text towards the camera itself, so it stays centred on its ball
     // even near the edge of the picture.
+    for (const follow of this.before) follow();
     const parentTurn = new THREE.Quaternion();
     const swing = new THREE.Quaternion();
     const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(

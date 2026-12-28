@@ -27,7 +27,7 @@ const ring = parts(kekule("r", [near, near, near, joined], ["A"]));
 for (const atom of Object.values(ring.atoms))
   atom.at = [0, atom.at[1], 0, atom.at[3]];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Kinds of Alcohol",
   badge: "1.1–1.2 · CLASSIFICATION",
   view: { position: [0.7, 3.1, 7.4], target: [0, 2.05, 0] },

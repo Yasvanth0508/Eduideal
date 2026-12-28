@@ -24,7 +24,7 @@ const p = (x: number, y: number, z = 0): [number, number, number] => [
   z,
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Making Benzaldehyde",
   badge: "4.7, 4.8 · ETARD, CHLORINATION, GATTERMANN–KOCH",
   view: { position: [0.1, 3.1, 9], target: [0, 2.05, 0] },

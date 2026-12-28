@@ -33,7 +33,7 @@ const KINDS = [
   },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "The Carbonyl Group",
   badge: "1.1–1.4, 3.1, 3.2 · C=O",
   view: { position: [0.1, 3.2, 8.8], target: [0, 2.1, 0] },

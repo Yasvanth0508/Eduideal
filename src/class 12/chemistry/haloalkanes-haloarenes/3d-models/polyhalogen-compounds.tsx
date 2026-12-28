@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
@@ -23,7 +24,7 @@ const USES = [
   ["CHI₃", "Once used as an antiseptic", "Frees iodine, bad smell"],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Compounds with Several Halogens",
   badge: "10.1–10.4 · USES AND DANGERS",
   view: { position: [0.7, 3.2, 8.2], target: [0, 2.05, 0] },
@@ -179,5 +180,5 @@ const lab = processLab({
 });
 
 export default function PolyhalogenCompounds() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["polyhalogen-compounds"]} />;
 }

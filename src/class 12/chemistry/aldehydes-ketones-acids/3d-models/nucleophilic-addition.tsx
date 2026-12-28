@@ -26,7 +26,7 @@ const ORDER = [
   { name: "CH₃COC₂H₅", color: "#64748B" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Nucleophilic Addition to C=O",
   badge: "6.1, 6.2 · THE KEY REACTION",
   view: { position: [0.1, 3.1, 8.8], target: [0, 2.15, 0] },

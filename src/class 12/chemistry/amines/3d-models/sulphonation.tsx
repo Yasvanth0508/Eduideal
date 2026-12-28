@@ -17,7 +17,7 @@ const near = (dx: number, dy: number) => at(N[0] + dx, dy);
 const S = corner(0, 2.05);
 const by = (dx: number, dy: number) => at(S[0] + dx, dy);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Sulphonation and the Zwitter Ion",
   badge: "9.5–9.6 · SULPHANILIC ACID",
   view: { position: [0.1, 3.2, 8.8], target: [0, 2, 0] },

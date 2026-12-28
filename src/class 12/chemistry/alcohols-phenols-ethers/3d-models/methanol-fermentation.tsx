@@ -41,7 +41,7 @@ const oxygen: [Place, Place][] = [
   [at(0.7, -1.3), at(3.05, 0.05)],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Making Methanol and Ethanol",
   badge: "9.1–9.2 · INDUSTRY",
   view: { position: [0.2, 3.1, 8.6], target: [0.1, 2.1, 0] },

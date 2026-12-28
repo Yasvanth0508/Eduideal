@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
 import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -171,7 +172,7 @@ export const lab = processLab({
         const plain = make(-2);
         const ring = make(2);
         const ammonia = DIRS.octa.map(() => ({
-          ball: kit.ion("NH₃", LIG.NH3[1], 0.35, plain),
+          ball: ligand(kit, "NH₃", LIG.NH3[1], 0.35, plain),
           stick: bond(kit, plain),
         }));
         const pairs: [number, number][] = [

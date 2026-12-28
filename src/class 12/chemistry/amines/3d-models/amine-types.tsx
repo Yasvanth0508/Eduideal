@@ -20,7 +20,7 @@ const names = [
   ["Tertiary (3°)", "R₃N"],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "From Ammonia to Amines",
   badge: "1.1–1.3 · 1°, 2° AND 3°",
   view: { position: [0.7, 3.5, 6.8], target: [0, 2.05, 0] },

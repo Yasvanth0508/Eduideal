@@ -40,7 +40,7 @@ const make = (
       "–OCH₃ activates the ring and directs to ortho and para. Its size favours para.",
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Electrophiles on Anisole",
   badge: "10.3 · ORTHO AND PARA",
   view: { position: [0.1, 3.3, 10], target: [0, 2.05, 0] },

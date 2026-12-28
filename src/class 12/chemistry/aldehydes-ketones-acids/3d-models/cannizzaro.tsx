@@ -136,7 +136,7 @@ const cannizzaro = ({ id, label, group, names, formula }: Case) =>
     ],
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Cannizzaro Reaction",
   badge: "8.4 · ONE OXIDISED, ONE REDUCED",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.05, 0] },

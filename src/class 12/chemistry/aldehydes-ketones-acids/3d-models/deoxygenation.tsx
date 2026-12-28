@@ -17,7 +17,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Removing Oxygen: C=O to CH₂",
   badge: "7.2 · CLEMMENSEN AND WOLFF–KISHNER",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.1, 0] },

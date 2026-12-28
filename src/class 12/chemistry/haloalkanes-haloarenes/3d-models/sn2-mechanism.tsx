@@ -11,6 +11,7 @@ import {
 } from "../../chemical-kinetics/3d-models/parts";
 import { bond } from "../../biomolecules/3d-models/mol";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
+import { ligand } from "../../organic/3d-models/groups";
 import {
   ATOM,
   H,
@@ -34,7 +35,7 @@ const CROWD = [
   { name: "3°", kind: "tert-Butyl", rate: "≈ 0" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "SN2: One Step from the Back",
   badge: "6.1, 6.3 & 6.5 · INVERSION",
   view: { position: [0.7, 3.8, 8.7], target: [0, 2.05, 0] },
@@ -108,7 +109,7 @@ const lab = processLab({
         {
           f: 0,
           title: "More groups, less room",
-          text: "Each green ball is a CH₃ group on the carbon under attack. Watch how close OH⁻ can come.",
+          text: "Each CH₃ group (green carbon) sits on the carbon under attack. Watch how close OH⁻ can come.",
         },
         {
           f: 1,
@@ -137,13 +138,18 @@ const lab = processLab({
           bond(kit, group).set([0, 0, 0], [0.82, 0, 0]);
           spots.forEach((spot, i) => {
             const alkyl = i < k;
-            kit
-              .ion("", alkyl ? R : ATOM.H, alkyl ? 0.36 : 0.15, group)
-              .position.set(...spot);
+            const part = alkyl
+              ? ligand(kit, "CH₃", R, 0.36, group)
+              : kit.ion("H", ATOM.H, 0.15, group, "#334155");
+            part.position.set(...spot);
             bond(kit, group).set([0, 0, 0], spot);
           });
           const near = [-0.62, -0.78, -1.0, -1.25][k];
-          return { nucleophile: kit.ion("OH", ATOM.O, 0.24, group), near, k };
+          return {
+            nucleophile: ligand(kit, "OH", ATOM.O, 0.36, group),
+            near,
+            k,
+          };
         });
         return ({ t }) =>
           scenes.forEach(({ nucleophile, near, k }) => {

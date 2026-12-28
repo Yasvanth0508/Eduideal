@@ -24,7 +24,7 @@ const chain = {
   C1: a("CH₂", [at(0.5, 0.45)], { r: 0.42 }),
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Alcohols from Alkenes and Halides",
   badge: "3.1 & 3.3 · PREPARATION",
   view: { position: [0.1, 3, 8.8], target: [0, 2.1, 0] },

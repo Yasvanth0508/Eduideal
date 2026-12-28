@@ -27,7 +27,7 @@ const close = (x: number) => ({
   target: [x, 1.85, 0] as V3,
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Which Amine Is the Stronger Base?",
   badge: "5.4–6.5 · BASIC STRENGTH",
   view: { position: [0, 3.9, 10.2], target: [0, 1.95, 0] },

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
@@ -16,7 +17,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "How Freons Destroy Ozone",
   badge: "10.4–10.5 · A CHAIN REACTION",
   view: { position: [0.1, 3.1, 9.2], target: [0, 2.2, 0] },
@@ -127,5 +128,5 @@ const lab = processLab({
 });
 
 export default function OzoneDepletion() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ozone-depletion"]} />;
 }

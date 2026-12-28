@@ -19,7 +19,7 @@ const near = (x: number) => ({
   target: [x + 0.3, 1.75, 0] as V3,
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Hydrogen Bonding in Amines",
   badge: "4.2–4.4 · BOILING AND DISSOLVING",
   view: { position: [0.2, 3.4, 10.4], target: [0.2, 1.8, 0] },

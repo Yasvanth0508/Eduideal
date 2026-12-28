@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
@@ -28,7 +29,7 @@ const swap = umbrella({
   x: -0.2,
 });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Changing One Halogen for Another",
   badge: "3.7–3.8 · EXCHANGE REACTIONS",
   view: { position: [0.2, 3.1, 9], target: [0, 2.05, 0] },
@@ -187,5 +188,5 @@ const lab = processLab({
 });
 
 export default function HalogenExchange() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["halogen-exchange"]} />;
 }

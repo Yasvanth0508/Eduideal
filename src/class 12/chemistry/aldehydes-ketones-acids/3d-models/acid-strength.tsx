@@ -26,7 +26,7 @@ const ACIDS = [
   { name: "CF₃COOH", pka: 0.23, color: "#C0222E" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Why Carboxylic Acids Are Acidic",
   badge: "9.4, 10.2, 10.3 · THE CARBOXYLATE ION",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.1, 0] },

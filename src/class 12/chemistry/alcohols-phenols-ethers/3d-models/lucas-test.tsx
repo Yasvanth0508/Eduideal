@@ -23,7 +23,7 @@ const TUBES = [
   { name: "3° alcohol", x: 2.6, from: 0.1 },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "The Lucas Test",
   badge: "7.1 & 7.3 · 1°, 2° OR 3°?",
   view: { position: [0.1, 3.2, 8.8], target: [0, 1.95, 0] },

@@ -41,7 +41,7 @@ const start = [
   at(0.8, -1.7),
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Zinc, Oxidation and the FeCl₃ Test",
   badge: "8.2–8.4 · REACTIONS OF PHENOL",
   view: { position: [0.3, 3.2, 8.8], target: [0, 2.05, 0] },

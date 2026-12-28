@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
@@ -36,7 +38,7 @@ const LENGTHS = [
   { x: "I", pm: 214, r: 0.42, color: HUE.I },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "The C–X Bond",
   badge: "2.1–2.3 · POLARITY AND LENGTH",
   view: { position: [0.6, 3.4, 8.2], target: [-0.2, 2.1, 0] },
@@ -163,7 +165,11 @@ const lab = processLab({
           const y = 3.75 - i * 1.02;
           const start = -1.6;
           const end = start + pm * 0.0135;
-          kit.ion("CH₃", ATOM.C, 0.36).position.set(start, y, 0);
+          ligand(kit, "CH₃", ATOM.C, 0.36, undefined, [end, y, 0]).position.set(
+            start,
+            y,
+            0,
+          );
           kit.ion(x, color, r).position.set(end, y, 0);
           bond(kit).set([start, y, 0], [end, y, 0]);
           const rule = kit.box([end - start, 0.05, 0.05], kit.material(color), [
@@ -229,5 +235,5 @@ const lab = processLab({
 });
 
 export default function BondPolarity() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["bond-polarity"]} />;
 }

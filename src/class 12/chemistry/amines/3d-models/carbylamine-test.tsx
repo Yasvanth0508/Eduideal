@@ -15,7 +15,7 @@ const heater = (kit: Kit) => {
   return (_: unknown, u: number) => heat(smooth(u, 0.1, 0.9));
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Carbylamine Test",
   badge: "8.1 · TEST FOR 1° AMINES",
   view: { position: [0.1, 3.2, 9.3], target: [0, 2.15, 0] },

@@ -12,7 +12,7 @@ import { ATOM, at, L, NEW } from "./bits";
 const corner = hexagon(at(0, -0.4), 1, 90);
 const left = hexagon(at(-2.3, -0.25), 0.82, 90);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Why Aniline Is a Weak Base",
   badge: "6.6 & 9.1 · RESONANCE",
   view: { position: [0.3, 3.1, 8.2], target: [0, 2.3, 0] },

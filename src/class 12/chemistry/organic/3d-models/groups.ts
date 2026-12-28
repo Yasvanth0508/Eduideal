@@ -16,7 +16,7 @@ const H: Twig = { text: "H" };
 const O2: Twig = { text: "O", order: 2 };
 const OH: Twig = { text: "O", twigs: [H] };
 const CH3: Twig = { text: "C", twigs: [H, H, H] };
-const CH2 = (next: Twig): Twig => ({ text: "C", twigs: [H, H, next] });
+const CH2 = (next: Twig): Twig => ({ text: "C", twigs: [next, H, H] });
 
 /** The first atom of each group is the one that forms the bond. */
 const GROUPS: Record<string, Twig> = {
@@ -37,6 +37,11 @@ const GROUPS: Record<string, Twig> = {
   "NH₃": { text: "N", twigs: [H, H, H] },
   "NO₂": { text: "N", twigs: [O2, { text: "O" }] },
   CN: { text: "C", twigs: [{ text: "N", order: 3 }] },
+  CO: { text: "C", twigs: [{ text: "O", order: 3 }] },
+  "SO₄": {
+    text: "O",
+    twigs: [{ text: "S", twigs: [O2, O2, { text: "O" }] }],
+  },
   CHO: { text: "C", twigs: [O2, H] },
   COOH: { text: "C", twigs: [O2, OH] },
   "COCH₃": { text: "C", twigs: [O2, CH3] },
@@ -123,7 +128,10 @@ function places(
   if (across.lengthSq() < 0.02) across.copy(Z);
   across.normalize();
   if (out.lengthSq() < 0.05)
-    out.copy(Math.abs(bonds[0].y) > 0.7 ? X : Y).cross(across).cross(across);
+    out
+      .copy(Math.abs(bonds[0].y) > 0.7 ? X : Y)
+      .cross(across)
+      .cross(across);
   out.normalize();
   if (many === 1) {
     if (linear || bonds.length === 3) return [out];
@@ -179,18 +187,20 @@ export function group(
     parent?: THREE.Object3D;
     /** Colour of the carbon atoms, to mark an alkyl group. */
     color?: string;
+    /** Colour of the first atom only, for example the O of water. */
+    first?: string;
     scale?: number;
   } = {},
 ) {
   const root = GROUPS[text];
-  const { parent, color, scale = 1 } = options;
+  const { parent, color, first, scale = 1 } = options;
   const paint = (name: string) =>
     name === "C" ? (color ?? ATOM.C) : (COLOR[name] ?? ATOM.C);
   const rod = new THREE.CylinderGeometry(0.052 * scale, 0.052 * scale, 1, 9);
   const steel = kit.material("#94A0AF", { roughness: 0.4 });
   const core = kit.ion(
     root.text,
-    paint(root.text),
+    first ?? paint(root.text),
     SIZE[root.text] * scale,
     parent,
   );
@@ -269,4 +279,34 @@ export function acetic(
     sign.position.set(0.72 * scale, 0.34 * scale, 0.1);
   }
   return holder;
+}
+
+/**
+ * Ligand with its real atoms. The donor atom always points to the metal, which
+ * stands at the origin of the parent.
+ */
+export function ligand(
+  kit: Kit,
+  text: string,
+  color: string,
+  radius: number,
+  parent?: THREE.Object3D,
+  /** Place of the bonded atom, when it is not the origin. */
+  to: [number, number, number] = [0, 0, 0],
+): THREE.Object3D {
+  if (!kit.studio || !isGroup(text))
+    return kit.ion(text, color, radius, parent);
+  const { ball, face } = group(kit, text, {
+    parent,
+    color,
+    first: text === "H₂O" ? color : undefined,
+    scale: Math.max(0.84, radius / 0.36),
+  });
+  const inward = new THREE.Vector3();
+  kit.before.push(() => {
+    if (!ball.visible) return;
+    inward.set(...to).sub(ball.position);
+    if (inward.lengthSq() > 1e-6) face([inward.clone().normalize()], 0.4);
+  });
+  return ball;
 }

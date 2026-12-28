@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
@@ -16,7 +17,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "The Grignard Reagent",
   badge: "8.1 · R–Mg–X",
   view: { position: [0.1, 3.1, 8.6], target: [0, 2.05, 0] },
@@ -157,5 +158,5 @@ const lab = processLab({
 });
 
 export default function GrignardReagent() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["grignard-reagent"]} />;
 }

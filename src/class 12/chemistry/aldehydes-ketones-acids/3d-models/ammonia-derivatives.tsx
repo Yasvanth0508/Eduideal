@@ -67,7 +67,7 @@ const TUBES = [
   { x: 2.3, name: "Ethanol", good: false, solid: "" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Reactions with Ammonia Derivatives",
   badge: "6.7 · C=O BECOMES C=N",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },

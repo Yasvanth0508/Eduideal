@@ -78,7 +78,7 @@ const tube = (kind: "clear" | "solid" | "oil") => (kit: Kit) => {
 };
 const seen: [string, string][] = [L.R, L.N, L.S, L.O, L.Cl, L.ring];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Hinsberg Test",
   badge: "8.3 · TELLING 1°, 2° AND 3° APART",
   view: { position: [0.4, 3.2, 9.6], target: [0.45, 2, 0] },

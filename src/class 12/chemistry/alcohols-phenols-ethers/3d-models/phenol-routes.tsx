@@ -25,7 +25,7 @@ const corner = hexagon(at(-1.6, 0.1), 0.9);
 const seat = corner(0, 2);
 const sx = seat[0];
 const low = hexagon(at(-1.6, -0.5), 0.86);
-const lab = processLab({
+export const lab = processLab({
   title: "Four Routes to Phenol",
   badge: "4.1–4.3 & 4.5 · PREPARATION",
   view: { position: [0.2, 3.1, 8.8], target: [0.05, 2.1, 0] },

@@ -120,7 +120,7 @@ const couple = (
     extra: dye(shade, shadeName),
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Azo Coupling Makes a Dye",
   badge: "10.6 · NITROGEN IS KEPT",
   view: { position: [0.1, 3.4, 9.4], target: [0.05, 2.05, 0] },
