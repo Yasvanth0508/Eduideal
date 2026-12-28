@@ -182,7 +182,7 @@ const field = (tetra: boolean) =>
 
 export const lab = processLab({
   title: "Crystal Field Splitting",
-  badge: "10.1–10.3, 10.7 · d ORBITALS AND LIGANDS",
+  badge: "9.1, 9.2, 9.6 · d ORBITALS AND LIGANDS",
   view: { position: [0.1, 3.2, 9.2], target: [0, 2.15, 0] },
   modes: [
     reaction({

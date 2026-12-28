@@ -51,7 +51,7 @@ const outer: Record<string, ReturnType<typeof a>> = {
 
 export const lab = processLab({
   title: "Werner's Experiment",
-  badge: "5.1–5.3 · PRIMARY AND SECONDARY VALENCY",
+  badge: "4.1–4.3 · PRIMARY AND SECONDARY VALENCY",
   view: { position: [0.1, 3.7, 9.9], target: [0, 2.05, 0] },
   modes: [
     reaction({

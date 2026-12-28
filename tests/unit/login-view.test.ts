@@ -39,41 +39,29 @@ describe("Login Page Desktop & Mobile Contracts", () => {
       "Must contain 'Please enter your details' subtitle"
     );
 
-    // Exact label with space before colon
     assert.ok(
-      content.includes("Email or register number :"),
-      "Must contain 'Email or register number :' label"
+      content.includes("Email or register number"),
+      "Must contain 'Email or register number' label"
     );
-    assert.ok(
-      content.includes("Password :"),
-      "Must contain 'Password :' label"
-    );
+    assert.match(content, />\s*Password\s*<\/label>/, "Must contain 'Password' label");
 
     // Exact button text
     assert.ok(content.includes("Sign in"), "Must contain 'Sign in' button text");
-
-    // Exact footer text matching reference
     assert.ok(
-      content.includes("Forgot password? contact you branch admin"),
-      "Must contain 'Forgot password? contact you branch admin' footer"
+      content.includes("Forgot password? Contact your branch admin."),
+      "Must tell what to do when the password is forgotten"
     );
 
-    // 62% / 38% split layout with red background
+    // Two equal halves, the mascot on the left and brand red on the button
+    assert.ok(content.includes("grid-cols-2"), "Must define two halves");
+    const [, mascot] = content.match(/src="(\/assets\/mascots\/[^"?]+)/) ?? [];
     assert.ok(
-      content.includes("w-[62%]"),
-      "Must define left 62% section"
+      mascot && fs.existsSync(path.join(process.cwd(), "public", mascot)),
+      "Mascot picture must exist"
     );
     assert.ok(
-      content.includes("w-[38%]"),
-      "Must define right 38% section"
-    );
-    assert.ok(
-      content.includes("bg-[#B83437]"),
-      "Must use reference crimson red #B83437 on right panel"
-    );
-    assert.ok(
-      content.includes("bg-[#B83E3B]"),
-      "Must use reference button red #B83E3B"
+      content.includes("bg-[#C0222E]"),
+      "Must use brand red #C0222E on the button"
     );
   });
 

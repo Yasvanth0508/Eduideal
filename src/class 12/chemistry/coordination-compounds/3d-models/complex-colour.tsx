@@ -33,7 +33,7 @@ const pick = (value: number) => WHEEL[((Math.round(value) % 6) + 6) % 6];
 
 export const lab = processLab({
   title: "Colour of Complexes",
-  badge: "10.8 · ABSORBED AND SEEN",
+  badge: "9.7 · ABSORBED AND SEEN",
   view: { position: [0.1, 3.2, 9.2], target: [0, 2.1, 0] },
   controls: [
     {

@@ -44,7 +44,7 @@ const SERIES: [string, string][] = [
 
 export const lab = processLab({
   title: "High Spin and Low Spin",
-  badge: "10.3–10.6 · LIGAND FIELD STRENGTH",
+  badge: "9.2–9.5 · LIGAND FIELD STRENGTH",
   view: { position: [0.1, 3.2, 9.3], target: [0, 2.15, 0] },
   controls: [
     {

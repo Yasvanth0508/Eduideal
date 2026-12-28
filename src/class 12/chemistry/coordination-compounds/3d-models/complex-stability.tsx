@@ -35,7 +35,7 @@ const LOGK = [4.0, 3.2, 2.7, 2.0];
 
 export const lab = processLab({
   title: "Stability of Complexes",
-  badge: "10.11, 3.2 · K AND β",
+  badge: "10.3, 3.2 · K AND β",
   view: { position: [0.1, 3.3, 9.4], target: [0, 2.1, 0] },
   readouts: (_, mode) =>
     mode === "steps"

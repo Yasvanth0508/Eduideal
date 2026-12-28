@@ -7,6 +7,16 @@ export const modelLinks: Record<
     { slug: "complex-stability", mode: "steps", label: "Ammonia joins copper" },
   ],
   "1.2": [
+    { slug: "double-salt-or-complex", mode: "double", label: "Double salt" },
+  ],
+  "1.3": [
+    {
+      slug: "double-salt-or-complex",
+      mode: "complex",
+      label: "Coordination salt",
+    },
+  ],
+  "1.4": [
     {
       slug: "double-salt-or-complex",
       mode: "double",
@@ -18,52 +28,44 @@ export const modelLinks: Record<
       label: "A complex in water",
     },
   ],
-  "2.1": [
-    { slug: "double-salt-or-complex", mode: "double", label: "Double salt" },
-    {
-      slug: "double-salt-or-complex",
-      mode: "complex",
-      label: "Coordination salt",
-    },
-  ],
-  "2.2": [{ slug: "parts-of-complex", mode: "parts", label: "Name the parts" }],
-  "2.3": [
+  "2.1": [{ slug: "parts-of-complex", mode: "parts", label: "Name the parts" }],
+  "2.2": [
     {
       slug: "ligand-denticity",
       mode: "mono",
       label: "A ligand gives its lone pair",
     },
   ],
-  "2.4": [
+  "2.3": [
     { slug: "coordination-shapes", mode: "tetrahedral", label: "Tetrahedral" },
     { slug: "coordination-shapes", mode: "square", label: "Square planar" },
     { slug: "coordination-shapes", mode: "octahedral", label: "Octahedral" },
   ],
-  "2.5": [
+  "2.4": [
     { slug: "parts-of-complex", mode: "parts", label: "Coordination sphere" },
   ],
-  "2.6": [
+  "2.5": [
     {
       slug: "werner-experiment",
       mode: "silver",
       label: "Counter ions and AgNO₃",
     },
   ],
-  "2.7": [
+  "2.6": [
     {
       slug: "ligand-denticity",
       mode: "hexa",
       label: "EDTA: coordination number 6",
     },
   ],
-  "2.8": [
+  "2.7": [
     {
       slug: "parts-of-complex",
       mode: "oxidation",
       label: "Charge left on the metal",
     },
   ],
-  "2.10": [
+  "2.8": [
     { slug: "parts-of-complex", mode: "types", label: "Same or mixed ligands" },
   ],
   "3.2": [
@@ -81,34 +83,32 @@ export const modelLinks: Record<
       label: "Ambidentate SCN⁻",
     },
   ],
-  "4.2": [
+  "3.4": [
     { slug: "ligand-denticity", mode: "bi", label: "How en holds a metal" },
-  ],
-  "4.6": [
     { slug: "ligand-denticity", mode: "hexa", label: "How EDTA wraps a metal" },
   ],
-  "5.1": [
+  "4.1": [
     { slug: "werner-experiment", mode: "silver", label: "Count the AgCl" },
   ],
-  "5.2": [
+  "4.2": [
     {
       slug: "werner-experiment",
       mode: "valency",
       label: "Two kinds of valency",
     },
   ],
-  "6.1": [
+  "5.1": [
     {
       slug: "effective-atomic-number",
       mode: "iron",
       label: "Count electrons in [Fe(CN)₆]⁴⁻",
     },
   ],
-  "6.2": [
+  "5.2": [
     { slug: "effective-atomic-number", mode: "nickel", label: "Ni(CO)₄" },
     { slug: "effective-atomic-number", mode: "copper", label: "[Cu(NH₃)₄]²⁺" },
   ],
-  "6.3": [
+  "5.3": [
     {
       slug: "coordination-shapes",
       mode: "linear",
@@ -120,10 +120,10 @@ export const modelLinks: Record<
       label: "Coordination number 6",
     },
   ],
-  "7.1": [
+  "6.1": [
     { slug: "parts-of-complex", mode: "naming", label: "Name it step by step" },
   ],
-  "8.3": [
+  "7.2": [
     {
       slug: "structural-isomers",
       mode: "ionisation",
@@ -137,7 +137,7 @@ export const modelLinks: Record<
     },
     { slug: "structural-isomers", mode: "solvate", label: "Solvate isomers" },
   ],
-  "8.4": [
+  "7.3": [
     {
       slug: "geometrical-isomers",
       mode: "square",
@@ -158,19 +158,15 @@ export const modelLinks: Record<
     { slug: "optical-isomers", mode: "cis", label: "Cis form is active" },
     { slug: "optical-isomers", mode: "trans", label: "Trans form is not" },
   ],
-  "9.4": [
+  "8.3": [
     { slug: "valence-bond", mode: "nicl4", label: "sp³ hybridisation" },
     { slug: "valence-bond", mode: "nicn4", label: "dsp² hybridisation" },
   ],
-  "9.5": [
-    { slug: "valence-bond", mode: "nicl4", label: "[NiCl₄]²⁻" },
-    { slug: "valence-bond", mode: "nicn4", label: "[Ni(CN)₄]²⁻" },
-  ],
-  "9.6": [
+  "8.5": [
     { slug: "valence-bond", mode: "conh36", label: "[Co(NH₃)₆]³⁺" },
     { slug: "valence-bond", mode: "cof6", label: "[CoF₆]³⁻" },
   ],
-  "9.7": [
+  "8.6": [
     { slug: "coordination-shapes", mode: "linear", label: "Linear" },
     {
       slug: "coordination-shapes",
@@ -179,30 +175,28 @@ export const modelLinks: Record<
     },
     { slug: "coordination-shapes", mode: "octahedral", label: "Octahedral" },
   ],
-  "10.2": [
+  "9.1": [
     { slug: "crystal-field", mode: "orbitals", label: "The five d orbitals" },
   ],
-  "10.3": [
+  "9.2": [
     {
       slug: "crystal-field",
       mode: "octahedral",
       label: "Octahedral splitting",
     },
   ],
-  "10.4": [
+  "9.3": [
     { slug: "spin-states", mode: "series", label: "Spectrochemical series" },
   ],
-  "10.6": [
-    { slug: "spin-states", mode: "spin", label: "Weak or strong field" },
-  ],
-  "10.7": [
+  "9.5": [{ slug: "spin-states", mode: "spin", label: "Weak or strong field" }],
+  "9.6": [
     {
       slug: "crystal-field",
       mode: "tetrahedral",
       label: "Tetrahedral splitting",
     },
   ],
-  "10.8": [
+  "9.7": [
     { slug: "complex-colour", mode: "wheel", label: "Colour wheel" },
     {
       slug: "complex-colour",
@@ -210,8 +204,7 @@ export const modelLinks: Record<
       label: "Blue vitriol loses its colour",
     },
   ],
-  "10.10": [
-    { slug: "metal-carbonyls", mode: "synergic", label: "Synergic bonding" },
+  "10.1": [
     {
       slug: "metal-carbonyls",
       mode: "simple",
@@ -219,11 +212,14 @@ export const modelLinks: Record<
     },
     { slug: "metal-carbonyls", mode: "double", label: "Mn₂ and Co₂ carbonyls" },
   ],
-  "10.11": [
+  "10.2": [
+    { slug: "metal-carbonyls", mode: "synergic", label: "Synergic bonding" },
+  ],
+  "10.3": [
     { slug: "complex-stability", mode: "steps", label: "Stepwise formation" },
     { slug: "complex-stability", mode: "chelate", label: "Chelate effect" },
   ],
-  "10.12": [
+  "10.4": [
     {
       slug: "complexes-in-use",
       mode: "haem",

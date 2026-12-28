@@ -83,7 +83,7 @@ const D: Tag = ["d", "#C2557A", 0.36];
 
 export const lab = processLab({
   title: "Geometrical Isomers: cis and trans",
-  badge: "8.4 · SAME FORMULA, DIFFERENT POSITIONS",
+  badge: "7.3 · SAME FORMULA, DIFFERENT POSITIONS",
   view: { position: [0.1, 3.3, 9.2], target: [0, 2, 0] },
   modes: [
     reaction({

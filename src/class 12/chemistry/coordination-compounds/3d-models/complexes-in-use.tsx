@@ -34,7 +34,7 @@ const polar = (degrees: number, far: number): V3 => {
 
 export const lab = processLab({
   title: "Complexes in Life and Industry",
-  badge: "10.12 · BLOOD, METALS, MEDICINE",
+  badge: "10.4 · BLOOD, METALS, MEDICINE",
   view: { position: [0.1, 3.3, 9.2], target: [0, 2.05, 0] },
   modes: [
     reaction({

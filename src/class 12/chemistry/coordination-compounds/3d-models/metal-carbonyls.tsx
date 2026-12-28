@@ -47,7 +47,7 @@ const unit = (x: number, y: number, z: number): V3 => {
 
 export const lab = processLab({
   title: "Metal Carbonyls and Synergic Bonding",
-  badge: "10.10 · Ni, Fe, Cr, Mn, Co WITH CO",
+  badge: "10.1, 10.2 · Ni, Fe, Cr, Mn, Co WITH CO",
   view: { position: [0.1, 3.2, 9.2], target: [0, 2.1, 0] },
   modes: [
     reaction({

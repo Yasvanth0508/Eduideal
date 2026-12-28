@@ -75,7 +75,7 @@ const NAME = parts(
 
 export const lab = processLab({
   title: "Parts of a Coordination Compound",
-  badge: "2.2–2.10, 7.1 · K₄[Fe(CN)₆]",
+  badge: "2.1–2.8, 6.1 · K₄[Fe(CN)₆]",
   view: { position: [0.1, 3.1, 9.4], target: [0, 2.15, 0] },
   modes: [
     mixed({

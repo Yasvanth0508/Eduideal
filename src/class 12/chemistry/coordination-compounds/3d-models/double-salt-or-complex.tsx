@@ -33,7 +33,7 @@ const free = (x: number, y: number): V3 => at(x, y - 0.25, 0.5);
 
 export const lab = processLab({
   title: "Double Salt or Complex?",
-  badge: "1.1, 1.2, 2.1 · WHAT HAPPENS IN WATER",
+  badge: "1.1–1.4 · WHAT HAPPENS IN WATER",
   view: { position: [0.1, 3.5, 10.8], target: [0, 1.75, 0] },
   modes: [
     mixed({

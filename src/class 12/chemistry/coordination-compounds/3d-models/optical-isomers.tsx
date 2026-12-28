@@ -101,7 +101,7 @@ const mirror = ({ id, label, ligands, rings, match, steps, takeaway }: Pair) =>
 
 export const lab = processLab({
   title: "Optical Isomers of Complexes",
-  badge: "8.4 · MIRROR IMAGES",
+  badge: "7.3 · MIRROR IMAGES",
   view: { position: [0.1, 3.2, 9.4], target: [0, 2.15, 0] },
   modes: [
     mirror({

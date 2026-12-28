@@ -181,7 +181,7 @@ const CASES: Case[] = [
 
 export const lab = processLab({
   title: "Valence Bond Theory",
-  badge: "9.2–9.8 · HYBRIDISATION AND SHAPE",
+  badge: "8.2–8.7 · HYBRIDISATION AND SHAPE",
   view: { position: [0.1, 3.3, 9.8], target: [0, 2.35, 0] },
   readouts: (_, mode) => {
     const now = CASES.find(({ id }) => id === mode)!;

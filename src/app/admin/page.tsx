@@ -52,12 +52,20 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         title="Students"
         description={`${user.branchName} branch - ${totalCount} ${studentWord}`}
         action={
-          <Link
-            href="/admin/students/new"
-            className="inline-flex items-center justify-center h-9 px-4 rounded-md text-sm font-medium bg-[#C0222E] text-white hover:bg-[#a61a24] active:bg-[#91161f] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C0222E]/20"
-          >
-            Add student
-          </Link>
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/mascots/04-admin-dashboard.png"
+              alt="Admin Dashboard Mascot"
+              className="hidden sm:block h-12 w-12 object-contain select-none"
+            />
+            <Link
+              href="/admin/students/new"
+              className="inline-flex items-center justify-center h-9 px-4 rounded-md text-sm font-medium bg-[#C0222E] text-white hover:bg-[#a61a24] active:bg-[#91161f] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C0222E]/20"
+            >
+              Add student
+            </Link>
+          </div>
         }
       />
 

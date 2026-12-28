@@ -32,7 +32,7 @@ const five = DIRS.octa.filter((_, i) => i !== 2);
 
 export const lab = processLab({
   title: "Structural Isomers of Complexes",
-  badge: "8.3 · SAME FORMULA, DIFFERENT BONDS",
+  badge: "7.2 · SAME FORMULA, DIFFERENT BONDS",
   view: { position: [0.3, 3.1, 10], target: [0.25, 2.15, 0] },
   modes: [
     mixed({

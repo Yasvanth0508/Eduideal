@@ -41,7 +41,7 @@ const body = complex(
 
 export const lab = processLab({
   title: "Ambidentate Ligands and Linkage Isomers",
-  badge: "3.3, 8.3 · TWO DONOR ATOMS, ONE BOND",
+  badge: "3.3, 7.2 · TWO DONOR ATOMS, ONE BOND",
   view: { position: [0.1, 3.1, 9], target: [0, 2.15, 0] },
   modes: [
     mixed({

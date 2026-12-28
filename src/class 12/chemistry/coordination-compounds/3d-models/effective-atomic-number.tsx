@@ -124,7 +124,7 @@ const count = ({
 
 export const lab = processLab({
   title: "Effective Atomic Number",
-  badge: "6.1, 6.2 · COUNTING ELECTRONS",
+  badge: "5.1, 5.2 · COUNTING ELECTRONS",
   view: { position: [0.1, 3.3, 9.6], target: [0, 2.2, 0] },
   modes: [
     count({

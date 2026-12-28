@@ -95,7 +95,7 @@ const shape = ({
 
 export const lab = processLab({
   title: "Shapes of Complexes",
-  badge: "2.4, 6.3, 9.7 · COORDINATION POLYHEDRA",
+  badge: "2.3, 5.3, 8.6 · COORDINATION POLYHEDRA",
   view: { position: [0.1, 3.1, 9], target: [0, 2.15, 0] },
   modes: [
     shape({
