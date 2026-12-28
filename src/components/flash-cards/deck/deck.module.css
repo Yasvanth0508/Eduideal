@@ -1,0 +1,177 @@
+.stage {
+  --h: clamp(612px, calc(100svh - 190px), 690px);
+  --w: min(calc(var(--h) * 0.84), 100%);
+  background: color-mix(in srgb, var(--ground) 11%, #fff);
+  transition: background-color 600ms ease;
+}
+@media (min-width: 900px) {
+  .stage {
+    --h: clamp(450px, calc(100svh - 312px), 620px);
+    --w: calc(var(--h) * 0.84);
+  }
+}
+.table {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  perspective: 2200px;
+}
+
+/* The next two cards wait behind the first one. */
+.waiting {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 300ms ease;
+}
+.waiting[data-place="1"] {
+  transform: translate(9px, 5px) rotate(2.4deg);
+}
+.waiting[data-place="2"] {
+  transform: translate(-9px, 8px) rotate(-2.8deg);
+}
+.table[data-open="true"] .waiting {
+  opacity: 0;
+}
+
+/* Moves with the finger, then flies off to its side. */
+.mover {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  animation: deal 460ms cubic-bezier(0.2, 0.9, 0.25, 1.1);
+}
+.mover[data-settle="true"] {
+  transition:
+    transform 340ms cubic-bezier(0.3, 0.7, 0.3, 1),
+    opacity 340ms ease;
+}
+@keyframes deal {
+  from {
+    transform: translate(9px, 5px) rotate(2.4deg) scale(0.965);
+  }
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  box-shadow: 0 18px 40px -18px rgb(20 20 30 / 0.45);
+}
+
+/* Phone and small tablet: the card flips. */
+.flip[data-open="true"] {
+  transform: rotateY(180deg);
+}
+.flip .inside {
+  transform: rotateY(180deg);
+}
+
+/* Wide screen: the cover opens like a book. */
+.book .leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 860ms cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+.book[data-open="true"] {
+  transform: translateX(50%);
+}
+.book[data-open="true"] .leaf {
+  transform: rotateY(-180deg);
+}
+/* The white page stays out of sight until the cover moves. */
+.book .notes {
+  visibility: hidden;
+  transition: visibility 0s 860ms;
+}
+.book[data-open="true"] .notes {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.book .inside {
+  transform: rotateY(180deg);
+}
+.book[data-open="true"] .inside {
+  border-radius: 22px 4px 4px 22px;
+}
+.book[data-open="true"] .notes {
+  border-radius: 4px 22px 22px 4px;
+}
+@media (hover: hover) {
+  .book[data-open="false"][data-still="true"]:hover {
+    transform: translateY(-8px);
+  }
+}
+
+.stamp {
+  transform: translateZ(90px);
+}
+.cover {
+  container-type: inline-size;
+}
+/* The text of the open card grows with the card. */
+.page {
+  container-type: inline-size;
+}
+.answer {
+  font-size: clamp(18px, 5.4cqw, 27px);
+}
+.list {
+  font-size: clamp(14px, 3.95cqw, 19px);
+}
+.hint {
+  font-size: clamp(13.5px, 3.6cqw, 17px);
+}
+.formula {
+  font-size: clamp(15px, 4.5cqw, 23px);
+}
+.coverText {
+  padding: 0 7cqw 7cqw;
+}
+.first {
+  padding-top: 6cqw;
+}
+.topic {
+  font-size: max(9px, 3.5cqw);
+}
+.question {
+  margin-top: 1.6cqw;
+  font-size: 7.1cqw;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.token {
+  transition: transform 300ms cubic-bezier(0.2, 0.9, 0.25, 1.4);
+}
+.token[aria-current="true"] {
+  transform: translateY(-4px) scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mover,
+  .card,
+  .book .leaf,
+  .waiting,
+  .token {
+    animation: none;
+    transition: none;
+  }
+}

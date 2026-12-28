@@ -2,7 +2,10 @@
 
 import React, { useMemo } from "react";
 import { Sparkles, Layers } from "lucide-react";
-import { getChapterFlashCardsComponent } from "@/class 12/flash-card-resolver";
+import {
+  getChapterFlashCardsComponent,
+  getRevisionDeck,
+} from "@/class 12/flash-card-resolver";
 import type { TopicListItem } from "@/features/subjects/types";
 
 export interface FlashCardsViewProps {
@@ -24,10 +27,22 @@ export function FlashCardsView({
   chapterDescription,
   topics = [],
 }: FlashCardsViewProps) {
+  const Deck = useMemo(
+    () => getRevisionDeck(subjectSlug, chapterSlug),
+    [subjectSlug, chapterSlug],
+  );
   // Dynamically resolve the chapter-level Flash Cards Hub
   const ChapterFlashCardsHub = useMemo(() => {
     return getChapterFlashCardsComponent(subjectSlug, chapterSlug);
   }, [subjectSlug, chapterSlug]);
+
+  if (Deck) {
+    return (
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden bg-white">
+        <Deck />
+      </div>
+    );
+  }
 
   if (ChapterFlashCardsHub) {
     return (
@@ -51,7 +66,8 @@ export function FlashCardsView({
         </h3>
         <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-4">
           Interactive spaced-repetition flashcards for{" "}
-          <span className="font-semibold text-black">{chapterName}</span> are currently being authored.
+          <span className="font-semibold text-black">{chapterName}</span> are
+          currently being authored.
         </p>
         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-100 text-neutral-600 text-xs font-medium border border-neutral-200">
           <Sparkles className="w-3.5 h-3.5 text-orange-600" />

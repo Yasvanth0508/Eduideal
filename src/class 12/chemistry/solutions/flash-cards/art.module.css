@@ -1,0 +1,82 @@
+.bubble {
+  animation: rise 2.6s linear infinite;
+}
+.vapour {
+  animation: drift 3.4s ease-in-out infinite;
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 420ms ease-in-out infinite alternate;
+}
+.bob {
+  animation: bob 3.2s ease-in-out infinite alternate;
+}
+.wave {
+  animation: wave 4.5s linear infinite;
+}
+.cross {
+  animation: cross 2.8s ease-in-out infinite;
+}
+@keyframes rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--rise, -110px));
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(5px, -11px);
+  }
+}
+@keyframes flicker {
+  to {
+    transform: scale(0.93, 1.1);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes wave {
+  to {
+    transform: translateX(-60px);
+  }
+}
+@keyframes cross {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(74px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .vapour,
+  .flame,
+  .bob,
+  .wave,
+  .cross {
+    animation: none;
+  }
+}

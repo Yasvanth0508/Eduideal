@@ -91,6 +91,35 @@ const physicsRevisions = new Map(
   }),
 );
 
+/** Illustrated decks of ten cards. They take the place of the topic list. */
+const DECKS: Record<string, Record<string, React.ComponentType>> = {
+  chemistry: {
+    solutions: dynamic(async () => {
+      const [{ RevisionDeck }, { solutionsDeck }] = await Promise.all([
+        import("@/components/flash-cards/deck/revision-deck"),
+        import("./chemistry/solutions/flash-cards/deck"),
+      ]);
+      return function SolutionsDeck() {
+        return React.createElement(RevisionDeck, { deck: solutionsDeck });
+      };
+    }),
+  },
+};
+const DECK_NAMES: Record<string, string> = {
+  "chem-c01": "solutions",
+  "unit-1-solutions": "solutions",
+};
+/** Deck of a chapter, or null while the chapter still has its topic list. */
+export function getRevisionDeck(
+  subjectSlug: string,
+  chapterSlug: string,
+): React.ComponentType | null {
+  const slug = chapterSlug.toLowerCase().trim();
+  return (
+    DECKS[subjectSlug.toLowerCase().trim()]?.[DECK_NAMES[slug] ?? slug] ?? null
+  );
+}
+
 const CHAPTER_FLASH_CARD_REGISTRY: Record<
   string,
   Record<string, React.ComponentType>
