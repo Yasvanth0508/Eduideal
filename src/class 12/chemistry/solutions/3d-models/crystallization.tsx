@@ -2,11 +2,7 @@
 
 import React from "react";
 import * as THREE from "three";
-import {
-  noise,
-  smooth,
-  type V3,
-} from "../../electrochemistry/3d-models/kit";
+import { noise, smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
 import { ABOUT } from "./about";
 import { between, crowd, INK, molecule, roam } from "./parts";
@@ -14,7 +10,7 @@ import { between, crowd, INK, molecule, roam } from "./parts";
 const BLUE = "#1D6FE0";
 /** Particles of the solute, and how many of them end in the crystal. */
 const COUNT = 26;
-const lab: Lab = {
+export const lab: Lab = {
   title: ABOUT.crystallization.title,
   badge: "6.3 · CRYSTALLISATION",
   view: { position: [0.6, 3.3, 8.2], target: [0.25, 1.65, 0] },
@@ -45,7 +41,10 @@ const lab: Lab = {
   readouts: ({ cool, dry }, mode) => {
     const go = mode === "cooling" ? cool : dry;
     return [
-      ["Solution", go < 22 ? "Not yet full" : go < 40 ? "Just saturated" : "Saturated"],
+      [
+        "Solution",
+        go < 22 ? "Not yet full" : go < 40 ? "Just saturated" : "Saturated",
+      ],
       ["Crystals", go < 32 ? "None" : go < 70 ? "Growing" : "Large and pure"],
     ];
   },
@@ -76,7 +75,8 @@ const lab: Lab = {
         [INK.water, "Water"],
         ["#F2590D", "Hot"],
       ],
-      takeaway: "Slow cooling gives few large crystals, fast cooling many small ones.",
+      takeaway:
+        "Slow cooling gives few large crystals, fast cooling many small ones.",
     },
     {
       id: "evaporation",
@@ -103,7 +103,8 @@ const lab: Lab = {
         [BLUE, "Copper sulphate"],
         [INK.water, "Water"],
       ],
-      takeaway: "Evaporation removes only the solvent, never the dissolved solid.",
+      takeaway:
+        "Evaporation removes only the solvent, never the dissolved solid.",
     },
   ],
   build(kit, mode) {
@@ -140,8 +141,12 @@ const lab: Lab = {
       return stone;
     });
     if (cooling) {
-      kit.cylinder(0.05, 4.1, kit.material("#B45309"), [-0.5, 3.52, 0]).rotation.z =
-        Math.PI / 2;
+      kit.cylinder(
+        0.05,
+        4.1,
+        kit.material("#B45309"),
+        [-0.5, 3.52, 0],
+      ).rotation.z = Math.PI / 2;
       kit.cylinder(0.016, 2.2, kit.material("#64748B"), [0, 2.4, 0], cup);
     }
     const dots = Array.from({ length: COUNT }, (_, i) => {
@@ -158,12 +163,21 @@ const lab: Lab = {
     let paintHeat = (_go: number, _t: number) => undefined as void;
     if (cooling) {
       const tube = kit.group([2.25, 0.15, 0]);
-      kit.cylinder(0.16, 2.8, kit.material("#EAF1F8", { opacity: 0.5 }), [0, 1.5, 0], tube);
+      kit.cylinder(
+        0.16,
+        2.8,
+        kit.material("#EAF1F8", { opacity: 0.5 }),
+        [0, 1.5, 0],
+        tube,
+      );
       const red = kit.material("#F2590D", { clearcoat: 1 });
       kit.mesh(new THREE.SphereGeometry(0.26, 20, 14), red, [0, 0.12, 0], tube);
       const column = kit.cylinder(0.075, 1, red, [0, 0, 0], tube);
       const label = kit.label("", [2.25, 3.35, 0], { tone: "#F2590D" });
-      const [hot, cold] = [new THREE.Color("#F2590D"), new THREE.Color("#2563EB")];
+      const [hot, cold] = [
+        new THREE.Color("#F2590D"),
+        new THREE.Color("#2563EB"),
+      ];
       paintHeat = (go) => {
         const tall = 2.4 - go * 1.7;
         column.scale.y = tall;
@@ -172,8 +186,13 @@ const lab: Lab = {
         label(`${Math.round(80 - go * 60)} °C`);
       };
     } else {
-      const vapour = Array.from({ length: 9 }, () => molecule(kit, "water", cup));
-      kit.label("Water vapour", [1.35, 3.5, 0], { steps: [1], tone: "#0284C7" });
+      const vapour = Array.from({ length: 9 }, () =>
+        molecule(kit, "water", cup),
+      );
+      kit.label("Water vapour", [1.35, 3.5, 0], {
+        steps: [1],
+        tone: "#0284C7",
+      });
       paintHeat = (go, t) =>
         vapour.forEach((item, i) => {
           const u = (((t * 0.16 + i / 9) % 1) + 1) % 1;
@@ -187,11 +206,18 @@ const lab: Lab = {
           item.scale.setScalar(Math.max(0.01, Math.min(1, u * 5, (1 - u) * 4)));
         });
     }
-    kit.label("Dissolved copper sulphate", [-2.7, 2.5, 0.8], { steps: [0], tone: BLUE });
-    kit.label(cooling ? "Crystal on a thread" : "Crystals", cooling ? [-0.5, 0.2, 1.75] : [-0.5, -0.1, 2.2], {
-      steps: [1, 2],
+    kit.label("Dissolved copper sulphate", [-2.7, 2.5, 0.8], {
+      steps: [0],
       tone: BLUE,
     });
+    kit.label(
+      cooling ? "Crystal on a thread" : "Crystals",
+      cooling ? [-0.5, 0.2, 1.75] : [-0.5, -0.1, 2.2],
+      {
+        steps: [1, 2],
+        tone: BLUE,
+      },
+    );
     return ({ t, v }) => {
       const go = (cooling ? (v.cool ?? 0) : (v.dry ?? 0)) / 100;
       const level = cooling ? full : full * (1 - go * 0.62);
@@ -205,7 +231,11 @@ const lab: Lab = {
           ...(seeds[i].size.map((s) => Math.max(0.01, s * size)) as V3),
         );
       });
-      const room = { r: radius - 0.35, low: 0.4, high: Math.max(0.55, level - 0.2) };
+      const room = {
+        r: radius - 0.35,
+        low: 0.4,
+        high: Math.max(0.55, level - 0.2),
+      };
       dots.forEach(({ dot, joins, start }, i) => {
         const swim = roam(i + 30, t, room, 1 + (cooling ? (1 - go) * 1.2 : 0));
         const goal = seeds[i % seeds.length].at;

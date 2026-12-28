@@ -2,11 +2,7 @@
 
 import React from "react";
 import type * as THREE from "three";
-import {
-  noise,
-  type Kit,
-  type V3,
-} from "../../electrochemistry/3d-models/kit";
+import { noise, type Kit, type V3 } from "../../electrochemistry/3d-models/kit";
 import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
 import { ABOUT } from "./about";
 import { crowd, float, INK, type Kind } from "./parts";
@@ -33,7 +29,11 @@ const jar = (kit: Kit, parent: THREE.Object3D) => {
   kit.cylinder(1.12, 0.14, kit.material("#94A3B8"), [0, 2.66, 0], parent);
 };
 const inGas =
-  (kind: Kind, count: number, source?: (kit: Kit, at: THREE.Object3D) => void) =>
+  (
+    kind: Kind,
+    count: number,
+    source?: (kit: Kit, at: THREE.Object3D) => void,
+  ) =>
   (kit: Kit, parent: THREE.Object3D): Draw => {
     jar(kit, parent);
     source?.(kit, parent);
@@ -69,7 +69,7 @@ const inMetal =
     },
   ) =>
   (kit: Kit, parent: THREE.Object3D): Draw => {
-        const size = 0.33;
+    const size = 0.33;
     const block = kit.group([0, 0.42, 0], parent);
     block.rotation.y = -0.42;
     const wet: THREE.Object3D[] = [];
@@ -107,7 +107,9 @@ const inMetal =
         })
       : [];
     return (t) => {
-      small.forEach((ball, k) => ball.scale.setScalar(1 + 0.08 * Math.sin(t * 3 + k)));
+      small.forEach((ball, k) =>
+        ball.scale.setScalar(1 + 0.08 * Math.sin(t * 3 + k)),
+      );
       wet.forEach((ball, k) =>
         ball.scale.set(
           1 + 0.05 * Math.sin(t * 2 + k),
@@ -197,7 +199,9 @@ const CASES: Record<"gas" | "liquid" | "solid", [Case, Case, Case]> = {
       name: "Solid in solid",
       example: "Copper in gold",
       tone: INK.Au,
-      build: inMetal(INK.Au, "Au", { swap: [INK.Cu, "Cu", [2, 6, 10, 13, 17]] }),
+      build: inMetal(INK.Au, "Au", {
+        swap: [INK.Cu, "Cu", [2, 6, 10, 13, 17]],
+      }),
     },
   ],
 };
@@ -210,8 +214,10 @@ const steps = (texts: [string, string, string], kind: keyof typeof CASES) => [
     title: "Three solutions, one kind of solvent",
     text: {
       gas: "In all three jars the solvent is nitrogen gas. Only the solute is different.",
-      liquid: "In all three glasses the solvent is water. Only the solute is different.",
-      solid: "In all three blocks the solvent is a metal. Only the solute is different.",
+      liquid:
+        "In all three glasses the solvent is water. Only the solute is different.",
+      solid:
+        "In all three blocks the solvent is a metal. Only the solute is different.",
     }[kind],
   },
   ...CASES[kind].map(({ name, example }, i) => ({
@@ -221,12 +227,15 @@ const steps = (texts: [string, string, string], kind: keyof typeof CASES) => [
   })),
 ];
 
-const lab: Lab = {
+export const lab: Lab = {
   title: ABOUT["types-of-solutions"].title,
   badge: "2.1 & 2.2 · 9 TYPES",
   view: { position: [0.4, 3.3, 10.4], target: [0, 1.5, 0] },
   readouts: (_, mode) =>
-    CASES[mode as keyof typeof CASES].map(({ name, example }) => [name, example]),
+    CASES[mode as keyof typeof CASES].map(({ name, example }) => [
+      name,
+      example,
+    ]),
   modes: [
     {
       id: "gas",

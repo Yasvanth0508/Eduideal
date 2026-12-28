@@ -1,68 +1,7 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import {
-  Maximize2,
-  Minimize2,
-} from "lucide-react";
-
-/**
- * Recursively disposes geometries and materials inside a Three.js object tree.
- */
-export function disposeObject(root: THREE.Object3D): void {
-  root.traverse((obj) => {
-    if (obj instanceof THREE.Mesh || obj instanceof THREE.Line) {
-      obj.geometry?.dispose();
-      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-      mats.forEach((m) => m?.dispose());
-    }
-  });
-}
-
-/**
- * Provides standardized Zoom In, Zoom Out, and Reset View callbacks for OrbitControls.
- */
-export function useCameraControls(
-  cameraRef: React.RefObject<THREE.PerspectiveCamera | null>,
-  controlsRef: React.RefObject<OrbitControls | null>,
-  defaultPosition: [number, number, number],
-  defaultTarget: [number, number, number]
-) {
-  const zoomIn = useCallback(() => {
-    const cam = cameraRef.current;
-    const ctrl = controlsRef.current;
-    if (!cam || !ctrl) return;
-    const dir = new THREE.Vector3().subVectors(cam.position, ctrl.target);
-    dir.multiplyScalar(0.8);
-    if (dir.length() >= ctrl.minDistance) {
-      cam.position.copy(ctrl.target).add(dir);
-    }
-  }, [cameraRef, controlsRef]);
-
-  const zoomOut = useCallback(() => {
-    const cam = cameraRef.current;
-    const ctrl = controlsRef.current;
-    if (!cam || !ctrl) return;
-    const dir = new THREE.Vector3().subVectors(cam.position, ctrl.target);
-    dir.multiplyScalar(1.25);
-    if (dir.length() <= ctrl.maxDistance) {
-      cam.position.copy(ctrl.target).add(dir);
-    }
-  }, [cameraRef, controlsRef]);
-
-  const resetView = useCallback(() => {
-    const cam = cameraRef.current;
-    const ctrl = controlsRef.current;
-    if (!cam || !ctrl) return;
-    cam.position.set(...defaultPosition);
-    ctrl.target.set(...defaultTarget);
-    ctrl.update();
-  }, [cameraRef, controlsRef, defaultPosition, defaultTarget]);
-
-  return { zoomIn, zoomOut, resetView };
-}
+import React, { useEffect, useRef, useState } from "react";
+import { Maximize2, Minimize2 } from "lucide-react";
 
 export interface SolutionsModelShellProps {
   title: string;

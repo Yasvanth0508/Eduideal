@@ -51,11 +51,17 @@ function bottle(kit: Kit) {
   const name = kit.text("SODA", 0.95, "#ffffff", [0, 0.42, 0], body);
   name.plane.position.z = 1.05;
   const cap = kit.group([0, 3.95, 0], body);
-  kit.cylinder(0.42, 0.3, kit.material("#C0222E", { clearcoat: 1 }), [0, 0, 0], cap);
+  kit.cylinder(
+    0.42,
+    0.3,
+    kit.material("#C0222E", { clearcoat: 1 }),
+    [0, 0, 0],
+    cap,
+  );
   return { body, cap, drink };
 }
 
-const lab: Lab = {
+export const lab: Lab = {
   title: ABOUT["carbonated-beverage"].title,
   badge: "7.6 & 7.7 · HENRY’S LAW",
   view: { position: [0.7, 3.6, 10], target: [0.35, 2.4, 0] },
@@ -68,7 +74,13 @@ const lab: Lab = {
       step: 1,
       initial: 0,
       display: (value) =>
-        value < 3 ? "closed" : value < 40 ? "just opened" : value < 85 ? "some minutes" : "flat",
+        value < 3
+          ? "closed"
+          : value < 40
+            ? "just opened"
+            : value < 85
+              ? "some minutes"
+              : "flat",
       modes: ["bottle"],
     },
     {
@@ -92,7 +104,10 @@ const lab: Lab = {
         ]
       : [
           ["CO₂ pressure", open < 3 ? "High (about 3–4 atm)" : "Low"],
-          ["Dissolved CO₂", open < 3 ? "Much" : open < 85 ? "Getting less" : "Little"],
+          [
+            "Dissolved CO₂",
+            open < 3 ? "Much" : open < 85 ? "Getting less" : "Little",
+          ],
           ["Cap", open < 3 ? "Closed" : "Open"],
         ],
   modes: [
@@ -129,7 +144,8 @@ const lab: Lab = {
         [DRINK, "Drink"],
         ["#ffffff", "Gas bubble"],
       ],
-      takeaway: "More gas pressure above a liquid means more dissolved gas in it.",
+      takeaway:
+        "More gas pressure above a liquid means more dissolved gas in it.",
     },
     {
       id: "piston",
@@ -172,7 +188,12 @@ const lab: Lab = {
       kit.cylinder(radius - 0.04, 0.2, metal, [0, 0, 0], piston);
       kit.cylinder(0.09, 1.7, metal, [0, 0.9, 0], piston);
       const weights = Array.from({ length: 4 }, (_, i) =>
-        kit.box([1.5, 0.26, 0.9], kit.material(i % 2 ? "#C0222E" : "#E2574C"), [0, 0.24 + i * 0.28, 0], piston),
+        kit.box(
+          [1.5, 0.26, 0.9],
+          kit.material(i % 2 ? "#C0222E" : "#E2574C"),
+          [0, 0.24 + i * 0.28, 0],
+          piston,
+        ),
       );
       const gas = crowd(kit, "co2", 9, cup);
       const inside = crowd(kit, "co2", 20, cup);
@@ -187,7 +208,11 @@ const lab: Lab = {
       ].map(({ x: at, color }) => {
         kit.cylinder(0.24, 0.06, metal, [at, 0.9, 0]);
         kit.text(color === INK.C ? "x" : "p", 0.55, color, [at, 0.72, 0.3]);
-        return kit.cylinder(0.2, 1, kit.material(color, { clearcoat: 1 }), [at, 1, 0]);
+        return kit.cylinder(0.2, 1, kit.material(color, { clearcoat: 1 }), [
+          at,
+          1,
+          0,
+        ]);
       });
       return ({ t, v }) => {
         const press = v.press ?? 1;
@@ -199,7 +224,12 @@ const lab: Lab = {
         });
         gas.forEach((item, i) => {
           item.position.set(
-            ...roam(i, t, { r: radius - 0.3, low: level + 0.16, high: level + room - 0.06 }, 2.6),
+            ...roam(
+              i,
+              t,
+              { r: radius - 0.3, low: level + 0.16, high: level + room - 0.06 },
+              2.6,
+            ),
           );
           item.rotation.set(0, i, t * 1.4 + i);
         });
@@ -207,11 +237,23 @@ const lab: Lab = {
           const size = smooth(press * 5, i, i + 1);
           item.visible = size > 0.02;
           item.scale.setScalar(Math.max(0.01, size));
-          item.position.set(...roam(i + 40, t, { r: radius - 0.3, low: 0.25, high: level - 0.15 }));
+          item.position.set(
+            ...roam(i + 40, t, {
+              r: radius - 0.3,
+              low: 0.25,
+              high: level - 0.15,
+            }),
+          );
           item.rotation.set(0, i, t * 0.6 + i);
         });
         water.forEach((item, i) => {
-          item.position.set(...roam(i + 80, t, { r: radius - 0.25, low: 0.2, high: level - 0.12 }));
+          item.position.set(
+            ...roam(i + 80, t, {
+              r: radius - 0.25,
+              low: 0.2,
+              high: level - 0.12,
+            }),
+          );
           item.rotation.set(i, t * 0.4, 0);
         });
         bars.forEach((bar) => {
@@ -229,9 +271,20 @@ const lab: Lab = {
     const bubbles = kit.bubbles(16, "#FFFFFF", 0.1);
     // Pressure gauge.
     const dial = kit.group([2.35, 2.55, 0]);
-    const face = kit.cylinder(0.85, 0.16, kit.material("#F8FAFC"), [0, 0, 0], dial);
+    const face = kit.cylinder(
+      0.85,
+      0.16,
+      kit.material("#F8FAFC"),
+      [0, 0, 0],
+      dial,
+    );
     face.rotation.x = Math.PI / 2;
-    const ring = kit.mesh(new THREE.TorusGeometry(0.87, 0.07, 10, 44), kit.metal("#64748B"), [0, 0, 0.05], dial);
+    const ring = kit.mesh(
+      new THREE.TorusGeometry(0.87, 0.07, 10, 44),
+      kit.metal("#64748B"),
+      [0, 0, 0.05],
+      dial,
+    );
     ring.userData.lift = 0.2;
     const zone = kit.mesh(
       new THREE.TorusGeometry(0.62, 0.05, 8, 24, Math.PI * 0.36),
@@ -242,7 +295,12 @@ const lab: Lab = {
     zone.rotation.z = -0.1;
     zone.userData.lift = 0.3;
     const needle = kit.group([0, 0, 0.14], dial);
-    kit.box([0.06, 0.62, 0.04], kit.material("#0F172A"), [0, 0.24, 0], needle).userData.lift = 0.5;
+    kit.box(
+      [0.06, 0.62, 0.04],
+      kit.material("#0F172A"),
+      [0, 0.24, 0],
+      needle,
+    ).userData.lift = 0.5;
     kit.text("0", 0.42, "#334155", [-0.42, -0.34, 0.12], dial);
     kit.text("4 atm", 0.6, "#C0222E", [0.3, -0.38, 0.16], dial);
     kit.label("Pressure of CO₂", [2.35, 1.4, 0.2], { tone: "#C0222E" });
@@ -264,7 +322,11 @@ const lab: Lab = {
         if (!stay && open > 0.03) {
           const u = wrap(t * 0.32 + i / GAS);
           const rise = 3.1 + u * 2.1;
-          item.position.set((noise(i) - 0.5) * (0.3 + u * 1.4), rise, (noise(i, 2) - 0.5) * 0.4);
+          item.position.set(
+            (noise(i) - 0.5) * (0.3 + u * 1.4),
+            rise,
+            (noise(i, 2) - 0.5) * 0.4,
+          );
           item.visible = open < 0.88;
           item.scale.setScalar(0.78 * Math.max(0.01, Math.min(1, (1 - u) * 3)));
         } else {
@@ -278,10 +340,19 @@ const lab: Lab = {
         const size = smooth(kept * LIQUID, i, i + 1);
         item.visible = size > 0.02;
         item.scale.setScalar(Math.max(0.01, size * 0.8));
-        item.position.set(...roam(i + 20, t, { r: 0.75, low: 0.85, high: 2.1 }));
+        item.position.set(
+          ...roam(i + 20, t, { r: 0.75, low: 0.85, high: 2.1 }),
+        );
         item.rotation.set(0, i, t * 0.6 + i);
       });
-      bubbles(t, [-0.55, 0.4, 0] as V3, 1.95, [1.4, 0.5, 1.1], open > 0.05 && open < 0.95, 0.5);
+      bubbles(
+        t,
+        [-0.55, 0.4, 0] as V3,
+        1.95,
+        [1.4, 0.5, 1.1],
+        open > 0.05 && open < 0.95,
+        0.5,
+      );
       drink.setLevel(2.3 - 0.08 * smooth(open, 0.1, 1));
     };
   },

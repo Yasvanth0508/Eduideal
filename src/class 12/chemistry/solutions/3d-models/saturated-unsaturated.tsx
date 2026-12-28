@@ -2,11 +2,7 @@
 
 import React from "react";
 import * as THREE from "three";
-import {
-  smooth,
-  wrap,
-  type V3,
-} from "../../electrochemistry/3d-models/kit";
+import { smooth, wrap, type V3 } from "../../electrochemistry/3d-models/kit";
 import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
 import { ABOUT } from "./about";
 import { between, crowd, INK, molecule, person, roam } from "./parts";
@@ -16,7 +12,7 @@ const LIMIT = 36;
 /** One pair of balls stands for this mass. */
 const EACH = 4;
 const PAIRS = 13;
-const lab: Lab = {
+export const lab: Lab = {
   title: ABOUT["saturated-unsaturated"].title,
   badge: "6.4 & 6.5 · SOLUBILITY",
   view: { position: [0.6, 3.6, 9.6], target: [0.35, 2.05, 0] },
@@ -65,7 +61,8 @@ const lab: Lab = {
         [INK.Cl, "Cl⁻ ion"],
         ["#16A34A", "Free room"],
       ],
-      takeaway: "Unsaturated means: more solute can dissolve at this temperature.",
+      takeaway:
+        "Unsaturated means: more solute can dissolve at this temperature.",
     },
     {
       id: "sat",
@@ -123,7 +120,11 @@ const lab: Lab = {
       const cube = kit.box(
         [0.34, 0.3, 0.34],
         white,
-        [((i % 3) - 1) * 0.5, 0.05 + (i % 2) * 0.05, (Math.floor(i / 3) - 1) * 0.42],
+        [
+          ((i % 3) - 1) * 0.5,
+          0.05 + (i % 2) * 0.05,
+          (Math.floor(i / 3) - 1) * 0.42,
+        ],
         heap,
       );
       cube.rotation.set(0.2 * i, i * 1.3, 0.15 * i);
@@ -145,9 +146,22 @@ const lab: Lab = {
     // Column that shows how full the water is.
     const high = 2.7;
     kit.cylinder(0.34, 0.1, kit.material("#64748B"), [2.3, 0.05, 0]);
-    const fill = kit.cylinder(0.25, 1, kit.material("#16A34A", { clearcoat: 1 }), [2.3, 0, 0]);
-    kit.cylinder(0.3, high, kit.material("#DCEBF7", { opacity: 0.3 }), [2.3, 0.1 + high / 2, 0]);
-    kit.box([0.86, 0.04, 0.5], kit.material("#C0222E"), [2.3, 0.1 + high * 0.92, 0]);
+    const fill = kit.cylinder(
+      0.25,
+      1,
+      kit.material("#16A34A", { clearcoat: 1 }),
+      [2.3, 0, 0],
+    );
+    kit.cylinder(0.3, high, kit.material("#DCEBF7", { opacity: 0.3 }), [
+      2.3,
+      0.1 + high / 2,
+      0,
+    ]);
+    kit.box([0.86, 0.04, 0.5], kit.material("#C0222E"), [
+      2.3,
+      0.1 + high * 0.92,
+      0,
+    ]);
     kit.label("Limit: 36 g", [2.3, 0.1 + high + 0.3, 0], { tone: "#C0222E" });
     const amount = kit.label("", [2.3, -0.15, 0.4], { tone: "#16A34A" });
     const helper = person(
@@ -163,9 +177,19 @@ const lab: Lab = {
     const steel = kit.metal("#94A3B8");
     const handle = kit.cylinder(0.035, 1.3, steel, [0.75, 0.14, 0], spoon);
     handle.rotation.z = Math.PI / 2 - 0.18;
-    const bowl = kit.mesh(new THREE.SphereGeometry(0.24, 18, 12), steel, [0, 0, 0], spoon);
+    const bowl = kit.mesh(
+      new THREE.SphereGeometry(0.24, 18, 12),
+      steel,
+      [0, 0, 0],
+      spoon,
+    );
     bowl.scale.set(1.2, 0.4, 0.85);
-    kit.mesh(new THREE.SphereGeometry(0.19, 16, 10), white, [0, 0.07, 0], spoon).scale.y = 0.5;
+    kit.mesh(
+      new THREE.SphereGeometry(0.19, 16, 10),
+      white,
+      [0, 0.07, 0],
+      spoon,
+    ).scale.y = 0.5;
     const grains = Array.from({ length: 8 }, () =>
       kit.box([0.07, 0.07, 0.07], white, [0, 0, 0]),
     );
@@ -179,7 +203,11 @@ const lab: Lab = {
       grains.forEach((grain, i) => {
         const u = wrap(t * 0.9 + i / 8);
         grain.visible = pouring > 0.05;
-        grain.position.set(0.1 + 0.12 * Math.sin(i * 4), 3.6 - u * 0.9, 0.2 + 0.1 * Math.cos(i * 3));
+        grain.position.set(
+          0.1 + 0.12 * Math.sin(i * 4),
+          3.6 - u * 0.9,
+          0.2 + 0.1 * Math.cos(i * 3),
+        );
         grain.rotation.set(i, u * 5, 0);
       });
       const dissolved = Math.min(LIMIT, salt);
@@ -192,7 +220,9 @@ const lab: Lab = {
         [na, cl].forEach((ion, k) => {
           ion.visible = here > 0.02;
           const start: V3 = [2 - k * 0.2, 3.6, 0.3];
-          ion.position.set(...between(start, roam(i * 2 + k + 7, t, room), here));
+          ion.position.set(
+            ...between(start, roam(i * 2 + k + 7, t, room), here),
+          );
         });
       });
       const solid = Math.max(0, salt - LIMIT);

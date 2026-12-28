@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
 import { ThreeDModelsView } from "../../src/features/3d-models/index.js";
+import type {
+  Lab,
+  ModelAbout,
+} from "../../src/class 12/chemistry/electrochemistry/3d-models/stage.js";
 
 /** Every mode named in a lesson link must be written in that model's file. */
 function assertModesExist(
@@ -16,8 +20,12 @@ function assertModesExist(
       "utf8",
     );
     // Some models reuse the experiments of another file.
-    const shared = [...source.matchAll(/from "(\.\.?\/[^"]*3d-models\/[\w-]+)"/g)]
-      .map(([, path]) => `src/class 12/chemistry/${chapter}/3d-models/${path}.tsx`)
+    const shared = [
+      ...source.matchAll(/from "(\.\.?\/[^"]*3d-models\/[\w-]+)"/g),
+    ]
+      .map(
+        ([, path]) => `src/class 12/chemistry/${chapter}/3d-models/${path}.tsx`,
+      )
       .filter((path) => existsSync(path))
       .map((path) => readFileSync(path, "utf8"));
     assert.ok(
@@ -38,13 +46,16 @@ describe("3D Models Architecture & Resolver Contract", () => {
     assert.ok(models.length >= 1, "Expected at least 1 authored 3D model");
 
     const hasAldolModel = models.some((m) => m.slug === "aldol-condensation");
-    assert.ok(hasAldolModel, "Expected aldol-condensation model to be resolved");
+    assert.ok(
+      hasAldolModel,
+      "Expected aldol-condensation model to be resolved",
+    );
   });
 
   it("should resolve models with alternative chapter slugs", () => {
     const longSlugModels = getChapter3DModels(
       "chemistry",
-      "aldehydes-ketones-and-carboxylic-acids"
+      "aldehydes-ketones-and-carboxylic-acids",
     );
     assert.ok(longSlugModels.length >= 1);
 
@@ -53,11 +64,19 @@ describe("3D Models Architecture & Resolver Contract", () => {
   });
 
   it("maps all eight Chemical Kinetics models", async () => {
-    const { modelLinks } = await import("../../src/class 12/chemistry/chemical-kinetics/lesson.js");
+    const { modelLinks } =
+      await import("../../src/class 12/chemistry/chemical-kinetics/lesson.js");
     const models = getChapter3DModels("chemistry", "chemical-kinetics");
-    const linked = new Set(Object.values(modelLinks).flat().map(link => link.slug));
+    const linked = new Set(
+      Object.values(modelLinks)
+        .flat()
+        .map((link) => link.slug),
+    );
     assert.equal(models.length, 8);
-    assert.deepEqual(models.map(model => model.slug).sort(), [...linked].sort());
+    assert.deepEqual(
+      models.map((model) => model.slug).sort(),
+      [...linked].sort(),
+    );
     assert.equal(modelLinks["9.2"][0].slug, "energy-profile");
     assert.equal(modelLinks["9.3"][0].slug, "kinetic-energy");
     assert.equal(modelLinks["9.4"][0].mode, "activation");
@@ -67,9 +86,14 @@ describe("3D Models Architecture & Resolver Contract", () => {
   });
 
   it("should open a registered model and mode from every Amines lesson link", async () => {
-    const { modelLinks } = await import("../../src/class 12/chemistry/amines/lesson.js");
+    const { modelLinks } =
+      await import("../../src/class 12/chemistry/amines/lesson.js");
     const slugs = getChapter3DModels("chemistry", "amines").map((m) => m.slug);
-    const linked = new Set(Object.values(modelLinks).flat().map((link) => link.slug));
+    const linked = new Set(
+      Object.values(modelLinks)
+        .flat()
+        .map((link) => link.slug),
+    );
     assert.equal(slugs.length, 19);
     assert.deepEqual([...linked].sort(), [...slugs].sort());
     assertModesExist("amines", modelLinks);
@@ -79,7 +103,10 @@ describe("3D Models Architecture & Resolver Contract", () => {
     const unauthoredChapter = getChapter3DModels("chemistry", "polymers");
     assert.deepEqual(unauthoredChapter, []);
 
-    const unknownSubject = getChapter3DModels("physics", "aldehydes-ketones-acids");
+    const unknownSubject = getChapter3DModels(
+      "physics",
+      "aldehydes-ketones-acids",
+    );
     assert.deepEqual(unknownSubject, []);
   });
 
@@ -94,20 +121,22 @@ describe("3D Models Architecture & Resolver Contract", () => {
   });
 
   it("should open a registered model from every Electrochemistry lesson link", async () => {
-    const { modelLinks } = await import(
-      "../../src/class 12/chemistry/electrochemistry/lesson.js"
+    const { modelLinks } =
+      await import("../../src/class 12/chemistry/electrochemistry/lesson.js");
+    const slugs = getChapter3DModels("chemistry", "electrochemistry").map(
+      (m) => m.slug,
     );
-    const slugs = getChapter3DModels("chemistry", "electrochemistry").map((m) => m.slug);
     const linked = new Set(Object.values(modelLinks).map((link) => link.slug));
     assert.equal(slugs.length, 14);
     assert.deepEqual([...linked].sort(), [...slugs].sort());
   });
 
   it("should open a registered model and mode from every Biomolecules lesson link", async () => {
-    const { modelLinks } = await import(
-      "../../src/class 12/chemistry/biomolecules/lesson.js"
+    const { modelLinks } =
+      await import("../../src/class 12/chemistry/biomolecules/lesson.js");
+    const slugs = getChapter3DModels("chemistry", "biomolecules").map(
+      (m) => m.slug,
     );
-    const slugs = getChapter3DModels("chemistry", "biomolecules").map((m) => m.slug);
     const linked = new Set(Object.values(modelLinks).map((link) => link.slug));
     assert.equal(slugs.length, 14);
     assert.deepEqual([...linked].sort(), [...slugs].sort());
@@ -139,6 +168,48 @@ describe("3D Models Architecture & Resolver Contract", () => {
         assert.ok(existsSync(`public${poster}`), `missing ${poster}`);
       }
       assertModesExist(chapter, modelLinks);
+    });
+  }
+
+  // The sidebar of a model explains each of its modes in simple and technical words.
+  const EXPLAINED: Record<string, number> = {
+    solutions: 9,
+    electrochemistry: 14,
+    "chemical-kinetics": 8,
+    amines: 19,
+    biomolecules: 14,
+    ...LINKED,
+  };
+  for (const [chapter, count] of Object.entries(EXPLAINED)) {
+    it(`names and explains every mode of every model: ${chapter}`, async () => {
+      const folder = `../../src/class 12/chemistry/${chapter}/3d-models`;
+      const { ABOUT } = (await import(`${folder}/about.js`)) as {
+        ABOUT: Record<string, ModelAbout>;
+      };
+      const models = getChapter3DModels("chemistry", chapter);
+      assert.equal(models.length, count);
+      assert.deepEqual(
+        Object.keys(ABOUT).sort(),
+        models.map(({ slug }) => slug).sort(),
+      );
+      for (const { slug, title } of models) {
+        assert.equal(title, ABOUT[slug].title);
+        const { lab } = (await import(`${folder}/${slug}.js`)) as { lab: Lab };
+        assert.deepEqual(
+          Object.keys(ABOUT[slug].modes),
+          lab.modes.map(({ id }) => id),
+          `${slug}: modes and explanations differ`,
+        );
+        for (const [mode, text] of Object.entries(ABOUT[slug].modes)) {
+          const where = `${slug}, ${mode}`;
+          assert.ok(text.name.length > 3, `${where} has no name`);
+          assert.ok(text.simple.length > 20, `${where} has no simple words`);
+          assert.ok(
+            text.technical.length > 20,
+            `${where} has no technical words`,
+          );
+        }
+      }
     });
   }
 });

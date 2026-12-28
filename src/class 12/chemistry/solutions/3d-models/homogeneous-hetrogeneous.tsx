@@ -6,7 +6,7 @@ import { follower } from "../../biomolecules/3d-models/mol";
 import { ABOUT } from "./about";
 import { crowd, float, INK, roam, sample, type Kind } from "./parts";
 
-const lab: Lab = {
+export const lab: Lab = {
   title: ABOUT["homogeneous-hetrogeneous"].title,
   badge: "1.2 & 1.3 · MIXTURES",
   view: { position: [0.6, 3.6, 8.8], target: [0.3, 1.75, 0] },
@@ -76,7 +76,13 @@ const lab: Lab = {
   ],
   build(kit, mode) {
     const homo = mode === "homo";
-    const cup = kit.beaker([-1.35, 0, 0], 1.5, 3.3, INK.water, homo ? 2.7 : 1.5);
+    const cup = kit.beaker(
+      [-1.35, 0, 0],
+      1.5,
+      3.3,
+      INK.water,
+      homo ? 2.7 : 1.5,
+    );
     const inside = cup.group;
     kit.shadow(2.5, 0, 2.6, 2);
     if (homo) {
@@ -86,14 +92,31 @@ const lab: Lab = {
         ...crowd(kit, "cl", 8, inside),
       ];
       const same: Kind[] = ["na", "water", "cl", "water", "water", "water"];
-      const top = sample(kit, [2.5, 2.75, 0], same, "Sample from the top", "#0E7490", [1, 2]);
-      const low = sample(kit, [2.5, 0.75, 0], same, "Sample from the bottom", "#0E7490", [1, 2]);
+      const top = sample(
+        kit,
+        [2.5, 2.75, 0],
+        same,
+        "Sample from the top",
+        "#0E7490",
+        [1, 2],
+      );
+      const low = sample(
+        kit,
+        [2.5, 0.75, 0],
+        same,
+        "Sample from the bottom",
+        "#0E7490",
+        [1, 2],
+      );
       const arrows = [
         kit.arrow([0.3, 2.3, 0.2], [1.6, 2.7, 0.1], "#0E7490", 0.03),
         kit.arrow([0.3, 0.8, 0.2], [1.6, 0.75, 0.1], "#0E7490", 0.03),
       ];
       kit.label("Salt water", [-1.35, 3.75, 0], { tone: INK.Na });
-      kit.label("Same mixture", [2.5, 1.75, 0], { steps: [1, 2], tone: "#16A34A" });
+      kit.label("Same mixture", [2.5, 1.75, 0], {
+        steps: [1, 2],
+        tone: "#16A34A",
+      });
       const room = { r: 1.25, low: 0.25, high: 2.5 };
       return ({ t, step }) => {
         float(water, t, room);

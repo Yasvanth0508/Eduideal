@@ -20,7 +20,7 @@ const HOLES: [number, number][] = [
   [1.05, -0.3],
   [1.55, 0.3],
 ];
-const lab: Lab = {
+export const lab: Lab = {
   title: ABOUT["osmosis-reverse-osmosis"].title,
   badge: "10.5–10.9 · OSMOTIC PRESSURE",
   view: { position: [-3.7, 3.5, 8.3], target: [0, 1.95, 0] },
@@ -32,7 +32,8 @@ const lab: Lab = {
       max: 100,
       step: 1,
       initial: 0,
-      display: (value) => (value < 5 ? "start" : value < 95 ? "water moves" : "balance"),
+      display: (value) =>
+        value < 5 ? "start" : value < 95 ? "water moves" : "balance",
       modes: ["osmosis"],
     },
     {
@@ -55,12 +56,30 @@ const lab: Lab = {
           ["Height difference", "Shows the osmotic pressure π"],
         ]
       : [
-          ["Applied pressure", push < 0.97 ? "Smaller than π" : push <= 1.03 ? "Equal to π" : "Larger than π"],
+          [
+            "Applied pressure",
+            push < 0.97
+              ? "Smaller than π"
+              : push <= 1.03
+                ? "Equal to π"
+                : "Larger than π",
+          ],
           [
             "Water moves",
-            push < 0.97 ? "To the salt water" : push <= 1.03 ? "It stops" : "To the pure water",
+            push < 0.97
+              ? "To the salt water"
+              : push <= 1.03
+                ? "It stops"
+                : "To the pure water",
           ],
-          ["Process", push < 0.97 ? "Osmosis" : push <= 1.03 ? "Balance" : "Reverse osmosis"],
+          [
+            "Process",
+            push < 0.97
+              ? "Osmosis"
+              : push <= 1.03
+                ? "Balance"
+                : "Reverse osmosis",
+          ],
         ],
   modes: [
     {
@@ -91,7 +110,8 @@ const lab: Lab = {
         [INK.Cl, "Cl⁻ ion"],
         ["#64748B", "Membrane (SPM)"],
       ],
-      takeaway: "In osmosis only the solvent moves, always to the more concentrated solution.",
+      takeaway:
+        "In osmosis only the solvent moves, always to the more concentrated solution.",
     },
     {
       id: "reverse",
@@ -122,7 +142,8 @@ const lab: Lab = {
         [INK.Cl, "Cl⁻ ion"],
         ["#C0222E", "Piston"],
       ],
-      takeaway: "Reverse osmosis needs a pressure above the osmotic pressure and a strong membrane, for example cellulose acetate.",
+      takeaway:
+        "Reverse osmosis needs a pressure above the osmotic pressure and a strong membrane, for example cellulose acetate.",
     },
   ],
   build(kit, mode) {
@@ -131,12 +152,18 @@ const lab: Lab = {
     const glass = kit.material("#DCEBF7", { opacity: 0.2 });
     const base = kit.material("#94A3B8");
     kit.box([WIDE * 2 + 0.3, 0.12, DEEP * 2 + 0.2], base, [0, 0.06, 0]);
-    const tank = kit.box([WIDE * 2 + 0.1, 3.7, DEEP * 2 + 0.06], glass, [0, 1.95, 0]);
+    const tank = kit.box(
+      [WIDE * 2 + 0.1, 3.7, DEEP * 2 + 0.06],
+      glass,
+      [0, 1.95, 0],
+    );
     tank.renderOrder = 5;
     const fluids = [-1, 1].map((side) => {
       const body = kit.box(
         [WIDE - 0.08, 1, DEEP * 2 - 0.06],
-        kit.material(side < 0 ? "#9BD3F7" : "#4F9BE8", { opacity: side < 0 ? 0.28 : 0.38 }),
+        kit.material(side < 0 ? "#9BD3F7" : "#4F9BE8", {
+          opacity: side < 0 ? 0.28 : 0.38,
+        }),
         [side * (WIDE / 2 + 0.03), 0, 0],
       );
       body.renderOrder = 2;
@@ -175,9 +202,16 @@ const lab: Lab = {
     piston.add(force);
     const word = kit.label("", [0, 2.35, 1.15], { tone: "#C0222E" });
     // Difference of the levels = osmotic pressure.
-    const gapBar = kit.box([0.05, 1, 0.05], kit.material("#C0222E"), [2.65, 0, 0.9]);
+    const gapBar = kit.box(
+      [0.05, 1, 0.05],
+      kit.material("#C0222E"),
+      [2.65, 0, 0.9],
+    );
     const gapSign = kit.group();
-    const gapLabel = kit.label("", [0, 0, 0], { parent: gapSign, tone: "#C0222E" });
+    const gapLabel = kit.label("", [0, 0, 0], {
+      parent: gapSign,
+      tone: "#C0222E",
+    });
     const spot = (i: number, t: number, side: number, high: number): V3 => [
       side * (0.35 + noise(i, 1) * (WIDE - 0.6)) + 0.08 * Math.sin(t * 0.8 + i),
       0.32 + noise(i, 2) * (high - 0.55) + 0.08 * Math.sin(t + i * 2),
@@ -200,23 +234,37 @@ const lab: Lab = {
           item.rotation.set(i, t * 0.4 + i, 0);
         }),
       );
-      ions.forEach((ion, i) => ion.position.set(...spot(i + 70, t, 1, levels[1])));
+      ions.forEach((ion, i) =>
+        ion.position.set(...spot(i + 70, t, 1, levels[1])),
+      );
       travellers.forEach((item, i) => {
         // Water always crosses in both ways. More of it follows the arrow.
         const [y, z] = HOLES[i % HOLES.length];
         const main = Math.abs(net) < 0.04 ? i % 2 === 0 : i !== 6;
         const way = (net >= 0 ? 1 : -1) * (main ? 1 : -1);
         const u = wrap(t * 0.2 + i / 7);
-        item.position.set(way * (u - 0.5) * 2.4, y + 0.05 * Math.sin(t * 2 + i), z);
+        item.position.set(
+          way * (u - 0.5) * 2.4,
+          y + 0.05 * Math.sin(t * 2 + i),
+          z,
+        );
         item.rotation.z = t + i;
-        item.scale.setScalar(Math.max(0.01, Math.min(1, u * 6, (1 - u) * 6)) * 1.12);
+        item.scale.setScalar(
+          Math.max(0.01, Math.min(1, u * 6, (1 - u) * 6)) * 1.12,
+        );
       });
       flow[0].visible = net > 0.05;
       flow[1].visible = net < -0.05;
       flow.forEach((arrow) => {
         arrow.position.y = 2.05;
       });
-      word(net > 0.05 ? "Water flows to the salt" : net < -0.05 ? "Pure water comes out" : "No net flow");
+      word(
+        net > 0.05
+          ? "Water flows to the salt"
+          : net < -0.05
+            ? "Pure water comes out"
+            : "No net flow",
+      );
       piston.position.y = 0.12 + levels[1] + 0.1;
       force.scale.setScalar(0.35 + push * 0.55);
       const rise = levels[1] - levels[0];
@@ -225,7 +273,17 @@ const lab: Lab = {
       gapBar.scale.y = Math.max(0.01, rise);
       gapBar.position.y = 0.12 + (levels[0] + levels[1]) / 2;
       gapSign.position.set(2.65, 0.12 + levels[1] + 0.3, 0.9);
-      gapLabel(show ? "Difference = π" : reverse ? (push > 1.03 ? "p > π" : push < 0.97 ? "p < π" : "p = π") : "");
+      gapLabel(
+        show
+          ? "Difference = π"
+          : reverse
+            ? push > 1.03
+              ? "p > π"
+              : push < 0.97
+                ? "p < π"
+                : "p = π"
+            : "",
+      );
     };
   },
 };

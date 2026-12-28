@@ -31,7 +31,7 @@ const steps = (texts: [string, string, string]) => [
   },
   { title: "Up too fast", text: texts[2], set: { depth: 0 } },
 ];
-const lab: Lab = {
+export const lab: Lab = {
   title: ABOUT["scuba-divers"].title,
   badge: "7.7 · HENRY’S LAW",
   view: { position: [0, 3.3, 10.8], target: [-0.2, 2.05, 0] },
@@ -67,7 +67,8 @@ const lab: Lab = {
         ["#C81E2A", "Red blood cell"],
         ["#ffffff", "Gas bubble"],
       ],
-      takeaway: "Divers must come up slowly, so the nitrogen can leave through the lungs.",
+      takeaway:
+        "Divers must come up slowly, so the nitrogen can leave through the lungs.",
     },
     {
       id: "helium",
@@ -83,7 +84,8 @@ const lab: Lab = {
         [INK.O, "Oxygen O₂"],
         ["#ffffff", "Gas bubble"],
       ],
-      takeaway: "Helium replaces a part of the nitrogen, because it dissolves less in blood.",
+      takeaway:
+        "Helium replaces a part of the nitrogen, because it dissolves less in blood.",
     },
   ],
   build(kit, mode) {
@@ -91,35 +93,86 @@ const lab: Lab = {
     // The sea with a scale of depth.
     const sea = kit.group([-2.35, 0, 0]);
     kit.shadow(-2.35, 0, 4, 3);
-    const water = kit.box([2.7, 3.7, 1.7], kit.material("#2E9BE0", { opacity: 0.3 }), [0, 1.95, 0], sea);
+    const water = kit.box(
+      [2.7, 3.7, 1.7],
+      kit.material("#2E9BE0", { opacity: 0.3 }),
+      [0, 1.95, 0],
+      sea,
+    );
     water.renderOrder = 4;
     kit.box([2.8, 0.14, 1.8], kit.material("#E8CF9A"), [0, 0.07, 0], sea);
-    kit.box([2.7, 0.05, 1.7], kit.material("#9AD4F7", { opacity: 0.7 }), [0, 3.8, 0], sea);
+    kit.box(
+      [2.7, 0.05, 1.7],
+      kit.material("#9AD4F7", { opacity: 0.7 }),
+      [0, 3.8, 0],
+      sea,
+    );
     for (const [i, depth] of [0, 10, 20, 30, 40].entries()) {
       const y = 3.6 - (depth / 40) * 2.95;
-      kit.box([0.16, 0.03, 0.03], kit.material("#0F172A"), [-1.28, y, 0.88], sea);
+      kit.box(
+        [0.16, 0.03, 0.03],
+        kit.material("#0F172A"),
+        [-1.28, y, 0.88],
+        sea,
+      );
       if (i % 2 === 0)
-        kit.label(`${depth} m`, [-1.62, y, 0.88], { parent: sea, tone: "#0284C7" });
+        kit.label(`${depth} m`, [-1.62, y, 0.88], {
+          parent: sea,
+          tone: "#0284C7",
+        });
     }
     const coral = kit.material("#E2574C");
     for (let i = 0; i < 5; i++) {
-      const stem = kit.cylinder(0.05, 0.3 + 0.2 * noise(i), coral, [-1 + i * 0.5, 0.28, -0.5], sea, 0.09);
+      const stem = kit.cylinder(
+        0.05,
+        0.3 + 0.2 * noise(i),
+        coral,
+        [-1 + i * 0.5, 0.28, -0.5],
+        sea,
+        0.09,
+      );
       stem.rotation.z = (noise(i, 2) - 0.5) * 0.7;
     }
-    const diver = person(kit, [0, 0, 0], { suit: "#1E293B", cap: "#0F172A" }, 0.78);
+    const diver = person(
+      kit,
+      [0, 0, 0],
+      { suit: "#1E293B", cap: "#0F172A" },
+      0.78,
+    );
     sea.add(diver.group);
-    const mask = kit.box([0.3, 0.13, 0.08], kit.material("#7DD3FC", { clearcoat: 1 }), [0, 0.02, 0.19], diver.head);
+    const mask = kit.box(
+      [0.3, 0.13, 0.08],
+      kit.material("#7DD3FC", { clearcoat: 1 }),
+      [0, 0.02, 0.19],
+      diver.head,
+    );
     mask.userData.lift = 0.2;
-    const tank = kit.cylinder(0.15, 0.62, kit.material(mix ? INK.He : "#FACC15", { clearcoat: 1 }), [0, 0.92, -0.32], diver.group);
+    const tank = kit.cylinder(
+      0.15,
+      0.62,
+      kit.material(mix ? INK.He : "#FACC15", { clearcoat: 1 }),
+      [0, 0.92, -0.32],
+      diver.group,
+    );
     tank.userData.lift = -0.1;
     for (const leg of diver.legs)
-      kit.box([0.16, 0.05, 0.4], kit.material("#0EA5E9"), [0, -0.56, 0.12], leg);
+      kit.box(
+        [0.16, 0.05, 0.4],
+        kit.material("#0EA5E9"),
+        [0, -0.56, 0.12],
+        leg,
+      );
     const breath = kit.bubbles(7, "#FFFFFF", 0.07);
 
     // One blood vessel, much larger than in reality.
     const blood = vessel(kit, [2, 1.95, 0], 3.7, 1.12);
     kit.label("Blood vessel, enlarged", [2, 3.35, 0], { tone: "#D9363E" });
-    const line = kit.arrow([-1.75, 2.05, 0.9], [0.05, 2.05, 0.6], "#94A3B8", 0.025);
+    const line = kit.arrow(
+      [-1.75, 2.05, 0.9],
+      [0.05, 2.05, 0.6],
+      "#94A3B8",
+      0.025,
+    );
     line.userData.lift = 1;
     const nitrogen = crowd(kit, "n2", 26, blood.group, 0.95);
     const oxygen = crowd(kit, "o2", 5, blood.group, 0.9);
@@ -127,10 +180,18 @@ const lab: Lab = {
     const room = { r: 1.6, low: -0.82, high: 0.82, square: true, depth: 0.62 };
     const skin = kit.material("#F8FCFF", { opacity: 0.55, clearcoat: 1 });
     const pops = Array.from({ length: 8 }, (_, i) => {
-      const ball = kit.mesh(new THREE.SphereGeometry(0.27, 22, 14), skin, [0, 0, 0], blood.group);
+      const ball = kit.mesh(
+        new THREE.SphereGeometry(0.27, 22, 14),
+        skin,
+        [0, 0, 0],
+        blood.group,
+      );
       ball.renderOrder = 5;
       molecule(kit, "n2", ball, 0.8);
-      return { ball, place: roam(i + 70, 0, { ...room, r: 1.35, low: -0.55, high: 0.55 }) };
+      return {
+        ball,
+        place: roam(i + 70, 0, { ...room, r: 1.35, low: -0.55, high: 0.55 }),
+      };
     });
     const state = kit.label("", [2, 0.42, 0.9], { tone: "#C0222E" });
     const gauge = kit.label("", [-2.35, 4.2, 0], { tone: "#0284C7" });
@@ -139,14 +200,20 @@ const lab: Lab = {
     let shown = 0;
     return ({ t, dt, v, step }) => {
       // The third step always starts with the nitrogen of a deep dive.
-      if (step === 2 && shown !== 2) stored = Math.max(stored, atm(40) * share(mode));
+      if (step === 2 && shown !== 2)
+        stored = Math.max(stored, atm(40) * share(mode));
       shown = step;
       const depth = v.depth ?? 0;
       const press = atm(depth) * share(mode);
-      stored += (press - stored) * (1 - Math.exp(-dt * (press > stored ? 1.6 : 0.02)));
+      stored +=
+        (press - stored) * (1 - Math.exp(-dt * (press > stored ? 1.6 : 0.02)));
       const extra = Math.max(0, stored - press - 0.35);
       const y = 2.55 - (depth / 40) * 2.35;
-      diver.group.position.set(0.1 + 0.12 * Math.sin(t * 0.7), y + 0.05 * Math.sin(t * 1.4), 0.1);
+      diver.group.position.set(
+        0.1 + 0.12 * Math.sin(t * 0.7),
+        y + 0.05 * Math.sin(t * 1.4),
+        0.1,
+      );
       diver.group.rotation.set(0.12, 0.35 + 0.15 * Math.sin(t * 0.5), 0);
       diver.legs.forEach((leg, i) => {
         leg.rotation.x = 0.35 * Math.sin(t * 3 + i * Math.PI);
@@ -154,7 +221,14 @@ const lab: Lab = {
       diver.arms.forEach((arm, i) => {
         arm.rotation.z = (i ? 1 : -1) * (0.55 + 0.15 * Math.sin(t * 1.5));
       });
-      breath(t, [-2.1, y + 1.2, 0.3] as V3, Math.max(0.2, 2.5 - y + 0.1), [0.3, 0.1, 0.2], true, 0.5);
+      breath(
+        t,
+        [-2.1, y + 1.2, 0.3] as V3,
+        Math.max(0.2, 2.5 - y + 0.1),
+        [0.3, 0.1, 0.2],
+        true,
+        0.5,
+      );
       blood.flow(t);
       const inBubbles = Math.min(1, extra / 3.2);
       const seen = (stored / 3.9) * 24 * (1 - 0.6 * inBubbles);
@@ -173,8 +247,17 @@ const lab: Lab = {
       pops.forEach(({ ball, place }, i) => {
         const size = smooth(inBubbles * 9.5, i, i + 1);
         ball.visible = size > 0.02;
-        ball.scale.setScalar(Math.max(0.01, size * (0.8 + 0.4 * noise(i)) + 0.04 * Math.sin(t * 3 + i)));
-        ball.position.set(place[0] + 0.1 * Math.sin(t + i), place[1] + 0.08 * wrap(t * 0.2 + i), place[2]);
+        ball.scale.setScalar(
+          Math.max(
+            0.01,
+            size * (0.8 + 0.4 * noise(i)) + 0.04 * Math.sin(t * 3 + i),
+          ),
+        );
+        ball.position.set(
+          place[0] + 0.1 * Math.sin(t + i),
+          place[1] + 0.08 * wrap(t * 0.2 + i),
+          place[2],
+        );
       });
       gauge(`${Math.round(depth)} m · ${atm(depth).toFixed(1)} atm`);
       state(

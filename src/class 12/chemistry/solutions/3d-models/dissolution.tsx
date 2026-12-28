@@ -2,11 +2,7 @@
 
 import React from "react";
 import * as THREE from "three";
-import {
-  noise,
-  smooth,
-  type V3,
-} from "../../electrochemistry/3d-models/kit";
+import { noise, smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { GO } from "../../electrochemistry/3d-models/reaction";
 import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
 import { ABOUT } from "./about";
@@ -38,7 +34,7 @@ const steps = (texts: [string, string, string, string], salt: boolean) => [
     set: { go: 100 },
   },
 ];
-const lab: Lab = {
+export const lab: Lab = {
   title: ABOUT.dissolution.title,
   badge: "6.2 · DISSOLUTION",
   view: { position: [0.8, 3.4, 9.4], target: [0.45, 1.85, 0] },
@@ -46,8 +42,14 @@ const lab: Lab = {
   readouts: ({ go }, mode) => {
     const free = Math.round((go / 100) * COUNT);
     return [
-      [mode === "salt" ? "Ions in the crystal" : "Molecules in the crystal", String(COUNT - free)],
-      [mode === "salt" ? "Ions in the water" : "Molecules in the water", String(free)],
+      [
+        mode === "salt" ? "Ions in the crystal" : "Molecules in the crystal",
+        String(COUNT - free),
+      ],
+      [
+        mode === "salt" ? "Ions in the water" : "Molecules in the water",
+        String(free),
+      ],
       ["Concentration", go < 3 ? "0" : go > 97 ? "Highest" : "Rising"],
     ];
   },
@@ -70,7 +72,8 @@ const lab: Lab = {
         [INK.O, "Oxygen of water (δ−)"],
         [INK.H, "Hydrogen of water (δ+)"],
       ],
-      takeaway: "Water turns its O side to positive ions and its H side to negative ions.",
+      takeaway:
+        "Water turns its O side to positive ions and its H side to negative ions.",
     },
     {
       id: "sugar",
@@ -89,7 +92,8 @@ const lab: Lab = {
         [INK.O, "Oxygen"],
         [INK.H, "Hydrogen"],
       ],
-      takeaway: "Glucose is a non-electrolyte: it dissolves as whole molecules.",
+      takeaway:
+        "Glucose is a non-electrolyte: it dissolves as whole molecules.",
     },
   ],
   build(kit, mode) {
@@ -98,9 +102,17 @@ const lab: Lab = {
     const particles = Array.from({ length: COUNT }, (_, i) => {
       const [x, y, z] = [i % 3, Math.floor(i / 6), Math.floor((i % 6) / 3)];
       const gap = salt ? 0.4 : 0.6;
-      const home: V3 = [(x - 1) * gap, 0.3 + y * (salt ? 0.4 : 0.42), (z - 0.5) * gap];
+      const home: V3 = [
+        (x - 1) * gap,
+        0.3 + y * (salt ? 0.4 : 0.42),
+        (z - 0.5) * gap,
+      ];
       const positive = (x + y + z) % 2 === 0;
-      const body = molecule(kit, salt ? (positive ? "na" : "cl") : "glucose", cup);
+      const body = molecule(
+        kit,
+        salt ? (positive ? "na" : "cl") : "glucose",
+        cup,
+      );
       // The top layer leaves first.
       const start = 0.1 + ((COUNT - 1 - i) / COUNT) * 0.62;
       return { body, home, positive, start };
@@ -120,10 +132,14 @@ const lab: Lab = {
     });
     const out = new THREE.Vector3();
     const arm = new THREE.Vector3(0, -1, 0);
-    kit.label(salt ? "Salt crystal NaCl" : "Sugar crystal (glucose)", [-1.35, 0.95, 1.6], {
-      steps: [0],
-      tone: salt ? INK.Na : INK.sugar,
-    });
+    kit.label(
+      salt ? "Salt crystal NaCl" : "Sugar crystal (glucose)",
+      [-1.35, 0.95, 1.6],
+      {
+        steps: [0],
+        tone: salt ? INK.Na : INK.sugar,
+      },
+    );
     /** Large picture of one particle with its water shell. */
     const zoom = (
       place: V3,
@@ -171,11 +187,32 @@ const lab: Lab = {
     };
     const zooms = salt
       ? [
-          zoom([2.5, 3.05, 0], "na", 5, 0.4, "Na⁺: the O side (δ−) points to it", INK.Na),
-          zoom([2.5, 0.92, 0], "cl", 5, 0.45, "Cl⁻: the H side (δ+) points to it", INK.Cl),
+          zoom(
+            [2.5, 3.05, 0],
+            "na",
+            5,
+            0.4,
+            "Na⁺: the O side (δ−) points to it",
+            INK.Na,
+          ),
+          zoom(
+            [2.5, 0.92, 0],
+            "cl",
+            5,
+            0.45,
+            "Cl⁻: the H side (δ+) points to it",
+            INK.Cl,
+          ),
         ]
       : [
-          zoom([2.5, 1.7, 0], "glucose", 5, 0.62, "Hydrogen bonds hold the water", INK.sugar),
+          zoom(
+            [2.5, 1.7, 0],
+            "glucose",
+            5,
+            0.62,
+            "Hydrogen bonds hold the water",
+            INK.sugar,
+          ),
         ];
     return ({ t, v }) => {
       const go = (v.go ?? 0) / 100;
@@ -208,9 +245,7 @@ const lab: Lab = {
             Math.max(0.2, at[1] + out.y * reach),
             at[2] + out.z * reach,
           ];
-          water.position.set(
-            ...between(roam(i * 9 + k, t, room), shell, near),
-          );
+          water.position.set(...between(roam(i * 9 + k, t, room), shell, near));
           // O looks at the positive ion, H at the negative ion.
           const way = salt && positive ? 1 : -1;
           water.quaternion.setFromUnitVectors(arm, out.multiplyScalar(way));
