@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import {
@@ -298,5 +299,5 @@ export const lab = processLab({
 });
 
 export default function BasicNature() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["basic-nature"]} />;
 }

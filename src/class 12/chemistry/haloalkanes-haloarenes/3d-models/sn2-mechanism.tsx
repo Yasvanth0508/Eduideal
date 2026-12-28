@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ABOUT } from "./about";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   board,
   cycle,
@@ -104,7 +104,7 @@ export const lab = processLab({
       still: true,
       atoms: {},
       links: [],
-      view: { position: [0.2, 3.6, 10.6], target: [0, 1.85, 0] },
+      view: { position: [0.2, 3.9, 12.2], target: [0, 1.85, 0] },
       steps: [
         {
           f: 0,

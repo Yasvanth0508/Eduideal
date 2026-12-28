@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -192,7 +193,7 @@ export const lab = processLab({
         "Mild conditions stop at the amide. Longer heating gives the acid. Ethanamide gives ethanoic acid.",
       labels: [
         ["Amide", at(-1.7, 1), [1], GOLD],
-        ["Acid", at(-2, 1.1), [3], NEW],
+        ["Carboxylic acid", at(-2, 1.1), [3], NEW],
         ["NH₃", at(2.5, 0.95), [3], ATOM.N],
       ],
     }),
@@ -269,7 +270,7 @@ export const lab = processLab({
       ],
       takeaway:
         "The acid has one carbon more than the alkyl halide you started with.",
-      labels: [["Acid", at(-0.8, 1.35), [3], NEW]],
+      labels: [["Carboxylic acid", at(-0.8, 1.35), [3], NEW]],
     }),
     reaction({
       id: "ester",
@@ -411,5 +412,5 @@ export const lab = processLab({
 });
 
 export default function MakingAcids() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["making-acids"]} />;
 }

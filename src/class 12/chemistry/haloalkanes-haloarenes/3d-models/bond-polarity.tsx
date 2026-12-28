@@ -3,7 +3,7 @@
 import React from "react";
 import { ligand } from "../../organic/3d-models/groups";
 import { ABOUT } from "./about";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";

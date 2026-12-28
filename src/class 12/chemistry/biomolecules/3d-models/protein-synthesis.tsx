@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { type V3 } from "../../electrochemistry/3d-models/kit";
-import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab } from "../../organic/3d-models/stage";
 import { add, bond, follower, grow, mix, smooth } from "./mol";
 
 const PAINT: Record<string, string> = {
@@ -25,7 +26,7 @@ const STRAND = 1.35;
 const TOP = 3.55;
 const wide = { position: [2.7, 3.9, 11.6] as V3, target: [1.75, 2.4, 0] as V3 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "From Message to Protein",
   badge: "9.6 · 9.8 · THREE KINDS OF RNA",
   view: { position: [1, 3.9, 10.8], target: [0.1, 2.6, 0] },
@@ -225,5 +226,5 @@ const lab: Lab = {
 };
 
 export default function ProteinSynthesis() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["protein-synthesis"]} />;
 }

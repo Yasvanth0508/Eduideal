@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";
@@ -304,5 +305,5 @@ export const lab = processLab({
 });
 
 export default function CarbonylGroup() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["carbonyl-group"]} />;
 }

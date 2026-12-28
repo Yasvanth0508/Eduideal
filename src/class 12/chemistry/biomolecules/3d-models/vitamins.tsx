@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, wrap, type V3 } from "../../electrochemistry/3d-models/kit";
-import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab } from "../../organic/3d-models/stage";
 import { follower, grow, mix, smooth } from "./mol";
 
 const FAT = "#D9820F";
@@ -20,7 +21,7 @@ const VITAMINS: { name: string; fat: boolean; home: V3; days: number }[] = [
   { name: "B₁₂", fat: false, home: [-1.15, 1.45, 0.6], days: 99 },
 ];
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Fat-Soluble or Water-Soluble?",
   badge: "8.2 – 8.3 · VITAMINS",
   view: { position: [1.6, 4.7, 11.4], target: [0.35, 2.75, 0] },
@@ -164,5 +165,5 @@ const lab: Lab = {
 };
 
 export default function Vitamins() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["vitamins"]} />;
 }

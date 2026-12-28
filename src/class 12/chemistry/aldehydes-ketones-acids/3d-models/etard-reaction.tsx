@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -52,10 +53,14 @@ export const lab = processLab({
           O1: a("O", [p(1.5, 1.05), p(0.7, 0.85), p(0.7, 0.9), p(0.6, 1.05)], {
             r: 0.31,
           }),
-          K1: a("Cr", [p(2.2, 1.35), p(1.65, 1.15), p(1.9, 1.2), p(2, 1.25)], {
-            color: CR,
-            r: 0.4,
-          }),
+          K1: a(
+            "CrCl₂",
+            [p(2.2, 1.35), p(1.65, 1.15), p(1.9, 1.2), p(2, 1.25)],
+            {
+              color: CR,
+              r: 0.4,
+            },
+          ),
           Q1: a(
             "O",
             [p(2.85, 1.05), p(2.4, 1.3), p(2.65, 1.35), p(2.7, 1.35)],
@@ -66,10 +71,14 @@ export const lab = processLab({
             [p(1.5, -0.55), p(0.75, -0.5), p(1.2, -0.75), p(1.35, -0.95)],
             { r: 0.31 },
           ),
-          K2: a("Cr", [p(2.2, -0.9), p(1.65, -0.85), p(1.95, -1), p(2, -1.1)], {
-            color: CR,
-            r: 0.4,
-          }),
+          K2: a(
+            "CrCl₂",
+            [p(2.2, -0.9), p(1.65, -0.85), p(1.95, -1), p(2, -1.1)],
+            {
+              color: CR,
+              r: 0.4,
+            },
+          ),
           Q2: a(
             "O",
             [p(2.85, -0.6), p(2.4, -0.75), p(2.65, -0.95), p(2.7, -1.1)],
@@ -95,7 +104,7 @@ export const lab = processLab({
         {
           f: 0,
           title: "Toluene and chromyl chloride",
-          text: "Two CrO₂Cl₂ molecules come to the CH₃ side chain. The Cl atoms on Cr are not drawn. The solvent is CS₂.",
+          text: "Two CrO₂Cl₂ molecules come to the CH₃ side chain. The solvent is CS₂.",
           equation: "C₆H₅CH₃ + 2CrO₂Cl₂",
         },
         {
@@ -305,5 +314,5 @@ export const lab = processLab({
 });
 
 export default function EtardReaction() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["etard-reaction"]} />;
 }

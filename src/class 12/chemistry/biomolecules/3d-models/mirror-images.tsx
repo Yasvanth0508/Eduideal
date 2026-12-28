@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab } from "../../organic/3d-models/stage";
 import { ATOM, atom, bond, halo, smooth } from "./mol";
 
 // Corners of a regular tetrahedron in the Fischer view: vertical groups point
@@ -17,7 +18,7 @@ const RIGHT: V3 = [A, 0, B];
 const ARM = 1.3;
 const Y = 2.5;
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Mirror-Image Amino Acids",
   badge: "5.8 · OPTICAL ACTIVITY",
   view: { position: [1, 3.7, 10], target: [0, 2.4, 0] },
@@ -207,5 +208,5 @@ const lab: Lab = {
 };
 
 export default function MirrorImages() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["mirror-images"]} />;
 }

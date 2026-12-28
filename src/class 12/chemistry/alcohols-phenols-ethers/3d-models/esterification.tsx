@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -129,8 +130,9 @@ export const lab = processLab({
         A: a("CH₃", [at(-2.5, -0.1)], { r: 0.42 }),
         C: a("C", [at(-1.1, 0)], { r: 0.38 }),
         O: a("O", [at(-1.1, 1.3)], { r: 0.31, charge: " - " }),
-        X: a("Cl", [at(-0.5, -1.25), at(-0.75, -1.35), at(1.65, -1.35)], {
+        X: a("Cl", [at(-0.5, -1.25), at(-0.75, -1.35), at(1.5, -1.45)], {
           r: 0.38,
+          charge: "  -",
         }),
         P: a("O", [at(1.35, 0.35), at(0.25, 0.05), at(0.25, -0.05)], {
           color: GOLD,
@@ -145,6 +147,7 @@ export const lab = processLab({
         Y: a("Pyridine", [at(3.1, 1.6), at(3.1, 1.4), at(3.05, -0.85)], {
           color: ATOM.N,
           r: 0.52,
+          charge: "  +",
         }),
       },
       links: [
@@ -190,21 +193,22 @@ export const lab = processLab({
       id: "aspirin",
       label: "Aspirin",
       final: 2,
+      view: { position: [0.6, 3, 10.4], target: [0.5, 2.1, 0] },
       ...parts(kekule("r", corner, ["A"]), {
         atoms: {
           G: a("COOH", [corner(1, 2.15)], { color: BROWN, r: 0.48 }),
           O: a("O", [corner(0, 2)], { color: GOLD, r: 0.33 }),
-          H: a("H", [at(0.4, 0.15), at(1.05, -0.95), at(2.05, -1.25)], {
+          H: a("H", [at(0.4, 0.15), at(1.05, -0.95), at(2.2, -1.6)], {
             r: 0.2,
           }),
           C: a("C", [at(1.5, 0.5), at(0.85, 0.1), at(0.85, 0)], { r: 0.36 }),
           Q: a("O", [at(1.35, 1.65), at(0.75, 1.35), at(0.85, 1.25)], {
             r: 0.3,
           }),
-          M: a("CH₃", [at(0.65, 0.95), at(1.85, 0.85), at(2.1, 0.05)], {
+          M: a("CH₃", [at(0.65, 0.95), at(1.85, 0.85), at(2.05, 0.3)], {
             r: 0.4,
           }),
-          Z: a("CH₃COO", [at(2.75, 0.2), at(1.85, -0.95), at(2.85, -1.25)], {
+          Z: a("CH₃COO", [at(2.55, 0.15), at(2, -0.95), at(2.75, -1.6)], {
             color: "#64748B",
             r: 0.55,
           }),
@@ -254,5 +258,5 @@ export const lab = processLab({
 });
 
 export default function Esterification() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["esterification"]} />;
 }

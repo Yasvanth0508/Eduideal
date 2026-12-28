@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import {
   a,
@@ -129,7 +130,8 @@ export const lab = processLab({
       final: 2,
       ...parts(kekule("r", corner, ["A"]), {
         atoms: {
-          S: a("SO₃H", [seat, at(1.7, 1.45), at(2.6, 1.6)], {
+          S: a("SO₃H", [seat, 0, 0], { color: HUE.S, r: 0.46 }),
+          T: a("Na₂SO₃", [0, at(1.7, 1.45), at(2.6, 1.6)], {
             color: HUE.S,
             r: 0.5,
           }),
@@ -163,7 +165,7 @@ export const lab = processLab({
         {
           f: 1,
           title: "Melted with NaOH",
-          text: "The –SO₃H group is replaced by oxygen. Sodium phenoxide is left.",
+          text: "The –SO₃H group is replaced by oxygen and leaves as sodium sulphite. Sodium phenoxide is left.",
           equation: "C₆H₅O⁻Na⁺",
         },
         {
@@ -294,5 +296,5 @@ export const lab = processLab({
 });
 
 export default function PhenolRoutes() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["phenol-routes"]} />;
 }

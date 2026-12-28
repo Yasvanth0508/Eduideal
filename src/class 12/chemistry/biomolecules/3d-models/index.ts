@@ -1,3 +1,4 @@
+import { ABOUT } from "./about";
 import dynamic from "next/dynamic";
 import type { Model3DItem } from "../../aldehydes-ketones-acids/3d-models";
 
@@ -7,7 +8,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "glucose-chain",
     poster: "/3d-posters/biomolecules/glucose-chain.webp",
-    title: "Reading the Open Chain",
+    title: ABOUT["glucose-chain"].title,
     category: "Carbohydrates",
     formula: "CHO–(CHOH)₄–CH₂OH",
     description:
@@ -17,7 +18,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "ring-closure",
     poster: "/3d-posters/biomolecules/ring-closure.webp",
-    title: "How Glucose Closes into a Ring",
+    title: ABOUT["ring-closure"].title,
     category: "Carbohydrates",
     formula: "Open chain ⇌ α and β rings",
     description:
@@ -27,7 +28,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "disaccharides",
     poster: "/3d-posters/biomolecules/disaccharides.webp",
-    title: "Building a Disaccharide",
+    title: ABOUT["disaccharides"].title,
     category: "Carbohydrates",
     formula: "2C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O",
     description:
@@ -37,7 +38,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "polysaccharides",
     poster: "/3d-posters/biomolecules/polysaccharides.webp",
-    title: "Four Polymers of Glucose",
+    title: ABOUT["polysaccharides"].title,
     category: "Carbohydrates",
     formula: "(C₆H₁₀O₅)ₙ",
     description:
@@ -47,7 +48,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "mirror-images",
     poster: "/3d-posters/biomolecules/mirror-images.webp",
-    title: "Mirror-Image Amino Acids",
+    title: ABOUT["mirror-images"].title,
     category: "Amino Acids and Peptides",
     formula: "L-alanine and D-alanine",
     description:
@@ -57,7 +58,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "zwitterion",
     poster: "/3d-posters/biomolecules/zwitterion.webp",
-    title: "The Zwitter Ion and pH",
+    title: ABOUT["zwitterion"].title,
     category: "Amino Acids and Peptides",
     formula: "⁺H₃N–CHR–COO⁻",
     description:
@@ -67,7 +68,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "peptide-bond",
     poster: "/3d-posters/biomolecules/peptide-bond.webp",
-    title: "Making a Peptide Bond",
+    title: ABOUT["peptide-bond"].title,
     category: "Amino Acids and Peptides",
     formula: "–CO–NH–",
     description:
@@ -77,7 +78,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "protein-levels",
     poster: "/3d-posters/biomolecules/protein-levels.webp",
-    title: "Four Levels of Protein Structure",
+    title: ABOUT["protein-levels"].title,
     category: "Proteins",
     formula: "Sequence → coil → fold → assembly",
     description:
@@ -87,7 +88,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "denaturation",
     poster: "/3d-posters/biomolecules/denaturation.webp",
-    title: "Boiling an Egg: Denaturation",
+    title: ABOUT["denaturation"].title,
     category: "Proteins",
     formula: "Fold lost, sequence kept",
     description:
@@ -97,7 +98,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "enzyme-action",
     poster: "/3d-posters/biomolecules/enzyme-action.webp",
-    title: "How an Enzyme Works",
+    title: ABOUT["enzyme-action"].title,
     category: "Proteins",
     formula: "E + S → ES → E + P",
     description:
@@ -107,7 +108,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "vitamins",
     poster: "/3d-posters/biomolecules/vitamins.webp",
-    title: "Fat-Soluble or Water-Soluble?",
+    title: ABOUT["vitamins"].title,
     category: "Vitamins",
     formula: "A, D, E, K · B group, C",
     description:
@@ -117,7 +118,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "nucleotide-builder",
     poster: "/3d-posters/biomolecules/nucleotide-builder.webp",
-    title: "Building a Nucleotide",
+    title: ABOUT["nucleotide-builder"].title,
     category: "Nucleic Acids",
     formula: "Sugar + base + phosphate",
     description:
@@ -127,7 +128,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "dna-helix",
     poster: "/3d-posters/biomolecules/dna-helix.webp",
-    title: "The DNA Double Helix",
+    title: ABOUT["dna-helix"].title,
     category: "Nucleic Acids",
     formula: "A = T · G ≡ C",
     description:
@@ -137,7 +138,7 @@ export const biomolecules3DModels: Model3DItem[] = [
   {
     slug: "protein-synthesis",
     poster: "/3d-posters/biomolecules/protein-synthesis.webp",
-    title: "From Message to Protein",
+    title: ABOUT["protein-synthesis"].title,
     category: "Nucleic Acids",
     formula: "mRNA → tRNA → protein",
     description:

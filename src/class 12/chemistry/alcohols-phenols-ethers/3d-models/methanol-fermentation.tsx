@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -22,23 +23,26 @@ const hexagonAt = (x: number, y: number): Place[] =>
       y + Math.sin((i * Math.PI) / 3) * 0.85,
     ),
   );
-const sugar = hexagonAt(-0.2, 0.25);
-/** Six carbons: two pairs become ethanol, two single ones become CO₂. */
+/** Open chain of glucose: carbon 1 on the left is the aldehyde end. */
+const sugar = [0, 1, 2, 3, 4, 5].map((i) =>
+  at(-2.6 + i * 1.04, i % 2 ? 0.4 : -0.05),
+);
+/** Carbons 1, 2 and 5, 6 become ethanol. Carbons 3 and 4 become CO₂. */
 const ends = [
+  at(-2.6, 1),
+  at(-1.65, 1.15),
   at(2.2, 1.55),
-  at(-1.1, 1.2),
-  at(-1.95, 1.2),
-  at(-1.95, -0.75),
-  at(-1.1, -0.75),
-  at(2.2, 0.05),
+  at(2.2, 0),
+  at(-1.65, -0.8),
+  at(-2.6, -0.95),
 ];
-const oxygen: [Place, Place][] = [
-  [at(1.45, 0.75), at(3.05, 1.55)],
-  [at(0.75, 1.75), at(1.35, 1.55)],
-  [at(-1.15, 1.75), at(-0.35, 1.65)],
-  [at(-1.9, 0.45), at(-0.35, -0.3)],
-  [at(-1.05, -1.3), at(1.35, 0.05)],
-  [at(0.7, -1.3), at(3.05, 0.05)],
+const oxygen = [
+  [at(-2.6, -1.1), at(3.25, 1.55)],
+  [at(-1.56, 1.45), at(-0.8, 1.6)],
+  [at(-0.52, -1.1), at(1.15, 1.55)],
+  [at(0.52, 1.45), at(1.15, 0)],
+  [at(1.56, -1.1), at(-0.8, -0.35)],
+  [at(2.6, 1.45), at(3.25, 0)],
 ];
 
 export const lab = processLab({
@@ -133,40 +137,37 @@ export const lab = processLab({
       } as Record<"c0" | "o0", ReturnType<typeof a>>,
       links: (
         [
-          ["c0", "c1", "10"],
-          ["c1", "c2", "11"],
+          ["c0", "c1", "1"],
+          ["c1", "c2", "10"],
           ["c2", "c3", "10"],
-          ["c3", "c4", "11"],
-          ["c4", "c5", "10"],
-          ["c5", "c0", "10"],
-          ["c0", "o0", "12"],
-          ["c1", "o1", "10"],
-          ["c1", "o2", "01"],
-          ["c2", "o2", "10"],
-          ["c3", "o3", "10"],
-          ["c4", "o3", "01"],
-          ["c4", "o4", "10"],
-          ["c5", "o5", "12"],
-          ["c0", "o1", "02"],
-          ["c5", "o4", "02"],
+          ["c3", "c4", "10"],
+          ["c4", "c5", "1"],
+          ["c0", "o0", "20"],
+          ["c1", "o1", "1"],
+          ["c2", "o2", "12"],
+          ["c3", "o3", "12"],
+          ["c4", "o4", "1"],
+          ["c5", "o5", "10"],
+          ["c2", "o0", "02"],
+          ["c3", "o5", "02"],
         ] as [string, string, string][]
       ).map(([p, q, order]): ["c0", "o0", string, string?] => [
         p as "c0",
         q as "o0",
         order,
-        order === "01" || order === "02" ? NEW : undefined,
+        order === "02" ? NEW : undefined,
       ]),
       steps: [
         {
           f: 0,
           title: "One sugar molecule",
-          text: "Invertase first splits cane sugar into glucose and fructose. This simple picture shows the six carbons and six oxygens of one glucose. Hydrogens are left out.",
+          text: "Invertase first splits cane sugar into glucose and fructose. Here is the open chain of one glucose with its six carbons and six oxygens. Hydrogens are left out.",
           equation: "C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆",
         },
         {
           f: 1,
           title: "Yeast cuts it into four pieces",
-          text: "Zymase from yeast breaks the ring without air. Two pieces have two carbons each: ethanol. Two pieces have one carbon each: carbon dioxide, which bubbles away.",
+          text: "Zymase from yeast breaks the chain without air. The two ends become ethanol, with two carbons each. The two middle carbons become carbon dioxide, which bubbles away.",
           equation: "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂",
         },
       ],
@@ -200,5 +201,5 @@ export const lab = processLab({
 });
 
 export default function MethanolFermentation() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["methanol-fermentation"]} />;
 }

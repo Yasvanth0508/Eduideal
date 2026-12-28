@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ABOUT } from "./about";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -183,7 +183,7 @@ export const replacements = (badge: string) =>
         labels: [
           ["HCl gas", ["Xa", 0.05, -0.64], [1, 2], HUE.Cl],
           ["SO₂ gas", ["S", 0, -0.95], [2], HUE.S],
-          ["Pure R–Cl", at(-1.9, -0.8), [2], NEW],
+          ["Haloalkane R–Cl (pure)", at(-1.9, -0.8), [2], NEW],
         ],
         legend: [L.R, L.O, L.S, L.Cl, L.H, L.bond],
         takeaway:

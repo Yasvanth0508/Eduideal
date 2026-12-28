@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { benzene } from "../../electrochemistry/3d-models/reaction";
 import { bond, dots, grow } from "../../biomolecules/3d-models/mol";
@@ -86,21 +87,19 @@ export const lab = processLab({
       still: true,
       atoms: {},
       links: [],
-      view: { position: [0, 3.4, 11.4], target: [-0.2, 1.9, 0] },
+      view: { position: [0.3, 3.4, 12.2], target: [0.3, 1.95, 0] },
       steps: [
         {
           f: 0,
           title: "Ortho: a bond with itself",
           text: "In o-nitrophenol –OH and –NO₂ are neighbours. The hydrogen bond closes inside one molecule, so molecules do not hold each other. It leaves with steam.",
           equation: "Intramolecular hydrogen bond",
-          view: { position: [-3.6, 3.2, 9], target: [-3.4, 2.25, 0] },
         },
         {
           f: 1,
           title: "Para: a bond with neighbours",
           text: "In p-nitrophenol the groups are far apart. Each molecule links to the next and forms a long chain, so it does not leave with steam.",
           equation: "Intermolecular hydrogen bond",
-          view: { position: [1.6, 3, 8.4], target: [1.6, 1.8, 0] },
         },
       ],
       legend: [L.C, L.O, L.N, L.H, [ATOM.water, "Hydrogen bond"], L.ring],
@@ -149,15 +148,15 @@ export const lab = processLab({
           put("O", ATOM.O, 0.21, [n[0] + 0.42, n[1] - 0.36, 0], n);
           return { group, h, q, x, y };
         };
-        stand(kit, -3.7, "o-Nitrophenol", true, 1.4);
-        stand(kit, 1.6, "p-Nitrophenol", false, 2.5);
-        const free = [build(-4, 1.35, false), build(-3.5, 3.25, false)];
+        stand(kit, -3, "o-Nitrophenol", true, 1.4);
+        stand(kit, 2.05, "p-Nitrophenol", false, 2.4);
+        const free = [build(-3.4, 1.45, false), build(-2.9, 3.35, false)];
         const inner = free.map(({ group }) =>
           dots(kit, 3, ATOM.water, group, 0.05),
         );
         const chain = [
-          build(-0.05, 1.9, true, 0.45),
-          build(3.3, 1.55, true, 0.45),
+          build(0.4, 1.9, true, 0.45),
+          build(3.75, 1.55, true, 0.45),
         ];
         const link = dots(kit, 4, ATOM.water, undefined, 0.055);
         return ({ t }) => {
@@ -258,5 +257,5 @@ export const lab = processLab({
 });
 
 export default function PhenolSubstitution() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["phenol-substitution"]} />;
 }

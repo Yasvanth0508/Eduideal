@@ -333,7 +333,7 @@ export const lab = processLab({
         kit.text("N", 0.7, "#ffffff", [0.75, 0, 0.3], magnet);
         return ({ t }, u) => {
           const near = between([0, 1, 0], u);
-          magnet.position.y = 5.4 - 1.95 * near;
+          magnet.position.y = 6.6 - 3.15 * near;
           blocks.flat().forEach(({ arrow, start, side, i }) => {
             const order = side ? between([0, 1, 1], u) : near * 0.72;
             const goal = Math.round(start / (Math.PI * 2)) * Math.PI * 2;

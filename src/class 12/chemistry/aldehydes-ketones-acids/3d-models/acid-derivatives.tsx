@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -272,7 +273,7 @@ export const lab = processLab({
         "Phthalic acid reacts in the same way and finally gives the cyclic phthalimide.",
       labels: [
         ["Water", at(2.4, 0.5), [3], ATOM.water],
-        ["Amide", at(-1.9, -1.35), [3], NEW],
+        ["Ethanamide", at(-1.9, -1.35), [3], NEW],
       ],
       extra(kit) {
         const heat = hotplate(kit, 0, 1.7);
@@ -283,5 +284,5 @@ export const lab = processLab({
 });
 
 export default function AcidDerivatives() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["acid-derivatives"]} />;
 }

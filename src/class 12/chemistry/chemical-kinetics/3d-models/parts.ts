@@ -132,21 +132,24 @@ export function gauge(
   height: number,
   color: string,
   radius = 0.24,
+  parent?: THREE.Object3D,
 ) {
   const fill = kit.cylinder(
     radius,
     1,
     kit.material(color, { roughness: 0.4 }),
     [x, y, z],
+    parent,
   );
   const glass = kit.cylinder(
     radius + 0.05,
     height,
     kit.material("#C9DDEE", { opacity: 0.28 }),
     [x, y + height / 2, z],
+    parent,
   );
   glass.renderOrder = 4;
-  kit.cylinder(radius + 0.12, 0.08, kit.metal("#94A3B8"), [x, y, z]);
+  kit.cylinder(radius + 0.12, 0.08, kit.metal("#94A3B8"), [x, y, z], parent);
   return (value: number) => {
     const size = Math.max(0.012, Math.min(1, value) * height);
     fill.scale.y = size;

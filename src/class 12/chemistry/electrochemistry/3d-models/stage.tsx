@@ -8,7 +8,8 @@ import { LiteRenderer } from "@/lib/three-lite";
 import { SolutionsModelShell } from "../../solutions/3d-models/model-ui";
 import { Slider } from "../../chemical-kinetics/formulas/formula-ui";
 import { Kit, type Frame, type V3 } from "./kit";
-import { THEMES, type ThemeName } from "./stage-themes";
+import { THEMES, type Theme } from "./stage-themes";
+import type { ThemeName } from "./stage-themes";
 
 export interface View {
   position: V3;
@@ -100,12 +101,12 @@ const STUDIO_SKY =
   "radial-gradient(115% 95% at 50% 26%, #ffffff 0%, #eff5fb 42%, #d3e0ed 100%)";
 
 /** Bench top as a soft disc that fades into the page. */
-function makeBench(theme?: ThemeName, studio = false) {
+function makeBench(theme?: Theme, studio = false) {
   const size = theme ? 512 : studio ? 256 : 128;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const context = canvas.getContext("2d")!;
-  if (theme) THEMES[theme].floor(context, size);
+  if (theme) theme.floor(context, size);
   else if (studio) {
     const fade = context.createRadialGradient(128, 128, 16, 128, 128, 128);
     fade.addColorStop(0, "rgba(255,255,255,0.95)");
@@ -151,11 +152,14 @@ export function Stage({
   lab,
   about,
   embed,
+  theme: bright,
 }: {
   lab: Lab;
   /** Explanation of every mode. It also turns on the studio look. */
   about?: ModelAbout;
   embed?: Embed;
+  /** Bright room that a group of lessons shares. */
+  theme?: Theme;
 }) {
   const search = useSearchParams();
   const [modeId, setModeId] = useState(() => {
@@ -167,6 +171,7 @@ export function Stage({
   const mode = lab.modes.find(({ id }) => id === modeId)!;
   const meaning = about?.modes[modeId];
   const studio = Boolean(about);
+  const dark = !bright && Boolean(lab.night);
   const [step, setStep] = useState(0);
   const [own, setValues] = useState<Values>(() => ({
     ...Object.fromEntries((lab.controls ?? []).map((c) => [c.id, c.initial])),
@@ -210,11 +215,13 @@ export function Stage({
       inset: "0",
     });
     host.style.position = "relative";
-    const theme = lab.night === true ? "lab" : lab.night || undefined;
+    const theme =
+      bright ??
+      (lab.night ? THEMES[lab.night === true ? "lab" : lab.night] : undefined);
     host.style.background = theme
-      ? THEMES[theme].sky()
+      ? theme.sky()
       : (lab.sky ?? (studio ? STUDIO_SKY : ""));
-    const lights = theme && THEMES[theme].lights?.();
+    const lights = theme?.lights?.();
     const twinkle = document.createElement("div");
     if (lights) {
       twinkle.className =
@@ -228,9 +235,9 @@ export function Stage({
     layer.className = "pointer-events-none absolute inset-0 overflow-hidden";
     // The full page has a line of help at the bottom.
     if (!embed) layer.dataset.foot = "36";
-    if (theme) {
+    if (theme && dark) {
       layer.dataset.night = "true";
-      const [fill, edge] = THEMES[theme].label;
+      const [fill, edge] = theme.label;
       layer.style.setProperty("--label-fill", fill);
       layer.style.setProperty("--label-edge", edge);
     }
@@ -375,7 +382,7 @@ export function Stage({
     };
     // The place of a model never changes, so `embed` is only read once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lab]);
+  }, [lab, bright]);
 
   if (embed) return <div ref={mountRef} className={embed.className} />;
 
@@ -463,19 +470,19 @@ export function Stage({
     >
       <div
         className={`max-w-full rounded-xl border px-3.5 py-1.5 text-center shadow-sm backdrop-blur-xs ${
-          lab.night
+          dark
             ? "border-white/20 bg-slate-900/70"
             : "border-neutral-200 bg-white/90"
         }`}
       >
         <div
-          className={`text-xs font-bold leading-4 sm:text-[13px] ${lab.night ? "text-red-300" : "text-[#C0222E]"}`}
+          className={`text-xs font-bold leading-4 sm:text-[13px] ${dark ? "text-red-300" : "text-[#C0222E]"}`}
         >
           {typeset(meaning.name)}
         </div>
         {meaning.reaction && (
           <div
-            className={`mt-0.5 text-[11px] font-semibold leading-4 sm:text-[13px] ${lab.night ? "text-slate-50" : "text-neutral-900"}`}
+            className={`mt-0.5 text-[11px] font-semibold leading-4 sm:text-[13px] ${dark ? "text-slate-50" : "text-neutral-900"}`}
           >
             {typeset(meaning.reaction)}
           </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, wrap } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
@@ -290,5 +291,5 @@ export const lab = processLab({
 });
 
 export default function AldehydeTests() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["aldehyde-tests"]} />;
 }

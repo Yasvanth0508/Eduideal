@@ -1,13 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, wrap, type V3 } from "../../electrochemistry/3d-models/kit";
-import {
-  Stage,
-  type Lab,
-  type Step,
-} from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab, type Step } from "../../organic/3d-models/stage";
 import { ATOM, atom, bond, follower, grow, smooth } from "./mol";
 
 const UNIT = 0.52;
@@ -20,7 +17,6 @@ const curve = (u: number, barrier: number): V3 => {
   const base = 1.7 - 0.55 * smooth(u, 0.3, 0.75);
   return [3.2 + u * 3.0, base + hill * barrier, -0.4];
 };
-const graph = { position: [4.3, 3.2, 8.4] as V3, target: [3.6, 2.2, 0] as V3 };
 const near = { position: [0.8, 4, 9.4] as V3, target: [0.2, 2.6, 0] as V3 };
 
 const fits: Step[] = [
@@ -49,11 +45,10 @@ const fits: Step[] = [
   {
     title: "A lower hill to climb",
     text: "The red path with the enzyme has a much lower activation energy than the grey path without it. Start and finish levels stay the same.",
-    view: graph,
   },
 ];
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "How an Enzyme Works",
   badge: "7.6 · ACTIVE SITE",
   view: { position: [2.6, 4.1, 11], target: [1.7, 2.15, 0] },
@@ -251,5 +246,5 @@ const lab: Lab = {
 };
 
 export default function EnzymeAction() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["enzyme-action"]} />;
 }

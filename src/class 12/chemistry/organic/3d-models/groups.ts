@@ -2,30 +2,22 @@ import * as THREE from "three";
 import { ATOM } from "../../biomolecules/3d-models/mol";
 import type { Kit } from "../../electrochemistry/3d-models/kit";
 
-/* Groups such as CH₃, OH or NO₂ as their real atoms. The atoms always point
-   away from the bonds of the group, with the angles of real molecules. */
+/* Groups such as OH, NO₂ or COOH as simple atoms. An alkyl group is one ball
+   with its formula, and hydrogen sits directly on its atom without a stick. */
 
 interface Twig {
   text: string;
   /** Double or triple bond to the atom before. */
   order?: 2 | 3;
-  charge?: "+" | "-";
   twigs?: Twig[];
 }
 const H: Twig = { text: "H" };
 const O2: Twig = { text: "O", order: 2 };
 const OH: Twig = { text: "O", twigs: [H] };
-const CH3: Twig = { text: "C", twigs: [H, H, H] };
-const CH2 = (next: Twig): Twig => ({ text: "C", twigs: [next, H, H] });
+const CH3: Twig = { text: "CH₃" };
 
 /** The first atom of each group is the one that forms the bond. */
 const GROUPS: Record<string, Twig> = {
-  CH: { text: "C", twigs: [H] },
-  "CH₂": { text: "C", twigs: [H, H] },
-  "CH₃": CH3,
-  "C₂H₅": CH2(CH3),
-  "C₃H₇": CH2(CH2(CH3)),
-  "(CH₃)₃C": { text: "C", twigs: [CH3, CH3, CH3] },
   OH: OH,
   HO: OH,
   "H₂O": { text: "O", twigs: [H, H] },
@@ -45,17 +37,20 @@ const GROUPS: Record<string, Twig> = {
   CHO: { text: "C", twigs: [O2, H] },
   COOH: { text: "C", twigs: [O2, OH] },
   "COCH₃": { text: "C", twigs: [O2, CH3] },
-  "CH₂OH": CH2(OH),
+  "CH₂OH": { text: "CH₂", twigs: [OH] },
   "OCH₃": { text: "O", twigs: [CH3] },
-  "OC₂H₅": { text: "O", twigs: [CH2(CH3)] },
-  "SO₃H": { text: "S", twigs: [O2, O2, OH] },
-  "CH₃COOH": { text: "C", twigs: [H, H, H, { text: "C", twigs: [O2, OH] }] },
-  "CH₃COO": {
-    text: "C",
-    twigs: [H, H, H, { text: "C", twigs: [O2, { text: "O" }] }],
+  "OC₂H₅": { text: "O", twigs: [{ text: "C₂H₅" }] },
+  "CH₃COOH": { text: "CH₃", twigs: [{ text: "C", twigs: [O2, OH] }] },
+  /** Bonded through its oxygen, as in an anhydride. */
+  "CH₃COO": { text: "O", twigs: [{ text: "C", twigs: [O2, CH3] }] },
+  "CH₃COO⁻": {
+    text: "CH₃",
+    twigs: [{ text: "C", twigs: [O2, { text: "O" }] }],
   },
 };
 export const isGroup = (text: string) => text in GROUPS;
+/** Atom of a group that forms the bond. */
+export const firstAtom = (text: string) => GROUPS[text]?.text ?? text;
 
 const COLOR: Record<string, string> = {
   C: ATOM.C,
@@ -65,20 +60,17 @@ const COLOR: Record<string, string> = {
   S: "#D09A10",
 };
 const SIZE: Record<string, number> = {
-  H: 0.135,
+  H: 0.155,
   C: 0.25,
-  O: 0.235,
-  N: 0.24,
+  O: 0.27,
+  N: 0.27,
   S: 0.29,
 };
-/** Distance from an atom to the next one. */
-const REACH: Record<string, number> = {
-  H: 0.37,
-  C: 0.56,
-  O: 0.5,
-  N: 0.52,
-  S: 0.56,
-};
+/** Balls that carry a formula, such as CH₃, are a little larger. */
+const sizeOf = (text: string) => SIZE[text] ?? 0.33;
+/** Hydrogen touches its atom. Other atoms leave a short piece of the bond. */
+const reachOf = (from: string, to: string) =>
+  to === "H" ? sizeOf(from) + 0.05 : sizeOf(from) + sizeOf(to) + 0.08;
 
 const X = new THREE.Vector3(1, 0, 0);
 const Y = new THREE.Vector3(0, 1, 0);
@@ -94,24 +86,10 @@ function places(
   const many = twigs.length;
   const flat = twigs.some(({ order }) => order === 2) && many === 2;
   if (!bonds.length) {
-    if (many === 1) return [new THREE.Vector3(0.78, 0.62, 0)];
+    if (many === 1)
+      return [twigs[0].twigs ? X.clone() : new THREE.Vector3(-0.78, 0.62, 0)];
     if (many === 2)
       return [-1, 1].map((s) => new THREE.Vector3(s * 0.79, -0.61, 0));
-    if (many === 4) {
-      // Three atoms to the left, the fourth one to the right.
-      const back = turnAround(68);
-      return [
-        ...[0, 125, 235].map((angle) => {
-          const a = turnAround(angle);
-          return new THREE.Vector3(
-            -Math.cos(back),
-            Math.sin(back) * Math.cos(a),
-            Math.sin(back) * Math.sin(a),
-          );
-        }),
-        X.clone(),
-      ];
-    }
     return twigs.map((_, i) => {
       const angle = turnAround(90 + (i * 360) / many);
       return new THREE.Vector3(
@@ -185,7 +163,7 @@ export function group(
   text: string,
   options: {
     parent?: THREE.Object3D;
-    /** Colour of the carbon atoms, to mark an alkyl group. */
+    /** Colour of the carbon atoms, to follow one of them. */
     color?: string;
     /** Colour of the first atom only, for example the O of water. */
     first?: string;
@@ -201,7 +179,7 @@ export function group(
   const core = kit.ion(
     root.text,
     first ?? paint(root.text),
-    SIZE[root.text] * scale,
+    sizeOf(root.text) * scale,
     parent,
   );
   const grow = (twigs: Twig[] = []): Branch[] =>
@@ -210,15 +188,18 @@ export function group(
       ball: kit.ion(
         twig.text,
         paint(twig.text),
-        SIZE[twig.text] * scale,
+        sizeOf(twig.text) * scale,
         core,
         twig.text === "H" ? "#334155" : "#ffffff",
       ),
-      sticks: Array.from({ length: twig.order ?? 1 }, () => {
-        const stick = kit.mesh(rod, steel, [0, 0, 0], core);
-        stick.userData.lift = -0.3;
-        return stick;
-      }),
+      sticks: Array.from(
+        { length: twig.text === "H" ? 0 : (twig.order ?? 1) },
+        () => {
+          const stick = kit.mesh(rod, steel, [0, 0, 0], core);
+          stick.userData.lift = -0.3;
+          return stick;
+        },
+      ),
       way: new THREE.Vector3(),
       next: grow(twig.twigs),
     }));
@@ -226,6 +207,7 @@ export function group(
   const side = new THREE.Vector3();
   const set = (
     list: Branch[],
+    from: string,
     start: THREE.Vector3,
     bonds: THREE.Vector3[],
     follow: number,
@@ -238,7 +220,7 @@ export function group(
     list.forEach(({ twig, ball, sticks, way, next }, i) => {
       if (way.lengthSq() < 0.1) way.copy(ways[i]);
       else way.lerp(ways[i], follow).normalize();
-      const reach = REACH[twig.text] * scale;
+      const reach = reachOf(from, twig.text) * scale;
       ball.position.copy(start).addScaledVector(way, reach);
       side.set(-way.y, way.x, 0);
       if (side.lengthSq() < 0.01) side.set(1, 0, 0);
@@ -252,13 +234,25 @@ export function group(
         stick.quaternion.setFromUnitVectors(Y, way);
       });
       if (next.length)
-        set(next, ball.position.clone(), [way.clone().negate()], follow);
+        set(
+          next,
+          twig.text,
+          ball.position.clone(),
+          [way.clone().negate()],
+          follow,
+        );
     });
   };
   const face = (bonds: THREE.Vector3[] = [], follow = 1) =>
-    set(branches, new THREE.Vector3(), bonds, follow);
+    set(branches, root.text, new THREE.Vector3(), bonds, follow);
   face();
-  return { ball: core, face, radius: SIZE[root.text] * scale };
+  return {
+    ball: core,
+    face,
+    /** Directions of the atoms next to the first one. */
+    ways: () => branches.map(({ way }) => way),
+    radius: sizeOf(root.text) * scale,
+  };
 }
 
 /** Molecule of acetic acid, or its ion with the charge on the oxygen side. */
@@ -269,14 +263,14 @@ export function acetic(
   parent?: THREE.Object3D,
 ) {
   const holder = kit.group([0, 0, 0], parent);
-  const { ball } = group(kit, ion ? "CH₃COO" : "CH₃COOH", {
+  const { ball } = group(kit, ion ? "CH₃COO⁻" : "CH₃COOH", {
     parent: holder,
     scale,
   });
-  ball.position.x = -0.3 * scale;
+  ball.position.x = -0.42 * scale;
   if (ion) {
     const sign = kit.ion("−", "#1D4ED8", 0.13 * scale, holder);
-    sign.position.set(0.72 * scale, 0.34 * scale, 0.1);
+    sign.position.set(0.86 * scale, 0.36 * scale, 0.1);
   }
   return holder;
 }

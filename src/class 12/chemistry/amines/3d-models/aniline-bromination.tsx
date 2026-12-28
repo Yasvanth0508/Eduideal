@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   noise,
   smooth,
@@ -114,7 +115,6 @@ export const lab = processLab({
           f: 1,
           title: "A white solid appears",
           text: "2,4,6-Tribromoaniline does not dissolve in water, so it settles as a white precipitate. The bromine water also loses its colour.",
-          view: { position: [1.4, 3, 9], target: [1, 2.05, 0] },
         },
       ],
       labels: [
@@ -175,5 +175,5 @@ export const lab = processLab({
 });
 
 export default function AnilineBromination() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["aniline-bromination"]} />;
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   reaction,
   processLab,
@@ -98,5 +99,5 @@ export const lab = processLab({
 });
 
 export default function AmineTypes() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["amine-types"]} />;
 }

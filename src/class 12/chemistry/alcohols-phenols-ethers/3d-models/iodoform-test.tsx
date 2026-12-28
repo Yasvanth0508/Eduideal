@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { noise, smooth } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
 import {
@@ -122,7 +123,10 @@ export const lab = processLab({
           equation: "R–COO⁻ + CHI₃↓",
         },
       ],
-      labels: [["Iodoform CHI₃", at(2.2, -1.75), [3], YELLOW]],
+      labels: [
+        ["Iodine from 3I₂", at(2.75, -0.55), [0], HUE.I],
+        ["Iodoform CHI₃", at(2.2, -1.75), [3], YELLOW],
+      ],
       legend: [L.R, L.C, [GOLD, "Carbon of CH₃"], L.O, [HUE.I, "Iodine"], L.H],
       takeaway:
         "Ethanol and CH₃CH(OH)R also respond, because the reagent first oxidises them to CH₃CO–.",
@@ -189,5 +193,5 @@ export const lab = processLab({
 });
 
 export default function IodoformTest() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["iodoform-test"]} />;
 }

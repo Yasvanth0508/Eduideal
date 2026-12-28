@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   reaction,
   processLab,
@@ -179,10 +180,10 @@ export const lab = processLab({
         },
       ],
       labels: [
-        ["Hydrogen halide", at(3.3, 2.15), [1, 2, 3]],
-        ["Next R–X", ["R2", 0.45, 0.6], [1], R],
-        ["Next R–X", ["R3", -0.4, 0.65], [2], R],
-        ["Next R–X", ["R4", 0.45, 0.62], [3], R],
+        ["Hydrogen halide HX", at(3.3, 2.15), [1, 2, 3]],
+        ["Next alkyl halide", ["R2", 0.45, 0.6], [1], R],
+        ["Next alkyl halide", ["R3", -0.4, 0.65], [2], R],
+        ["Next alkyl halide", ["R4", 0.45, 0.62], [3], R],
       ],
       legend: [L.N, L.H, L.R, [HUE.Br, "Halogen X"], L.pair, L.bond],
       takeaway:
@@ -232,5 +233,5 @@ export const lab = processLab({
 });
 
 export default function Ammonolysis() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ammonolysis"]} />;
 }

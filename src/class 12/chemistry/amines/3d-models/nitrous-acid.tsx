@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import {
   hexagon,
@@ -224,5 +225,5 @@ export const lab = processLab({
 });
 
 export default function NitrousAcid() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["nitrous-acid"]} />;
 }

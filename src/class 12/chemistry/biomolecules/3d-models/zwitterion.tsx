@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab } from "../../organic/3d-models/stage";
 import { ATOM, atom, bond, grow, halo, mix, smooth } from "./mol";
 
 /** Alanine: pKa 2.34 for COOH and 9.69 for NH₃⁺. */
@@ -11,7 +12,7 @@ const acidic = (pH: number) => 1 / (1 + 10 ** (pH - 2.34));
 const ammonium = (pH: number) => 1 / (1 + 10 ** (pH - 9.69));
 const charge = (pH: number) => ammonium(pH) - (1 - acidic(pH));
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "The Zwitter Ion and pH",
   badge: "5.6 – 5.7 · AMPHOTERIC",
   view: { position: [0.8, 3.7, 10.6], target: [0, 2.05, 0] },
@@ -200,5 +201,5 @@ const lab: Lab = {
 };
 
 export default function Zwitterion() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["zwitterion"]} />;
 }

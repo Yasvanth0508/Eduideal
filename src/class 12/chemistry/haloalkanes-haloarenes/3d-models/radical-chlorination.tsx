@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ABOUT } from "./about";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
