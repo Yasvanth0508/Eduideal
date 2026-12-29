@@ -1,0 +1,369 @@
+{
+  "run5": {
+    "desktop": {
+      "width": 860,
+      "height": 500,
+      "unit": 53,
+      "origin": [
+        520,
+        390
+      ],
+      "cards": {
+        "line": {
+          "left": 16,
+          "top": 374,
+          "width": 270,
+          "side": "right",
+          "place": 404
+        },
+        "r": {
+          "left": 462,
+          "top": 14,
+          "width": 236,
+          "side": "down",
+          "place": 476
+        },
+        "b": {
+          "left": 636,
+          "top": 412,
+          "width": 208,
+          "side": "left",
+          "place": 450
+        }
+      },
+      "tags": {
+        "A": "l",
+        "P": "l"
+      },
+      "right": [
+        -0.9659,
+        0.259,
+        0.0
+      ],
+      "up": [
+        -0.0714,
+        -0.2662,
+        0.9613
+      ]
+    },
+    "phone": {
+      "width": 360,
+      "height": 470,
+      "unit": 38,
+      "origin": [
+        272,
+        314
+      ],
+      "cards": {
+        "line": {
+          "left": 6,
+          "top": 400,
+          "width": 206,
+          "side": "up",
+          "place": 148
+        },
+        "r": {
+          "left": 180,
+          "top": 8,
+          "width": 174,
+          "side": "down",
+          "place": 240
+        },
+        "b": {
+          "left": 218,
+          "top": 400,
+          "width": 136,
+          "side": "up",
+          "place": 257
+        }
+      },
+      "tags": {
+        "A": "l",
+        "P": "l"
+      },
+      "right": [
+        -0.9659,
+        0.259,
+        0.0
+      ],
+      "up": [
+        -0.0714,
+        -0.2662,
+        0.9613
+      ]
+    }
+  },
+  "region4": {
+    "desktop": {
+      "width": 860,
+      "height": 480,
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "origin": [
+        220,
+        415
+      ],
+      "unit": 50,
+      "cards": {
+        "rule0": {
+          "left": 744,
+          "top": 337,
+          "width": 98,
+          "side": "left",
+          "place": 373
+        },
+        "rule1": {
+          "left": 84,
+          "top": 210,
+          "width": 96,
+          "side": "right",
+          "place": 237
+        }
+      },
+      "tags": {
+        "(3/2, 1/2)": "ld",
+        "(3, 0)": "d",
+        "(0, 2)": "l"
+      }
+    },
+    "phone": {
+      "width": 360,
+      "height": 394,
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        0.95,
+        0
+      ],
+      "origin": [
+        70,
+        290
+      ],
+      "unit": 27.5,
+      "cards": {
+        "rule0": {
+          "left": 150,
+          "top": 324,
+          "width": 86,
+          "side": "up",
+          "place": 225
+        },
+        "rule1": {
+          "left": 62,
+          "top": 8,
+          "width": 86,
+          "side": "down",
+          "place": 104
+        }
+      },
+      "tags": {
+        "(3/2, 1/2)": "ld",
+        "(3, 0)": "rd",
+        "(0, 2)": "l"
+      }
+    }
+  },
+  "region8": {
+    "desktop": {
+      "width": 860,
+      "height": 480,
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        0.78,
+        0
+      ],
+      "origin": [
+        150,
+        360
+      ],
+      "unit": 57,
+      "cards": {
+        "rule0": {
+          "left": 336,
+          "top": 392,
+          "width": 112,
+          "side": "up",
+          "place": 391
+        },
+        "rule1": {
+          "left": 734,
+          "top": 36,
+          "width": 110,
+          "side": "left",
+          "place": 71
+        },
+        "rule2": {
+          "left": 734,
+          "top": 262,
+          "width": 110,
+          "side": "left",
+          "place": 299
+        }
+      },
+      "tags": {
+        "(20, 40)": "lu",
+        "(0, 50)": "l",
+        "(50, 100)": "r",
+        "(0, 200)": "l"
+      }
+    }
+  },
+  "region7": {
+    "phone": {
+      "width": 360,
+      "height": 432,
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "origin": [
+        40,
+        330
+      ],
+      "unit": 29,
+      "cards": {
+        "rule0": {
+          "left": 40,
+          "top": 8,
+          "width": 86,
+          "side": "down",
+          "place": 104
+        },
+        "rule1": {
+          "left": 84,
+          "top": 364,
+          "width": 86,
+          "side": "up",
+          "place": 147
+        },
+        "rule2": {
+          "left": 244,
+          "top": 8,
+          "width": 86,
+          "side": "down",
+          "place": 287
+        }
+      },
+      "tags": {
+        "(60, 0)": "rd",
+        "(120, 0)": "d",
+        "(40, 20)": "l",
+        "(60, 30)": "u"
+      }
+    }
+  },
+  "region9": {
+    "phone": {
+      "width": 360,
+      "height": 404,
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1.1,
+        0
+      ],
+      "origin": [
+        36,
+        300
+      ],
+      "unit": 25,
+      "cards": {
+        "rule0": {
+          "left": 292,
+          "top": 80,
+          "width": 60,
+          "side": "left",
+          "place": 110
+        },
+        "rule1": {
+          "left": 14,
+          "top": 10,
+          "width": 86,
+          "side": "down",
+          "place": 65
+        },
+        "rule2": {
+          "left": 120,
+          "top": 336,
+          "width": 86,
+          "side": "up",
+          "place": 193
+        }
+      },
+      "tags": {
+        "(6, 0)": "rd",
+        "(4, 1)": "ru",
+        "(3, 2)": "ru"
+      }
+    }
+  },
+  "region6": {
+    "phone": {
+      "width": 360,
+      "height": 396,
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "origin": [
+        64,
+        298
+      ],
+      "unit": 28.2,
+      "cards": {
+        "rule0": {
+          "left": 56,
+          "top": 326,
+          "width": 86,
+          "side": "up",
+          "place": 99
+        },
+        "rule1": {
+          "left": 86,
+          "top": 8,
+          "width": 77,
+          "side": "down",
+          "place": 124
+        }
+      },
+      "tags": {
+        "(6, 0)": "d",
+        "(0, 3)": "l",
+        "z": "ru"
+      }
+    }
+  }
+}

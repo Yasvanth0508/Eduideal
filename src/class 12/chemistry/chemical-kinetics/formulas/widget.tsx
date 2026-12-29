@@ -12,7 +12,7 @@ import {
 } from "./formula-ui";
 import { experiments, fmt, type Experiment } from "./index";
 
-import { defaultsFor, modesFor, solve } from "./solver";
+import { defaultsFor, modesFor, solve, typed } from "./solver";
 
 function Plot({
   item,
@@ -33,12 +33,16 @@ function Plot({
   );
   const f = (x: number) => item.curve(x, ...params);
   const g = (x: number) => item.other?.(x, ...params) ?? 0;
-  const ys = [...samples.map(f), ...samples.map(g), 0];
+  const ys = item.zoom
+    ? samples.map(f)
+    : [...samples.map(f), ...samples.map(g), 0];
   const bottom = Math.min(...ys);
   const ceiling = Math.max(...ys);
   const span = ceiling - bottom || 1;
-  const X = (x: number) => 86 + (488 * (x - left)) / (right - left);
-  const Y = (y: number) => 310 - (265 * (y - bottom)) / span;
+  // Rounded, so the server and the browser draw the same path.
+  const pixel = (v: number) => Number(v.toFixed(2));
+  const X = (x: number) => pixel(86 + (488 * (x - left)) / (right - left));
+  const Y = (y: number) => pixel(310 - (265 * (y - bottom)) / span);
   const line = (fn: (x: number) => number) =>
     samples.map((x) => `${X(x)},${Y(fn(x))}`).join(" ");
   const rate = item.slug === "average-rate" || item.slug === "product-rate";
@@ -96,15 +100,19 @@ function Plot({
             <g key={p} fill="#525252">
               <path d={`M86 ${Y(y)}H574 M${X(x)} 45V310`} stroke="#e5e5e5" />
               <text x="78" y={Y(y) + 4} textAnchor="end">
-                {Number(y.toPrecision(3))}
+                {fmt(Math.abs(y) < span * 1e-5 ? 0 : y, item.zoom ? 4 : 3)}
               </text>
               <text x={X(x)} y="333" textAnchor="middle">
-                {fmt(x)}
+                {fmt(x, 4)}
               </text>
             </g>
           );
         })}
-        <path d={`M86 25V310 M86 ${Y(0)}H574`} stroke="#525252" fill="none" />
+        <path
+          d={`M86 25V310 M86 ${item.zoom ? 310 : Y(0)}H574`}
+          stroke="#525252"
+          fill="none"
+        />
         <polyline
           points={line(f)}
           fill="none"
@@ -213,6 +221,16 @@ function Plot({
 
 export default function Widget({ slug }: { slug: string }) {
   const item = experiments.find((entry) => entry.slug === slug)!;
+  return <Studio item={item} modes={modesFor(slug)} />;
+}
+export function Studio({
+  item,
+  modes,
+}: {
+  item: Experiment;
+  modes: ReturnType<typeof modesFor>;
+}) {
+  const slug = item.slug;
   const search = useSearchParams();
   const [tab, setTab] = useState<"formula" | "graph">(
     search.get("eq") === "graph" ? "graph" : "formula",
@@ -227,7 +245,7 @@ export default function Widget({ slug }: { slug: string }) {
     const [, lo, hi, step] = item.fields[index];
     next[index] = Math.min(
       hi,
-      Math.max(lo, Number((Math.round(value / step) * step).toFixed(6))),
+      Math.max(lo, Number((Math.round(value / step) * step).toPrecision(12))),
     );
     next[0] = Math.min(next[0], limit(next));
     if (rate) {
@@ -249,6 +267,7 @@ export default function Widget({ slug }: { slug: string }) {
             max={i === 0 ? limit(values) : max}
             step={step}
             value={values[i]}
+            display={fmt(values[i])}
             onChange={(v) => update(i, v)}
           />
         </div>
@@ -263,19 +282,22 @@ export default function Widget({ slug }: { slug: string }) {
   );
   const [x, ...params] = values;
   const result = item.curve(x, ...params);
-  const modes = modesFor(slug);
+
   const [selection, setSelection] = useState(0);
   const mode = modes[selection];
   const [inputs, setInputs] = useState(() => defaultsFor(mode));
   const { answer, error } = solve(mode, inputs);
   const valid = !error;
   const summary = mode.inputs
-    .map(({ name, label }) => `${label}: ${inputs[name]}`)
+    .map(({ name, label }) => {
+      const value = Number(inputs[name]);
+      return `${label}: ${value ? fmt(value) : inputs[name]}`;
+    })
     .join(", ");
   function selectTarget(index: number) {
     const next = modes[index];
     const carried = { ...inputs };
-    if (valid) carried[mode.target.name] = String(answer);
+    if (valid) carried[mode.target.name] = typed(answer);
     const values = defaultsFor(next);
     for (const field of next.inputs) {
       if (carried[field.name] !== undefined)
@@ -325,6 +347,11 @@ export default function Widget({ slug }: { slug: string }) {
             />
           </label>
         ))}
+        {mode.inputs.some(({ name }) => /e/i.test(inputs[name])) && (
+          <p className="text-xs leading-5 text-neutral-500">
+            Type powers of ten with e: 1.6e-19 means 1.6 × 10⁻¹⁹.
+          </p>
+        )}
       </div>
       <button
         type="button"
@@ -352,9 +379,7 @@ export default function Widget({ slug }: { slug: string }) {
         <Block tex={mode.target.equation!} />
         <div className="mx-auto h-px w-24 bg-neutral-200" />
         {valid ? (
-          <Block
-            tex={`\\mathbf{${fmt(answer).replace(/e([+-]?\d+)/, "\\times 10^{$1}")}}`}
-          />
+          <Block tex={`\\mathbf{${fmt(answer)}}`} />
         ) : (
           <p className="py-2 text-sm font-semibold text-[#C0222E]">{error}</p>
         )}
@@ -407,12 +432,16 @@ export default function Widget({ slug }: { slug: string }) {
   const graphTab = (
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {[item.fields[0][0], item.y, item.fields[1][0]].map((label, i) => (
+        {[
+          item.fields[0][0],
+          item.y,
+          ...(item.fields[1] ? [item.fields[1][0]] : []),
+        ].map((label, i) => (
           <div
             key={label}
             className="rounded-2xl border border-neutral-200 bg-white p-4"
           >
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+            <span className="text-xs font-semibold text-neutral-500">
               {label}
             </span>
             <div

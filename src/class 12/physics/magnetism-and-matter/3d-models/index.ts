@@ -1,0 +1,168 @@
+import dynamic from "next/dynamic";
+import type { Model3DItem } from "../../../chemistry/aldehydes-ketones-acids/3d-models";
+
+export const magnetism3DModels: Model3DItem[] = [
+  {
+    slug: "cut-the-magnet",
+    poster: "/3d-posters/magnetism-and-matter/cut-the-magnet.webp",
+    title: "Can You Cut Off a Pole?",
+    category: "1.1–1.3 · Bar magnet",
+    formula: "N and S together",
+    description: "Slice a magnet across and along and look for a single pole.",
+    component: dynamic(() => import("./cut-the-magnet")),
+  },
+  {
+    slug: "magnet-powers",
+    poster: "/3d-posters/magnetism-and-matter/magnet-powers.webp",
+    title: "Four Powers of a Magnet",
+    category: "1.3–1.5 · Properties",
+    formula: "Repulsion = surer test",
+    description:
+      "Attract, repel, point north, make a new magnet and test a mystery bar.",
+    component: dynamic(() => import("./magnet-powers")),
+  },
+  {
+    slug: "pole-forces",
+    poster: "/3d-posters/magnetism-and-matter/pole-forces.webp",
+    title: "Coulomb's Law for Magnetic Poles",
+    category: "2.3, 3.4 · Force between poles",
+    formula: "F = μ₀m₁m₂ / 4πr²",
+    description: "Slide two poles together and watch the force arrows grow.",
+    component: dynamic(() => import("./pole-forces")),
+  },
+  {
+    slug: "dipole-moment",
+    poster: "/3d-posters/magnetism-and-matter/dipole-moment.webp",
+    title: "The Arrow of a Magnet",
+    category: "2.1–2.4 · Dipole moment",
+    formula: "M = m × 2l = IA",
+    description: "Build the moment of a bar magnet and of a current loop.",
+    component: dynamic(() => import("./dipole-moment")),
+  },
+  {
+    slug: "field-line-explorer",
+    poster: "/3d-posters/magnetism-and-matter/field-line-explorer.webp",
+    title: "A Hundred Little Compasses",
+    category: "3.1–3.3 · Field lines",
+    formula: "Closed curves",
+    description:
+      "Move a magnet under a sheet of needles and follow the closed lines.",
+    component: dynamic(() => import("./field-line-explorer")),
+  },
+  {
+    slug: "axial-and-equatorial",
+    poster: "/3d-posters/magnetism-and-matter/axial-and-equatorial.webp",
+    title: "Two Special Places Around a Magnet",
+    category: "4.1–4.2 · Field of a dipole",
+    formula: "B axial = 2 × B equatorial",
+    description:
+      "Add the pull of both poles at a point on the axis and on the equator.",
+    component: dynamic(() => import("./axial-and-equatorial")),
+  },
+  {
+    slug: "magnet-in-a-field",
+    poster: "/3d-posters/magnetism-and-matter/magnet-in-a-field.webp",
+    title: "The Energy Track of a Magnet",
+    category: "5.1–5.2 · Torque and energy",
+    formula: "τ = MB sinθ, U = −MB cosθ",
+    description:
+      "Turn a magnet, let go and watch it swing down its energy track.",
+    component: dynamic(() => import("./magnet-in-a-field")),
+  },
+  {
+    slug: "gauss-bubble",
+    poster: "/3d-posters/magnetism-and-matter/gauss-bubble.webp",
+    title: "The Bubble That Always Counts Zero",
+    category: "6.1–6.2 · Gauss's law",
+    formula: "∮B·dS = 0",
+    description:
+      "Move a bubble anywhere and count the lines that enter and leave.",
+    component: dynamic(() => import("./gauss-bubble")),
+  },
+  {
+    slug: "earth-dynamo",
+    poster: "/3d-posters/magnetism-and-matter/earth-dynamo.webp",
+    title: "The Magnet Inside the Earth",
+    category: "7.1–7.2 · Earth's magnetism",
+    formula: "Dynamo effect",
+    description:
+      "Open the earth and see how flowing molten metal makes a field.",
+    component: dynamic(() => import("./earth-dynamo")),
+  },
+  {
+    slug: "declination",
+    poster: "/3d-posters/magnetism-and-matter/declination.webp",
+    title: "True North and Compass North",
+    category: "7.3 · Declination",
+    formula: "θ between meridians",
+    description:
+      "Travel over the globe and measure the angle between two norths.",
+    component: dynamic(() => import("./declination")),
+  },
+  {
+    slug: "dip-needle",
+    poster: "/3d-posters/magnetism-and-matter/dip-needle.webp",
+    title: "The Needle That Bows Down",
+    category: "7.4–7.5 · Dip",
+    formula: "tanδ = B_V / B_H",
+    description: "Walk from the equator to the pole and watch the needle dip.",
+    component: dynamic(() => import("./dip-needle")),
+  },
+  {
+    slug: "core-in-a-coil",
+    poster: "/3d-posters/magnetism-and-matter/core-in-a-coil.webp",
+    title: "H from the Coil, I from the Core",
+    category: "8.1–8.5 · Magnetic quantities",
+    formula: "B = μ₀(H + I)",
+    description:
+      "Change the core of a coil and see which part of B the material adds.",
+    component: dynamic(() => import("./core-in-a-coil")),
+  },
+  {
+    slug: "material-response",
+    poster: "/3d-posters/magnetism-and-matter/material-response.webp",
+    title: "Three Answers to a Magnetic Field",
+    category: "8.5, 9.1–9.3 · Magnetic materials",
+    formula: "χ > 0, χ < 0, χ ≫ 1",
+    description:
+      "Switch on the field and look at the atoms of three materials.",
+    component: dynamic(() => import("./material-response")),
+  },
+  {
+    slug: "u-tube-test",
+    poster: "/3d-posters/magnetism-and-matter/u-tube-test.webp",
+    title: "The Liquid That Climbs to a Magnet",
+    category: "9.1–9.3 · Tests of materials",
+    formula: "Attracted or repelled?",
+    description: "Put a U-tube and a hanging rod between two poles.",
+    component: dynamic(() => import("./u-tube-test")),
+  },
+  {
+    slug: "domains-and-heat",
+    poster: "/3d-posters/magnetism-and-matter/domains-and-heat.webp",
+    title: "Domains: Teams of Atomic Magnets",
+    category: "9.1, 9.3 · Domains and heat",
+    formula: "χ = C / T",
+    description:
+      "Line up the domains, then heat the iron beyond its Curie temperature.",
+    component: dynamic(() => import("./domains-and-heat")),
+  },
+  {
+    slug: "hysteresis-walk",
+    poster: "/3d-posters/magnetism-and-matter/hysteresis-walk.webp",
+    title: "Walk Around the Hysteresis Loop",
+    category: "10.1 · B–H curve",
+    formula: "Retentivity, coercivity",
+    description: "Follow one full cycle on the graph and in the iron together.",
+    component: dynamic(() => import("./hysteresis-walk")),
+  },
+  {
+    slug: "soft-iron-or-steel",
+    poster: "/3d-posters/magnetism-and-matter/soft-iron-or-steel.webp",
+    title: "Soft Iron or Steel?",
+    category: "10.2 · Choosing a material",
+    formula: "Loop area = heat lost",
+    description: "Compare two loops and try both metals in a scrapyard crane.",
+    component: dynamic(() => import("./soft-iron-or-steel")),
+  },
+];

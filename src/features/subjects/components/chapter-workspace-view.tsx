@@ -27,9 +27,65 @@ import {
   CaptionText,
 } from "@/components/ui/typography";
 import { BrandSpinner } from "@/components/ui/loading-skeleton";
-import { CHAPTER_MODULES } from "./chapter-workspace-grid";
+import { modulesFor } from "./chapter-workspace-grid";
+import { physicsStudyPlans } from "@/class 12/physics/study-plans";
 import { TopicListItem } from "@/features/subjects/types";
 import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
+
+const organicStudyPlans: Record<string, { phase: string; time: string; desc: string; status: string }[]> = {
+  "haloalkanes-haloarenes": [
+    {
+      phase: "Recognise C–X bonds",
+      time: "Days 1–2",
+      desc: "Read topics 1–3. Classify six halides, name them and compare their bond lengths. Sketch the products of adding HBr to propene with and without peroxide.",
+      status: "Learning Hub"
+    },
+    {
+      phase: "Compare substitution rates",
+      time: "Days 3–4",
+      desc: "Review topics 4–6. Double the nucleophile concentration in the SN2 calculator. Explain why it does not appear in the SN1 rate law.",
+      status: "Formula Studio"
+    },
+    {
+      phase: "Choose a reaction pathway",
+      time: "Days 5–6",
+      desc: "Use topics 7–10 to contrast substitution with elimination and Wurtz with Fittig coupling. Record why CFCs and DDT harm the environment.",
+      status: "Notes"
+    },
+    {
+      phase: "Review and test",
+      time: "Day 7",
+      desc: "Recall the reaction conditions from Flash Cards, try the chapter questions and use Progress to identify topics to revisit.",
+      status: "Practice Arena"
+    }
+  ],
+  "alcohols-phenols-ethers": [
+    {
+      phase: "Identify the oxygen group",
+      time: "Days 1–2",
+      desc: "Use topics 1–3 to classify and name alcohols, phenols and ethers. Draw two routes from propene to different alcohols.",
+      status: "Learning Hub"
+    },
+    {
+      phase: "Compare acidity",
+      time: "Days 3–4",
+      desc: "Study topics 4–6. Convert the acid constants of phenol and ethanol to pKₐ values and explain the difference using their conjugate bases.",
+      status: "Formula Studio"
+    },
+    {
+      phase: "Predict products and tests",
+      time: "Days 5–6",
+      desc: "Read topics 7–10. Compare Lucas and iodoform observations, distinguish Kolbe and Reimer–Tiemann products, then choose reactants for Williamson synthesis.",
+      status: "Notes"
+    },
+    {
+      phase: "Review and test",
+      time: "Day 7",
+      desc: "Recall the reaction conditions from Flash Cards, try the chapter questions and use Progress to identify topics to revisit.",
+      status: "Practice Arena"
+    }
+  ]
+};
 
 const LearningHubView = dynamic(
   () => import("./learning-hub-view").then((m) => m.LearningHubView),
@@ -63,6 +119,20 @@ const FormulaStudioView = dynamic(
 const ThreeDModelsView = dynamic(
   () => import("@/features/3d-models").then((m) => m.ThreeDModelsView),
   { loading: () => <BrandSpinner label="Loading 3D Models..." /> }
+);
+
+const ExercisesView = dynamic(
+  () => import("@/class 12/mathematics/shared/exercises-view").then((m) => m.ExercisesView),
+  { loading: () => <BrandSpinner label="Loading Exercises..." /> }
+);
+const FormulaSheetView = dynamic(
+  () => import("@/class 12/mathematics/shared/formula-sheet-view").then((m) => m.FormulaSheetView),
+  { loading: () => <BrandSpinner label="Loading Formula Sheet..." /> }
+);
+
+const PatternsView = dynamic(
+  () => import("@/class 12/mathematics/shared/patterns-view").then((m) => m.PatternsView),
+  { loading: () => <BrandSpinner label="Loading Core Patterns..." /> }
 );
 
 export type ChapterProgress = ChapterProgressStats;
@@ -218,8 +288,9 @@ export function ChapterWorkspaceView({
   const searchParams = useSearchParams();
   const initialModelSlug = searchParams.get("model");
   const initialFormulaSlug = searchParams.get("formula");
+  const modules = modulesFor(subjectSlug, chapterSlug);
   const currentModule =
-    CHAPTER_MODULES.find((m) => m.slug === moduleSlug) || CHAPTER_MODULES[0];
+    modules.find((m) => m.slug === moduleSlug) || modules[0];
 
   // Progress calculations based on questions answered correctly
   const totalQuestions = Math.max(0, progress.totalQuestions);
@@ -253,7 +324,7 @@ export function ChapterWorkspaceView({
     <div
       className={`bg-white text-black antialiased font-sans flex flex-col selection:bg-[#C0222E] selection:text-white ${
         isSplitPaneModule
-          ? "h-screen overflow-hidden"
+          ? "h-screen overflow-hidden print:h-auto print:overflow-visible"
           : "min-h-screen justify-between"
       }`}
     >
@@ -290,7 +361,7 @@ export function ChapterWorkspaceView({
 
           {/* Module Switcher Tabs (Filter) */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
-            {CHAPTER_MODULES.map((mod) => {
+            {modules.map((mod) => {
               const isActive = mod.slug === moduleSlug;
               const ModIcon = mod.icon;
 
@@ -365,6 +436,12 @@ export function ChapterWorkspaceView({
             initialFormulaSlug={initialFormulaSlug}
           />
         </div>
+      ) : moduleSlug === "exercises" ? (
+        <ExercisesView chapterSlug={chapterSlug} chapterName={chapterName} />
+      ) : moduleSlug === "formula-sheet" ? (
+        <FormulaSheetView chapterSlug={chapterSlug} chapterName={chapterName} />
+      ) : moduleSlug === "core-patterns" ? (
+        <PatternsView chapterSlug={chapterSlug} chapterName={chapterName} />
       ) : moduleSlug === "notes" ? (
         <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
           <NotesNotebookView
@@ -508,7 +585,37 @@ export function ChapterWorkspaceView({
                 </div>
 
                 <div className="space-y-3">
-                  {[
+                  {((subjectSlug === "chemistry"
+                    ? organicStudyPlans[chapterSlug]
+                    : subjectSlug === "physics"
+                      ? physicsStudyPlans[chapterSlug]
+                      : undefined) ??
+                  (subjectSlug === "chemistry" && chapterSlug === "amines" ? [
+                    {
+                      "phase": "Classify and name",
+                      "time": "Days 1\u20132",
+                      "desc": "Use topics 1\u20133 to identify the groups attached to nitrogen. Make a carbon-count table for reduction and Hofmann degradation.",
+                      "status": "Learning Hub"
+                    },
+                    {
+                      "phase": "Compare bases",
+                      "time": "Days 3\u20134",
+                      "desc": "Read topics 4\u20136. Use Formula Studio to compare base constants, then explain why the aqueous methylamine and ethylamine orders differ.",
+                      "status": "Formula Studio"
+                    },
+                    {
+                      "phase": "Predict reactions",
+                      "time": "Days 5\u20136",
+                      "desc": "Read topics 7\u201310 and step through each reaction in 3D Models. Draw a decision tree for the Hinsberg test and a reaction map for aniline and diazonium salts. Save both in Notes.",
+                      "status": "Notes"
+                    },
+                    {
+                      "phase": "Review and test",
+                      "time": "Day 7",
+                      "desc": "Recall each named reaction from Flash Cards. Answer the chapter questions, check Progress and revisit the topics you missed.",
+                      "status": "Practice Arena"
+                    }
+                  ] : [
                     {
                       phase: "Phase 1: Conceptual Foundations",
                       time: "Recommended: Days 1–2",
@@ -528,12 +635,16 @@ export function ChapterWorkspaceView({
                       status: "Pending Publication",
                     },
                     {
-                      phase: "Phase 4: Active Recall & Flashcard Mastery",
+                      phase: modules.some(({ id }) => id === "core-patterns")
+                        ? "Phase 4: Core Patterns"
+                        : "Phase 4: Active Recall & Flashcard Mastery",
                       time: "Recommended: Day 7",
-                      desc: "Rapid revision using Flash Cards deck and review saved notebook takeaways before chapter assessment.",
+                      desc: modules.some(({ id }) => id === "core-patterns")
+                        ? "Go through the Core Patterns of each exercise: recognise the question, then say the steps."
+                        : "Rapid revision using Flash Cards deck and review saved notebook takeaways before chapter assessment.",
                       status: "Pending Publication",
                     },
-                  ].map((step, idx) => (
+                  ])).map((step, idx) => (
                     <div
                       key={step.phase}
                       className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-4"

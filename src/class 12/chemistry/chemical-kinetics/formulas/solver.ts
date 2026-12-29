@@ -1,7 +1,14 @@
 // Formula inputs are independent of the plotting window and its sliders.
-type Domain = "real" | "positive" | "nonnegative" | "probability";
+type Domain =
+  | "real"
+  | "positive"
+  | "nonnegative"
+  | "probability"
+  | "integer"
+  | "percent"
+  | "fraction";
 type Values = Record<string, number>;
-type Variable = {
+export type Variable = {
   name: string;
   label: string;
   initial: number;
@@ -11,7 +18,7 @@ type Variable = {
 };
 const R = 0.008314462618; // kJ mol⁻¹ K⁻¹
 const tex = String.raw;
-function field(
+export function field(
   name: string,
   label: string,
   initial: number,
@@ -578,6 +585,12 @@ export function modesFor(slug: string) {
   );
 }
 export type Mode = ReturnType<typeof modesFor>[number];
+/** A value as a student types it. Powers of ten are written like 1.6e-19. */
+export function typed(value: number) {
+  const n = Number(value.toPrecision(12));
+  const plain = n === 0 || (Math.abs(n) >= 1e-4 && Math.abs(n) < 1e6);
+  return plain ? String(n) : n.toExponential().replace("e+", "e");
+}
 export function defaultsFor(mode: Mode) {
   const values: Values = Object.fromEntries(
     mode.fields.map((v) => [v.name, v.initial]),
@@ -585,12 +598,18 @@ export function defaultsFor(mode: Mode) {
   const first = mode.fields[0];
   values[first.name] = first.compute!(values);
   return Object.fromEntries(
-    Object.entries(values).map(([key, n]) => [key, String(n)]),
+    Object.entries(values).map(([key, n]) => [key, typed(n)]),
   );
 }
 function invalid(field: Variable, n: number) {
   if (!Number.isFinite(n))
     return "No unique finite result. Check divisors, logarithms and input magnitudes.";
+  if (field.domain === "integer" && (!Number.isInteger(n) || n <= 0))
+    return `${field.label} must be a positive integer.`;
+  if (field.domain === "percent" && (n < 0 || n > 100))
+    return `${field.label} must be between 0 and 100%.`;
+  if (field.domain === "fraction" && (n < 0 || n > 1))
+    return "The fraction must be between 0 and 1.";
   if (field.domain === "positive" && n <= 0)
     return `${field.label} must be greater than zero.`;
   if (field.domain === "nonnegative" && n < 0)

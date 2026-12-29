@@ -1,3 +1,9 @@
+import { haloTopicPages, alcoholsTopicPages } from "./chemistry/organic";
+import { electrochemistryTopicPages } from "./chemistry/electrochemistry";
+import { aminesTopicPages } from "./chemistry/amines";
+import { biomoleculesTopicPages } from "./chemistry/biomolecules";
+import { mathematicsTopicPages } from "./mathematics/topics";
+import { physicsTopicPages } from "./physics/topics";
 import React from "react";
 import { contentRegistry } from "@/content/registry";
 import { solutionsTopicPages } from "./chemistry/solutions";
@@ -8,6 +14,25 @@ import { aldehydesKetonesAcidsTopicPages } from "./chemistry/aldehydes-ketones-a
 
 const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.ComponentType>>> = {
   chemistry: {
+    "electrochemistry": electrochemistryTopicPages,
+    "haloalkanes-haloarenes": haloTopicPages,
+    "haloalkanes-and-haloarenes": haloTopicPages,
+    "unit-6-haloalkanes-haloarenes": haloTopicPages,
+    "unit-6-haloalkanes-and-haloarenes": haloTopicPages,
+    "chem-c06": haloTopicPages,
+    "alcohols-phenols-ethers": alcoholsTopicPages,
+    "alcohols-phenols-and-ethers": alcoholsTopicPages,
+    "unit-7-alcohols-phenols-ethers": alcoholsTopicPages,
+    "unit-7-alcohols-phenols-and-ethers": alcoholsTopicPages,
+    "chem-c07": alcoholsTopicPages,
+    "amines": aminesTopicPages,
+    "biomolecules": biomoleculesTopicPages,
+    "unit-2-electrochemistry": electrochemistryTopicPages,
+    "unit-9-amines": aminesTopicPages,
+    "unit-10-biomolecules": biomoleculesTopicPages,
+    "chem-c02": electrochemistryTopicPages,
+    "chem-c09": aminesTopicPages,
+    "chem-c10": biomoleculesTopicPages,
     "solutions": solutionsTopicPages,
     "chem-c01": solutionsTopicPages,
     "unit-1-solutions": solutionsTopicPages,
@@ -27,6 +52,8 @@ const TOPIC_REGISTRY: Record<string, Record<string, Record<string, React.Compone
     "unit-8-aldehydes-ketones-acids": aldehydesKetonesAcidsTopicPages,
     "chem-c08": aldehydesKetonesAcidsTopicPages,
   },
+  physics: physicsTopicPages,
+  mathematics: mathematicsTopicPages,
 };
 
 /**

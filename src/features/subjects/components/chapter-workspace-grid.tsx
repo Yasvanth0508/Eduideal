@@ -10,7 +10,11 @@ import {
   Zap,
   Calendar,
   ArrowRight,
+  PencilRuler,
+  Shapes,
+  ClipboardList,
 } from "lucide-react";
+import { PATTERN_CHAPTERS } from "@/class 12/mathematics/shared/pattern-chapters";
 
 export interface ChapterModuleDefinition {
   id: string;
@@ -58,7 +62,7 @@ export const CHAPTER_MODULES: ChapterModuleDefinition[] = [
     id: "3d-models",
     slug: "3d-models",
     title: "3D Models",
-    description: "Explore hands-on 3D molecular simulations and crystal structures.",
+    description: "Explore hands-on 3D models and step-by-step simulations.",
     icon: Boxes,
     color: {
       cardBg: "bg-gradient-to-br from-purple-50 to-white",
@@ -196,6 +200,51 @@ export const CHAPTER_MODULES: ChapterModuleDefinition[] = [
   },
 ];
 
+const [hub, models, studio, ...others] = CHAPTER_MODULES;
+const arena = others.find(({ id }) => id === "practice-arena")!;
+/** Mathematics also has its exercises and a sheet with all formulas. */
+const MATHS_MODULES: ChapterModuleDefinition[] = [
+  hub,
+  {
+    id: "exercises",
+    slug: "exercises",
+    title: "Exercises",
+    description: "Every NCERT question with a picture you can move and a step by step solution.",
+    icon: PencilRuler,
+    color: arena.color,
+  },
+  studio,
+  {
+    id: "formula-sheet",
+    slug: "formula-sheet",
+    title: "Formula Sheet",
+    description: "All formulas of the exercise on one page for a quick recap.",
+    icon: ClipboardList,
+    color: studio.color,
+  },
+  models,
+  ...others,
+];
+/** Core patterns stand in the place of the flash cards. */
+const PATTERN_MODULES = MATHS_MODULES.map((module) =>
+  module.id === "flash-cards"
+    ? {
+        ...module,
+        id: "core-patterns",
+        slug: "core-patterns",
+        title: "Core Patterns",
+        icon: Shapes,
+        description: "Recognise the type of a question and follow its steps. Made for last-minute revision.",
+      }
+    : module
+);
+export const modulesFor = (subjectSlug: string, chapterSlug = "") =>
+  subjectSlug.toLowerCase().trim() !== "mathematics"
+    ? CHAPTER_MODULES
+    : PATTERN_CHAPTERS.includes(chapterSlug)
+      ? PATTERN_MODULES
+      : MATHS_MODULES;
+
 export interface ChapterWorkspaceGridProps {
   subjectSlug: string;
   chapterSlug: string;
@@ -216,7 +265,7 @@ export function ChapterWorkspaceGrid({
       className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 ${className}`}
       data-testid="chapter-workspace-grid"
     >
-      {CHAPTER_MODULES.map((module) => {
+      {modulesFor(subjectSlug, chapterSlug).map((module) => {
         const IconComponent = module.icon;
         const targetHref = `/${subjectSlug}/${chapterSlug}/${module.slug}`;
         const { color } = module;

@@ -1,3 +1,9 @@
+import { haloFormulas, alcoholsFormulas } from "./chemistry/organic/formulas";
+import { electrochemistryFormulas } from "./chemistry/electrochemistry/formulas";
+import { aminesFormulas } from "./chemistry/amines/formulas";
+import { biomoleculesFormulas } from "./chemistry/biomolecules/formulas";
+import { mathematicsFormulas } from "./mathematics/formulas";
+import { physicsFormulas } from "./physics/formulas";
 import React from "react";
 import {
   chemicalKineticsFormulas,
@@ -17,6 +23,25 @@ const CHAPTER_FORMULA_REGISTRY: Record<
   Record<string, FormulaItem[]>
 > = {
   chemistry: {
+    "electrochemistry": electrochemistryFormulas,
+    "haloalkanes-haloarenes": haloFormulas,
+    "haloalkanes-and-haloarenes": haloFormulas,
+    "unit-6-haloalkanes-haloarenes": haloFormulas,
+    "unit-6-haloalkanes-and-haloarenes": haloFormulas,
+    "chem-c06": haloFormulas,
+    "alcohols-phenols-ethers": alcoholsFormulas,
+    "alcohols-phenols-and-ethers": alcoholsFormulas,
+    "unit-7-alcohols-phenols-ethers": alcoholsFormulas,
+    "unit-7-alcohols-phenols-and-ethers": alcoholsFormulas,
+    "chem-c07": alcoholsFormulas,
+    "amines": aminesFormulas,
+    "biomolecules": biomoleculesFormulas,
+    "unit-2-electrochemistry": electrochemistryFormulas,
+    "unit-9-amines": aminesFormulas,
+    "unit-10-biomolecules": biomoleculesFormulas,
+    "chem-c02": electrochemistryFormulas,
+    "chem-c09": aminesFormulas,
+    "chem-c10": biomoleculesFormulas,
     "solutions": solutionsFormulas,
     "chem-c01": solutionsFormulas,
     "unit-1-solutions": solutionsFormulas,
@@ -29,6 +54,8 @@ const CHAPTER_FORMULA_REGISTRY: Record<
     "unit-5-coordination-compounds": coordinationCompoundsFormulas,
     "chem-c05": coordinationCompoundsFormulas,
   },
+  physics: physicsFormulas,
+  mathematics: mathematicsFormulas,
 };
 
 /**

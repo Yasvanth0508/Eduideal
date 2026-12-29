@@ -93,7 +93,7 @@ export function Slider({
     <div>
       <div className="flex items-baseline justify-between gap-2 text-sm">
         <span className="font-medium text-neutral-800">{label}</span>
-        <span className="tabular-nums font-semibold text-neutral-900">
+        <span className="shrink-0 whitespace-nowrap tabular-nums font-semibold text-neutral-900">
           {display ?? value}
           {unit && (
             <span className="ml-1 text-xs font-normal text-neutral-500">{unit}</span>

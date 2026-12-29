@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Boxes, Calculator } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
+import { modelLinks } from "./3d-models/links";
 
 export const CHAPTER_ID = "chem-c05";
 
@@ -31,6 +32,18 @@ export function Section({
       <div className="mt-3 space-y-3 text-[15px] leading-7 text-neutral-700">
         {children}
       </div>
+      {modelLinks[`${topic}.${n}`] && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {modelLinks[`${topic}.${n}`].map(({ slug, mode, label }) => (
+            <ModelButton
+              key={slug + mode}
+              modelSlug={slug}
+              mode={mode}
+              label={`View 3D · ${label}`}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -106,12 +119,15 @@ export function FormulaButton({
 
 export function ModelButton({
   modelSlug,
+  mode,
   label = "View 3D Model",
 }: {
   modelSlug: string;
+  mode?: string;
   label?: string;
 }) {
   const params = new URLSearchParams({ model: modelSlug });
+  if (mode) params.set("mode", mode);
   return (
     <div>
       <Link
