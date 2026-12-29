@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -15,7 +16,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Chlorination by Free Radicals",
   badge: "3.4 · LIGHT STARTS A CHAIN",
   view: { position: [0.2, 3.2, 9.2], target: [0.1, 2.2, 0] },
@@ -123,5 +124,5 @@ const lab = processLab({
 });
 
 export default function RadicalChlorination() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["radical-chlorination"]} />;
 }

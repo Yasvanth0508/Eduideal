@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   ATOM,
   directed,
@@ -40,7 +41,7 @@ const make = (
       "–OCH₃ activates the ring and directs to ortho and para. Its size favours para.",
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Electrophiles on Anisole",
   badge: "10.3 · ORTHO AND PARA",
   view: { position: [0.1, 3.3, 10], target: [0, 2.05, 0] },
@@ -101,5 +102,5 @@ const lab = processLab({
 });
 
 export default function AnisoleSubstitution() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["anisole-substitution"]} />;
 }

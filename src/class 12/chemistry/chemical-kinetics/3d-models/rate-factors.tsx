@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import {
   COLORS,
@@ -60,7 +61,7 @@ const legend: Mode["legend"] = [
   [TONE.product, "Product"],
 ];
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "What Changes the Rate?",
   badge: "3.1–3.6 · A AND B COMPARED",
   view: { position: [0.3, 3.6, 9.8], target: [0.2, 1.65, 0] },
@@ -485,5 +486,5 @@ function nature(kit: Kit, run: ReturnType<typeof pace>) {
 }
 
 export default function RateFactors() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["rate-factors"]} />;
 }

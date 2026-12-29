@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import {
   noise,
   smooth,
@@ -93,7 +94,7 @@ const front = {
   target: [0.1, 1.95, 0] as V3,
 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Activation and Threshold Energy",
   badge: "9.2–9.5 · ENERGY BARRIER",
   view: front,
@@ -486,5 +487,5 @@ const lab: Lab = {
 };
 
 export default function ActivationThreshold() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["activation-threshold"]} />;
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -16,7 +17,7 @@ import {
 
 const ring = { at: at(-2.1, 0.1), size: 0.85 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Alcohols and Phenols Give Up H⁺",
   badge: "6.1 & 6.3 · O–H BOND BREAKS",
   view: { position: [0.1, 3.1, 8.8], target: [0, 2.05, 0] },
@@ -137,5 +138,5 @@ const lab = processLab({
 });
 
 export default function SodiumAndBase() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["sodium-and-base"]} />;
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
 import {
   a,
@@ -22,7 +23,7 @@ const spot = corner(1, 2.05);
 const [sx, sy] = spot;
 /** Place measured from the group that enters at ortho. */
 const by = (dx: number, dy: number): V3 => [sx + dx, sy + dy, 0];
-const lab = processLab({
+export const lab = processLab({
   title: "Kolbe and Reimer–Tiemann",
   badge: "8.1 · A NEW GROUP AT ORTHO",
   view: { position: [0.2, 3, 8.8], target: [0, 2.15, 0] },
@@ -177,5 +178,5 @@ const lab = processLab({
 });
 
 export default function KolbeReimer() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["kolbe-reimer"]} />;
 }

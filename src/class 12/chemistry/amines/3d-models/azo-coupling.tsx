@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import { smooth, type Kit } from "../../electrochemistry/3d-models/kit";
 import {
@@ -46,6 +47,8 @@ const couple = (
     label,
     final: 2,
     rings: [left, right],
+    // Both rings are one molecule after coupling.
+    names: { "2:CHO": "", "2:CH2N": "" },
     atoms: {
       a0: { text: "", r: 0.16, at: [a(0)] },
       b3: { text: "", r: 0.16, at: [b(3)] },
@@ -120,7 +123,7 @@ const couple = (
     extra: dye(shade, shadeName),
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Azo Coupling Makes a Dye",
   badge: "10.6 · NITROGEN IS KEPT",
   view: { position: [0.1, 3.4, 9.4], target: [0.05, 2.05, 0] },
@@ -169,5 +172,5 @@ const lab = processLab({
 });
 
 export default function AzoCoupling() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["azo-coupling"]} />;
 }

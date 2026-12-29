@@ -1,3 +1,4 @@
+import { ABOUT } from "./about";
 import dynamic from "next/dynamic";
 import type { Model3DItem } from "../../aldehydes-ketones-acids/3d-models";
 
@@ -5,7 +6,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "halide-classes",
     poster: "/3d-posters/haloalkanes-haloarenes/halide-classes.webp",
-    title: "Where does the halogen sit?",
+    title: ABOUT["halide-classes"].title,
     category: "1.1–1.3 · Classification",
     formula: "sp³ or sp² carbon",
     description:
@@ -15,7 +16,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "bond-polarity",
     poster: "/3d-posters/haloalkanes-haloarenes/bond-polarity.webp",
-    title: "The C–X bond",
+    title: ABOUT["bond-polarity"].title,
     category: "2.1–2.3 · Polarity and length",
     formula: "μ = q × d",
     description:
@@ -25,7 +26,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "alcohol-to-halide",
     poster: "/3d-posters/haloalkanes-haloarenes/alcohol-to-halide.webp",
-    title: "Replacing –OH with a halogen",
+    title: ABOUT["alcohol-to-halide"].title,
     category: "3.1–3.3 · Preparation",
     formula: "R–OH → R–X",
     description: "Follow the atoms with HCl and ZnCl₂, PCl₃ and SOCl₂.",
@@ -34,7 +35,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "radical-chlorination",
     poster: "/3d-posters/haloalkanes-haloarenes/radical-chlorination.webp",
-    title: "Chlorination by free radicals",
+    title: ABOUT["radical-chlorination"].title,
     category: "3.4 · Preparation",
     formula: "Initiation, propagation, termination",
     description: "Light splits chlorine and a chain reaction begins.",
@@ -43,7 +44,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "alkene-addition",
     poster: "/3d-posters/haloalkanes-haloarenes/alkene-addition.webp",
-    title: "Adding HBr and Br₂ to alkenes",
+    title: ABOUT["alkene-addition"].title,
     category: "3.5–3.6 · Preparation",
     formula: "Markovnikov and peroxide",
     description:
@@ -53,7 +54,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "halogen-exchange",
     poster: "/3d-posters/haloalkanes-haloarenes/halogen-exchange.webp",
-    title: "Changing one halogen for another",
+    title: ABOUT["halogen-exchange"].title,
     category: "3.7–3.8 · Preparation",
     formula: "Finkelstein, Swarts, Hunsdiecker",
     description: "Swap halogens by SN2 and shorten a carbon chain.",
@@ -62,7 +63,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "haloarene-making",
     poster: "/3d-posters/haloalkanes-haloarenes/haloarene-making.webp",
-    title: "Making haloarenes",
+    title: ABOUT["haloarene-making"].title,
     category: "4.1–4.3 · Preparation",
     formula: "C₆H₆ → C₆H₅Br",
     description:
@@ -72,7 +73,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "halide-properties",
     poster: "/3d-posters/haloalkanes-haloarenes/halide-properties.webp",
-    title: "Physical properties of halides",
+    title: ABOUT["halide-properties"].title,
     category: "5.3–5.6 · Properties",
     formula: "RI > RBr > RCl > RF",
     description:
@@ -82,7 +83,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "sn2-mechanism",
     poster: "/3d-posters/haloalkanes-haloarenes/sn2-mechanism.webp",
-    title: "SN2: one step from the back",
+    title: ABOUT["sn2-mechanism"].title,
     category: "6.1, 6.3 & 6.5 · Mechanism",
     formula: "Rate = k[RX][Nu⁻]",
     description: "Watch the molecule turn inside out like an umbrella.",
@@ -91,7 +92,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "sn1-mechanism",
     poster: "/3d-posters/haloalkanes-haloarenes/sn1-mechanism.webp",
-    title: "SN1: first leave, then join",
+    title: ABOUT["sn1-mechanism"].title,
     category: "6.4, 6.5 & 6.8 · Mechanism",
     formula: "Rate = k[RX]",
     description: "See the flat carbocation and the attack from both faces.",
@@ -100,7 +101,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "ambident-nucleophiles",
     poster: "/3d-posters/haloalkanes-haloarenes/ambident-nucleophiles.webp",
-    title: "Nucleophiles with two ends",
+    title: ABOUT["ambident-nucleophiles"].title,
     category: "6.2 · Mechanism",
     formula: "KCN or AgCN, KNO₂ or AgNO₂",
     description: "Find out which atom attacks and why the product changes.",
@@ -109,7 +110,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "chirality",
     poster: "/3d-posters/haloalkanes-haloarenes/chirality.webp",
-    title: "Mirror-image molecules",
+    title: ABOUT["chirality"].title,
     category: "6.6–6.8 · Stereochemistry",
     formula: "Four different groups",
     description:
@@ -119,7 +120,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "elimination",
     poster: "/3d-posters/haloalkanes-haloarenes/elimination.webp",
-    title: "Elimination makes alkenes",
+    title: ABOUT["elimination"].title,
     category: "7.1–7.3 · Mechanism",
     formula: "E2 and E1",
     description:
@@ -129,7 +130,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "grignard-reagent",
     poster: "/3d-posters/haloalkanes-haloarenes/grignard-reagent.webp",
-    title: "The Grignard reagent",
+    title: ABOUT["grignard-reagent"].title,
     category: "8.1 · Metals",
     formula: "R–Mg–X",
     description:
@@ -139,7 +140,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "wurtz-coupling",
     poster: "/3d-posters/haloalkanes-haloarenes/wurtz-coupling.webp",
-    title: "Joining carbon groups with a metal",
+    title: ABOUT["wurtz-coupling"].title,
     category: "8.2 & 9.4 · Metals",
     formula: "Wurtz, Fittig, Ullmann",
     description:
@@ -149,7 +150,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "aryl-nucleophile",
     poster: "/3d-posters/haloalkanes-haloarenes/aryl-nucleophile.webp",
-    title: "Why aryl halides resist nucleophiles",
+    title: ABOUT["aryl-nucleophile"].title,
     category: "9.1–9.2 · Haloarenes",
     formula: "Resonance and NO₂",
     description:
@@ -160,7 +161,7 @@ export const halo3DModels: Model3DItem[] = [
     slug: "chlorobenzene-substitution",
     poster:
       "/3d-posters/haloalkanes-haloarenes/chlorobenzene-substitution.webp",
-    title: "Electrophiles on chlorobenzene",
+    title: ABOUT["chlorobenzene-substitution"].title,
     category: "9.3 · Haloarenes",
     formula: "Ortho and para",
     description: "Compare five substitutions at the ortho and para places.",
@@ -169,7 +170,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "polyhalogen-compounds",
     poster: "/3d-posters/haloalkanes-haloarenes/polyhalogen-compounds.webp",
-    title: "Compounds with several halogens",
+    title: ABOUT["polyhalogen-compounds"].title,
     category: "10.1–10.4 · Polyhalogens",
     formula: "CHCl₃ → COCl₂",
     description:
@@ -179,7 +180,7 @@ export const halo3DModels: Model3DItem[] = [
   {
     slug: "ozone-depletion",
     poster: "/3d-posters/haloalkanes-haloarenes/ozone-depletion.webp",
-    title: "How Freons destroy ozone",
+    title: ABOUT["ozone-depletion"].title,
     category: "10.4–10.5 · Polyhalogens",
     formula: "Cl• + O₃ → ClO• + O₂",
     description:

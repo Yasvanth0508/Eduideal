@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ligand as coordinated } from "../../organic/3d-models/groups";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";
@@ -177,9 +179,9 @@ const CASES: Case[] = [
   },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Valence Bond Theory",
-  badge: "9.2–9.8 · HYBRIDISATION AND SHAPE",
+  badge: "8.2–8.7 · HYBRIDISATION AND SHAPE",
   view: { position: [0.1, 3.3, 9.8], target: [0, 2.35, 0] },
   readouts: (_, mode) => {
     const now = CASES.find(({ id }) => id === mode)!;
@@ -286,7 +288,9 @@ const lab = processLab({
         const run = spins(kit, [...list, ...gifts], size / 0.62);
         const body = kit.group([0, 1.62, 0]);
         kit.ion(metal[0], metal[1], 0.42, body);
-        const balls = dirs.map(() => kit.ion(ligand[0], ligand[1], 0.3, body));
+        const balls = dirs.map(() =>
+          coordinated(kit, ligand[0], ligand[1], 0.3, body),
+        );
         const sticks = dirs.map(() => bond(kit, body, GIFT, 0.06));
         kit.label(formula, [2.75, 1.25, 0.2], { steps: [3], tone: metal[1] });
         return ({ t }, u) => {
@@ -313,5 +317,5 @@ const lab = processLab({
 });
 
 export default function ValenceBond() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["valence-bond"]} />;
 }

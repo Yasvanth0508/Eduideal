@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   reaction,
   hexagon,
@@ -14,7 +15,7 @@ const corner = hexagon(ring.at, ring.size, ring.turn);
 const top = at(-1.25, 0.95);
 const low = at(-1.25, -0.95);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Gabriel Phthalimide Synthesis",
   badge: "3.6 · ONLY 1° AMINES",
   view: { position: [0.1, 3, 9], target: [0, 2.1, 0] },
@@ -143,5 +144,5 @@ const lab = processLab({
 });
 
 export default function GabrielSynthesis() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["gabriel-synthesis"]} />;
 }

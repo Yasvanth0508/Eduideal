@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   ARM,
@@ -71,9 +72,9 @@ const edta = parts(
   }),
 );
 
-const lab = processLab({
+export const lab = processLab({
   title: "Denticity and Chelate Rings",
-  badge: "3.2, 3.3, 4.2, 4.6 · HOW MANY BONDS CAN A LIGAND FORM?",
+  badge: "3.2–3.4 · HOW MANY BONDS CAN A LIGAND FORM?",
   view: { position: [0.1, 3.1, 9], target: [0, 2.15, 0] },
   modes: [
     reaction({
@@ -210,5 +211,5 @@ const lab = processLab({
 });
 
 export default function LigandDenticity() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ligand-denticity"]} />;
 }

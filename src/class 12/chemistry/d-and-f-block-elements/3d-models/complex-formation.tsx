@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { smooth, wrap, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -30,7 +31,7 @@ const AMMONIA = ["#2F6FE0", 0.46] as const;
 const place = (i: number, far: number): V3 =>
   at(WAYS[i][0] * far * 1.12, WAYS[i][1] * far * 0.95);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Formation of Complexes",
   badge: "7.4 · LONE PAIRS INTO EMPTY ORBITALS",
   view: { position: [0.1, 3.1, 9], target: [0, 2.15, 0] },
@@ -241,5 +242,5 @@ const lab = processLab({
 });
 
 export default function ComplexFormation() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["complex-formation"]} />;
 }

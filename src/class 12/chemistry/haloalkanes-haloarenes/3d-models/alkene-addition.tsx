@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import {
   a,
@@ -15,7 +16,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Adding HBr and Br₂ to Alkenes",
   badge: "3.5–3.6 · ADDITION",
   view: { position: [0.1, 3, 8.6], target: [0, 2.1, 0] },
@@ -179,5 +180,5 @@ const lab = processLab({
 });
 
 export default function AlkeneAddition() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["alkene-addition"]} />;
 }

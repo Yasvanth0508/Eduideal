@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, wrap } from "../../electrochemistry/3d-models/kit";
@@ -19,7 +20,7 @@ import {
 const SPARK = "#FACC15";
 const PINK = "#E2557A";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Copper, Zinc and Their Ions",
   badge: "5.3, 5.4, 5.8 · E° IN ACTION",
   view: { position: [0.1, 3.2, 8.9], target: [0, 2.05, 0] },
@@ -363,5 +364,5 @@ const lab = processLab({
 });
 
 export default function MetalInAcid() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["metal-in-acid"]} />;
 }

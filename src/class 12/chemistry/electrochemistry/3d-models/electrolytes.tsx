@@ -1,8 +1,11 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, smooth, type V3 } from "./kit";
+import { acetic } from "../../organic/3d-models/groups";
+import { molecule } from "../../solutions/3d-models/parts";
 import { Stage, type Lab, type Step } from "./stage";
 
 // Staggered rows keep neighbouring ions apart while they drift.
@@ -95,7 +98,7 @@ function steps(kind: "strong" | "weak" | "none"): Step[] {
   ];
 }
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Strong, Weak and Non-Electrolytes",
   badge: "1.3 · ELECTROLYTIC CONDUCTION",
   view: { position: [1.8, 4.2, 11.6], target: [0.85, 2.45, 0] },
@@ -118,8 +121,9 @@ const lab: Lab = {
       steps: steps("weak"),
       legend: [
         [COLORS.hydrogen, "H⁺ ion"],
-        [COLORS.hydroxide, "CH₃COO⁻ ion"],
-        ["#CBD5E1", "Un-ionised acetic acid"],
+        ["#1D4ED8", "CH₃COO⁻ ion (with −)"],
+        ["#434B57", "Carbon"],
+        ["#DB3A35", "Oxygen"],
       ],
       takeaway:
         "Weak means partly ionised. The share is exaggerated here: in 0.1 M acetic acid only about 1.3% ionises.",
@@ -128,7 +132,10 @@ const lab: Lab = {
       id: "none",
       label: "Non-electrolyte · Glucose",
       steps: steps("none"),
-      legend: [["#E7C98B", "Glucose molecule"]],
+      legend: [
+        ["#E98A15", "Glucose molecule"],
+        ["#DB3A35", "Oxygen atoms in it"],
+      ],
       takeaway: "Dissolving is not the same as ionising.",
     },
   ],
@@ -190,34 +197,17 @@ const lab: Lab = {
     } else if (mode === "weak") {
       SPOTS.forEach(() => {
         cations.push(kit.ion("H⁺", COLORS.hydrogen, 0.15));
-        anions.push(kit.ion("Ac⁻", COLORS.hydroxide, 0.25));
-        const molecule = kit.group();
-        const grey = kit.material("#CBD5E1", { clearcoat: 0.5 });
-        kit.mesh(
-          new THREE.SphereGeometry(0.25, 16, 12),
-          grey,
-          [0, 0, 0],
-          molecule,
-        );
-        kit.mesh(
-          new THREE.SphereGeometry(0.15, 16, 12),
-          grey,
-          [0.3, 0.05, 0],
-          molecule,
-        );
-        whole.push(molecule);
+        anions.push(acetic(kit, true, 0.56));
+        whole.push(acetic(kit, false, 0.56));
       });
-      kit.label("Ac⁻ = CH₃COO⁻", [-2.35, 0.7, 0.5], {
+      kit.label("Whole molecules: CH₃COOH", [-2.2, 0.75, 0.5], {
         steps: [0, 1],
-        tone: COLORS.hydroxide,
+        tone: "#434B57",
       });
     } else {
       SPOTS.forEach((_, i) => {
-        const ring = kit.mesh(
-          new THREE.TorusGeometry(0.2, 0.085, 14, 6),
-          kit.material("#E7C98B", { clearcoat: 0.4 }),
-        );
-        ring.rotation.set(i, i * 1.7, 0);
+        const ring = molecule(kit, "glucose", undefined, 0.85);
+        ring.rotation.set(0.3 * i, 0.5 * i, i);
         whole.push(ring);
       });
     }
@@ -264,7 +254,7 @@ const lab: Lab = {
           place(anions[i], a, -split * swing * 0.3, t, i);
           place(
             cations[i],
-            [a[0] + 0.3 + split * 0.4, a[1] + 0.05 + split * 0.2, a[2]],
+            [a[0] + 0.4 + split * 0.35, a[1] - 0.12 + split * 0.2, a[2]],
             split * swing * 0.3,
             t,
             i,
@@ -288,5 +278,5 @@ const lab: Lab = {
 };
 
 export default function Electrolytes() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["electrolytes"]} />;
 }

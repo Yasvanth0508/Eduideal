@@ -2,25 +2,23 @@ import dynamic from "next/dynamic";
 import React from "react";
 
 export const coordinationCompoundsTopicPages: Record<string, React.ComponentType> = {
-  "molecular-addition-compounds-and-double-salts": dynamic(
-    () => import("./molecular-addition-compounds-and-double-salts")
+  "molecular-addition-compounds-and-types": dynamic(
+    () => import("./molecular-addition-compounds-and-types")
   ),
-  "some-important-terms": dynamic(() => import("./some-important-terms")),
+  "important-terms": dynamic(() => import("./important-terms")),
   "types-of-ligands": dynamic(() => import("./types-of-ligands")),
-  "ligand-names-and-charges": dynamic(
-    () => import("./ligand-names-and-charges")
+  "werners-theory": dynamic(() => import("./werners-theory")),
+  "effective-atomic-number-and-coordination-numbers": dynamic(
+    () => import("./effective-atomic-number-and-coordination-numbers")
   ),
-  "werners-theory-of-coordination-compounds": dynamic(
-    () => import("./werners-theory-of-coordination-compounds")
+  "iupac-nomenclature-and-oxidation-number-calculations": dynamic(
+    () => import("./iupac-nomenclature-and-oxidation-number-calculations")
   ),
-  "effective-atomic-number-and-coordination-number": dynamic(
-    () => import("./effective-atomic-number-and-coordination-number")
-  ),
-  "iupac-nomenclature": dynamic(() => import("./iupac-nomenclature")),
   "isomerism": dynamic(() => import("./isomerism")),
   "valence-bond-theory": dynamic(() => import("./valence-bond-theory")),
-  "crystal-field-theory-colour-stability-and-applications": dynamic(
-    () => import("./crystal-field-theory-colour-stability-and-applications")
+  "crystal-field-theory": dynamic(() => import("./crystal-field-theory")),
+  "bonding-in-carbonyls-stability-and-applications": dynamic(
+    () => import("./bonding-in-carbonyls-stability-and-applications")
   ),
 };
 

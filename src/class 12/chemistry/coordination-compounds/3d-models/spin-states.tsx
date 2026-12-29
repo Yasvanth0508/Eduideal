@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";
@@ -40,9 +42,9 @@ const SERIES: [string, string][] = [
   ["CO", "#434B57"],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "High Spin and Low Spin",
-  badge: "10.3–10.6 · LIGAND FIELD STRENGTH",
+  badge: "9.2–9.5 · LIGAND FIELD STRENGTH",
   view: { position: [0.1, 3.2, 9.3], target: [0, 2.15, 0] },
   controls: [
     {
@@ -124,7 +126,7 @@ const lab = processLab({
         kit.ion(...(["Co", M.Co[1], 0.44, body] as const));
         const weak = DIRS.octa.map(() => kit.ion("F", LIG.F[1], 0.3, body));
         const strong = DIRS.octa.map(() =>
-          kit.ion("CN", LIG.CN[1], 0.32, body),
+          ligand(kit, "CN", LIG.CN[1], 0.32, body),
         );
         const sticks = DIRS.octa.map(() => bond(kit, body));
         const size = 0.62;
@@ -259,5 +261,5 @@ const lab = processLab({
 });
 
 export default function SpinStates() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["spin-states"]} />;
 }

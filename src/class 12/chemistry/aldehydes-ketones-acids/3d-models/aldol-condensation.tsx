@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -22,7 +23,7 @@ const ALPHA = "#E08A1E";
 const ring = hexagon(at(-2.45, -0.05), 0.72);
 const [bx, by] = ring(0, 2.15);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Aldol Reaction and Condensation",
   badge: "8.1–8.3 · α-HYDROGEN AT WORK",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },
@@ -245,7 +246,7 @@ const lab = processLab({
               [bx + 0.25, by + 1.2, 0],
               [bx + 0.25, by + 1.2, 0],
               [bx + 0.45, by + 1.25, 0],
-              at(1.7, 1.55),
+              at(0.6, 1.85),
             ],
             { r: 0.35, charge: " -  " },
           ),
@@ -261,7 +262,7 @@ const lab = processLab({
           ),
           a2: a(
             "H",
-            [at(0.75, 0.5), at(0.75, 0.7), at(0.4, 1.15), at(1.25, 2)],
+            [at(0.75, 0.5), at(0.75, 0.7), at(0.4, 1.15), at(0.2, 2.3)],
             { r: 0.21, color: GOLD },
           ),
           C: a(
@@ -269,7 +270,7 @@ const lab = processLab({
             [at(2.65, 0.15), at(1.8, 0.2), at(1.8, 0.2), at(1.8, 0.05)],
             { r: 0.46 },
           ),
-          H: a("H", [0, 0, [bx + 0.95, by + 1.75, 0], at(2.25, 1.95)], {
+          H: a("H", [0, 0, [bx + 0.95, by + 1.75, 0], at(1, 2.3)], {
             r: 0.21,
           }),
         },
@@ -327,5 +328,5 @@ const lab = processLab({
 });
 
 export default function AldolCondensation() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["aldol-condensation"]} />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import {
@@ -36,7 +37,7 @@ const WATER: V3[] = [
 const order = [0, 1, 2, 3];
 const SIDE = [-1, 1, 1, -1];
 
-const lab = processLab({
+export const lab = processLab({
   title: "KMnO₄ as an Oxidising Agent",
   badge: "9.1 · ACIDIC, NEUTRAL, ALKALINE",
   view: { position: [0.1, 3.3, 9], target: [0, 2.05, 0] },
@@ -364,5 +365,5 @@ const lab = processLab({
 });
 
 export default function PermanganateOxidiser() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["permanganate-oxidiser"]} />;
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab } from "../../organic/3d-models/stage";
 import { ATOM, atom, bond, follower, grow, halo } from "./mol";
 
 type State = "sugar" | "hexane" | "cyano" | "acid" | "acetate" | "diacid";
@@ -18,10 +19,10 @@ const STATES: State[] = [
 type Slot = { on: number; at: V3; holds: Partial<Record<State, string>> };
 
 const height = (i: number) => 5.15 - i * 0.82;
-const upper = { position: [1.6, 5.4, 6] as V3, target: [0, 4.7, 0] as V3 };
-const lower = { position: [1.6, 2.2, 6] as V3, target: [0, 1.5, 0] as V3 };
+const upper = { position: [1.6, 5, 7.6] as V3, target: [0, 4.35, 0] as V3 };
+const lower = { position: [1.6, 2.8, 7.6] as V3, target: [0, 2, 0] as V3 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Reading the Open Chain",
   badge: "2.4 – 2.10 · FISCHER STRUCTURE",
   view: { position: [2.4, 4.2, 11.4], target: [0, 3.1, 0] },
@@ -287,5 +288,5 @@ const lab: Lab = {
 };
 
 export default function GlucoseChain() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["glucose-chain"]} />;
 }

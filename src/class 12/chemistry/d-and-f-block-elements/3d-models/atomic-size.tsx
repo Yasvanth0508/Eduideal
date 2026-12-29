@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
@@ -20,7 +21,7 @@ const none = { atoms: {}, links: [] };
 /** Metallic radii in picometres, Sc to Zn. */
 const RADII = [164, 147, 135, 129, 137, 126, 125, 125, 128, 137];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Atomic and Ionic Size",
   badge: "3.1, 3.2, 3.4 · RADIUS",
   view: { position: [0.1, 3.4, 9.6], target: [0, 2.05, 0] },
@@ -245,5 +246,5 @@ const lab = processLab({
 });
 
 export default function AtomicSize() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["atomic-size"]} />;
 }

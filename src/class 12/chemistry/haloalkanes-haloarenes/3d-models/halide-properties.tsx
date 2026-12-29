@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ligand } from "../../organic/3d-models/groups";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
 import { benzene } from "../../electrochemistry/3d-models/reaction";
 import { bond } from "../../biomolecules/3d-models/mol";
@@ -69,7 +71,7 @@ const LAYERS = [
 ];
 const plain = { final: 1, still: true, atoms: {}, links: [] };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Physical Properties of Halides",
   badge: "5.3–5.6 · BOILING, MELTING, DENSITY",
   view: { position: [0.1, 3.7, 9.8], target: [0, 1.95, 0] },
@@ -124,7 +126,8 @@ const lab = processLab({
         );
         const pairs = HALIDES.map(({ x, color, r, point }, i) => {
           const group = kit.group([(i - 1.5) * 1.95, 0, 0]);
-          kit.ion("CH₃", ATOM.C, 0.28, group).position.x = -0.32;
+          ligand(kit, "CH₃", ATOM.C, 0.3, group, [0.32, 0, 0]).position.x =
+            -0.32;
           kit.ion(x, color, r, group).position.x = 0.32;
           return { group, y: 1.35 + ((point - 120) / 260) * 2.7 };
         });
@@ -298,5 +301,5 @@ const lab = processLab({
 });
 
 export default function HalideProperties() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["halide-properties"]} />;
 }

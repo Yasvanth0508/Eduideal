@@ -1,13 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import {
-  Stage,
-  type Lab,
-  type Mode,
-} from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab, type Mode } from "../../organic/3d-models/stage";
 import {
   ATOM,
   FIVE,
@@ -76,7 +73,7 @@ const build = (
   takeaway,
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Building a Disaccharide",
   badge: "3.1 – 3.5 · GLYCOSIDIC LINKAGE",
   view: { position: [1, 5, 10.2], target: [0, 2.15, 0] },
@@ -272,5 +269,5 @@ const lab: Lab = {
 };
 
 export default function Disaccharides() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["disaccharides"]} />;
 }

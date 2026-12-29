@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   blob,
@@ -45,7 +46,7 @@ const IONS = [
   { x: "Zn", d: 10, good: false, word: "Zn²⁺ · 3d¹⁰ · no" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Is It a Transition Element?",
   badge: "1.2–1.6 · d ORBITALS",
   view: { position: [0.1, 3.5, 9.8], target: [0, 2.25, 0] },
@@ -185,5 +186,5 @@ const lab = processLab({
 });
 
 export default function TransitionOrNot() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["transition-or-not"]} />;
 }

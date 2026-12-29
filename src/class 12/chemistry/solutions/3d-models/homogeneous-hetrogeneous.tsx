@@ -1,487 +1,197 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import * as THREE from "three";
-import { LiteRenderer } from "@/lib/three-lite";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import {
-  SolutionsModelShell,
-  disposeObject,
-  useCameraControls,
-} from "./model-ui";
+import React from "react";
+import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { follower } from "../../biomolecules/3d-models/mol";
+import { ABOUT } from "./about";
+import { crowd, float, INK, roam, sample, type Kind } from "./parts";
 
-type MixtureMode = "homo" | "hetero";
-
-const MODES: { key: MixtureMode; label: string }[] = [
-  { key: "homo", label: "Homogeneous" },
-  { key: "hetero", label: "Heterogeneous" },
-];
-
-const R = 1.15;
-const LOW = 0.18;
-const HIGH = 2.5;
-const MID = 1.34;
-const MOTION_SPEED = 1.2;
-
-interface ParticleData {
-  velocity: THREE.Vector3;
-  low: number;
-  high: number;
-}
-
-function randomPosition(yMin: number, yMax: number): THREE.Vector3 {
-  const angle = Math.random() * Math.PI * 2;
-  const radius = Math.sqrt(Math.random()) * R * 0.79;
-  return new THREE.Vector3(
-    Math.cos(angle) * radius,
-    yMin + Math.random() * (yMax - yMin),
-    Math.sin(angle) * radius
-  );
-}
-
-function populateMixture(
-  mode: MixtureMode,
-  liquidGroup: THREE.Group,
-  particleGroup: THREE.Group
-): THREE.Mesh[] {
-  disposeObject(liquidGroup);
-  while (liquidGroup.children.length) liquidGroup.remove(liquidGroup.children[0]);
-  disposeObject(particleGroup);
-  while (particleGroup.children.length) particleGroup.remove(particleGroup.children[0]);
-
-  if (mode === "homo") {
-    const liquid = new THREE.Mesh(
-      new THREE.CylinderGeometry(R * 0.985, R * 0.985, HIGH - LOW - 0.03, 64),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x9bd8e9,
-        transparent: true,
-        opacity: 0.24,
-        roughness: 0.18,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      })
+export const lab: Lab = {
+  title: ABOUT["homogeneous-hetrogeneous"].title,
+  badge: "1.2 & 1.3 · MIXTURES",
+  view: { position: [0.6, 3.6, 8.8], target: [0.3, 1.75, 0] },
+  readouts: (_, mode) =>
+    mode === "homo"
+      ? [
+          ["Phases", "1"],
+          ["Composition", "The same everywhere"],
+          ["Example", "Salt in water"],
+        ]
+      : [
+          ["Phases", "2"],
+          ["Composition", "Different in each layer"],
+          ["Example", "Oil and water"],
+        ],
+  modes: [
+    {
+      id: "homo",
+      label: "Homogeneous",
+      steps: [
+        {
+          title: "Salt in water",
+          text: "The salt has split into Na⁺ and Cl⁻ ions. They move between the water molecules, so you cannot see the salt any more.",
+        },
+        {
+          title: "Take two samples",
+          text: "One sample comes from the top, the other one from the bottom. Count the particles: both boxes hold the same mixture.",
+        },
+        {
+          title: "One phase",
+          text: "Every part looks the same and has the same properties. There is no border inside the glass.",
+          equation: "Homogeneous = 1 phase",
+        },
+      ],
+      legend: [
+        [INK.water, "Water"],
+        [INK.Na, "Sodium ion Na⁺"],
+        [INK.Cl, "Chloride ion Cl⁻"],
+      ],
+      takeaway: "A solution is always a homogeneous mixture.",
+    },
+    {
+      id: "hetero",
+      label: "Heterogeneous",
+      steps: [
+        {
+          title: "Oil on water",
+          text: "Oil is lighter than water and does not mix with it. You see two layers with a clear border.",
+        },
+        {
+          title: "Shake it",
+          text: "Shaking makes drops of oil. But the drops are still oil inside: the oil does not dissolve.",
+        },
+        {
+          title: "Two phases again",
+          text: "After a short time the layers are back. A sample from the top is only oil, a sample from the bottom is only water.",
+          equation: "Heterogeneous = 2 or more phases",
+        },
+      ],
+      legend: [
+        [INK.oil, "Oil"],
+        [INK.water, "Water"],
+      ],
+      takeaway:
+        "If you can find a border between the parts, the mixture is heterogeneous.",
+    },
+  ],
+  build(kit, mode) {
+    const homo = mode === "homo";
+    const cup = kit.beaker(
+      [-1.35, 0, 0],
+      1.5,
+      3.3,
+      INK.water,
+      homo ? 2.7 : 1.5,
     );
-    liquid.position.y = (HIGH + LOW) / 2;
-    liquidGroup.add(liquid);
-  } else {
-    const lower = new THREE.Mesh(
-      new THREE.CylinderGeometry(R * 0.985, R * 0.985, MID - LOW, 64),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x8dcde2,
-        transparent: true,
-        opacity: 0.34,
-        roughness: 0.2,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      })
+    const inside = cup.group;
+    kit.shadow(2.5, 0, 2.6, 2);
+    if (homo) {
+      const water = crowd(kit, "water", 26, inside);
+      const ions = [
+        ...crowd(kit, "na", 8, inside),
+        ...crowd(kit, "cl", 8, inside),
+      ];
+      const same: Kind[] = ["na", "water", "cl", "water", "water", "water"];
+      const top = sample(
+        kit,
+        [2.5, 2.75, 0],
+        same,
+        "Sample from the top",
+        "#0E7490",
+        [1, 2],
+      );
+      const low = sample(
+        kit,
+        [2.5, 0.75, 0],
+        same,
+        "Sample from the bottom",
+        "#0E7490",
+        [1, 2],
+      );
+      const arrows = [
+        kit.arrow([0.3, 2.3, 0.2], [1.6, 2.7, 0.1], "#0E7490", 0.03),
+        kit.arrow([0.3, 0.8, 0.2], [1.6, 0.75, 0.1], "#0E7490", 0.03),
+      ];
+      kit.label("Salt water", [-1.35, 3.75, 0], { tone: INK.Na });
+      kit.label("Same mixture", [2.5, 1.75, 0], {
+        steps: [1, 2],
+        tone: "#16A34A",
+      });
+      const room = { r: 1.25, low: 0.25, high: 2.5 };
+      return ({ t, step }) => {
+        float(water, t, room);
+        arrows.forEach((arrow) => {
+          arrow.visible = step > 0;
+        });
+        ions.forEach((ion, i) => {
+          // Even places first, so the picture is really the same everywhere.
+          const [x, , z] = roam(i + 60, t, room);
+          ion.position.set(
+            x,
+            0.35 + ((i * 7) % 16) * 0.135 + 0.06 * Math.sin(t + i),
+            z,
+          );
+        });
+        top(t, step > 0);
+        low(t, step > 0);
+      };
+    }
+    const layer = kit.group([0, 1.5, 0], inside);
+    kit.liquid(layer, 1.45, "#F2B705", 1.15, 0.36);
+    const water = crowd(kit, "water", 20, inside);
+    const oil = crowd(kit, "oil", 14, inside);
+    const top = sample(
+      kit,
+      [2.5, 2.75, 0],
+      ["oil", "oil", "oil", "oil"],
+      "Top: only oil",
+      INK.oil,
+      [0, 2],
     );
-    lower.position.y = (MID + LOW) / 2;
-    liquidGroup.add(lower);
-
-    const upper = new THREE.Mesh(
-      new THREE.CylinderGeometry(R * 0.985, R * 0.985, HIGH - MID, 64),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xf3d7ad,
-        transparent: true,
-        opacity: 0.48,
-        roughness: 0.22,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      })
+    const low = sample(
+      kit,
+      [2.5, 0.75, 0],
+      ["water", "water", "water", "water", "water", "water"],
+      "Bottom: only water",
+      "#0284C7",
+      [0, 2],
     );
-    upper.position.y = (HIGH + MID) / 2;
-    liquidGroup.add(upper);
-
-    const boundary = new THREE.Mesh(
-      new THREE.TorusGeometry(R * 0.98, 0.014, 8, 64),
-      new THREE.MeshStandardMaterial({
-        color: 0xd5b88e,
-        transparent: true,
-        opacity: 0.75,
-      })
-    );
-    boundary.rotation.x = Math.PI / 2;
-    boundary.position.y = MID;
-    liquidGroup.add(boundary);
-  }
-
-  const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x62b5d6,
-    roughness: 0.28,
-    metalness: 0.02,
-  });
-  const soluteMat = new THREE.MeshStandardMaterial({
-    color: 0xc0222e,
-    roughness: 0.25,
-    metalness: 0.03,
-  });
-  const oilMat = new THREE.MeshStandardMaterial({
-    color: 0xe2a34d,
-    roughness: 0.3,
-    metalness: 0.02,
-  });
-  const particleGeo = new THREE.SphereGeometry(0.054, 16, 16);
-
-  const particles: THREE.Mesh[] = [];
-  for (let i = 0; i < 150; i++) {
-    const kind =
-      mode === "homo"
-        ? i % 5 === 0
-          ? "solute"
-          : "water"
-        : i % 2 === 0
-          ? "oil"
-          : "water";
-
-    const mat =
-      kind === "solute" ? soluteMat : kind === "oil" ? oilMat : waterMat;
-    const mesh = new THREE.Mesh(particleGeo, mat);
-
-    const low = mode === "hetero" && kind === "oil" ? MID + 0.08 : LOW + 0.08;
-    const high =
-      mode === "hetero" && kind === "water" ? MID - 0.08 : HIGH - 0.08;
-
-    mesh.position.copy(randomPosition(low, high));
-    mesh.userData = {
-      velocity: new THREE.Vector3(
-        (Math.random() - 0.5) * 0.65,
-        (Math.random() - 0.5) * 0.55,
-        (Math.random() - 0.5) * 0.65
-      ),
-      low,
-      high,
-    } satisfies ParticleData;
-
-    particleGroup.add(mesh);
-    particles.push(mesh);
-  }
-
-  return particles;
-}
-
-const SIDE_CONTENT: Record<
-  MixtureMode,
-  {
-    index: string;
-    phaseBadge: string;
-    heading: string;
-    description: string;
-    legend: { color: string; label: string }[];
-    observation: string;
-  }
-> = {
-  homo: {
-    index: "01 / MIXTURE TYPE",
-    phaseBadge: "ONE PHASE · uniform throughout",
-    heading: "Homogeneous mixture",
-    description:
-      "The particles are evenly distributed. Any small sample has the same composition as the rest.",
-    legend: [
-      { color: "#C0222E", label: "Dissolved solute particles" },
-      { color: "#62b5d6", label: "Water molecules" },
-    ],
-    observation:
-      "Notice: red solute particles move between blue water molecules and remain distributed throughout the liquid, not gathered in one region.",
-  },
-  hetero: {
-    index: "02 / MIXTURE TYPE",
-    phaseBadge: "TWO PHASES · visibly separate",
-    heading: "Heterogeneous mixture",
-    description:
-      "The substances occupy visibly different regions. A sample from one region can have a different composition from another.",
-    legend: [
-      { color: "#e2a34d", label: "Oil molecules · upper layer" },
-      { color: "#62b5d6", label: "Water molecules · lower layer" },
-    ],
-    observation:
-      "Notice: oil and water molecules keep moving, but remain in separate layers. The boundary between the two phases stays visible.",
+    const arrows = [
+      kit.arrow([0.3, 2.3, 0.2], [1.6, 2.7, 0.1], INK.oil, 0.03),
+      kit.arrow([0.3, 0.8, 0.2], [1.6, 0.75, 0.1], "#0284C7", 0.03),
+    ];
+    kit.label("Oil", [-2.6, 2.2, 0.9], { tone: INK.oil });
+    kit.label("Water", [-2.6, 0.8, 0.9], { tone: "#0284C7" });
+    kit.label("Border between 2 phases", [-1.35, 1.52, 1.5], {
+      steps: [0, 2],
+      tone: "#C0222E",
+    });
+    kit.label("Oil drops, not dissolved", [-1.35, 3.7, 0], { steps: [1] });
+    const shake = follower(0, 1.6);
+    return ({ t, dt, step }) => {
+      const mixed = shake(step === 1 ? 1 : 0, dt);
+      float(water, t, { r: 1.25, low: 0.2, high: 1.35 });
+      oil.forEach((item, i) => {
+        const calm = roam(i + 90, t, { r: 1.2, low: 1.7, high: 2.5 });
+        const wild = roam(i + 90, t * 2.2, { r: 1.2, low: 0.25, high: 2.5 });
+        item.position.set(
+          calm[0],
+          calm[1] + (wild[1] - calm[1]) * mixed,
+          calm[2],
+        );
+        item.rotation.z = 0.3 * Math.sin(t + i * 2);
+      });
+      inside.rotation.z = mixed * 0.07 * Math.sin(t * 14);
+      layer.scale.y = 1 - 0.12 * mixed * Math.abs(Math.sin(t * 7));
+      arrows.forEach((arrow) => {
+        arrow.visible = step !== 1;
+      });
+      top(t, step !== 1);
+      low(t, step !== 1);
+    };
   },
 };
 
-export default function HomogeneousHetrogeneousModel({
-  preview = false,
-}: {
-  preview?: boolean;
-}) {
-  const mountRef = useRef<HTMLDivElement>(null);
-  const searchParams = useSearchParams();
-  const urlMode =
-    !preview && searchParams.get("mode") === "hetero" ? "hetero" : "homo";
-  const [mode, setMode] = useState<MixtureMode>(urlMode);
-  const [rotating, setRotating] = useState(true);
-
-  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-  const controlsRef = useRef<OrbitControls | null>(null);
-  const liquidGroupRef = useRef<THREE.Group | null>(null);
-  const particleGroupRef = useRef<THREE.Group | null>(null);
-  const particlesRef = useRef<THREE.Mesh[]>([]);
-
-  const { zoomIn, zoomOut, resetView } = useCameraControls(
-    cameraRef,
-    controlsRef,
-    [5.4, 4.2, 6.8],
-    [0, 1.35, 0]
-  );
-
-  useEffect(() => {
-    const el = mountRef.current;
-    if (!el) return;
-
-    const w = el.clientWidth || 640;
-    const h = el.clientHeight || 420;
-
-    const renderer = new LiteRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
-    renderer.setSize(w, h);
-    renderer.setClearColor(0xffffff, 1);
-    el.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xffffff);
-
-    const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
-    camera.position.set(5.4, 4.2, 6.8);
-    cameraRef.current = camera;
-
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xaab5bd, 2));
-    const key = new THREE.DirectionalLight(0xffffff, 2.5);
-    key.position.set(4, 7, 5);
-    scene.add(key);
-    const fill = new THREE.DirectionalLight(0xe5f4ff, 1.4);
-    fill.position.set(-5, 3, -3);
-    scene.add(fill);
-
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(3.4, 64),
-      new THREE.MeshStandardMaterial({ color: 0xf7f8f8, roughness: 1 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = 0.02;
-    scene.add(floor);
-
-    const beakerGroup = new THREE.Group();
-    scene.add(beakerGroup);
-
-    const wall = new THREE.Mesh(
-      new THREE.CylinderGeometry(R, R, HIGH - LOW, 72, 1, true),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xdcebf1,
-        transparent: true,
-        opacity: 0.22,
-        roughness: 0.08,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      })
-    );
-    wall.position.y = (HIGH + LOW) / 2;
-    beakerGroup.add(wall);
-
-    const rimMesh = new THREE.Mesh(
-      new THREE.TorusGeometry(R, 0.035, 12, 72),
-      new THREE.MeshStandardMaterial({
-        color: 0xbacbd3,
-        metalness: 0.25,
-        roughness: 0.2,
-      })
-    );
-    rimMesh.rotation.x = Math.PI / 2;
-    rimMesh.position.y = HIGH;
-    beakerGroup.add(rimMesh);
-
-    const base = new THREE.Mesh(
-      new THREE.CircleGeometry(R, 72),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xeaf3f7,
-        transparent: true,
-        opacity: 0.35,
-        side: THREE.DoubleSide,
-      })
-    );
-    base.rotation.x = -Math.PI / 2;
-    base.position.y = LOW;
-    beakerGroup.add(base);
-
-    const liquidGroup = new THREE.Group();
-    const particleGroup = new THREE.Group();
-    beakerGroup.add(liquidGroup);
-    beakerGroup.add(particleGroup);
-    liquidGroupRef.current = liquidGroup;
-    particleGroupRef.current = particleGroup;
-
-    particlesRef.current = populateMixture(mode, liquidGroup, particleGroup);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.055;
-    controls.autoRotate = rotating;
-    controls.autoRotateSpeed = 1.0;
-    controls.target.set(0, 1.35, 0);
-    controls.minDistance = 4.5;
-    controls.maxDistance = 11;
-    controls.maxPolarAngle = Math.PI * 0.82;
-    controlsRef.current = controls;
-
-    const clock = new THREE.Clock();
-    let frameId = 0;
-
-    const animate = () => {
-      if (!preview) {
-        frameId = requestAnimationFrame(animate);
-      }
-      const dt = Math.min(clock.getDelta(), 0.04);
-
-      for (const p of particlesRef.current) {
-        const d = p.userData as ParticleData;
-        const v = d.velocity;
-
-        p.position.addScaledVector(v, dt * MOTION_SPEED);
-        v.x += (Math.random() - 0.5) * dt * 0.65;
-        v.y += (Math.random() - 0.5) * dt * 0.6;
-        v.z += (Math.random() - 0.5) * dt * 0.65;
-        v.clampLength(0, 0.58);
-
-        const radial = Math.hypot(p.position.x, p.position.z);
-        const limit = R * 0.81;
-        if (radial > limit) {
-          const nx = p.position.x / radial;
-          const nz = p.position.z / radial;
-          p.position.x = nx * limit;
-          p.position.z = nz * limit;
-          const dot = v.x * nx + v.z * nz;
-          v.x -= 2 * dot * nx;
-          v.z -= 2 * dot * nz;
-        }
-
-        if (p.position.y < d.low) {
-          p.position.y = d.low;
-          v.y = Math.abs(v.y);
-        }
-        if (p.position.y > d.high) {
-          p.position.y = d.high;
-          v.y = -Math.abs(v.y);
-        }
-      }
-
-      controls.update();
-      renderer.render(scene, camera);
-    };
-    animate();
-
-    const ro = new ResizeObserver(([entry]) => {
-      if (!entry) return;
-      const nw = entry.contentRect.width;
-      const nh = entry.contentRect.height;
-      if (nw > 0 && nh > 0) {
-        camera.aspect = nw / nh;
-        camera.updateProjectionMatrix();
-        renderer.setSize(nw, nh);
-      }
-    });
-    ro.observe(el);
-
-    return () => {
-      ro.disconnect();
-      cancelAnimationFrame(frameId);
-      controls.dispose();
-      disposeObject(scene);
-      renderer.dispose();
-      if (el.contains(renderer.domElement)) el.removeChild(renderer.domElement);
-      cameraRef.current = null;
-      controlsRef.current = null;
-      liquidGroupRef.current = null;
-      particleGroupRef.current = null;
-      particlesRef.current = [];
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (controlsRef.current) {
-      controlsRef.current.autoRotate = rotating;
-    }
-  }, [rotating]);
-
-  useEffect(() => {
-    if (!liquidGroupRef.current || !particleGroupRef.current) return;
-    particlesRef.current = populateMixture(
-      mode,
-      liquidGroupRef.current,
-      particleGroupRef.current
-    );
-  }, [mode]);
-
-  const info = SIDE_CONTENT[mode];
-
-  return (
-    <SolutionsModelShell
-      title="Homogeneous & Heterogeneous Mixtures"
-      badge={info.phaseBadge}
-      rotating={rotating}
-      onRotatingChange={setRotating}
-      onZoomIn={zoomIn}
-      onZoomOut={zoomOut}
-      onResetView={resetView}
-      mountRef={mountRef}
-      preview={preview}
-      toolbarLeft={
-        <div className="inline-flex rounded-xl bg-neutral-100 p-1">
-          {MODES.map((m) => (
-            <button
-              key={m.key}
-              type="button"
-              onClick={() => setMode(m.key)}
-              className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                mode === m.key
-                  ? "bg-[#C0222E] text-white shadow-sm"
-                  : "text-neutral-600 hover:text-neutral-900"
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-      }
-      sidePanel={
-        <div className="my-auto">
-          <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C0222E]">
-            {info.index}
-          </p>
-          <h3 className="text-2xl font-bold leading-tight tracking-tight text-neutral-900">
-            {info.heading}
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-            {info.description}
-          </p>
-
-          <div className="my-5 h-px bg-neutral-200" />
-
-          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-500">
-            What you are seeing
-          </p>
-          <ul className="space-y-2.5">
-            {info.legend.map((item) => (
-              <li
-                key={item.label}
-                className="flex items-center gap-2.5 text-xs text-neutral-700"
-              >
-                <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-black/5"
-                  style={{ backgroundColor: item.color }}
-                />
-                <span>{item.label}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-5 border-l-2 border-[#C0222E] pl-3.5 text-xs leading-relaxed text-neutral-700">
-            {info.observation}
-          </div>
-        </div>
-      }
-    />
-  );
+export default function HomogeneousHeterogeneous() {
+  return <Stage lab={lab} about={ABOUT["homogeneous-hetrogeneous"]} />;
 }

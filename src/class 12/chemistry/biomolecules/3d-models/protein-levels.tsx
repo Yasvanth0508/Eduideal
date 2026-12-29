@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab } from "../../organic/3d-models/stage";
 import { bond, dots, follower, grow, mix, smooth } from "./mol";
 
 const COUNT = 22;
@@ -60,7 +61,7 @@ const folded = (i: number): V3 => {
 };
 const SHAPES = [primary, helix, folded, folded];
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Four Levels of Protein Structure",
   badge: "7.1 – 7.4 · PROTEIN FOLDING",
   view: { position: [1, 3.8, 11], target: [0, 2.4, 0] },
@@ -277,5 +278,5 @@ const lab: Lab = {
 };
 
 export default function ProteinLevels() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["protein-levels"]} />;
 }

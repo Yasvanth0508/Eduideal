@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -114,7 +115,7 @@ const meta = ({
 const CHO: Tag = ["CHO", ATOM.O, 0.46];
 const COOH: Tag = ["COOH", "#C2557A", 0.5];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Meta Substitution on the Ring",
   badge: "8.5, 10.6 · –CHO AND –COOH",
   view: { position: [0.1, 3.2, 9.4], target: [0, 2.2, 0] },
@@ -153,5 +154,5 @@ const lab = processLab({
 });
 
 export default function MetaSubstitution() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["meta-substitution"]} />;
 }

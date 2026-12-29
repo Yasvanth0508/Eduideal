@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   hexagon,
   reaction,
@@ -12,7 +13,7 @@ import { ATOM, at, L, NEW } from "./bits";
 const corner = hexagon(at(0, -0.4), 1, 90);
 const left = hexagon(at(-2.3, -0.25), 0.82, 90);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Why Aniline Is a Weak Base",
   badge: "6.6 & 9.1 · RESONANCE",
   view: { position: [0.3, 3.1, 8.2], target: [0, 2.3, 0] },
@@ -122,7 +123,7 @@ const lab = processLab({
         K: {
           text: "H",
           charge: "+  ",
-          at: [at(3.7, 1.75), at(2.75, 0.95), at(2.75, 0.95)],
+          at: [at(3.1, 1.75), at(2.75, 0.95), at(2.75, 0.95)],
         },
       },
       links: [
@@ -154,8 +155,8 @@ const lab = processLab({
       ],
       labels: [
         ["Aniline", at(-2.3, -1.75), [0, 1, 2]],
-        ["Ammonia", at(2.1, -0.75), [0, 1, 2]],
-        ["NH₄⁺", ["M", 1, -0.35], [2], NEW],
+        ["Ammonia", at(2.1, -0.75), [0, 1]],
+        ["Ammonium ion", at(2.1, -0.75), [2], NEW],
       ],
       legend: [L.N, L.H, L.pair, L.ring],
       takeaway:
@@ -165,5 +166,5 @@ const lab = processLab({
 });
 
 export default function AnilineResonance() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["aniline-resonance"]} />;
 }

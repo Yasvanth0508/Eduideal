@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -126,7 +127,7 @@ const saytzeff = (bulky: boolean) => {
   });
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Elimination Makes Alkenes",
   badge: "7.1–7.3 · E2 AND E1",
   view: { position: [0.2, 3.2, 9.4], target: [0, 2.15, 0] },
@@ -291,5 +292,5 @@ const lab = processLab({
 });
 
 export default function Elimination() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["elimination"]} />;
 }

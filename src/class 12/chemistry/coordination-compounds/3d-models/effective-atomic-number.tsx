@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { gauge } from "../../chemical-kinetics/3d-models/parts";
@@ -121,9 +122,9 @@ const count = ({
   });
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Effective Atomic Number",
-  badge: "6.1, 6.2 · COUNTING ELECTRONS",
+  badge: "5.1, 5.2 · COUNTING ELECTRONS",
   view: { position: [0.1, 3.3, 9.6], target: [0, 2.2, 0] },
   modes: [
     count({
@@ -166,5 +167,5 @@ const lab = processLab({
 });
 
 export default function EffectiveAtomicNumber() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["effective-atomic-number"]} />;
 }

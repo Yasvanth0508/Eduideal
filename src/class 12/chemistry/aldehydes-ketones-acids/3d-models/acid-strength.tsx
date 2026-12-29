@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import {
   a,
@@ -26,7 +27,7 @@ const ACIDS = [
   { name: "CF₃COOH", pka: 0.23, color: "#C0222E" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Why Carboxylic Acids Are Acidic",
   badge: "9.4, 10.2, 10.3 · THE CARBOXYLATE ION",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.1, 0] },
@@ -261,5 +262,5 @@ const lab = processLab({
 });
 
 export default function CarboxylAcidity() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["acid-strength"]} />;
 }

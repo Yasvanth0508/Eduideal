@@ -17,6 +17,8 @@ interface Look {
   rgb: [number, number, number];
   alpha: number;
   metal: boolean;
+  /** Ball with a clear highlight and a thin bright edge. */
+  studio?: boolean;
   /** Ignores light, for text, screens and glows. */
   flat: boolean;
   doubleSide: boolean;
@@ -44,6 +46,8 @@ export class SoftRenderer {
   private modelView = new THREE.Matrix4();
   private scaleX = 1;
   private scaleY = 1;
+  private middleX = 0;
+  private middleY = 0;
   private near = 0.1;
   private clear: string | null = null;
 
@@ -66,6 +70,9 @@ export class SoftRenderer {
     const projection = camera.projectionMatrix.elements;
     this.scaleX = (projection[0] * this.width) / 2;
     this.scaleY = (projection[5] * this.height) / 2;
+    // A shifted view moves the middle of the picture.
+    this.middleX = ((1 - projection[8]) * this.width) / 2;
+    this.middleY = ((1 + projection[9]) * this.height) / 2;
     this.near = (camera as THREE.PerspectiveCamera).near ?? 0.1;
     this.items.length = 0;
     this.collect(scene);
@@ -118,6 +125,7 @@ export class SoftRenderer {
       rgb: [color.r * 255, color.g * 255, color.b * 255],
       alpha: material.transparent ? material.opacity : 1,
       metal: material.userData.metal ?? (material.metalness ?? 0) > 0.45,
+      studio: material.userData.studio,
       flat: material instanceof THREE.MeshBasicMaterial,
       doubleSide: material.side === THREE.DoubleSide,
     };
@@ -140,8 +148,8 @@ export class SoftRenderer {
   private project(p: THREE.Vector3): Point {
     const depth = Math.max(this.near, -p.z);
     return [
-      this.width / 2 + (p.x * this.scaleX) / depth,
-      this.height / 2 - (p.y * this.scaleY) / depth,
+      this.middleX + (p.x * this.scaleX) / depth,
+      this.middleY - (p.y * this.scaleY) / depth,
     ];
   }
 
@@ -289,7 +297,7 @@ export class SoftRenderer {
       (value) => Math.round(value / 4) * 4,
     ) as Look["rgb"];
     const alpha = Math.round(look.alpha * 20) / 20;
-    const key = `${r},${g},${b},${alpha},${look.metal},${look.flat}`;
+    const key = `${r},${g},${b},${alpha},${look.metal},${look.flat},${look.studio}`;
     let image = this.balls.get(key);
     if (image) return image;
     if (this.balls.size > 160) this.balls.clear();
@@ -319,6 +327,18 @@ export class SoftRenderer {
     context.beginPath();
     context.arc(48, 48, 47, 0, TAU);
     context.fill();
+    if (look.studio && !look.flat && alpha >= 0.95) {
+      const spot = context.createRadialGradient(61, 27, 0, 61, 27, 13);
+      spot.addColorStop(0, "rgba(255,255,255,0.7)");
+      spot.addColorStop(1, "rgba(255,255,255,0)");
+      context.fillStyle = spot;
+      context.fill();
+      const rim = context.createRadialGradient(54, 42, 40, 48, 48, 49);
+      rim.addColorStop(0, "rgba(214,232,255,0)");
+      rim.addColorStop(1, "rgba(214,232,255,0.3)");
+      context.fillStyle = rim;
+      context.fill();
+    }
     this.balls.set(key, image);
     return image;
   }

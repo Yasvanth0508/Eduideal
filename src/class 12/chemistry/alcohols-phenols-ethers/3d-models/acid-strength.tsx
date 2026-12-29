@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -25,7 +26,7 @@ const LADDER = [
   { name: "Ethanol", pka: 15.9, color: "#94A3B8" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Why Phenol Is a Stronger Acid",
   badge: "6.4–6.5 · ACID STRENGTH",
   view: { position: [0.3, 3, 8.4], target: [0, 2.25, 0] },
@@ -192,5 +193,5 @@ const lab = processLab({
 });
 
 export default function AcidStrength() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["acid-strength"]} />;
 }

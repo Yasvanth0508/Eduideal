@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import { smooth, type Kit } from "../../electrochemistry/3d-models/kit";
 import {
@@ -78,7 +79,7 @@ const tube = (kind: "clear" | "solid" | "oil") => (kit: Kit) => {
 };
 const seen: [string, string][] = [L.R, L.N, L.S, L.O, L.Cl, L.ring];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Hinsberg Test",
   badge: "8.3 · TELLING 1°, 2° AND 3° APART",
   view: { position: [0.4, 3.2, 9.6], target: [0.45, 2, 0] },
@@ -108,15 +109,15 @@ const lab = processLab({
         Et: { text: "C₂H₅", color: R, r: 0.44, at: path(-1.25, 0) },
         N: { text: "N", r: 0.36, charge: "  -", at: path(0, 0) },
         Ha: { text: "H", at: [...path(0, 0.95).slice(0, 2), at(-2.35, 1.5)] },
-        Hb: { text: "H", at: [path(0, -0.95)[0], at(-1.6, -1.6)] },
-        Cl: { text: "Cl", r: 0.36, at: [at(-0.45, -1.05), at(-0.95, -1.6)] },
-        K: { text: "K", charge: "+", at: [0, at(-0.4, 2.1), at(-0.95, 1.05)] },
+        Hb: { text: "H", at: [path(0, -0.95)[0], at(-3.1, -1.5)] },
+        Cl: { text: "Cl", r: 0.36, at: [at(-0.45, -1.05), at(-2.45, -1.5)] },
+        K: { text: "K", charge: "+", at: [0, at(-1.45, 2.2), at(-0.95, 1.05)] },
         B: {
           text: "OH",
           color: ATOM.O,
           r: 0.33,
           charge: " - ",
-          at: [0, at(-1.3, 2.1), at(-1.75, 1.6)],
+          at: [0, at(-2.35, 2.2), at(-1.95, 1.7)],
         },
       },
       links: [
@@ -167,8 +168,8 @@ const lab = processLab({
         Et: { text: "C₂H₅", color: R, r: 0.44, at: path(-1.25, 0) },
         Eu: { text: "C₂H₅", color: R, r: 0.44, at: path(0, 1.25) },
         N: { text: "N", r: 0.36, at: path(0, 0) },
-        Hb: { text: "H", at: [path(0, -0.95)[0], at(-1.6, -1.6)] },
-        Cl: { text: "Cl", r: 0.36, at: [at(-0.45, -1.05), at(-0.95, -1.6)] },
+        Hb: { text: "H", at: [path(0, -0.95)[0], at(-3.1, -1.5)] },
+        Cl: { text: "Cl", r: 0.36, at: [at(-0.45, -1.05), at(-2.45, -1.5)] },
         K: { text: "K", charge: "+", at: [0, at(-3.4, 1.7), at(-3.2, 1.5)] },
         B: {
           text: "OH",
@@ -259,5 +260,5 @@ const lab = processLab({
 });
 
 export default function HinsbergTest() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["hinsberg-test"]} />;
 }

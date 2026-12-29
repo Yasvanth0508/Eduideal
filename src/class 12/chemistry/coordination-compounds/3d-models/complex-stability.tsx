@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { bond, mix } from "../../biomolecules/3d-models/mol";
@@ -31,9 +33,9 @@ const WAIT: V3[] = [
 /** log K for the four steps, Cu2+ with ammonia. */
 const LOGK = [4.0, 3.2, 2.7, 2.0];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Stability of Complexes",
-  badge: "10.11, 3.2 · K AND β",
+  badge: "10.3, 3.2 · K AND β",
   view: { position: [0.1, 3.3, 9.4], target: [0, 2.1, 0] },
   readouts: (_, mode) =>
     mode === "steps"
@@ -170,7 +172,7 @@ const lab = processLab({
         const plain = make(-2);
         const ring = make(2);
         const ammonia = DIRS.octa.map(() => ({
-          ball: kit.ion("NH₃", LIG.NH3[1], 0.35, plain),
+          ball: ligand(kit, "NH₃", LIG.NH3[1], 0.35, plain),
           stick: bond(kit, plain),
         }));
         const pairs: [number, number][] = [
@@ -232,5 +234,5 @@ const lab = processLab({
 });
 
 export default function ComplexStability() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["complex-stability"]} />;
 }

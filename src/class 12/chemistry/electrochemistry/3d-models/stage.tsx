@@ -8,7 +8,8 @@ import { LiteRenderer } from "@/lib/three-lite";
 import { SolutionsModelShell } from "../../solutions/3d-models/model-ui";
 import { Slider } from "../../chemical-kinetics/formulas/formula-ui";
 import { Kit, type Frame, type V3 } from "./kit";
-import { THEMES, type ThemeName } from "./stage-themes";
+import { THEMES, type Theme } from "./stage-themes";
+import type { ThemeName } from "./stage-themes";
 
 export interface View {
   position: V3;
@@ -44,6 +45,23 @@ export interface Mode {
   view?: View;
   takeaway: string;
 }
+/** What one mode of a model explains, for the sidebar and the picture. */
+export interface About {
+  /** Exact name of the reaction, law or process. */
+  name: string;
+  /** For somebody who hears about it for the first time. */
+  simple: string;
+  /** The same with the words of the textbook. */
+  technical: string;
+  /** Equation of the reaction or the relation. */
+  reaction?: string;
+}
+export interface ModelAbout {
+  /** Heading of the model. The list of models shows the same one. */
+  title: string;
+  modes: Record<string, About>;
+}
+
 type Values = Record<string, number>;
 export interface Lab {
   title: string;
@@ -78,14 +96,32 @@ const typeset = (text: string) =>
       ),
     );
 
+/** Bright room of a model with the studio look. */
+const STUDIO_SKY =
+  "radial-gradient(115% 95% at 50% 26%, #ffffff 0%, #eff5fb 42%, #d3e0ed 100%)";
+
 /** Bench top as a soft disc that fades into the page. */
-function makeBench(theme?: ThemeName) {
-  const size = theme ? 512 : 128;
+function makeBench(theme?: Theme, studio = false) {
+  const size = theme ? 512 : studio ? 256 : 128;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const context = canvas.getContext("2d")!;
-  if (theme) THEMES[theme].floor(context, size);
-  else {
+  if (theme) theme.floor(context, size);
+  else if (studio) {
+    const fade = context.createRadialGradient(128, 128, 16, 128, 128, 128);
+    fade.addColorStop(0, "rgba(255,255,255,0.95)");
+    fade.addColorStop(0.55, "rgba(238,244,250,0.75)");
+    fade.addColorStop(1, "rgba(226,235,244,0)");
+    context.fillStyle = fade;
+    context.fillRect(0, 0, size, size);
+    context.strokeStyle = "rgba(120,146,176,0.13)";
+    context.lineWidth = 1;
+    for (const radius of [52, 82]) {
+      context.beginPath();
+      context.arc(128, 128, radius, 0, Math.PI * 2);
+      context.stroke();
+    }
+  } else {
     const fade = context.createRadialGradient(64, 64, 10, 64, 64, 64);
     fade.addColorStop(0, "rgba(232,237,243,1)");
     fade.addColorStop(0.6, "rgba(237,242,247,0.85)");
@@ -112,7 +148,19 @@ export interface Embed {
   values: Values;
   className?: string;
 }
-export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
+export function Stage({
+  lab,
+  about,
+  embed,
+  theme: bright,
+}: {
+  lab: Lab;
+  /** Explanation of every mode. It also turns on the studio look. */
+  about?: ModelAbout;
+  embed?: Embed;
+  /** Bright room that a group of lessons shares. */
+  theme?: Theme;
+}) {
   const search = useSearchParams();
   const [modeId, setModeId] = useState(() => {
     const wanted = embed?.mode ?? search.get("mode");
@@ -121,6 +169,9 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
       : lab.modes[0].id;
   });
   const mode = lab.modes.find(({ id }) => id === modeId)!;
+  const meaning = about?.modes[modeId];
+  const studio = Boolean(about);
+  const dark = !bright && Boolean(lab.night);
   const [step, setStep] = useState(0);
   const [own, setValues] = useState<Values>(() => ({
     ...Object.fromEntries((lab.controls ?? []).map((c) => [c.id, c.initial])),
@@ -133,6 +184,7 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
   const [run, setRun] = useState(0);
 
   const mountRef = useRef<HTMLDivElement>(null);
+  const signRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<{ reset: () => void } | null>(null);
   const live = useRef({ modeId, step, values, playing, labels, run });
   useEffect(() => {
@@ -163,9 +215,13 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
       inset: "0",
     });
     host.style.position = "relative";
-    const theme = lab.night === true ? "lab" : lab.night || undefined;
-    host.style.background = theme ? THEMES[theme].sky() : (lab.sky ?? "");
-    const lights = theme && THEMES[theme].lights?.();
+    const theme =
+      bright ??
+      (lab.night ? THEMES[lab.night === true ? "lab" : lab.night] : undefined);
+    host.style.background = theme
+      ? theme.sky()
+      : (lab.sky ?? (studio ? STUDIO_SKY : ""));
+    const lights = theme?.lights?.();
     const twinkle = document.createElement("div");
     if (lights) {
       twinkle.className =
@@ -179,16 +235,16 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
     layer.className = "pointer-events-none absolute inset-0 overflow-hidden";
     // The full page has a line of help at the bottom.
     if (!embed) layer.dataset.foot = "36";
-    if (theme) {
+    if (theme && dark) {
       layer.dataset.night = "true";
-      const [fill, edge] = THEMES[theme].label;
+      const [fill, edge] = theme.label;
       layer.style.setProperty("--label-fill", fill);
       layer.style.setProperty("--label-edge", edge);
     }
     host.append(layer);
 
     const scene = new THREE.Scene();
-    const bench = makeBench(theme);
+    const bench = makeBench(theme, studio);
     scene.add(bench);
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80);
@@ -233,12 +289,17 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
       const { steps } = lab.modes.find((entry) => entry.id === id)!;
       return steps[index]?.view ?? fullView();
     };
+    /** The scene moves down a little, so the name does not cover it. */
+    const lower = () => {
+      const head = Number(layer.dataset.head ?? 0);
+      camera.setViewOffset(width, height, 0, -head * 0.55, width, height);
+    };
     const fit = () => {
       width = Math.max(1, host.clientWidth);
       height = Math.max(1, host.clientHeight);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.updateProjectionMatrix();
+      lower();
       aim(currentView(), true);
     };
     fit();
@@ -266,7 +327,7 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
       const key = `${state.modeId}:${state.run}`;
       if (key !== builtFor) {
         kit?.dispose();
-        kit = new Kit(layer);
+        kit = new Kit(layer, studio);
         draw = lab.build(kit, state.modeId);
         scene.add(kit.root);
         if (builtFor) aim(currentView(), false);
@@ -274,6 +335,12 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
         shownStep = state.step;
         time = 0;
         eased = { ...state.values };
+      }
+      // Labels stay below the name of the reaction.
+      const head = String(signRef.current?.offsetHeight ?? 0);
+      if (layer.dataset.head !== head) {
+        layer.dataset.head = head;
+        lower();
       }
       if (state.step !== shownStep) {
         shownStep = state.step;
@@ -315,7 +382,7 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
     };
     // The place of a model never changes, so `embed` is only read once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lab]);
+  }, [lab, bright]);
 
   if (embed) return <div ref={mountRef} className={embed.className} />;
 
@@ -395,8 +462,60 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
     </div>
   );
 
+  /** Name and equation inside the picture. */
+  const sign = meaning && labels && (
+    <div
+      ref={signRef}
+      className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-2.5 pb-1 pt-2.5"
+    >
+      <div
+        className={`max-w-full rounded-xl border px-3.5 py-1.5 text-center shadow-sm backdrop-blur-xs ${
+          dark
+            ? "border-white/20 bg-slate-900/70"
+            : "border-neutral-200 bg-white/90"
+        }`}
+      >
+        <div
+          className={`text-xs font-bold leading-4 sm:text-[13px] ${dark ? "text-red-300" : "text-[#C0222E]"}`}
+        >
+          {typeset(meaning.name)}
+        </div>
+        {meaning.reaction && (
+          <div
+            className={`mt-0.5 text-[11px] font-semibold leading-4 sm:text-[13px] ${dark ? "text-slate-50" : "text-neutral-900"}`}
+          >
+            {typeset(meaning.reaction)}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
   const panel = (
-    <div className="space-y-3.5 lg:-mr-3 lg:h-[530px] lg:overflow-y-auto lg:pr-3">
+    <div
+      className={`space-y-3.5 lg:-mr-3 lg:overflow-y-auto lg:pr-3 ${studio ? "lg:h-[580px]" : "lg:h-[530px]"}`}
+    >
+      {meaning && (
+        <section className="rounded-xl border border-neutral-200 bg-white p-3.5">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[#C0222E]">
+            What this model explains
+          </div>
+          <h3 className="mt-1 text-sm font-bold leading-5 text-neutral-900">
+            {typeset(meaning.name)}
+          </h3>
+          {(
+            [
+              ["In simple words", meaning.simple],
+              ["In technical words", meaning.technical],
+            ] as const
+          ).map(([label, text]) => (
+            <p key={label} className="mt-2 text-xs leading-5 text-neutral-700">
+              <span className="font-bold text-neutral-900">{label}:</span>{" "}
+              {typeset(text)}
+            </p>
+          ))}
+        </section>
+      )}
       <div className="rounded-xl border border-red-200 bg-red-50/60 p-3.5">
         <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-neutral-500">
           <span>
@@ -512,9 +631,10 @@ export function Stage({ lab, embed }: { lab: Lab; embed?: Embed }) {
 
   return (
     <SolutionsModelShell
-      title={lab.title}
+      title={about?.title ?? lab.title}
       badge={lab.badge}
       mountRef={mountRef}
+      canvasOverlay={sign}
       toolbarLeft={toolbar}
       sidePanel={panel}
     />

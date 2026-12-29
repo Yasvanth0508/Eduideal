@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import {
@@ -29,9 +31,9 @@ const WHEEL: [string, string][] = [
 ];
 const pick = (value: number) => WHEEL[((Math.round(value) % 6) + 6) % 6];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Colour of Complexes",
-  badge: "10.8 · ABSORBED AND SEEN",
+  badge: "9.7 · ABSORBED AND SEEN",
   view: { position: [0.1, 3.2, 9.2], target: [0, 2.1, 0] },
   controls: [
     {
@@ -230,7 +232,7 @@ const lab = processLab({
         const ion = kit.group([1.9, 2.4, 0]);
         kit.ion("Cu", M.Cu[1], 0.5, ion);
         const water = DIRS.square.map(() =>
-          kit.ion("H₂O", LIG.H2O[1], 0.36, ion),
+          ligand(kit, "H₂O", LIG.H2O[1], 0.36, ion),
         );
         const sticks = DIRS.square.map(() => bond(kit, ion));
         kit.label("Cu²⁺ with water", [1.9, 0.75, 0.4], {
@@ -269,5 +271,5 @@ const lab = processLab({
 });
 
 export default function ComplexColour() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["complex-colour"]} />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { gauge } from "../../chemical-kinetics/3d-models/parts";
@@ -89,7 +90,7 @@ function pull(
   };
 }
 
-const lab = processLab({
+export const lab = processLab({
   title: "Ionisation Enthalpy",
   badge: "4.1–4.3 · PULLING ELECTRONS OUT",
   view: { position: [0.1, 3.5, 9.7], target: [0, 2.15, 0] },
@@ -249,5 +250,5 @@ const lab = processLab({
 });
 
 export default function IonisationEnergy() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ionisation-energy"]} />;
 }

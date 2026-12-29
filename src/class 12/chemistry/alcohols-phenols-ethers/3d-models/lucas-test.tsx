@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { noise, smooth } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
 import {
@@ -23,7 +24,7 @@ const TUBES = [
   { name: "3° alcohol", x: 2.6, from: 0.1 },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "The Lucas Test",
   badge: "7.1 & 7.3 · 1°, 2° OR 3°?",
   view: { position: [0.1, 3.2, 8.8], target: [0, 1.95, 0] },
@@ -200,5 +201,5 @@ const lab = processLab({
 });
 
 export default function LucasTest() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["lucas-test"]} />;
 }

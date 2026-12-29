@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -26,7 +27,7 @@ const EASE = [
     color: "#C0222E",
   },
 ];
-const lab = processLab({
+export const lab = processLab({
   title: "Dehydration to an Alkene",
   badge: "7.4 · WATER IS REMOVED",
   view: { position: [0.1, 3.1, 8.8], target: [0, 2.05, 0] },
@@ -146,5 +147,5 @@ const lab = processLab({
 });
 
 export default function Dehydration() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["dehydration"]} />;
 }

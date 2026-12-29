@@ -1,14 +1,15 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   reaction,
   processLab,
 } from "../../electrochemistry/3d-models/reaction";
 import { ATOM, at, GOLD, L, NEW, R } from "./bits";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Hofmann Bromamide Reaction",
   badge: "3.5 · ONE CARBON LESS",
   view: { position: [0.2, 3, 8.6], target: [0.1, 2.1, 0] },
@@ -141,5 +142,5 @@ const lab = processLab({
 });
 
 export default function HofmannBromamide() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["hofmann-bromamide"]} />;
 }

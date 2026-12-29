@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { smooth, wrap, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -39,7 +40,7 @@ const TUBES: { x: string; d: number; color: string | null }[] = [
   { x: "Zn²⁺", d: 10, color: null },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Why Transition Metal Ions Are Coloured",
   badge: "7.1–7.3 · d–d TRANSITION",
   view: { position: [0.1, 3.3, 9.2], target: [0, 2.1, 0] },
@@ -306,5 +307,5 @@ const lab = processLab({
 });
 
 export default function ColourOfIons() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["colour-of-ions"]} />;
 }

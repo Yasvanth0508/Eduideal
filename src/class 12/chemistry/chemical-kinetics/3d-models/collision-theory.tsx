@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import {
   COLORS,
   type Kit,
@@ -98,7 +99,7 @@ const equation = "CH₃Cl + OH⁻ → CH₃OH + Cl⁻";
 const energyModes = ["energy", "complete"];
 const sideModes = ["orientation", "complete"];
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Collision Theory",
   badge: "9.7–9.9 · EFFECTIVE COLLISIONS",
   view: { position: [0.2, 3.2, 10.4], target: [0.1, 1.85, 0] },
@@ -464,5 +465,5 @@ const lab: Lab = {
 };
 
 export default function CollisionTheory() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["collision-theory"]} />;
 }

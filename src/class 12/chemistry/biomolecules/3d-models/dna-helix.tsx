@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab } from "../../organic/3d-models/stage";
 import { bond, follower, grow, mix, smooth } from "./mol";
 
 const SEQUENCE = "ATGCCGATTAGCTA";
@@ -28,7 +29,7 @@ const onHelix = (i: number, second: boolean): V3 => {
   return [Math.sin(angle) * 1.15, height(i), Math.cos(angle) * 1.15];
 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "The DNA Double Helix",
   badge: "9.5 · 9.8 · BASE PAIRING",
   view: { position: [1, 3.9, 10.6], target: [0, 2.85, 0] },
@@ -287,5 +288,5 @@ const lab: Lab = {
 };
 
 export default function DnaHelix() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["dna-helix"]} />;
 }

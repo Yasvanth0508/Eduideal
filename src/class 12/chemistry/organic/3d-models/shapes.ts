@@ -337,11 +337,13 @@ export function directed(options: {
           [`${id}F`]: a(final[0], [0, 0, [ex, ey, 0]], {
             color: final[1],
             r: final[2],
+            ball: true,
           }),
         }),
         [`${id}E`]: a(e[0], [start, tilt, final ? 0 : [ex, ey, 0]], {
           color: e[1],
           r: e[2] ?? 0.34,
+          ball: true,
           charge: ion === true ? "+  " : undefined,
         }),
         [`${id}X`]: a(

@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   noise,
   smooth,
@@ -71,7 +72,7 @@ function precipitate(kit: Kit) {
   };
 }
 
-const lab = processLab({
+export const lab = processLab({
   title: "Bromination of Aniline",
   badge: "9.1–9.3 · ORTHO AND PARA",
   view: { position: [0.4, 3.2, 9.9], target: [0.2, 2.1, 0] },
@@ -82,6 +83,7 @@ const lab = processLab({
   modes: [
     reaction({
       id: "direct",
+      names: { "1:CH2N": "2,4,6-Tribromoaniline" },
       label: "Bromine water",
       final: 1,
       rings: [RING],
@@ -113,7 +115,6 @@ const lab = processLab({
           f: 1,
           title: "A white solid appears",
           text: "2,4,6-Tribromoaniline does not dissolve in water, so it settles as a white precipitate. The bromine water also loses its colour.",
-          view: { position: [1.4, 3, 9], target: [1, 2.05, 0] },
         },
       ],
       labels: [
@@ -174,5 +175,5 @@ const lab = processLab({
 });
 
 export default function AnilineBromination() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["aniline-bromination"]} />;
 }

@@ -1,12 +1,9 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import {
-  Stage,
-  type Lab,
-  type Step,
-} from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab, type Step } from "../../organic/3d-models/stage";
 import {
   ATOM,
   SIX,
@@ -71,7 +68,7 @@ const legend: [string, string][] = [
   ["#FFC93C", "Anomeric carbon"],
 ];
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "How Glucose Closes into a Ring",
   badge: "2.11 – 2.16 · ANOMERS",
   view: { position: [1.4, 5.3, 8.2], target: [0.2, 2.05, 0] },
@@ -231,5 +228,5 @@ const lab: Lab = {
 };
 
 export default function RingClosure() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ring-closure"]} />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import {
   Stage,
@@ -51,7 +52,7 @@ const single = (
   takeaway,
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Positive and Negative Catalysts",
   badge: "10.1–10.5 · CATALYSIS",
   view: { position: [0.4, 3.5, 10.8], target: [0.35, 1.8, 0] },
@@ -360,5 +361,5 @@ const lab: Lab = {
 };
 
 export default function Catalysts() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["catalysts"]} />;
 }

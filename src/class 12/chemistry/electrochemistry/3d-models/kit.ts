@@ -18,6 +18,8 @@ interface LabelEntry {
   steps?: number[];
   /** Measured width, so a label near the edge can stay in the picture. */
   width?: number;
+  /** How far the label moved up or down to stay clear of other labels. */
+  shift?: number;
 }
 
 export const COLORS = {
@@ -57,9 +59,7 @@ type Point = [x: number, y: number];
 const crossing = (a: Point, b: Point, c: Point, d: Point) => {
   const side = (p: Point, q: Point, r: Point) =>
     (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
-  return (
-    side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0
-  );
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
 };
 const PLACES = [0.08, 0.2, 0.35, 0.5, 0.65, 0.8, 0.92];
 
@@ -94,6 +94,14 @@ const FINISHES: Record<Finish, [number, number, number, number, number]> = {
   metal: [255, 226, 140, 0.7, 34],
   glass: [255, 246, 196, 0.8, 30],
 };
+/** The same for models with the studio look: deeper edges and a clear light. */
+const STUDIO: typeof FINISHES = {
+  matte: [255, 232, 158, 0.12, 46],
+  satin: [255, 234, 138, 0.42, 30],
+  gloss: [255, 236, 124, 0.95, 22],
+  metal: [255, 224, 126, 0.85, 30],
+  glass: [255, 248, 190, 0.9, 26],
+};
 
 /** Builders for the apparatus shared by the Electrochemistry models. */
 export class Kit {
@@ -105,13 +113,19 @@ export class Kit {
 
   private finishes = new Map<Finish, THREE.Texture>();
   private callouts: CalloutEntry[] = [];
+  /** Run before every picture, for parts that follow other parts. */
+  readonly before: (() => void)[] = [];
   private board?: HTMLDivElement;
   /** Room below the lower boxes. */
   private get foot() {
     return 8 + Number(this.layer.dataset.foot ?? 0);
   }
 
-  constructor(private layer: HTMLElement) {}
+  constructor(
+    private layer: HTMLElement,
+    /** Studio look: rim light, sharper texts and labels that keep apart. */
+    readonly studio = false,
+  ) {}
 
   /**
    * Pre-shaded material. The light is painted into one tiny picture, so there
@@ -152,6 +166,7 @@ export class Kit {
       side: options.side ?? THREE.FrontSide,
     });
     material.userData.metal = finish === "metal";
+    material.userData.studio = this.studio;
     return material;
   }
 
@@ -161,11 +176,16 @@ export class Kit {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 128;
       const context = canvas.getContext("2d")!;
-      const [bright, middle, dark, shine, spread] = FINISHES[name];
+      const [bright, middle, dark, shine, spread] = (
+        this.studio ? STUDIO : FINISHES
+      )[name];
       const grey = (v: number) => `rgb(${v},${v},${Math.min(255, v + 3)})`;
       context.fillStyle = grey(dark);
       context.fillRect(0, 0, 128, 128);
-      const body = context.createRadialGradient(80, 40, 6, 64, 64, 66);
+      // The light comes from above, so faces that look up are bright.
+      const body = this.studio
+        ? context.createRadialGradient(72, 34, 8, 66, 50, 82)
+        : context.createRadialGradient(80, 40, 6, 64, 64, 66);
       body.addColorStop(0, grey(bright));
       body.addColorStop(0.55, grey(middle));
       body.addColorStop(1, grey(dark));
@@ -187,6 +207,14 @@ export class Kit {
       spot.addColorStop(1, "rgba(255,255,255,0)");
       context.fillStyle = spot;
       context.fillRect(0, 0, 128, 128);
+      if (this.studio && name !== "matte") {
+        // Cool light from behind draws a thin bright edge at the lower left.
+        const rim = context.createRadialGradient(74, 54, 52, 64, 64, 65);
+        rim.addColorStop(0, "rgba(214,232,255,0)");
+        rim.addColorStop(1, "rgba(214,232,255,0.62)");
+        context.fillStyle = rim;
+        context.fillRect(0, 0, 128, 128);
+      }
       texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       this.textures.push(texture);
@@ -200,7 +228,13 @@ export class Kit {
   }
 
   /** Soft contact shadow painted under an object. */
-  shadow(x: number, z: number, width: number, depth: number) {
+  shadow(
+    x: number,
+    z: number,
+    width: number,
+    depth: number,
+    parent: THREE.Object3D = this.root,
+  ) {
     let texture = this.textCache.get("shadow");
     if (!texture) {
       const canvas = document.createElement("canvas");
@@ -227,7 +261,7 @@ export class Kit {
     plane.rotation.x = -Math.PI / 2;
     plane.position.set(x, 0.004, z);
     plane.userData.lift = -20;
-    this.root.add(plane);
+    parent.add(plane);
   }
 
   mesh(
@@ -274,9 +308,11 @@ export class Kit {
     const cached = this.textCache.get(key);
     if (cached) return cached;
     const canvas = document.createElement("canvas");
-    canvas.width = 128;
-    canvas.height = 64;
+    const sharp = this.studio ? 1.75 : 1;
+    canvas.width = 128 * sharp;
+    canvas.height = 64 * sharp;
     const context = canvas.getContext("2d")!;
+    context.scale(sharp, sharp);
     let size = 46;
     const font = () => `700 ${size}px "Segoe UI", Inter, Arial, sans-serif`;
     context.font = font();
@@ -329,7 +365,9 @@ export class Kit {
   ) {
     const group = this.group([0, 0, 0], parent);
     this.mesh(
-      new THREE.SphereGeometry(radius, 20, 14),
+      this.studio
+        ? new THREE.SphereGeometry(radius, 26, 18)
+        : new THREE.SphereGeometry(radius, 20, 14),
       this.material(color, {
         roughness: 0.3,
         clearcoat: 0.6,
@@ -406,7 +444,7 @@ export class Kit {
 
   beaker(at: V3, radius: number, height: number, color: string, level: number) {
     const group = this.group(at);
-    this.shadow(at[0], at[2], radius * 2.9, radius * 2.9);
+    this.shadow(0, 0, radius * 2.9, radius * 2.9, group);
     const profile = [
       [0.001, 0],
       [radius - 0.08, 0],
@@ -723,7 +761,9 @@ export class Kit {
     const parent = options.parent ?? this.root;
     const anchor = this.group(at, parent);
     const el = document.createElement("div");
-    el.className = `absolute left-0 top-0 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-semibold leading-4 shadow-sm ${
+    el.className = `absolute left-0 top-0 whitespace-nowrap rounded-md border px-2 py-0.5 font-semibold leading-4 shadow-sm ${
+      this.studio ? "text-[11px] sm:text-[13px]" : "text-xs"
+    } ${
       this.layer.dataset.night
         ? "border-[var(--label-edge)] bg-[var(--label-fill)] text-slate-50"
         : "border-neutral-200 bg-white/95 text-neutral-800"
@@ -925,6 +965,7 @@ export class Kit {
   ) {
     // Turn each text towards the camera itself, so it stays centred on its ball
     // even near the edge of the picture.
+    for (const follow of this.before) follow();
     const parentTurn = new THREE.Quaternion();
     const swing = new THREE.Quaternion();
     const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(
@@ -946,6 +987,8 @@ export class Kit {
       if (showLabels) this.point(camera, width, height);
     }
     const point = new THREE.Vector3();
+    const placed: { entry: LabelEntry; x: number; y: number; home: number }[] =
+      [];
     for (const entry of this.labels) {
       const { el, anchor, line, steps } = entry;
       let shown =
@@ -968,9 +1011,54 @@ export class Kit {
         const half = entry.width / 2 + 3;
         if (x > 0 && x < width && width > entry.width)
           x = Math.min(width - half, Math.max(half, x));
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+        if (this.studio && shown) placed.push({ entry, x, y, home: y });
+        else
+          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
       }
       el.style.display = shown ? "" : "none";
+    }
+    this.spread(placed, height);
+  }
+
+  /** Moves labels up or down until none of them covers another one. */
+  private spread(
+    placed: { entry: LabelEntry; x: number; y: number; home: number }[],
+    height: number,
+  ) {
+    if (!placed.length) return;
+    const gap = 25;
+    const top = Number(this.layer.dataset.head ?? 0) + gap / 2 + 2;
+    const bottom = height - Number(this.layer.dataset.foot ?? 0) - gap / 2;
+    for (const item of placed)
+      item.y = Math.min(bottom, Math.max(top, item.home));
+    for (let round = 0; round < 8; round++) {
+      let calm = true;
+      for (let i = 0; i < placed.length; i++)
+        for (let k = i + 1; k < placed.length; k++) {
+          const a = placed[i];
+          const b = placed[k];
+          const wide = (a.entry.width! + b.entry.width!) / 2 + 6;
+          const over = gap - Math.abs(a.y - b.y);
+          if (over <= 0.5 || Math.abs(a.x - b.x) >= wide) continue;
+          calm = false;
+          const [upper, lower] =
+            a.home < b.home || (a.home === b.home && i < k) ? [a, b] : [b, a];
+          const push = lower.y >= upper.y ? over / 2 : (gap + over) / 2;
+          upper.y = Math.max(top, upper.y - push);
+          lower.y = Math.min(bottom, lower.y + push);
+          if (lower.y - upper.y < gap) {
+            if (upper.y === top) lower.y = top + gap;
+            else if (lower.y === bottom) upper.y = bottom - gap;
+          }
+        }
+      if (calm) break;
+    }
+    for (const { entry, x, y, home } of placed) {
+      const goal = y - home;
+      const before = entry.shift ?? goal;
+      entry.shift =
+        Math.abs(goal - before) < 0.4 ? goal : before + (goal - before) * 0.3;
+      entry.el.style.transform = `translate(${x.toFixed(1)}px, ${(home + entry.shift).toFixed(1)}px) translate(-50%, -50%)`;
     }
   }
 

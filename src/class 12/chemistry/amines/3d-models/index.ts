@@ -1,3 +1,4 @@
+import { ABOUT } from "./about";
 import dynamic from "next/dynamic";
 import type { Model3DItem } from "../../aldehydes-ketones-acids/3d-models";
 
@@ -5,7 +6,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "amine-types",
     poster: "/3d-posters/amines/amine-types.webp",
-    title: "From ammonia to amines",
+    title: ABOUT["amine-types"].title,
     category: "1.1–1.3 · Structure",
     formula: "NH₃ → 1° → 2° → 3°",
     description:
@@ -15,7 +16,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "nitro-reduction",
     poster: "/3d-posters/amines/nitro-reduction.webp",
-    title: "Nitrobenzene to aniline",
+    title: ABOUT["nitro-reduction"].title,
     category: "3.1 · Reduction",
     formula: "–NO₂ → –NH₂",
     description:
@@ -25,7 +26,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "carbon-count",
     poster: "/3d-posters/amines/carbon-count.webp",
-    title: "Reducing nitriles, amides and isocyanides",
+    title: ABOUT["carbon-count"].title,
     category: "3.2, 3.3 & 3.7 · Reduction",
     formula: "C≡N, C=O and N≡C",
     description:
@@ -35,7 +36,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "ammonolysis",
     poster: "/3d-posters/amines/ammonolysis.webp",
-    title: "Ammonolysis step by step",
+    title: ABOUT["ammonolysis"].title,
     category: "3.4, 7.1 & 7.2 · Alkylation",
     formula: "R–X + NH₃",
     description:
@@ -45,7 +46,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "hofmann-bromamide",
     poster: "/3d-posters/amines/hofmann-bromamide.webp",
-    title: "Hofmann bromamide reaction",
+    title: ABOUT["hofmann-bromamide"].title,
     category: "3.5 · One carbon less",
     formula: "RCONH₂ → RNH₂",
     description:
@@ -55,7 +56,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "gabriel-synthesis",
     poster: "/3d-posters/amines/gabriel-synthesis.webp",
-    title: "Gabriel phthalimide synthesis",
+    title: ABOUT["gabriel-synthesis"].title,
     category: "3.6 · 1° amines only",
     formula: "Phthalimide → R–NH₂",
     description: "Build a pure primary amine on the nitrogen of phthalimide.",
@@ -64,7 +65,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "hydrogen-bonding",
     poster: "/3d-posters/amines/hydrogen-bonding.webp",
-    title: "Hydrogen bonding in amines",
+    title: ABOUT["hydrogen-bonding"].title,
     category: "4.2–4.4 · Physical properties",
     formula: "1° > 2° > 3°",
     description: "Compare hydrogen bonds between amines and with water.",
@@ -73,7 +74,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "basic-nature",
     poster: "/3d-posters/amines/basic-nature.webp",
-    title: "Amines as bases",
+    title: ABOUT["basic-nature"].title,
     category: "5.1–5.3 · Salt formation",
     formula: "R–NH₂ + HX → R–NH₃⁺X⁻",
     description: "Make the salt, free the amine and separate it in a funnel.",
@@ -82,7 +83,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "basic-strength",
     poster: "/3d-posters/amines/basic-strength.webp",
-    title: "Which amine is the stronger base?",
+    title: ABOUT["basic-strength"].title,
     category: "5.4–6.5 · Basic strength",
     formula: "2° > 1° or 3° > NH₃",
     description:
@@ -92,7 +93,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "aniline-resonance",
     poster: "/3d-posters/amines/aniline-resonance.webp",
-    title: "Why aniline is a weak base",
+    title: ABOUT["aniline-resonance"].title,
     category: "6.6 & 9.1 · Resonance",
     formula: "Five structures",
     description:
@@ -102,7 +103,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "acylation",
     poster: "/3d-posters/amines/acylation.webp",
-    title: "Acylation and benzoylation",
+    title: ABOUT["acylation"].title,
     category: "7.3–7.4 · Amide formation",
     formula: "R–NH₂ + R′COCl",
     description: "Form an amide, then see why a 3° amine cannot.",
@@ -111,7 +112,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "carbylamine-test",
     poster: "/3d-posters/amines/carbylamine-test.webp",
-    title: "Carbylamine test",
+    title: ABOUT["carbylamine-test"].title,
     category: "8.1 · Test for 1° amines",
     formula: "R–NH₂ → R–N≡C",
     description: "Compare how 1° and 2° amines behave with chloroform and KOH.",
@@ -120,7 +121,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "nitrous-acid",
     poster: "/3d-posters/amines/nitrous-acid.webp",
-    title: "Amines and nitrous acid",
+    title: ABOUT["nitrous-acid"].title,
     category: "8.2, 10.2 & 10.3 · Diazotisation",
     formula: "R–N₂⁺",
     description:
@@ -130,7 +131,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "hinsberg-test",
     poster: "/3d-posters/amines/hinsberg-test.webp",
-    title: "Hinsberg test",
+    title: ABOUT["hinsberg-test"].title,
     category: "8.3 · 1°, 2° or 3°?",
     formula: "C₆H₅SO₂Cl",
     description: "React each amine and see what happens in the tube with KOH.",
@@ -139,7 +140,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "aniline-bromination",
     poster: "/3d-posters/amines/aniline-bromination.webp",
-    title: "Bromination of aniline",
+    title: ABOUT["aniline-bromination"].title,
     category: "9.2–9.3 · Substitution",
     formula: "2,4,6-Tribromoaniline",
     description: "Get three bromines at once, or protect –NH₂ to add only one.",
@@ -148,7 +149,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "aniline-nitration",
     poster: "/3d-posters/amines/aniline-nitration.webp",
-    title: "Nitration of aniline",
+    title: ABOUT["aniline-nitration"].title,
     category: "9.4 & 9.7 · Directing effects",
     formula: "51 % p, 47 % m, 2 % o",
     description:
@@ -158,7 +159,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "sulphonation",
     poster: "/3d-posters/amines/sulphonation.webp",
-    title: "Sulphonation and the zwitter ion",
+    title: ABOUT["sulphonation"].title,
     category: "9.5–9.6 · Sulphanilic acid",
     formula: "⁺H₃N–C₆H₄–SO₃⁻",
     description:
@@ -168,7 +169,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "diazonium-reactions",
     poster: "/3d-posters/amines/diazonium-reactions.webp",
-    title: "What a diazonium salt can become",
+    title: ABOUT["diazonium-reactions"].title,
     category: "10.4–10.5 · N₂ leaves",
     formula: "Ar–N₂⁺ → Ar–G",
     description: "Swap nitrogen for Cl, Br, CN, I, F, OH, H or NO₂.",
@@ -177,7 +178,7 @@ export const amines3DModels: Model3DItem[] = [
   {
     slug: "azo-coupling",
     poster: "/3d-posters/amines/azo-coupling.webp",
-    title: "Azo coupling makes a dye",
+    title: ABOUT["azo-coupling"].title,
     category: "10.6 · N₂ is kept",
     formula: "Ar–N=N–Ar′",
     description:

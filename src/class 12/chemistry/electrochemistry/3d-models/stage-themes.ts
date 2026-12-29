@@ -2,11 +2,11 @@
  * Rooms for the 3D models. Each one is painted once with a few lines of code,
  * so a new look costs no download.
  */
-export type ThemeName = "lab" | "grey" | "space" | "ember" | "lagoon" | "neon"
-  | "storm";
+export type ThemeName =
+  "lab" | "grey" | "space" | "ember" | "lagoon" | "neon" | "storm";
 
-type Paint = CanvasRenderingContext2D;
-interface Theme {
+export type Paint = CanvasRenderingContext2D;
+export interface Theme {
   /** CSS background behind the scene. */
   sky: () => string;
   /** Pattern of the floor on a square canvas. */
@@ -18,7 +18,7 @@ interface Theme {
 }
 
 /** Same numbers in every browser, so every student sees the same sky. */
-function dice(seed: number) {
+export function dice(seed: number) {
   let state = seed;
   return () => {
     state = (state * 16807) % 2147483647;
@@ -26,7 +26,7 @@ function dice(seed: number) {
   };
 }
 
-function picture(
+export function picture(
   width: number,
   height: number,
   draw: (paint: Paint) => void,
@@ -44,7 +44,7 @@ function picture(
   return `url(${url}) center / cover no-repeat`;
 }
 
-function cloud(
+export function cloud(
   paint: Paint,
   [x, y, wide, tall]: [number, number, number, number],
   color: string,
@@ -65,7 +65,7 @@ function cloud(
 }
 
 /** Fades everything drawn so far towards the edge of the floor. */
-function fadeOut(paint: Paint, size: number, from = 0.35) {
+export function fadeOut(paint: Paint, size: number, from = 0.35) {
   const half = size / 2;
   const fade = paint.createRadialGradient(half, half, 0, half, half, half);
   fade.addColorStop(0, "rgba(0,0,0,1)");
@@ -78,7 +78,7 @@ function fadeOut(paint: Paint, size: number, from = 0.35) {
 }
 
 /** Soft disc under a pattern. */
-function disc(paint: Paint, size: number, stops: [number, string][]) {
+export function disc(paint: Paint, size: number, stops: [number, string][]) {
   const half = size / 2;
   const fade = paint.createRadialGradient(half, half, 6, half, half, half);
   for (const [at, color] of stops) fade.addColorStop(at, color);

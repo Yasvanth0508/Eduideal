@@ -1,12 +1,9 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import {
-  Stage,
-  type Lab,
-  type Mode,
-} from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab, type Mode } from "../../organic/3d-models/stage";
 import { ATOM, add, atom, bond, grow, halo, mix, smooth } from "./mol";
 
 const mode = (id: string, first: string, second: string): Mode => ({
@@ -53,10 +50,10 @@ const mode = (id: string, first: string, second: string): Mode => ({
     "Two amino acids give one peptide bond and one water molecule. A chain of n residues has n − 1 peptide bonds.",
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Making a Peptide Bond",
   badge: "6.1 · DIPEPTIDE",
-  view: { position: [0.6, 3.6, 10.6], target: [0, 2.35, 0] },
+  view: { position: [0.6, 3.6, 11.8], target: [0.15, 2.3, 0] },
   controls: [
     {
       id: "join",
@@ -220,5 +217,5 @@ const lab: Lab = {
 };
 
 export default function PeptideBond() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["peptide-bond"]} />;
 }

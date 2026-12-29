@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { noise, smooth } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
 import {
@@ -67,7 +68,7 @@ const TUBES = [
   { x: 2.3, name: "Ethanol", good: false, solid: "" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Reactions with Ammonia Derivatives",
   badge: "6.7 · C=O BECOMES C=N",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },
@@ -293,5 +294,5 @@ const lab = processLab({
 });
 
 export default function AmmoniaDerivatives() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ammonia-derivatives"]} />;
 }

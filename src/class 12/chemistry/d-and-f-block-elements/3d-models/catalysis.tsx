@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import {
   a,
@@ -32,7 +33,7 @@ function surface(kit: Kit, scene: THREE.Group, text: string, color: string) {
 }
 const top = -0.93;
 
-const lab = processLab({
+export const lab = processLab({
   title: "Transition Metals as Catalysts",
   badge: "7.5, 8.1 · CONTACT AND HABER PROCESS",
   view: { position: [0.1, 3.1, 9], target: [0, 2.05, 0] },
@@ -306,5 +307,5 @@ const lab = processLab({
 });
 
 export default function Catalysis() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["catalysis"]} />;
 }

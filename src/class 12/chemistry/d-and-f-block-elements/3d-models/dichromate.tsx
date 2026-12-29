@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, wrap } from "../../electrochemistry/3d-models/kit";
@@ -19,7 +20,7 @@ const YELLOW = "#E8B90C";
 const ORANGE = "#E8641B";
 const GREEN = "#3B8F63";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Potassium Dichromate",
   badge: "9.2 · ORE, pH AND OXIDATION",
   view: { position: [0.1, 3.3, 9], target: [0, 2.05, 0] },
@@ -398,5 +399,5 @@ const lab = processLab({
 });
 
 export default function Dichromate() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["dichromate"]} />;
 }

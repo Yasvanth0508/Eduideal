@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import {
   a,
@@ -41,7 +42,7 @@ const start = [
   at(0.8, -1.7),
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Zinc, Oxidation and the FeCl₃ Test",
   badge: "8.2–8.4 · REACTIONS OF PHENOL",
   view: { position: [0.3, 3.2, 8.8], target: [0, 2.05, 0] },
@@ -204,5 +205,5 @@ const lab = processLab({
 });
 
 export default function PhenolReactions() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["phenol-reactions"]} />;
 }

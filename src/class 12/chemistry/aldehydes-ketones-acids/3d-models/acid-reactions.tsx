@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -17,7 +18,7 @@ import {
 } from "../../organic/3d-models/shapes";
 
 const CARBON = "#7A5FB5";
-const lab = processLab({
+export const lab = processLab({
   title: "Decarboxylation and HVZ Reaction",
   badge: "10.5 · LOSING CO₂, GAINING A HALOGEN",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },
@@ -174,5 +175,5 @@ const lab = processLab({
 });
 
 export default function AcidReactions() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["acid-reactions"]} />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { smooth, type V3 } from "../../electrochemistry/3d-models/kit";
@@ -30,9 +31,9 @@ const pool = (
 const solid = (x: number, y: number): V3 => at(x * 0.78, -0.55 + y * 0.74, 0.5);
 const free = (x: number, y: number): V3 => at(x, y - 0.25, 0.5);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Double Salt or Complex?",
-  badge: "1.1, 1.2, 2.1 · WHAT HAPPENS IN WATER",
+  badge: "1.1–1.4 · WHAT HAPPENS IN WATER",
   view: { position: [0.1, 3.5, 10.8], target: [0, 1.75, 0] },
   modes: [
     mixed({
@@ -180,5 +181,5 @@ const lab = processLab({
 });
 
 export default function DoubleSaltOrComplex() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["double-salt-or-complex"]} />;
 }

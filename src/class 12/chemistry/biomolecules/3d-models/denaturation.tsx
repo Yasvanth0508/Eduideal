@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, noise, type V3 } from "../../electrochemistry/3d-models/kit";
-import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab } from "../../organic/3d-models/stage";
 import { bond, dots, mix, smooth } from "./mol";
 
 const COUNT = 15;
@@ -31,7 +32,7 @@ const open = (i: number, k: number): V3 => {
   ];
 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Boiling an Egg: Denaturation",
   badge: "7.5 · 10.6 · LOSING THE FOLD",
   view: { position: [2.2, 4.5, 10], target: [0.35, 2.25, 0] },
@@ -233,5 +234,5 @@ const lab: Lab = {
 };
 
 export default function Denaturation() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["denaturation"]} />;
 }

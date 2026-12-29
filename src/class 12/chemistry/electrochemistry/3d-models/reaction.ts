@@ -1,5 +1,8 @@
 import * as THREE from "three";
 import { ATOM, grow, mix } from "../../biomolecules/3d-models/mol";
+import { firstAtom, group, isGroup } from "../../organic/3d-models/groups";
+import { formulaIn } from "../../organic/3d-models/formula";
+import { namedAt, type Named } from "../../organic/3d-models/names";
 import { smooth, type Frame, type Kit, type V3 } from "./kit";
 import type { Control, Lab, Step, View } from "./stage";
 
@@ -38,6 +41,8 @@ export interface Atom {
   color?: string;
   /** Charge in each frame: "+", "-" or a space. */
   charge?: string;
+  /** Draws a group such as NO₂ as one ball with its formula. */
+  ball?: boolean;
 }
 /** First atom, second atom, order in each frame ("1", "2", "3", "0" or "." for partial). */
 export type Link = [a: string, b: string, orders: string, color?: string];
@@ -45,6 +50,54 @@ export type Link = [a: string, b: string, orders: string, color?: string];
 const UP = new THREE.Vector3(0, 1, 0);
 const last = <T>(list: ArrayLike<T>, i: number) =>
   list[Math.min(i, list.length - 1)];
+/** Place in a frame. A hidden atom waits where it was seen before or next. */
+const spot = (at: (V3 | 0)[], i: number): V3 => {
+  for (let k = Math.min(i, at.length - 1); k >= 0; k--) {
+    const place = at[k];
+    if (place) return place;
+  }
+  return (at.find(Boolean) || [0, 0, 0]) as V3;
+};
+
+/**
+ * Hydrogen sits directly on the oxygen or nitrogen that holds it, so water and
+ * OH look the same in every model. Returns its places frame by frame.
+ */
+function settle<Name extends string>(
+  name: Name,
+  atoms: Record<Name, Atom>,
+  links: [Name, Name, string, string?][],
+  radius: Record<Name, number>,
+): (V3 | 0)[] {
+  const { text, at } = atoms[name];
+  if (text !== "H") return at;
+  const own = links.filter(([a, b]) => a === name || b === name);
+  const frames = Math.max(
+    at.length,
+    ...own.flatMap(([a, b, orders]) => [
+      orders.length,
+      atoms[a].at.length,
+      atoms[b].at.length,
+    ]),
+  );
+  return Array.from({ length: frames }, (_, k) => {
+    const place = last(at, k);
+    const held = own.filter(([, , orders]) => Number(last(orders, k)));
+    if (!place || held.length !== 1) return place;
+    const partner = held[0][0] === name ? held[0][1] : held[0][0];
+    if (!/^[ON]$/.test(firstAtom(atoms[partner].text))) return place;
+    const [x, y, z] = spot(atoms[partner].at, k);
+    const way = [place[0] - x, place[1] - y, place[2] - z];
+    const far = Math.hypot(...way);
+    const near = radius[partner] + 0.08;
+    if (far <= near) return place;
+    return [
+      x + (way[0] / far) * near,
+      y + (way[1] / far) * near,
+      z + (way[2] / far) * near,
+    ];
+  });
+}
 
 /**
  * A reaction told as key frames. Atoms glide between their places while bonds
@@ -58,44 +111,77 @@ export function morph<Name extends string>(
 ) {
   const names = Object.keys(atoms) as Name[];
   const balls = {} as Record<Name, THREE.Object3D>;
+  /** Groups drawn with their real atoms, and the bonds that they turn away from. */
+  const groups: {
+    name: Name;
+    face: (bonds: THREE.Vector3[], follow?: number) => void;
+    ways: () => THREE.Vector3[];
+  }[] = [];
+  const radius = {} as Record<Name, number>;
   const badges: {
+    name: Name;
+    out: number;
     charge: string;
     plus: THREE.Object3D;
     minus: THREE.Object3D;
   }[] = [];
   for (const name of names) {
-    const { text, r, color, charge } = atoms[name];
+    const { text, r, color, charge, ball: whole } = atoms[name];
     const plain = /^H[⁺]?$/.test(text);
     const size =
       r ??
       (plain ? 0.19 : text.length > 3 ? 0.38 : text.length > 1 ? 0.33 : 0.27);
-    balls[name] = kit.ion(
-      text,
-      color ?? tint(text),
-      size,
-      parent,
-      plain ? "#334155" : "#ffffff",
-    );
+    let reach = size;
+    if (kit.studio && !whole && isGroup(text)) {
+      const carbon = color && color !== ATOM.O && color !== ATOM.N;
+      const built = group(kit, text, {
+        parent,
+        color: carbon ? color : undefined,
+        first: /^(H₂O|OH₂)$/.test(text) ? (color ?? tint(text)) : undefined,
+        scale: Math.min(1.12, Math.max(0.86, size / 0.38)),
+      });
+      balls[name] = built.ball;
+      groups.push({ name, face: built.face, ways: built.ways });
+      reach = built.radius;
+    } else
+      balls[name] = kit.ion(
+        text,
+        color ?? tint(text),
+        size,
+        parent,
+        plain ? "#334155" : "#ffffff",
+      );
+    radius[name] = reach;
     if (charge) {
+      const out = kit.studio ? reach + 0.02 : reach * 0.78;
       const badge = (sign: string, tone: string) => {
-        const ball = kit.ion(sign, tone, 0.17, balls[name]);
-        ball.position.set(size * 0.78, size * 0.78, size * 0.5);
+        const ball = kit.ion(
+          kit.studio ? "" : sign,
+          tone,
+          kit.studio ? 0.155 : 0.17,
+          balls[name],
+        );
+        if (kit.studio)
+          // A large sign, so the charge can be read on a phone too.
+          kit.text(sign, 0.66, "#ffffff", [0, 0, 0], ball).plane.position.z =
+            0.17;
+        ball.position.set(out, out, reach * 0.6);
         return ball;
       };
       badges.push({
+        name,
+        out,
         charge,
         plus: badge("+", "#C0222E"),
         minus: badge("−", "#1D4ED8"),
       });
     }
   }
-  const spot = (at: (V3 | 0)[], i: number): V3 => {
-    for (let k = Math.min(i, at.length - 1); k >= 0; k--) {
-      const place = at[k];
-      if (place) return place;
-    }
-    return (at.find(Boolean) || [0, 0, 0]) as V3;
-  };
+  const track = {} as Record<Name, (V3 | 0)[]>;
+  for (const name of names)
+    track[name] = kit.studio
+      ? settle(name, atoms, links, radius)
+      : atoms[name].at;
   const rod = new THREE.CylinderGeometry(0.07, 0.07, 1, 10);
   const dot = new THREE.SphereGeometry(0.045, 8, 6);
   const bonds = links.map(([a, b, orders, color = "#94A0AF"]) => {
@@ -111,16 +197,70 @@ export function morph<Name extends string>(
           kit.mesh(dot, kit.material("#E9A20B"), [0, 0, 0], parent),
         )
       : [];
-    return { a: balls[a], b: balls[b], orders, sticks, dots };
+    return { a: balls[a], b: balls[b], from: a, to: b, orders, sticks, dots };
   });
 
   const along = new THREE.Vector3();
   const side = new THREE.Vector3();
-  const update = (u: number) => {
+  /** Turns the small atoms of each group away from its bonds. */
+  const turn = (i: number, f: number, follow: number) => {
+    for (const { name, face } of groups) {
+      if (!balls[name].visible) continue;
+      const ways = bonds
+        .filter(
+          ({ from, to, a, b, orders }) =>
+            (from === name || to === name) &&
+            a.visible &&
+            b.visible &&
+            !"0 ".includes(last(orders, f < 0.5 ? i : i + 1)),
+        )
+        .map(({ from, a, b }) =>
+          new THREE.Vector3()
+            .subVectors(b.position, a.position)
+            .multiplyScalar(from === name ? 1 : -1)
+            .normalize(),
+        );
+      face(ways, follow);
+    }
+  };
+  /** Keeps each charge sign on the side with the most free room. */
+  const corners = [
+    [1, 1],
+    [-1, 1],
+    [1, -1],
+    [-1, -1],
+  ].map(([x, y]) => new THREE.Vector3(x, y, 0));
+  const sideStep = (follow: number) => {
+    for (const { name, out, plus, minus } of badges) {
+      if (!balls[name].visible) continue;
+      const taken = groups.find((one) => one.name === name)?.ways() ?? [];
+      const near = bonds
+        .filter(({ from, to, sticks, dots }) => {
+          const joined = from === name || to === name;
+          return joined && [...sticks, ...dots].some(({ visible }) => visible);
+        })
+        .map(({ from, a, b }) =>
+          new THREE.Vector3()
+            .subVectors(b.position, a.position)
+            .multiplyScalar(from === name ? 1 : -1)
+            .normalize(),
+        );
+      const crowd = (corner: THREE.Vector3) =>
+        Math.max(0, ...[...taken, ...near].map((way) => way.dot(corner)));
+      const best = corners.reduce((a, b) =>
+        crowd(b) < crowd(a) - 0.25 ? b : a,
+      );
+      for (const sign of [plus, minus]) {
+        sign.position.x += (best.x * out - sign.position.x) * follow;
+        sign.position.y += (best.y * out - sign.position.y) * follow;
+      }
+    }
+  };
+  const update = (u: number, follow = 0.16) => {
     const i = Math.max(0, Math.floor(u + 1e-6));
     const f = smooth(u - i, 0.05, 0.95);
     for (const name of names) {
-      const { at } = atoms[name];
+      const at = track[name];
       const from = spot(at, i);
       const to = spot(at, i + 1);
       const [x, y, z] = mix(from, to, f);
@@ -169,8 +309,10 @@ export function morph<Name extends string>(
         ball.position.lerpVectors(a.position, b.position, 0.26 + k * 0.16);
       });
     }
+    turn(i, f, follow);
+    if (kit.studio) sideStep(follow);
   };
-  update(0);
+  update(0, 1);
   return { balls, update };
 }
 
@@ -299,6 +441,8 @@ export interface Process<Name extends string = string> {
   glow?: [NoInfer<Name>, string][];
   /** Text, place, tour steps, colour. A place can ride on an atom. */
   labels?: [string, Spot<NoInfer<Name>>, number[], string?][];
+  /** Names of molecules by formula, where the common list is not enough. */
+  names?: Record<string, string>;
   /** Extra apparatus. Returns its own update. */
   extra?: (
     kit: Kit,
@@ -310,13 +454,78 @@ export interface Process<Name extends string = string> {
 export const reaction = <Name extends string>(value: Process<Name>) =>
   value as unknown as Process;
 
+/** Prints the name of every molecule below it, in each step. */
+function nameplates(
+  kit: Kit,
+  plan: Process,
+  scene: THREE.Object3D,
+  balls: Record<string, THREE.Object3D>,
+) {
+  const steps = plan.steps.map(({ f }, i) => {
+    const told = (plan.labels ?? [])
+      .filter(([, , shown]) => shown.includes(i))
+      .map(([text]) => text);
+    // The scene may already carry this name or the formula.
+    const known = ({ name, formula }: Named) =>
+      told.some(
+        (text) =>
+          text.toLowerCase().includes(name.toLowerCase()) ||
+          (text.length > 4 &&
+            name.toLowerCase().includes(text.toLowerCase())) ||
+          formulaIn(text) === formula ||
+          (formula === "NaCl" && text.startsWith("NaCl")),
+      );
+    return Number.isInteger(f)
+      ? namedAt(plan, f).filter((one) => !known(one))
+      : [];
+  });
+  const most = Math.max(0, ...steps.map((list) => list.length));
+  const plates = Array.from({ length: most }, () => {
+    const place = kit.group([0, 0, 0], scene);
+    return { place, say: kit.label("", [0, 0, 0], { parent: place }) };
+  });
+  return (step: number, here: boolean) =>
+    plates.forEach(({ place, say }, i) => {
+      const one = here ? steps[step]?.[i] : undefined;
+      if (one) {
+        let [left, right, low, front] = [Infinity, -Infinity, Infinity, 0];
+        for (const atom of one.atoms) {
+          const { x, z } = balls[atom].position;
+          // Small atoms of a group may hang lower than its first atom.
+          const y =
+            balls[atom].position.y +
+            Math.min(
+              0,
+              ...balls[atom].children
+                .filter(({ visible }) => visible)
+                .map(({ position }) => position.y),
+            );
+          left = Math.min(left, x);
+          right = Math.max(right, x);
+          low = Math.min(low, y);
+          front = Math.max(front, z);
+        }
+        place.position.set((left + right) / 2, low - 0.62, front);
+        // A name never covers a ring that is drawn as one piece.
+        const { x, y } = place.position;
+        for (const { at, size = 0.92 } of plan.rings ?? [])
+          if (Math.hypot(x - at[0], y - at[1]) < size * 1.25)
+            place.position.set(at[0] - size * 1.25, at[1] - size * 1.5, front);
+      }
+      say(one?.name ?? "");
+    });
+}
+
 export function processLab({
   modes,
   controls = [],
   ...lab
-}: Omit<Lab, "modes" | "build"> & { modes: Process[] }): Lab {
+}: Omit<Lab, "modes" | "build"> & { modes: Process[] }): Lab & {
+  plans: Process[];
+} {
   return {
     ...lab,
+    plans: modes,
     controls: [
       {
         ...GO,
@@ -364,19 +573,27 @@ export function processLab({
           light.scale.setScalar(1 + 0.06 * Math.sin(t * 3));
         };
       });
-      plan.labels?.forEach(([text, at, steps, tone]) => {
-        if (typeof at[0] === "string")
-          kit.label(text, [at[1], at[2], 0.2], {
-            steps,
-            tone,
-            parent: balls[at[0]],
-          });
-        else kit.label(text, at as V3, { steps, tone, parent: scene });
+      const names = (plan.labels ?? []).map(([text, at, steps, tone]) => {
+        const say =
+          typeof at[0] === "string"
+            ? kit.label(text, [at[1], at[2], 0.2], {
+                steps,
+                tone,
+                parent: balls[at[0]],
+              })
+            : kit.label(text, at as V3, { steps, tone, parent: scene });
+        // A name appears when the atoms have arrived, not before.
+        return (here: boolean) => say(here ? text : "");
       });
+      const tell = kit.studio ? nameplates(kit, plan, scene, balls) : null;
       const extra = plan.extra?.(kit, scene, balls);
       const run = pace(0.6);
       return (frame) => {
-        const u = run((frame.v.go / 100) * plan.final, frame.dt);
+        const goal = (frame.v.go / 100) * plan.final;
+        const u = run(goal, frame.dt);
+        const here = Math.abs(goal - u) < 0.35;
+        names.forEach((show) => show(here));
+        tell?.(frame.step, here);
         const near = Math.round(u);
         update(u);
         pairs.forEach((show) => show(near));

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   hexagon,
   reaction,
@@ -14,7 +15,7 @@ const corner = hexagon(ring.at, ring.size);
 const N = corner(0, 2.05);
 const by = (dx: number, dy: number) => at(N[0] + dx, dy);
 
-const lab = processLab({
+export const lab = processLab({
   title: "Nitrobenzene to Aniline",
   badge: "3.1 · REDUCTION OF –NO₂",
   view: { position: [0.1, 3.1, 8.8], target: [0.05, 2.05, 0] },
@@ -191,5 +192,5 @@ const lab = processLab({
 });
 
 export default function NitroReduction() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["nitro-reduction"]} />;
 }

@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, noise, smooth, wrap, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Lead Storage Battery",
   badge: "9.4 · DISCHARGE AND CHARGE",
   view: { position: [2.4, 4.4, 11], target: [0.1, 2.3, 0] },
@@ -310,5 +311,5 @@ const lab: Lab = {
 };
 
 export default function LeadStorage() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["lead-storage"]} />;
 }

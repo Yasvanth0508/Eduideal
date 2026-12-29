@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import type { Lab, Mode } from "../../electrochemistry/3d-models/stage";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
@@ -27,7 +28,7 @@ const close = (x: number) => ({
   target: [x, 1.85, 0] as V3,
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Which Amine Is the Stronger Base?",
   badge: "5.4–6.5 · BASIC STRENGTH",
   view: { position: [0, 3.9, 10.2], target: [0, 1.95, 0] },
@@ -134,12 +135,16 @@ const lab: Lab = {
     if (mode === "solvation") {
       const scenes = [0, 1, 2].map((k) => {
         const x = (k - 1) * 3.4;
-        kit.shadow(x, 0, 3, 2.4);
-        const group = kit.group([x, 2.1, 0]);
+        // The steps about one ion hide the other two.
+        const steps = [0, k + 1];
+        const scene = kit.group();
+        kit.shadow(x, 0, 3, 2.4, scene);
+        const group = kit.group([x, 2.1, 0], scene);
         kit.ion("N", ATOM.N, 0.34, group);
         const plus = kit.ion("+", "#C0222E", 0.16, group);
         plus.position.set(0.3, 0.3, 0.2);
         kit.label(["1° ion", "2° ion", "3° ion"][k], [x, 0.3, 1], {
+          steps,
           tone: ATOM.N,
         });
         const around: V3[] = [
@@ -186,10 +191,11 @@ const lab: Lab = {
             ball: water,
           });
         });
-        return { group, lines, k };
+        return { scene, steps, group, lines, k };
       });
-      return ({ t }) => {
-        scenes.forEach(({ group, lines, k }) => {
+      return ({ t, step }) => {
+        scenes.forEach(({ scene, steps, group, lines, k }) => {
+          scene.visible = steps.includes(step);
           group.rotation.y = Math.sin(t * 0.6 + k) * 0.16;
           lines.forEach(({ from, to, draw, ball }, i) => {
             const breathe = 1 + 0.03 * Math.sin(t * 2 + i * 2);
@@ -265,5 +271,5 @@ const lab: Lab = {
 };
 
 export default function BasicStrength() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["basic-strength"]} />;
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ligand } from "../../organic/3d-models/groups";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import {
@@ -30,9 +32,9 @@ const polar = (degrees: number, far: number): V3 => {
   return [Math.cos(angle) * far, 0, Math.sin(angle) * far];
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Complexes in Life and Industry",
-  badge: "10.12 · BLOOD, METALS, MEDICINE",
+  badge: "10.4 · BLOOD, METALS, MEDICINE",
   view: { position: [0.1, 3.3, 9.2], target: [0, 2.05, 0] },
   modes: [
     reaction({
@@ -193,14 +195,11 @@ const lab = processLab({
         const hot = hotplate(kit, 2.35, 1.25);
         kit.label("330–350 K", [-2.35, 0.12, 1.5], { tone: "#E98A15" });
         kit.label("450–470 K", [2.35, 0.12, 1.5], { tone: "#D9363E" });
-        const spots = Array.from(
-          { length: 12 },
-          (_, i): V3 => [
-            ((i % 4) - 1.5) * 0.52,
-            0.52 + Math.floor(i / 8) * 0.5,
-            ((Math.floor(i / 4) % 2) - 0.5) * 0.56,
-          ],
-        );
+        const spots = Array.from({ length: 12 }, (_, i): V3 => [
+          ((i % 4) - 1.5) * 0.52,
+          0.52 + Math.floor(i / 8) * 0.5,
+          ((Math.floor(i / 4) % 2) - 0.5) * 0.56,
+        ]);
         const dirt = [1, 6, 10];
         spots.forEach(([x, y, z], i) => {
           if (dirt.includes(i))
@@ -409,7 +408,7 @@ const lab = processLab({
         const drug = kit.group();
         kit.ion("Pt", M.Pt[1], 0.42, drug);
         const ammonia = [0.62, -0.62].map((y) => {
-          kit.ion("NH₃", LIG.NH3[1], 0.31, drug).position.set(-0.72, y, 0);
+          ligand(kit, "NH₃", LIG.NH3[1], 0.31, drug).position.set(-0.72, y, 0);
           bond(kit, drug).set([0, 0, 0], [-0.72, y, 0]);
           return y;
         });
@@ -470,5 +469,5 @@ const lab = processLab({
 });
 
 export default function ComplexesInUse() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["complexes-in-use"]} />;
 }

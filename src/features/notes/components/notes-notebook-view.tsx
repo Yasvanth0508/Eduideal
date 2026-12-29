@@ -592,9 +592,12 @@ export function NotesNotebookView({
           ) : (
             /* Empty Notebook State */
             <div className="flex-1 min-h-[360px] flex flex-col items-center justify-center p-8 text-center max-w-md mx-auto">
-              <div className="w-14 h-14 rounded-2xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-500 mb-4">
-                <FileText className="w-7 h-7 stroke-[1.8]" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/mascots/07-notes-page.png"
+                alt="Notes Mascot"
+                className="w-28 h-28 object-contain select-none mb-3"
+              />
               <h3 className="text-lg font-bold text-black mb-1">
                 Notebook is Empty
               </h3>

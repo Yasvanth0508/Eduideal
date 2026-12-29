@@ -1,15 +1,16 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
-import { lab } from "../../alcohols-phenols-ethers/3d-models/iodoform-test";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
+import { lab as shared } from "../../alcohols-phenols-ethers/3d-models/iodoform-test";
 
-const here = {
-  ...lab,
+export const lab = {
+  ...shared,
   title: "Haloform Reaction",
   badge: "7.6 · METHYL KETONES",
 };
 
 export default function HaloformReaction() {
-  return <Stage lab={here} />;
+  return <Stage lab={lab} about={ABOUT["haloform-reaction"]} />;
 }

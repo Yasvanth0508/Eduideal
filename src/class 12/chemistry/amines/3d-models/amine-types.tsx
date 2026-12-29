@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   reaction,
   processLab,
@@ -20,7 +21,7 @@ const names = [
   ["Tertiary (3°)", "R₃N"],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "From Ammonia to Amines",
   badge: "1.1–1.3 · 1°, 2° AND 3°",
   view: { position: [0.7, 3.5, 6.8], target: [0, 2.05, 0] },
@@ -98,5 +99,5 @@ const lab = processLab({
 });
 
 export default function AmineTypes() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["amine-types"]} />;
 }

@@ -1,3 +1,4 @@
+import { ABOUT } from "./about";
 import type React from "react";
 import dynamic from "next/dynamic";
 
@@ -16,7 +17,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "carbonyl-group",
     poster: "/3d-posters/aldehydes-ketones-acids/carbonyl-group.webp",
-    title: "The Carbonyl Group",
+    title: ABOUT["carbonyl-group"].title,
     category: "Structure",
     formula: "C=O: σ + π",
     description:
@@ -26,7 +27,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "alcohol-oxidation",
     poster: "/3d-posters/aldehydes-ketones-acids/alcohol-oxidation.webp",
-    title: "Alcohols to Aldehydes and Ketones",
+    title: ABOUT["alcohol-oxidation"].title,
     category: "Preparation of Aldehydes and Ketones",
     formula: "RCH₂OH → RCHO",
     description:
@@ -36,7 +37,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "hydrocarbon-routes",
     poster: "/3d-posters/aldehydes-ketones-acids/hydrocarbon-routes.webp",
-    title: "Carbonyls from Alkenes and Alkynes",
+    title: ABOUT["hydrocarbon-routes"].title,
     category: "Preparation of Aldehydes and Ketones",
     formula: "C=C + O₃ → 2 C=O",
     description:
@@ -46,7 +47,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "rosenmund-reduction",
     poster: "/3d-posters/aldehydes-ketones-acids/rosenmund-reduction.webp",
-    title: "Rosenmund Reduction",
+    title: ABOUT["rosenmund-reduction"].title,
     category: "Preparation of Aldehydes and Ketones",
     formula: "RCOCl + H₂ → RCHO + HCl",
     description:
@@ -56,7 +57,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "nitrile-routes",
     poster: "/3d-posters/aldehydes-ketones-acids/nitrile-routes.webp",
-    title: "Stephen Reaction, DIBAL-H and Nitriles",
+    title: ABOUT["nitrile-routes"].title,
     category: "Preparation of Aldehydes and Ketones",
     formula: "RCN → RCHO",
     description:
@@ -66,7 +67,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "etard-reaction",
     poster: "/3d-posters/aldehydes-ketones-acids/etard-reaction.webp",
-    title: "Etard Reaction and Benzaldehyde",
+    title: ABOUT["etard-reaction"].title,
     category: "Preparation of Aldehydes and Ketones",
     formula: "C₆H₅CH₃ → C₆H₅CHO",
     description:
@@ -76,7 +77,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "carbonyl-boiling",
     poster: "/3d-posters/aldehydes-ketones-acids/carbonyl-boiling.webp",
-    title: "Boiling Points and Hydrogen Bonds",
+    title: ABOUT["carbonyl-boiling"].title,
     category: "Physical Properties",
     formula: "Alkane < aldehyde < alcohol < acid",
     description:
@@ -86,7 +87,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "nucleophilic-addition",
     poster: "/3d-posters/aldehydes-ketones-acids/nucleophilic-addition.webp",
-    title: "Nucleophilic Addition",
+    title: ABOUT["nucleophilic-addition"].title,
     category: "Nucleophilic Addition",
     formula: "Nu⁻ + C=O → Nu–C–O⁻",
     description:
@@ -96,7 +97,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "carbonyl-additions",
     poster: "/3d-posters/aldehydes-ketones-acids/carbonyl-additions.webp",
-    title: "Adding HCN, NaHSO₃ and Water",
+    title: ABOUT["carbonyl-additions"].title,
     category: "Nucleophilic Addition",
     formula: "R₂C(OH)CN",
     description:
@@ -106,7 +107,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "grignard-addition",
     poster: "/3d-posters/aldehydes-ketones-acids/grignard-addition.webp",
-    title: "Grignard Reagents Add to C=O",
+    title: ABOUT["grignard-addition"].title,
     category: "Nucleophilic Addition",
     formula: "R₂C=O + R′MgX",
     description:
@@ -116,7 +117,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "acetal-formation",
     poster: "/3d-posters/aldehydes-ketones-acids/acetal-formation.webp",
-    title: "Hemiacetals and Acetals",
+    title: ABOUT["acetal-formation"].title,
     category: "Nucleophilic Addition",
     formula: "RCH(OR′)₂",
     description:
@@ -126,7 +127,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "ammonia-derivatives",
     poster: "/3d-posters/aldehydes-ketones-acids/ammonia-derivatives.webp",
-    title: "Ammonia Derivatives and 2,4-DNP Test",
+    title: ABOUT["ammonia-derivatives"].title,
     category: "Nucleophilic Addition",
     formula: "R₂C=N–Z",
     description:
@@ -136,7 +137,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "carbonyl-reduction",
     poster: "/3d-posters/aldehydes-ketones-acids/carbonyl-reduction.webp",
-    title: "Reduction to Alcohols",
+    title: ABOUT["carbonyl-reduction"].title,
     category: "Reduction and Oxidation",
     formula: "RCHO → RCH₂OH",
     description:
@@ -146,7 +147,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "deoxygenation",
     poster: "/3d-posters/aldehydes-ketones-acids/deoxygenation.webp",
-    title: "Clemmensen and Wolff–Kishner",
+    title: ABOUT["deoxygenation"].title,
     category: "Reduction and Oxidation",
     formula: "C=O → CH₂",
     description:
@@ -156,7 +157,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "aldehyde-tests",
     poster: "/3d-posters/aldehydes-ketones-acids/aldehyde-tests.webp",
-    title: "Tollens' and Fehling's Tests",
+    title: ABOUT["aldehyde-tests"].title,
     category: "Reduction and Oxidation",
     formula: "Ag⁺ → Ag, Cu²⁺ → Cu₂O",
     description:
@@ -166,7 +167,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "haloform-reaction",
     poster: "/3d-posters/aldehydes-ketones-acids/haloform-reaction.webp",
-    title: "Haloform Reaction",
+    title: ABOUT["haloform-reaction"].title,
     category: "Reduction and Oxidation",
     formula: "RCOCH₃ → CHI₃",
     description:
@@ -176,7 +177,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "aldol-condensation",
     poster: "/3d-posters/aldehydes-ketones-acids/aldol-condensation.webp",
-    title: "Aldol Reaction and Condensation",
+    title: ABOUT["aldol-condensation"].title,
     category: "α-Hydrogen and Ring Reactions",
     formula: "2CH₃CHO → aldol → but-2-enal",
     description:
@@ -186,7 +187,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "cannizzaro",
     poster: "/3d-posters/aldehydes-ketones-acids/cannizzaro.webp",
-    title: "Cannizzaro Reaction",
+    title: ABOUT["cannizzaro"].title,
     category: "α-Hydrogen and Ring Reactions",
     formula: "2RCHO → RCOO⁻ + RCH₂OH",
     description:
@@ -196,7 +197,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "meta-substitution",
     poster: "/3d-posters/aldehydes-ketones-acids/meta-substitution.webp",
-    title: "Meta Substitution on the Ring",
+    title: ABOUT["meta-substitution"].title,
     category: "α-Hydrogen and Ring Reactions",
     formula: "m-NO₂C₆H₄CHO",
     description:
@@ -206,7 +207,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "making-acids",
     poster: "/3d-posters/aldehydes-ketones-acids/making-acids.webp",
-    title: "Preparing Carboxylic Acids",
+    title: ABOUT["making-acids"].title,
     category: "Carboxylic Acids",
     formula: "RCN · RMgX + CO₂ · RCOOR′",
     description:
@@ -216,7 +217,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "acid-strength",
     poster: "/3d-posters/aldehydes-ketones-acids/acid-strength.webp",
-    title: "Acidity of Carboxylic Acids",
+    title: ABOUT["acid-strength"].title,
     category: "Carboxylic Acids",
     formula: "RCOOH ⇌ RCOO⁻ + H⁺",
     description:
@@ -226,7 +227,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "ester-formation",
     poster: "/3d-posters/aldehydes-ketones-acids/ester-formation.webp",
-    title: "Esterification",
+    title: ABOUT["ester-formation"].title,
     category: "Carboxylic Acids",
     formula: "RCOOH + R′OH ⇌ RCOOR′ + H₂O",
     description: "Track the alcohol oxygen as an ester forms and water leaves.",
@@ -235,7 +236,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "acid-derivatives",
     poster: "/3d-posters/aldehydes-ketones-acids/acid-derivatives.webp",
-    title: "Anhydride, Acid Chloride and Amide",
+    title: ABOUT["acid-derivatives"].title,
     category: "Carboxylic Acids",
     formula: "RCOOH → RCOCl",
     description: "Replace –OH three ways and see what leaves each time.",
@@ -244,7 +245,7 @@ export const aldehydesKetonesAcids3DModels: Model3DItem[] = [
   {
     slug: "acid-reactions",
     poster: "/3d-posters/aldehydes-ketones-acids/acid-reactions.webp",
-    title: "Decarboxylation and HVZ Reaction",
+    title: ABOUT["acid-reactions"].title,
     category: "Carboxylic Acids",
     formula: "RCOONa → RH",
     description:

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   hexagon,
   reaction,
@@ -74,7 +75,7 @@ const texts = (first: string, equation: string) => [
   },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Acylation and Benzoylation",
   badge: "7.3–7.4 · AMIDE FORMATION",
   view: { position: [0.2, 3, 8.6], target: [0.1, 2.05, 0] },
@@ -198,5 +199,5 @@ const lab = processLab({
 });
 
 export default function Acylation() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["acylation"]} />;
 }

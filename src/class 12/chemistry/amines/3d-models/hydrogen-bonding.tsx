@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import type { Lab } from "../../electrochemistry/3d-models/stage";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
 import { add, bond, dots, grow } from "../../biomolecules/3d-models/mol";
@@ -19,7 +20,7 @@ const near = (x: number) => ({
   target: [x + 0.3, 1.75, 0] as V3,
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Hydrogen Bonding in Amines",
   badge: "4.2–4.4 · BOILING AND DISSOLVING",
   view: { position: [0.2, 3.4, 10.4], target: [0.2, 1.8, 0] },
@@ -117,16 +118,22 @@ const lab: Lab = {
     if (mode === "boiling") {
       const parts = KINDS.map(({ short, point, free }, k) => {
         const x = (k - 1) * 3.1;
-        kit.shadow(x, 0, 3, 2.4);
-        kit.cylinder(1.12, 0.14, kit.material("#E2E8F0"), [x, 0.08, 0]);
-        kit.label(short, [x, 0.36, 1.1], { tone: ATOM.N });
+        // The steps about one amine hide the other two.
+        const steps = [0, k + 1, 4];
+        const scene = kit.group();
+        kit.shadow(x, 0, 3, 2.4, scene);
+        kit.cylinder(1.12, 0.14, kit.material("#E2E8F0"), [x, 0.08, 0], scene);
+        kit.label(short, [x, 0.36, 1.1], { tone: ATOM.N, steps });
         const column: V3 = [x + 1.4, 0, 0.2];
-        kit.label(`${point} K`, [x + 1.4, 3.0, 0.2], { tone: "#E98A15" });
-        gauge(kit, column, 2.7, "#E98A15", 0.15)((point - 270) / 90);
+        kit.label(`${point} K`, [x + 1.4, 3.0, 0.2], {
+          tone: "#E98A15",
+          steps,
+        });
+        gauge(kit, column, 2.7, "#E98A15", 0.15, scene)((point - 270) / 90);
         // Three molecules in a column. Free N–H bonds point up and to the right.
         const groups = [0.75, 1.9, 3.05].map((y, i) => {
           const place: V3 = [x - 0.25 + (i % 2) * 0.16, y, 0];
-          const group = kit.group(place);
+          const group = kit.group(place, scene);
           kit.ion("N", ATOM.N, 0.24, group);
           const tips: V3[] = [
             [0, 0.44, 0.05],
@@ -146,13 +153,12 @@ const lab: Lab = {
           side([0.52, -0.12, 0.05], [1.12, -0.2, 0.05], free === 2);
           return { group, place, tips };
         });
-        const links = [0, 1].map(() =>
-          dots(kit, 3, ATOM.water, undefined, 0.05),
-        );
-        return { groups, links, free, x };
+        const links = [0, 1].map(() => dots(kit, 3, ATOM.water, scene, 0.05));
+        return { scene, steps, groups, links, free, x };
       });
-      return ({ t }) => {
-        parts.forEach(({ groups, links, free, x }) => {
+      return ({ t, step }) => {
+        parts.forEach(({ scene, steps, groups, links, free, x }) => {
+          scene.visible = steps.includes(step);
           groups.forEach(({ group, place }, i) => {
             const loose = [0.17, 0.05, 0.03][free];
             group.position.set(
@@ -275,5 +281,5 @@ const lab: Lab = {
 };
 
 export default function HydrogenBonding() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["hydrogen-bonding"]} />;
 }

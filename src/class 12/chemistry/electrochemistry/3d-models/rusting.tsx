@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, noise, smooth, wrap, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
@@ -11,7 +12,7 @@ const dropView = {
   target: [0.25, 1.75, 0] as V3,
 };
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Rusting and Zinc Protection",
   badge: "10.2 – 10.4 · CORROSION CELL",
   view: { position: [1.4, 3.7, 9.4], target: [0, 1.65, 0] },
@@ -413,5 +414,5 @@ const lab: Lab = {
 };
 
 export default function Rusting() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["rusting"]} />;
 }

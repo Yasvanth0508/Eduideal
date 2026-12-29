@@ -1,3 +1,4 @@
+import { ABOUT } from "./about";
 import dynamic from "next/dynamic";
 import type { Model3DItem } from "../../aldehydes-ketones-acids/3d-models";
 
@@ -5,7 +6,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "alcohol-classes",
     poster: "/3d-posters/alcohols-phenols-ethers/alcohol-classes.webp",
-    title: "Kinds of alcohol",
+    title: ABOUT["alcohol-classes"].title,
     category: "1.1–1.2 · Classification",
     formula: "1°, 2°, 3°",
     description:
@@ -15,7 +16,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "bond-shape",
     poster: "/3d-posters/alcohols-phenols-ethers/bond-shape.webp",
-    title: "Shape around the oxygen",
+    title: ABOUT["bond-shape"].title,
     category: "1.3 & 2.4 · Structure",
     formula: "108.9°, 109°, 111.7°",
     description:
@@ -25,7 +26,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "making-alcohols",
     poster: "/3d-posters/alcohols-phenols-ethers/making-alcohols.webp",
-    title: "Alcohols from alkenes and halides",
+    title: ABOUT["making-alcohols"].title,
     category: "3.1 & 3.3 · Preparation",
     formula: "C=C → C–OH",
     description:
@@ -35,7 +36,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "carbonyl-reduction",
     poster: "/3d-posters/alcohols-phenols-ethers/carbonyl-reduction.webp",
-    title: "Reducing C=O to an alcohol",
+    title: ABOUT["carbonyl-reduction"].title,
     category: "3.2 · Preparation",
     formula: "C=O → CH–OH",
     description: "Add hydrogen to aldehydes, ketones, acids and esters.",
@@ -44,7 +45,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "grignard-alcohols",
     poster: "/3d-posters/alcohols-phenols-ethers/grignard-alcohols.webp",
-    title: "Building alcohols with RMgX",
+    title: ABOUT["grignard-alcohols"].title,
     category: "3.2 · Preparation",
     formula: "RMgX + C=O",
     description: "Make 1°, 2° and 3° alcohols by joining two carbon parts.",
@@ -53,7 +54,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "phenol-routes",
     poster: "/3d-posters/alcohols-phenols-ethers/phenol-routes.webp",
-    title: "Four routes to phenol",
+    title: ABOUT["phenol-routes"].title,
     category: "4.1–4.3 & 4.5 · Preparation",
     formula: "→ C₆H₅OH",
     description: "Dow’s process, sulphonic acid, diazonium salt and soda lime.",
@@ -62,7 +63,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "cumene-process",
     poster: "/3d-posters/alcohols-phenols-ethers/cumene-process.webp",
-    title: "The cumene process",
+    title: ABOUT["cumene-process"].title,
     category: "4.4 & 4.6 · Preparation",
     formula: "Phenol + acetone",
     description:
@@ -72,7 +73,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "hydrogen-bonds",
     poster: "/3d-posters/alcohols-phenols-ethers/hydrogen-bonds.webp",
-    title: "Hydrogen bonds and boiling points",
+    title: ABOUT["hydrogen-bonds"].title,
     category: "5.1, 5.2 & 10.2 · Properties",
     formula: "R–O···H–O–R",
     description:
@@ -82,7 +83,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "sodium-and-base",
     poster: "/3d-posters/alcohols-phenols-ethers/sodium-and-base.webp",
-    title: "Alcohols and phenols give up H⁺",
+    title: ABOUT["sodium-and-base"].title,
     category: "6.1 & 6.3 · O–H bond breaks",
     formula: "2ROH + 2Na",
     description: "Release hydrogen with sodium, then react phenol with NaOH.",
@@ -91,7 +92,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "acid-strength",
     poster: "/3d-posters/alcohols-phenols-ethers/acid-strength.webp",
-    title: "Why phenol is a stronger acid",
+    title: ABOUT["acid-strength"].title,
     category: "6.4–6.5 · Acid strength",
     formula: "Phenol > water > ethanol",
     description:
@@ -101,7 +102,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "esterification",
     poster: "/3d-posters/alcohols-phenols-ethers/esterification.webp",
-    title: "Making esters and aspirin",
+    title: ABOUT["esterification"].title,
     category: "6.6–6.7 · Esterification",
     formula: "RCOOH + R′OH",
     description: "Track one oxygen atom through an ester, then make aspirin.",
@@ -110,7 +111,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "lucas-test",
     poster: "/3d-posters/alcohols-phenols-ethers/lucas-test.webp",
-    title: "The Lucas test",
+    title: ABOUT["lucas-test"].title,
     category: "7.1 & 7.3 · Test",
     formula: "3° > 2° > 1°",
     description:
@@ -120,7 +121,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "replace-oh",
     poster: "/3d-posters/alcohols-phenols-ethers/replace-oh.webp",
-    title: "Replacing –OH with a halogen",
+    title: ABOUT["replace-oh"].title,
     category: "6.2 & 7.1–7.3 · C–O bond breaks",
     formula: "R–OH → R–X",
     description: "Follow the atoms with HCl and ZnCl₂, PCl₃ and SOCl₂.",
@@ -129,7 +130,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "dehydration",
     poster: "/3d-posters/alcohols-phenols-ethers/dehydration.webp",
-    title: "Dehydration to an alkene",
+    title: ABOUT["dehydration"].title,
     category: "7.4 · Elimination",
     formula: "R–OH → alkene + H₂O",
     description:
@@ -139,7 +140,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "oxidation",
     poster: "/3d-posters/alcohols-phenols-ethers/oxidation.webp",
-    title: "Oxidising alcohols",
+    title: ABOUT["oxidation"].title,
     category: "7.5 · Oxidation",
     formula: "Alcohol → C=O",
     description:
@@ -149,7 +150,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "phenol-substitution",
     poster: "/3d-posters/alcohols-phenols-ethers/phenol-substitution.webp",
-    title: "Electrophiles on phenol",
+    title: ABOUT["phenol-substitution"].title,
     category: "8.1 · Substitution",
     formula: "Ortho and para",
     description:
@@ -159,7 +160,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "kolbe-reimer",
     poster: "/3d-posters/alcohols-phenols-ethers/kolbe-reimer.webp",
-    title: "Kolbe and Reimer–Tiemann",
+    title: ABOUT["kolbe-reimer"].title,
     category: "8.1 · Named reactions",
     formula: "–COOH or –CHO at ortho",
     description: "Add carbon dioxide or a carbene next to the –OH group.",
@@ -168,7 +169,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "phenol-reactions",
     poster: "/3d-posters/alcohols-phenols-ethers/phenol-reactions.webp",
-    title: "Zinc, oxidation and the FeCl₃ test",
+    title: ABOUT["phenol-reactions"].title,
     category: "8.2–8.4 · Reactions of phenol",
     formula: "[Fe(OC₆H₅)₆]³⁻",
     description:
@@ -178,7 +179,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "methanol-fermentation",
     poster: "/3d-posters/alcohols-phenols-ethers/methanol-fermentation.webp",
-    title: "Making methanol and ethanol",
+    title: ABOUT["methanol-fermentation"].title,
     category: "9.1–9.2 · Industry",
     formula: "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂",
     description:
@@ -188,7 +189,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "iodoform-test",
     poster: "/3d-posters/alcohols-phenols-ethers/iodoform-test.webp",
-    title: "The iodoform test",
+    title: ABOUT["iodoform-test"].title,
     category: "9.3 · Test",
     formula: "CHI₃↓",
     description: "Follow the CH₃ carbon until yellow iodoform falls out.",
@@ -197,7 +198,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "ether-making",
     poster: "/3d-posters/alcohols-phenols-ethers/ether-making.webp",
-    title: "Making ethers",
+    title: ABOUT["ether-making"].title,
     category: "10.1 · Preparation",
     formula: "R–O⁻ + R′–X",
     description:
@@ -207,7 +208,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "ether-cleavage",
     poster: "/3d-posters/alcohols-phenols-ethers/ether-cleavage.webp",
-    title: "Breaking ethers with HI",
+    title: ABOUT["ether-cleavage"].title,
     category: "10.3 · Reactions of ethers",
     formula: "R–O–R′ + HI",
     description: "Predict which side iodine goes to.",
@@ -216,7 +217,7 @@ export const alcohols3DModels: Model3DItem[] = [
   {
     slug: "anisole-substitution",
     poster: "/3d-posters/alcohols-phenols-ethers/anisole-substitution.webp",
-    title: "Electrophiles on anisole",
+    title: ABOUT["anisole-substitution"].title,
     category: "10.3 · Reactions of ethers",
     formula: "Ortho and para",
     description: "Four substitutions of anisole with para as the main product.",

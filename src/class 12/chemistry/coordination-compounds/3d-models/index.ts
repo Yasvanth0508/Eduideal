@@ -1,3 +1,4 @@
+import { ABOUT } from "./about";
 import dynamic from "next/dynamic";
 import type { Model3DItem } from "../../aldehydes-ketones-acids/3d-models";
 
@@ -5,7 +6,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "double-salt-or-complex",
     poster: "/3d-posters/coordination-compounds/double-salt-or-complex.webp",
-    title: "Double Salt or Complex?",
+    title: ABOUT["double-salt-or-complex"].title,
     category: "Basic Terms",
     formula: "K₄[Fe(CN)₆] → 4K⁺ + [Fe(CN)₆]⁴⁻",
     description:
@@ -15,7 +16,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "parts-of-complex",
     poster: "/3d-posters/coordination-compounds/parts-of-complex.webp",
-    title: "Parts of a Coordination Compound",
+    title: ABOUT["parts-of-complex"].title,
     category: "Basic Terms",
     formula: "K₄[Fe(CN)₆]",
     description:
@@ -25,7 +26,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "coordination-shapes",
     poster: "/3d-posters/coordination-compounds/coordination-shapes.webp",
-    title: "Shapes of Complexes",
+    title: ABOUT["coordination-shapes"].title,
     category: "Basic Terms",
     formula: "CN 2, 4, 5, 6",
     description:
@@ -35,7 +36,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "ligand-denticity",
     poster: "/3d-posters/coordination-compounds/ligand-denticity.webp",
-    title: "Denticity and Chelate Rings",
+    title: ABOUT["ligand-denticity"].title,
     category: "Ligands",
     formula: "NH₃ · en · EDTA",
     description:
@@ -45,7 +46,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "ambidentate-ligands",
     poster: "/3d-posters/coordination-compounds/ambidentate-ligands.webp",
-    title: "Ambidentate Ligands and Linkage Isomers",
+    title: ABOUT["ambidentate-ligands"].title,
     category: "Ligands",
     formula: "M–ONO ⇌ M–NO₂",
     description:
@@ -55,7 +56,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "werner-experiment",
     poster: "/3d-posters/coordination-compounds/werner-experiment.webp",
-    title: "Werner's Experiment",
+    title: ABOUT["werner-experiment"].title,
     category: "Werner and EAN",
     formula: "CoCl₃·6NH₃ → 3AgCl",
     description:
@@ -65,7 +66,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "effective-atomic-number",
     poster: "/3d-posters/coordination-compounds/effective-atomic-number.webp",
-    title: "Effective Atomic Number",
+    title: ABOUT["effective-atomic-number"].title,
     category: "Werner and EAN",
     formula: "EAN = Z − lost + 2 × CN",
     description:
@@ -75,7 +76,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "structural-isomers",
     poster: "/3d-posters/coordination-compounds/structural-isomers.webp",
-    title: "Structural Isomers",
+    title: ABOUT["structural-isomers"].title,
     category: "Isomerism",
     formula: "[Co(NH₃)₅SO₄]Br / [Co(NH₃)₅Br]SO₄",
     description:
@@ -85,7 +86,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "geometrical-isomers",
     poster: "/3d-posters/coordination-compounds/geometrical-isomers.webp",
-    title: "Geometrical Isomers",
+    title: ABOUT["geometrical-isomers"].title,
     category: "Isomerism",
     formula: "cis · trans · fac · mer",
     description:
@@ -95,7 +96,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "optical-isomers",
     poster: "/3d-posters/coordination-compounds/optical-isomers.webp",
-    title: "Optical Isomers",
+    title: ABOUT["optical-isomers"].title,
     category: "Isomerism",
     formula: "[Co(en)₃]³⁺",
     description:
@@ -105,7 +106,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "valence-bond",
     poster: "/3d-posters/coordination-compounds/valence-bond.webp",
-    title: "Valence Bond Theory",
+    title: ABOUT["valence-bond"].title,
     category: "Bonding Theories",
     formula: "dsp² · sp³ · d²sp³ · sp³d²",
     description:
@@ -115,7 +116,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "crystal-field",
     poster: "/3d-posters/coordination-compounds/crystal-field.webp",
-    title: "Crystal Field Splitting",
+    title: ABOUT["crystal-field"].title,
     category: "Bonding Theories",
     formula: "t₂g and e_g",
     description:
@@ -125,7 +126,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "spin-states",
     poster: "/3d-posters/coordination-compounds/spin-states.webp",
-    title: "High Spin and Low Spin",
+    title: ABOUT["spin-states"].title,
     category: "Bonding Theories",
     formula: "Δo and P",
     description:
@@ -135,7 +136,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "complex-colour",
     poster: "/3d-posters/coordination-compounds/complex-colour.webp",
-    title: "Colour of Complexes",
+    title: ABOUT["complex-colour"].title,
     category: "Bonding Theories",
     formula: "Absorbed ⇌ seen",
     description:
@@ -145,7 +146,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "metal-carbonyls",
     poster: "/3d-posters/coordination-compounds/metal-carbonyls.webp",
-    title: "Metal Carbonyls and Synergic Bonding",
+    title: ABOUT["metal-carbonyls"].title,
     category: "Carbonyls and Stability",
     formula: "M ⇄ CO",
     description:
@@ -155,7 +156,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "complex-stability",
     poster: "/3d-posters/coordination-compounds/complex-stability.webp",
-    title: "Stability of Complexes",
+    title: ABOUT["complex-stability"].title,
     category: "Carbonyls and Stability",
     formula: "β = K₁K₂K₃K₄",
     description:
@@ -165,7 +166,7 @@ export const coordinationCompounds3DModels: Model3DItem[] = [
   {
     slug: "complexes-in-use",
     poster: "/3d-posters/coordination-compounds/complexes-in-use.webp",
-    title: "Complexes in Life and Industry",
+    title: ABOUT["complexes-in-use"].title,
     category: "Applications",
     formula: "Haemoglobin · Ni(CO)₄ · cisplatin",
     description:

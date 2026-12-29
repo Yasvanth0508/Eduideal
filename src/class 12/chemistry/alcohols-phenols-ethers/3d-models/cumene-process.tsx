@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -18,7 +19,7 @@ import {
 
 const corner = hexagon(at(-2.3, 0), 0.86);
 const seat = corner(0, 2);
-const lab = processLab({
+export const lab = processLab({
   title: "The Cumene Process",
   badge: "4.4 & 4.6 · PHENOL AND ACETONE",
   view: { position: [0.2, 3, 9], target: [0.1, 2.1, 0] },
@@ -111,7 +112,7 @@ const lab = processLab({
       ],
       labels: [
         ["Phenol", at(-1.9, -1.45), [3], NEW],
-        ["Acetone", at(2.2, -1.75), [3], NEW],
+        ["Acetone (propanone)", at(2.2, -1.75), [3], NEW],
         ["Weak O–O bond", at(1.5, 1.15), [1], "#C0222E"],
       ],
       legend: [
@@ -129,5 +130,5 @@ const lab = processLab({
 });
 
 export default function CumeneProcess() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["cumene-process"]} />;
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import {
   hexagon,
@@ -22,7 +23,7 @@ const SHARE = [
   ["Ortho", 2, "#E98A15"],
 ] as const;
 
-const lab = processLab({
+export const lab = processLab({
   title: "Nitration of Aniline",
   badge: "9.4 & 9.7 · DIRECTING EFFECTS",
   view: { position: [0.3, 3.2, 9.9], target: [0.15, 2.1, 0] },
@@ -187,5 +188,5 @@ const lab = processLab({
 });
 
 export default function AnilineNitration() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["aniline-nitration"]} />;
 }

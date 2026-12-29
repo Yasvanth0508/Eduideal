@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
 import { Stage, type Lab } from "../../electrochemistry/3d-models/stage";
 import { grow } from "../../biomolecules/3d-models/mol";
@@ -30,7 +31,7 @@ const legend: [string, string][] = [
   [TONE.product, "Product P"],
 ];
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Rate of Reaction",
   badge: "1.2–2.5 · R → P",
   view: { position: [0.3, 3.6, 10.2], target: [0.25, 1.75, 0] },
@@ -228,5 +229,5 @@ const lab: Lab = {
 };
 
 export default function ReactionRate() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["reaction-rate"]} />;
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -179,7 +180,7 @@ const nitrite = ({
       : "KNO₂ is ionic, so the negative oxygen attacks and an alkyl nitrite forms.",
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Nucleophiles with Two Ends",
   badge: "6.2 · AMBIDENT NUCLEOPHILES",
   view: { position: [0.1, 2.9, 7.8], target: [0, 2.05, 0] },
@@ -257,5 +258,5 @@ const lab = processLab({
 });
 
 export default function AmbidentNucleophiles() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ambident-nucleophiles"]} />;
 }

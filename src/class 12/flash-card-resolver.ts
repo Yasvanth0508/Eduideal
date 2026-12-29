@@ -5,6 +5,7 @@ import { flashCardGroups as biomolecules } from "./chemistry/biomolecules/flashc
 import { physicsFlashCards } from "./physics/flashcards";
 import dynamic from "next/dynamic";
 import type { FlashCardGroup } from "@/components/flash-cards";
+import type { Deck } from "@/components/flash-cards/deck/types";
 import { flashCardGroups as solutions } from "./chemistry/solutions/flash-cards/solutions-flash-data";
 import { flashCardGroups as kinetics } from "./chemistry/chemical-kinetics/flash-cards/flash-card-groups";
 import React from "react";
@@ -90,6 +91,49 @@ const physicsRevisions = new Map(
     ] as const;
   }),
 );
+
+/** Shared frame of the illustrated decks. */
+const illustrated = (load: () => Promise<Deck>) =>
+  dynamic(async () => {
+    const [{ RevisionDeck }, deck] = await Promise.all([
+      import("@/components/flash-cards/deck/revision-deck"),
+      load(),
+    ]);
+    return function ChapterDeck() {
+      return React.createElement(RevisionDeck, { deck });
+    };
+  });
+/** Illustrated decks of twenty cards. They take the place of the topic list. */
+const DECKS: Record<string, Record<string, React.ComponentType>> = {
+  chemistry: {
+    solutions: illustrated(() =>
+      import("./chemistry/solutions/flash-cards/deck").then(
+        (file) => file.solutionsDeck,
+      ),
+    ),
+    electrochemistry: illustrated(() =>
+      import("./chemistry/electrochemistry/flash-cards/deck").then(
+        (file) => file.electrochemistryDeck,
+      ),
+    ),
+  },
+};
+const DECK_NAMES: Record<string, string> = {
+  "chem-c01": "solutions",
+  "unit-1-solutions": "solutions",
+  "chem-c02": "electrochemistry",
+  "unit-2-electrochemistry": "electrochemistry",
+};
+/** Deck of a chapter, or null while the chapter still has its topic list. */
+export function getRevisionDeck(
+  subjectSlug: string,
+  chapterSlug: string,
+): React.ComponentType | null {
+  const slug = chapterSlug.toLowerCase().trim();
+  return (
+    DECKS[subjectSlug.toLowerCase().trim()]?.[DECK_NAMES[slug] ?? slug] ?? null
+  );
+}
 
 const CHAPTER_FLASH_CARD_REGISTRY: Record<
   string,

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth, wrap } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
 import {
@@ -26,7 +27,7 @@ const ORDER = [
   { name: "CH₃COC₂H₅", color: "#64748B" },
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Nucleophilic Addition to C=O",
   badge: "6.1, 6.2 · THE KEY REACTION",
   view: { position: [0.1, 3.1, 8.8], target: [0, 2.15, 0] },
@@ -236,5 +237,5 @@ const lab = processLab({
 });
 
 export default function NucleophilicAddition() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["nucleophilic-addition"]} />;
 }

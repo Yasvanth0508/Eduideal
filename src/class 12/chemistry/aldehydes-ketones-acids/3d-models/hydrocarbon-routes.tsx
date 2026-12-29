@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -13,7 +14,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Carbonyls from Alkenes and Alkynes",
   badge: "4.3, 4.4 · OZONE AND WATER",
   view: { position: [0.1, 3.1, 9], target: [0, 2.15, 0] },
@@ -206,5 +207,5 @@ const lab = processLab({
 });
 
 export default function HydrocarbonRoutes() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["hydrocarbon-routes"]} />;
 }

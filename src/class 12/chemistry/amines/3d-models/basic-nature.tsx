@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import {
@@ -15,7 +16,7 @@ const FREE = ATOM.N;
 const SALT = "#8B3FD9";
 const OTHER = "#F0A020";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Amines as Bases",
   badge: "5.1–5.3 · SALT AND SEPARATION",
   view: { position: [0, 3, 9.2], target: [0, 2.05, 0] },
@@ -298,5 +299,5 @@ const lab = processLab({
 });
 
 export default function BasicNature() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["basic-nature"]} />;
 }

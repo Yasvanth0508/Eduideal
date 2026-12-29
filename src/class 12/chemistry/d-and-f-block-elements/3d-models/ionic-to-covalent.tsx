@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import * as THREE from "three";
 import type { V3 } from "../../electrochemistry/3d-models/kit";
@@ -24,7 +25,7 @@ const V = "#4C79A6";
 const oxygens = (scale: number): V3[] =>
   TETRA.map(([x, y, z]) => at(x * scale, y * scale - 0.3, z * scale));
 
-const lab = processLab({
+export const lab = processLab({
   title: "Ionic to Covalent: Fajans' Rule",
   badge: "3.6, 5.7 · OXIDATION STATE AND BONDING",
   view: { position: [0.1, 3.2, 8.9], target: [0, 2.1, 0] },
@@ -258,5 +259,5 @@ const lab = processLab({
 });
 
 export default function IonicToCovalent() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["ionic-to-covalent"]} />;
 }

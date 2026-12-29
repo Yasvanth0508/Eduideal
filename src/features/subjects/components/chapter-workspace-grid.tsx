@@ -256,13 +256,11 @@ export interface ChapterWorkspaceGridProps {
 export function ChapterWorkspaceGrid({
   subjectSlug,
   chapterSlug,
-  chapterName,
-  subjectName,
   className = "",
 }: ChapterWorkspaceGridProps) {
   return (
     <div
-      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 ${className}`}
+      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ${className}`}
       data-testid="chapter-workspace-grid"
     >
       {modulesFor(subjectSlug, chapterSlug).map((module) => {
@@ -274,56 +272,22 @@ export function ChapterWorkspaceGrid({
           <Link
             key={module.id}
             href={targetHref}
-            style={{
-              background: color.inlineBg,
-              borderColor: color.inlineBorder,
-            }}
-            className={`group relative p-5 sm:p-6 rounded-2xl border ${color.hoverBorder} ${color.hoverShadow} shadow-xs transition-all duration-200 flex flex-col justify-between cursor-pointer min-h-[160px] select-none`}
+            className="group flex items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3.5 hover:border-neutral-300 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-pointer select-none"
           >
-            <div>
-              {/* Header: Icon on Left + Title Next to It */}
-              <div className="flex items-center gap-3.5 mb-2.5">
-                <div
-                  style={{
-                    backgroundColor: color.inlineIconBg,
-                  }}
-                  className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105"
-                >
-                  <IconComponent
-                    className="w-5 h-5 stroke-[2.2]"
-                    style={{ color: "#ffffff", stroke: "#ffffff" }}
-                  />
-                </div>
-
-                <h3
-                  style={{
-                    color: color.inlineText,
-                  }}
-                  className="font-extrabold text-base sm:text-lg leading-tight transition-colors"
-                >
-                  {module.title}
-                </h3>
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div
+                style={{ backgroundColor: color.inlineIconBg }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs transition-transform duration-200 group-hover:scale-105"
+              >
+                <IconComponent className="w-5 h-5 stroke-[2]" />
               </div>
 
-              {/* 1-2 Line Concise Description */}
-              <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed mb-4">
-                {module.description}
-              </p>
+              <h3 className="text-[15px] font-semibold text-neutral-900 group-hover:text-[#C0222E] transition-colors truncate">
+                {module.title}
+              </h3>
             </div>
 
-            {/* Bottom Action Row */}
-            <div className="pt-3 border-t border-black/5 flex items-center justify-between mt-auto">
-              <span className="text-[11px] font-semibold text-neutral-500 group-hover:text-black transition-colors">
-                Explore Module
-              </span>
-              <span
-                style={{ color: color.inlineIconBg }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold group-hover:translate-x-1 transition-transform"
-              >
-                <span>Open</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
+            <ArrowRight className="w-4 h-4 shrink-0 text-neutral-300 group-hover:text-neutral-700 group-hover:translate-x-0.5 transition-all" />
           </Link>
         );
       })}

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -15,7 +16,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Adding HCN, NaHSO₃ and Water",
   badge: "6.3, 6.4, 6.8 · ADDITION PRODUCTS",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.15, 0] },
@@ -241,5 +242,5 @@ const lab = processLab({
 });
 
 export default function CarbonylAdditions() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["carbonyl-additions"]} />;
 }

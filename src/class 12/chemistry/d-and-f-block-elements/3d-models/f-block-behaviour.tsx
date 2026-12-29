@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import { Stage } from "../../electrochemistry/3d-models/stage";
 import { noise, smooth, type V3 } from "../../electrochemistry/3d-models/kit";
 import { board } from "../../chemical-kinetics/3d-models/parts";
@@ -41,7 +42,7 @@ const ACTINOIDS: [string, number[]][] = [
   ["Cm", [3, 4]],
 ];
 
-const lab = processLab({
+export const lab = processLab({
   title: "Lanthanoids and Actinoids in Action",
   badge: "10.1–10.3 · OXIDATION STATES, RADIOACTIVITY",
   view: { position: [0.1, 3.4, 9.6], target: [0, 2.1, 0] },
@@ -391,5 +392,5 @@ const lab = processLab({
 });
 
 export default function FBlockBehaviour() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["f-block-behaviour"]} />;
 }

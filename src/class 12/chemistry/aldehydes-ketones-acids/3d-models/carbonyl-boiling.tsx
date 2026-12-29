@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import { smooth } from "../../electrochemistry/3d-models/kit";
 import { dots } from "../../biomolecules/3d-models/mol";
 import type * as THREE from "three";
@@ -30,7 +31,7 @@ const POINTS = [
 ];
 const BRIDGE = "#22A7C9";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Boiling Points and Hydrogen Bonds",
   badge: "5.2, 5.3, 10.1 · FORCES BETWEEN MOLECULES",
   view: { position: [0.1, 3.1, 9], target: [0, 2.1, 0] },
@@ -327,5 +328,5 @@ const lab = processLab({
 });
 
 export default function CarbonylBoiling() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["carbonyl-boiling"]} />;
 }

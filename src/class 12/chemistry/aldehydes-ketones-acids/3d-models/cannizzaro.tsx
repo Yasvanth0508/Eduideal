@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -136,7 +137,7 @@ const cannizzaro = ({ id, label, group, names, formula }: Case) =>
     ],
   });
 
-const lab = processLab({
+export const lab = processLab({
   title: "Cannizzaro Reaction",
   badge: "8.4 · ONE OXIDISED, ONE REDUCED",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.05, 0] },
@@ -167,5 +168,5 @@ const lab = processLab({
 });
 
 export default function Cannizzaro() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["cannizzaro"]} />;
 }

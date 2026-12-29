@@ -1,13 +1,10 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, type V3 } from "../../electrochemistry/3d-models/kit";
-import {
-  Stage,
-  type Lab,
-  type Mode,
-} from "../../electrochemistry/3d-models/stage";
+import { Stage, type Lab, type Mode } from "../../organic/3d-models/stage";
 import {
   ATOM,
   FIVE,
@@ -77,7 +74,7 @@ const make = (dna: boolean): Mode => ({
     : "RNA: ribose with A, G, C and U.",
 });
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Building a Nucleotide",
   badge: "9.2 – 9.4 · 10.8 · NUCLEIC ACIDS",
   view: { position: [1.8, 4.6, 10.4], target: [0.1, 2.75, 0] },
@@ -243,5 +240,5 @@ const lab: Lab = {
 };
 
 export default function NucleotideBuilder() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["nucleotide-builder"]} />;
 }

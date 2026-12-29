@@ -1,14 +1,15 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   reaction,
   processLab,
 } from "../../electrochemistry/3d-models/reaction";
 import { ATOM, at, GOLD, L, NEW } from "./bits";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Reducing C–N Compounds",
   badge: "3.2, 3.3 & 3.7 · ADDING HYDROGEN",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.2, 0] },
@@ -202,5 +203,5 @@ const lab = processLab({
 });
 
 export default function CarbonCount() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["carbon-count"]} />;
 }

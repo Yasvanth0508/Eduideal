@@ -321,22 +321,30 @@ export function PracticeArenaView({
                 </p>
               </div>
 
-              {/* Progress Summary Badge */}
-              {totalQuestions > 0 && (
-                <div className="shrink-0 flex items-center gap-3 bg-[#FAFAFA] border border-[#E5E5E5] px-4 py-2.5 rounded-2xl">
-                  <div className="w-8 h-8 rounded-xl bg-neutral-100 text-black flex items-center justify-center font-bold">
-                    <Target className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-black">
-                      {answeredCount} of {totalQuestions} Answered
+              <div className="flex items-center gap-3 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/mascots/08-practice-arena.png"
+                  alt="Practice Arena Mascot"
+                  className="hidden sm:block w-14 h-14 object-contain select-none"
+                />
+                {/* Progress Summary Badge */}
+                {totalQuestions > 0 && (
+                  <div className="shrink-0 flex items-center gap-3 bg-[#FAFAFA] border border-[#E5E5E5] px-4 py-2.5 rounded-2xl">
+                    <div className="w-8 h-8 rounded-xl bg-neutral-100 text-black flex items-center justify-center font-bold">
+                      <Target className="w-4 h-4" />
                     </div>
-                    <div className="text-[11px] text-neutral-500 font-medium">
-                      {correctCount} correct ({totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0}%)
+                    <div>
+                      <div className="text-xs font-bold text-black">
+                        {answeredCount} of {totalQuestions} Answered
+                      </div>
+                      <div className="text-[11px] text-neutral-500 font-medium">
+                        {correctCount} correct ({totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0}%)
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
 
             {/* Questions Viewport or Loading or Empty State */}
@@ -688,9 +696,12 @@ export function PracticeArenaView({
           </AnimatePresence>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8 sm:p-12 my-auto">
-            <div className="w-14 h-14 rounded-2xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-600 mb-4">
-              <BookOpen className="w-7 h-7 stroke-[1.8]" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/mascots/08-practice-arena.png"
+              alt="Practice Arena Mascot"
+              className="w-28 h-28 object-contain select-none mb-3"
+            />
             <h3 className="text-lg font-bold text-black mb-1">
               Select a Topic
             </h3>

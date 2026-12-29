@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -24,7 +25,7 @@ const chain = {
   C1: a("CH₂", [at(0.5, 0.45)], { r: 0.42 }),
 };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Alcohols from Alkenes and Halides",
   badge: "3.1 & 3.3 · PREPARATION",
   view: { position: [0.1, 3, 8.8], target: [0, 2.1, 0] },
@@ -254,5 +255,5 @@ const lab = processLab({
 });
 
 export default function MakingAlcohols() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["making-alcohols"]} />;
 }

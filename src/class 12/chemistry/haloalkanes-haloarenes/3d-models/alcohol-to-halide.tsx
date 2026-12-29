@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -182,7 +183,7 @@ export const replacements = (badge: string) =>
         labels: [
           ["HCl gas", ["Xa", 0.05, -0.64], [1, 2], HUE.Cl],
           ["SO₂ gas", ["S", 0, -0.95], [2], HUE.S],
-          ["Pure R–Cl", at(-1.9, -0.8), [2], NEW],
+          ["Haloalkane R–Cl (pure)", at(-1.9, -0.8), [2], NEW],
         ],
         legend: [L.R, L.O, L.S, L.Cl, L.H, L.bond],
         takeaway:
@@ -191,8 +192,8 @@ export const replacements = (badge: string) =>
     ],
   });
 
-const lab = replacements("3.1–3.3 · ALCOHOL TO HALIDE");
+export const lab = replacements("3.1–3.3 · ALCOHOL TO HALIDE");
 
 export default function AlcoholToHalide() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["alcohol-to-halide"]} />;
 }

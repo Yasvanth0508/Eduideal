@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -19,7 +20,7 @@ const PD = "#8FA3B8";
 const SULPHATE = "#E0B35A";
 const top = -0.98;
 
-const lab = processLab({
+export const lab = processLab({
   title: "Rosenmund Reduction and Ketones from RCOCl",
   badge: "4.5, 4.9 · STARTING FROM AN ACID CHLORIDE",
   view: { position: [0.1, 3.2, 9.8], target: [0, 2.2, 0] },
@@ -287,5 +288,5 @@ const lab = processLab({
 });
 
 export default function RosenmundReduction() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["rosenmund-reduction"]} />;
 }

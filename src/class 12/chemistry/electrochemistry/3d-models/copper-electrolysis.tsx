@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ABOUT } from "./about";
 import * as THREE from "three";
 import { COLORS, noise, smooth, wrap, type V3 } from "./kit";
 import { Stage, type Lab } from "./stage";
@@ -11,7 +12,7 @@ const copperMass = (v: Record<string, number>) =>
   (63.5 * charge(v)) / (2 * FARADAY);
 const MOST = (63.5 * 5 * 3600) / (2 * FARADAY);
 
-const lab: Lab = {
+export const lab: Lab = {
   title: "Electrolysis of Aqueous CuSO₄",
   badge: "8.2 · 8.4 – 8.6 · DISCHARGE AND FARADAY",
   view: { position: [0.8, 4.2, 11.2], target: [0, 2.5, 0] },
@@ -265,5 +266,5 @@ const lab: Lab = {
 };
 
 export default function CopperElectrolysis() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["copper-electrolysis"]} />;
 }

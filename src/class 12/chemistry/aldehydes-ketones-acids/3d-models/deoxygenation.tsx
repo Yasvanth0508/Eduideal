@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -17,7 +18,7 @@ import {
   reaction,
 } from "../../organic/3d-models/shapes";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Removing Oxygen: C=O to CH₂",
   badge: "7.2 · CLEMMENSEN AND WOLFF–KISHNER",
   view: { position: [0.1, 3.1, 8.9], target: [0, 2.1, 0] },
@@ -205,5 +206,5 @@ const lab = processLab({
 });
 
 export default function Deoxygenation() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["deoxygenation"]} />;
 }

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { Kit, V3 } from "../../electrochemistry/3d-models/kit";
 import { bond } from "../../biomolecules/3d-models/mol";
+import { ligand } from "../../organic/3d-models/groups";
 import {
   a,
   at,
@@ -196,7 +197,7 @@ export function model(
     dir[2] * size,
   ];
   const balls = ligands.map(([text, color, r], i) => {
-    const ball = kit.ion(text, color, r ?? 0.34, group);
+    const ball = ligand(kit, text, color, r ?? 0.34, group);
     ball.position.set(...at3(dirs[i]));
     bond(kit, group, stick, 0.06).set([0, 0, 0], at3(dirs[i]));
     return ball;

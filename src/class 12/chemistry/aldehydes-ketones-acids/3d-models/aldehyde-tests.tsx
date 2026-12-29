@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import * as THREE from "three";
 import { noise, smooth, wrap } from "../../electrochemistry/3d-models/kit";
 import { grow } from "../../biomolecules/3d-models/mol";
@@ -23,7 +24,7 @@ import {
 const SILVER = "#AEB9C6";
 const BRICK = "#B23A20";
 
-const lab = processLab({
+export const lab = processLab({
   title: "Tollens' and Fehling's Tests",
   badge: "7.3–7.5 · ALDEHYDES ARE EASILY OXIDISED",
   view: { position: [0.1, 3.3, 9], target: [0, 1.95, 0] },
@@ -290,5 +291,5 @@ const lab = processLab({
 });
 
 export default function AldehydeTests() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["aldehyde-tests"]} />;
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Stage } from "../../electrochemistry/3d-models/stage";
+import { ABOUT } from "./about";
+import { Stage } from "../../organic/3d-models/stage";
 import {
   a,
   at,
@@ -127,7 +128,7 @@ const sodium: Tag = ["Na", METAL.Na];
 const bromine: Tag = ["Br", HUE.Br];
 const ethyl: Side = { ball: ["C₂H₅", "#3E7D5A", 0.5] };
 
-const lab = processLab({
+export const lab = processLab({
   title: "Joining Carbon Groups with a Metal",
   badge: "8.2 & 9.4 · WURTZ, FITTIG, ULLMANN",
   view: { position: [0.1, 3.1, 9], target: [0, 2.05, 0] },
@@ -213,5 +214,5 @@ const lab = processLab({
 });
 
 export default function WurtzCoupling() {
-  return <Stage lab={lab} />;
+  return <Stage lab={lab} about={ABOUT["wurtz-coupling"]} />;
 }
