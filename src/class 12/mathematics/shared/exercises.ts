@@ -25,11 +25,37 @@ export interface Way {
   steps: Step[];
   detail?: Detail;
 }
+/** A real-life story for a sum that has only letters and numbers. */
+export interface Scenario {
+  title: string;
+  story: string;
+  events: { tex: string; meaning: string; color: string }[];
+  /** The values of the question and what they mean in the story. */
+  terms: {
+    tex: string;
+    meaning: string;
+    count: string;
+    value: string;
+    color: string;
+    /** Slider value that shows it. */
+    at: number;
+  }[];
+  finds: {
+    tex: string;
+    ask: string;
+    steps: string[];
+    formula: string;
+    answer: string;
+    at: number;
+  }[];
+}
 /** A sum, or one part of it, such as (a) or (ii). */
 export interface Part {
   label?: string;
   /** The line of the question that belongs to this part. */
   ask?: string;
+  /** Explains the letters with a real-life story. */
+  scenario?: Scenario;
   /** The 2D frame. All ways share it. */
   story: Story;
   /** The same thing as a 3D model, moved by the same slider. */

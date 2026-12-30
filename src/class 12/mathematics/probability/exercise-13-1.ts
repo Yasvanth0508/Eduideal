@@ -1,4 +1,5 @@
 import { withModels, type Part, type Question } from "../shared/exercises";
+import { canteen, COUNTED, JUICE, SAMOSA } from "./2d-frames/canteen";
 import { crowd } from "./2d-frames/crowd";
 import { outcomes, type Face } from "./2d-frames/outcomes";
 import {
@@ -165,48 +166,97 @@ export const questions131: Question[] = withModels(
     question({
       n: 1,
       ask: x`Given that $E$ and $F$ are events such that $P(E) = 0.6$, $P(F) = 0.3$ and $P(E\cap F) = 0.2$, find $P(E\mid F)$ and $P(F\mid E)$.`,
-      topic: "Look only at a part of the group",
-      story: crowd({
-        title: "10 children: P(E | F)",
-        a: 6,
-        b: 3,
-        both: 2,
-        total: 10,
-        names: ["E", "F"],
-        given: "b",
-        ask: "a",
-        words: ["children with F", "of them with E"],
-        result: "2/3",
-        cards: [{ name: "P(F | E): 2 of 6", value: "1/3", color: "#C0222E" }],
-        note: "10 children: 6 have a red shirt (E), 3 have a balloon (F), 2 have both.",
-        end: "3 children have a balloon. 2 of them have a red shirt. So P(E | F) = 2/3.",
-        tests: [["ratio", () => 0.2 / 0.3, () => 2 / 3]],
-      }),
+      topic: "Samosa and juice at the canteen",
+      story: canteen,
+      scenario: {
+        title: "Real-life story: the school canteen",
+        story:
+          "**10 students** come out of the school canteen. **6** have a samosa, **3** have a juice, and **2** of them have both. You meet one of these students.",
+        events: [
+          { tex: "E", meaning: "The student has a samosa", color: SAMOSA },
+          { tex: "F", meaning: "The student has a juice", color: JUICE },
+        ],
+        terms: [
+          {
+            tex: "P(E)",
+            meaning: "The chance that the student has a **samosa**.",
+            count: "6 of 10 students",
+            value: x`\frac{6}{10} = 0.6`,
+            color: SAMOSA,
+            at: 1,
+          },
+          {
+            tex: "P(F)",
+            meaning: "The chance that the student has a **juice**.",
+            count: "3 of 10 students",
+            value: x`\frac{3}{10} = 0.3`,
+            color: JUICE,
+            at: 2,
+          },
+          {
+            tex: x`P(E\cap F)`,
+            meaning: "The chance that the student has **both**.",
+            count: "2 of 10 students",
+            value: x`\frac{2}{10} = 0.2`,
+            color: COUNTED,
+            at: 3,
+          },
+        ],
+        finds: [
+          {
+            tex: x`P(E\mid F)`,
+            ask: "You see that the student has a **juice**. What is the chance that this student also has a **samosa**?",
+            steps: [
+              "We know about the juice. So look only at the **3** students with a juice.",
+              "**2** of these 3 also have a samosa.",
+              x`So the chance is $\frac{2}{3}$.`,
+            ],
+            formula: x`P(E\mid F) = \frac{P(E\cap F)}{P(F)} = \frac{0.2}{0.3} = \frac{2}{3}`,
+            answer: x`$P(E\mid F) = \frac{2}{3}$: 2 of 3 students with a juice also have a samosa.`,
+            at: 5,
+          },
+          {
+            tex: x`P(F\mid E)`,
+            ask: "Now you see that the student has a **samosa**. What is the chance that this student also has a **juice**?",
+            steps: [
+              "We know about the samosa. So look only at the **6** students with a samosa.",
+              "**2** of these 6 also have a juice.",
+              x`So the chance is $\frac{2}{6} = \frac{1}{3}$.`,
+            ],
+            formula: x`P(F\mid E) = \frac{P(E\cap F)}{P(E)} = \frac{0.2}{0.6} = \frac{1}{3}`,
+            answer: x`$P(F\mid E) = \frac{1}{3}$: 1 of every 3 students with a samosa also has a juice.`,
+            at: 7,
+          },
+        ],
+      },
       ways: make(
         "Formula for “given”",
         "Divide the common part by the event that is given.",
         ["given"],
         ["given", "cap"],
         [
-          ["F is given", x`$$P(E\mid F) = \frac{0.2}{0.3} = \frac23$$`],
-          ["E is given", x`$$P(F\mid E) = \frac{0.2}{0.6} = \frac13$$`],
+          ["F is given", x`$$P(E\mid F) = \frac{0.2}{0.3} = \frac23$$`, 5],
+          ["E is given", x`$$P(F\mid E) = \frac{0.2}{0.6} = \frac13$$`, 7],
         ],
         [
           [
             "What is given?",
             x`$$P(E) = 0.6,\quad P(F) = 0.3$$
 $$P(E\cap F) = 0.2$$`,
+            3,
           ],
           [
             "P(E | F)",
             x`The event **behind** the line is given. It stands below:
 $$\frac{P(E\cap F)}{P(F)} = \frac{0.2}{0.3}$$`,
+            4,
           ],
-          ["Make it simple", x`$$\frac{0.2}{0.3} = \frac23$$`],
+          ["Make it simple", x`$$\frac{0.2}{0.3} = \frac23$$`, 5],
           [
             "P(F | E)",
             x`Now $E$ is given. So $P(E)$ stands below:
 $$\frac{P(E\cap F)}{P(E)} = \frac{0.2}{0.6} = \frac13$$`,
+            7,
           ],
         ],
       ),

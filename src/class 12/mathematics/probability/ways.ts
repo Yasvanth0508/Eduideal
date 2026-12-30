@@ -3,6 +3,7 @@ import {
   solve,
   type Part,
   type Question,
+  type Scenario,
   type Way,
 } from "../shared/exercises";
 import type { Story } from "../shared/frames";
@@ -11,7 +12,8 @@ import { PROB, type Pair } from "./table";
 
 export { PROB };
 export type { Pair };
-export type Step = [title: string, text: string];
+/** Heading, text, and the slider value of the picture. */
+export type Step = [title: string, text: string, at?: number];
 type Use = keyof typeof PROB | Pair;
 const pairs = (list: Use[]): Pair[] =>
   list.map((one) => (typeof one === "string" ? PROB[one] : one));
@@ -58,6 +60,7 @@ export const question = ({
   story,
   ways,
   answer,
+  scenario,
 }: {
   n: number;
   ask: string;
@@ -66,10 +69,12 @@ export const question = ({
   story: Story;
   ways: Way | Way[];
   answer: string;
+  scenario?: Scenario;
 }): Question => ({
   n,
   ask,
   topic,
   options,
+  scenario,
   ...part(story, ways, answer),
 });

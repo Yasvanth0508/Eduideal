@@ -219,9 +219,23 @@ for (const slug of bookSlugs)
         ...questions.flatMap(({ question, parts }) => [
           question.ask,
           ...(question.options ?? []),
-          ...parts.flatMap(({ ask = "", answer, ways }) => [
+          ...parts.flatMap(({ ask = "", answer, ways, scenario }) => [
             ask,
             answer,
+            scenario?.story ?? "",
+            ...(scenario?.events ?? []).map(({ tex }) => `$${tex}$`),
+            ...(scenario?.terms ?? []).flatMap((term) => [
+              `$${term.tex}$`,
+              `$${term.value}$`,
+              term.meaning,
+            ]),
+            ...(scenario?.finds ?? []).flatMap((find) => [
+              `$${find.tex}$`,
+              `$${find.formula}$`,
+              find.ask,
+              find.answer,
+              ...find.steps,
+            ]),
             ...ways.flatMap(({ idea, detail }) => [
               idea,
               ...(detail?.letters ?? []).flatMap(([tex, meaning]) => [
@@ -441,7 +455,7 @@ describe("Mathematics modules", () => {
       "3d-models",
     ])
       assert.ok(names.includes(name));
-    assert.equal(modulesFor("physics").length, 8);
+    assert.equal(modulesFor("physics").length, 7);
     const geometry = modulesFor(
       "mathematics",
       "three-dimensional-geometry",

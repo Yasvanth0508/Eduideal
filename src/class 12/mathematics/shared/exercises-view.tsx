@@ -26,6 +26,7 @@ import {
 } from "./exercises";
 import { MathRoom } from "./math-room";
 import { StoryFrame } from "./frames";
+import { ScenarioStory, ScenarioTerms } from "./scenario-view";
 
 const red =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#C0222E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#a61c27]";
@@ -130,7 +131,7 @@ function PartView({
   /** Opens the next part. */
   next?: { label: string; open: () => void };
 }) {
-  const { story, solid, ways, answer, label, ask } = part;
+  const { story, solid, ways, answer, label, ask, scenario } = part;
   const [wayAt, setWay] = useState(0);
   const { idea, detail } = ways[wayAt];
   const stepsOf = (to: number, deeper: boolean) =>
@@ -139,7 +140,10 @@ function PartView({
   const [step, setStep] = useState(0);
   const [full, setFull] = useState(false);
   const [space, setSpace] = useState(false);
-  const [value, setValue] = useState(steps[0].at ?? story.control.initial);
+  // A story begins at its beginning.
+  const [value, setValue] = useState(
+    (scenario ? undefined : steps[0].at) ?? story.control.initial,
+  );
   const picture = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const last = step === steps.length - 1;
@@ -192,6 +196,7 @@ function PartView({
           {passage(ask)}
         </MathRoom>
       )}
+      {scenario && <ScenarioStory scenario={scenario} />}
       <div
         ref={picture}
         className={`-mx-2 mt-4 sm:mx-auto ${story.plain && !space ? "max-w-4xl" : "max-w-2xl"}`}
@@ -230,7 +235,8 @@ function PartView({
           onChange={setValue}
         />
       </div>
-      <MathRoom className="mt-8">
+      {scenario && <ScenarioTerms scenario={scenario} look={look} />}
+      <MathRoom className={scenario ? "mt-10" : "mt-8"}>
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-lg font-bold text-black">Solution</h2>
           <button
@@ -512,7 +518,6 @@ function QuestionPage({
 /** All exercises of a chapter. A click opens a question on its own page. */
 export function ExercisesView({
   chapterSlug,
-  chapterName,
 }: {
   chapterSlug: string;
   chapterName: string;
@@ -564,7 +569,7 @@ export function ExercisesView({
             {exercise.title}
           </h1>
           <p className="mt-1 text-base sm:text-lg font-normal text-neutral-800">
-            {chapterName}: {exercise.about}
+            {exercise.about}
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
