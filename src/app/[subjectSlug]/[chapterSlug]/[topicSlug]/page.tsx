@@ -5,7 +5,6 @@ import { TopicDetailView } from "@/features/subjects/components/topic-detail-vie
 import { ChapterWorkspaceView } from "@/features/subjects/components/chapter-workspace-view";
 import { modulesFor } from "@/features/subjects/components/chapter-workspace-grid";
 import { requireSubjectAccess } from "@/server/authorization/session";
-import { getChapterProgressStats } from "@/features/practice-arena/queries";
 
 interface DynamicTopicPageProps {
   params: Promise<{
@@ -58,16 +57,6 @@ export default async function DynamicTopicPage({ params }: DynamicTopicPageProps
       notFound();
     }
 
-    let progressStats = undefined;
-    if (topicSlug === "progress") {
-      progressStats = await getChapterProgressStats(
-        user.id,
-        subjectSlug,
-        chapterSlug,
-        chapterData.topics
-      );
-    }
-
     return (
       <ChapterWorkspaceView
         subjectSlug={subjectSlug}
@@ -79,7 +68,6 @@ export default async function DynamicTopicPage({ params }: DynamicTopicPageProps
         chapterDescription={chapterData.description}
         topics={chapterData.topics}
         user={user}
-        progress={progressStats}
       />
     );
   }

@@ -87,7 +87,7 @@ export default function SolubilityOfGasesAndHenrysLawTopic() {
             <M tex="K_H" /> is a function of the <strong>nature of gases</strong>.
           </li>
           <li>
-            <strong>Greater value of <M tex="K_H" />, lower the solubility:</strong>{" "}
+            Greater value of <M tex="K_H" />, <strong>lower the solubility</strong>:{" "}
             <M tex="\dfrac{p}{K_H} = x \downarrow" /> → solubility ↓,{" "}
             <M tex="x \downarrow" />.
           </li>

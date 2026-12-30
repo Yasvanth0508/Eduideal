@@ -21,7 +21,6 @@ export function FlashCardGroupPage({
   return (
     <FlashCardHub
       title={group.title}
-      subtitle={group.description}
       parentTitle={parentTitle}
       groups={[group]}
     />

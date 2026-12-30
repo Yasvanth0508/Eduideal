@@ -70,13 +70,11 @@ function DeckPreview({
 
 export function FlashCardHub({
   title,
-  subtitle,
   parentTitle,
   groups,
   initialSlug = null,
 }: {
   title: string;
-  subtitle?: string;
   /** Shown in the viewer breadcrumb, e.g. "Chemical Kinetics" */
   parentTitle?: string;
   groups: FlashCardGroup[];
@@ -91,16 +89,6 @@ export function FlashCardHub({
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-black">
           {title}
         </h1>
-        {parentTitle && (
-          <p className="mt-1.5 text-base sm:text-lg font-normal text-neutral-800">
-            {parentTitle}
-          </p>
-        )}
-        {subtitle && (
-          <p className="mt-1 text-sm text-neutral-500">
-            {subtitle}
-          </p>
-        )}
       </header>
 
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-x-8 sm:gap-y-12">
@@ -148,9 +136,6 @@ export function FlashCardHub({
                   {g.cards.length}
                 </span>
               </div>
-              <p className="mt-1 line-clamp-2 text-xs text-neutral-500">
-                {g.description}
-              </p>
             </button>
           );
         })}

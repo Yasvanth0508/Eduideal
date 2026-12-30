@@ -24,13 +24,11 @@ import { StudentHeader, StudentHeaderUser } from "@/components/layout/student-he
 import { Footer } from "@/components/layout/footer";
 import {
   SectionTitle,
-  CaptionText,
 } from "@/components/ui/typography";
 import { BrandSpinner } from "@/components/ui/loading-skeleton";
-import { modulesFor } from "./chapter-workspace-grid";
+import { isSolutionsChapter, modulesFor } from "./chapter-workspace-grid";
 import { physicsStudyPlans } from "@/class 12/physics/study-plans";
 import { TopicListItem } from "@/features/subjects/types";
-import { ChapterProgressStats, TopicMasteryStat } from "@/features/practice-arena";
 
 const organicStudyPlans: Record<string, { phase: string; time: string; desc: string; status: string }[]> = {
   "haloalkanes-haloarenes": [
@@ -55,7 +53,7 @@ const organicStudyPlans: Record<string, { phase: string; time: string; desc: str
     {
       phase: "Review and test",
       time: "Day 7",
-      desc: "Recall the reaction conditions from Flash Cards, try the chapter questions and use Progress to identify topics to revisit.",
+      desc: "Recall the reaction conditions from Flash Cards, try the chapter questions and revisit the topics you missed.",
       status: "Practice Arena"
     }
   ],
@@ -81,7 +79,7 @@ const organicStudyPlans: Record<string, { phase: string; time: string; desc: str
     {
       phase: "Review and test",
       time: "Day 7",
-      desc: "Recall the reaction conditions from Flash Cards, try the chapter questions and use Progress to identify topics to revisit.",
+      desc: "Recall the reaction conditions from Flash Cards, try the chapter questions and revisit the topics you missed.",
       status: "Practice Arena"
     }
   ]
@@ -102,6 +100,13 @@ const PracticeArenaView = dynamic(
   () =>
     import("@/features/practice-arena/components/practice-arena-view").then(
       (m) => m.PracticeArenaView
+    ),
+  { loading: () => <BrandSpinner label="Loading Practice Arena..." /> }
+);
+const SolutionsPracticeView = dynamic(
+  () =>
+    import("@/class 12/chemistry/solutions/practice-arena/solutions-practice-view").then(
+      (m) => m.SolutionsPracticeView
     ),
   { loading: () => <BrandSpinner label="Loading Practice Arena..." /> }
 );
@@ -135,8 +140,6 @@ const PatternsView = dynamic(
   { loading: () => <BrandSpinner label="Loading Core Patterns..." /> }
 );
 
-export type ChapterProgress = ChapterProgressStats;
-
 export interface ChapterWorkspaceViewProps {
   subjectSlug: string;
   chapterSlug: string;
@@ -147,130 +150,6 @@ export interface ChapterWorkspaceViewProps {
   chapterDescription?: string | null;
   topics?: TopicListItem[];
   user?: StudentHeaderUser | null;
-  progress?: ChapterProgressStats;
-}
-
-const EMPTY_PROGRESS: ChapterProgressStats = {
-  totalQuestions: 0,
-  answeredQuestions: 0,
-  correctQuestions: 0,
-  progressPercent: 0,
-  topics: [],
-};
-
-/* ---------- Speedometer gauge ---------- */
-
-const GAUGE_CX = 120;
-const GAUGE_CY = 120;
-const GAUGE_R = 100;
-const GAUGE_TICKS = [0, 25, 50, 75, 100];
-
-// Converts a 0-100 value to a point on a circle around the gauge centre
-function gaugePoint(value: number, radius: number) {
-  const angle = ((180 - value * 1.8) * Math.PI) / 180;
-  return {
-    x: GAUGE_CX + radius * Math.cos(angle),
-    y: GAUGE_CY - radius * Math.sin(angle),
-  };
-}
-
-function ProgressGauge({ percent }: { percent: number }) {
-  const needleRotation = -90 + percent * 1.8;
-
-  return (
-    <div className="w-full max-w-[320px] mx-auto">
-      <svg
-        viewBox="0 0 240 150"
-        className="w-full h-auto"
-        role="img"
-        aria-label={`Overall progress ${percent} percent`}
-      >
-        {/* Track */}
-        <path
-          d={`M ${GAUGE_CX - GAUGE_R} ${GAUGE_CY} A ${GAUGE_R} ${GAUGE_R} 0 0 1 ${GAUGE_CX + GAUGE_R} ${GAUGE_CY}`}
-          fill="none"
-          stroke="#EEEEEE"
-          strokeWidth={14}
-          strokeLinecap="round"
-        />
-
-        {/* Progress arc */}
-        {percent > 0 && (
-          <path
-            d={`M ${GAUGE_CX - GAUGE_R} ${GAUGE_CY} A ${GAUGE_R} ${GAUGE_R} 0 0 1 ${GAUGE_CX + GAUGE_R} ${GAUGE_CY}`}
-            fill="none"
-            stroke="#C0222E"
-            strokeWidth={14}
-            strokeLinecap="round"
-            pathLength={100}
-            strokeDasharray={`${percent} 100`}
-            style={{ transition: "stroke-dasharray 700ms ease-out" }}
-          />
-        )}
-
-        {/* Tick marks */}
-        {GAUGE_TICKS.map((tick) => {
-          const outer = gaugePoint(tick, GAUGE_R - 14);
-          const inner = gaugePoint(tick, GAUGE_R - 22);
-          return (
-            <line
-              key={tick}
-              x1={outer.x}
-              y1={outer.y}
-              x2={inner.x}
-              y2={inner.y}
-              stroke="#BDBDBD"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-            />
-          );
-        })}
-
-        {/* Needle */}
-        <g
-          style={{
-            transform: `rotate(${needleRotation}deg)`,
-            transformOrigin: `${GAUGE_CX}px ${GAUGE_CY}px`,
-            transition: "transform 700ms ease-out",
-          }}
-        >
-          <line
-            x1={GAUGE_CX}
-            y1={GAUGE_CY}
-            x2={GAUGE_CX}
-            y2={GAUGE_CY - 72}
-            stroke="#111111"
-            strokeWidth={3}
-            strokeLinecap="round"
-          />
-        </g>
-
-        {/* Hub */}
-        <circle cx={GAUGE_CX} cy={GAUGE_CY} r={8} fill="#111111" />
-        <circle cx={GAUGE_CX} cy={GAUGE_CY} r={3} fill="#FFFFFF" />
-
-        {/* Scale labels */}
-        <text
-          x={GAUGE_CX - GAUGE_R}
-          y={142}
-          textAnchor="middle"
-          fontSize={10}
-          fill="#888888"
-        >
-          0
-        </text>
-        <text
-          x={GAUGE_CX + GAUGE_R}
-          y={142}
-          textAnchor="middle"
-          fontSize={10}
-          fill="#888888"
-        >
-          100
-        </text>
-      </svg>
-    </div>
-  );
 }
 
 export function ChapterWorkspaceView({
@@ -283,7 +162,6 @@ export function ChapterWorkspaceView({
   chapterDescription,
   topics = [],
   user = null,
-  progress = EMPTY_PROGRESS,
 }: ChapterWorkspaceViewProps) {
   const searchParams = useSearchParams();
   const initialModelSlug = searchParams.get("model");
@@ -291,29 +169,6 @@ export function ChapterWorkspaceView({
   const modules = modulesFor(subjectSlug, chapterSlug);
   const currentModule =
     modules.find((m) => m.slug === moduleSlug) || modules[0];
-
-  // Progress calculations based on questions answered correctly
-  const totalQuestions = Math.max(0, progress.totalQuestions);
-  const correctQuestions = Math.min(
-    Math.max(0, progress.correctQuestions),
-    totalQuestions || Number.MAX_SAFE_INTEGER
-  );
-  const progressPercent =
-    totalQuestions > 0
-      ? Math.min(100, Math.round((correctQuestions / totalQuestions) * 100))
-      : 0;
-
-  // Normalized topic mastery list
-  const topicMasteryList: TopicMasteryStat[] =
-    progress.topics && progress.topics.length > 0
-      ? progress.topics
-      : (topics || []).map((t) => ({
-          topicSlug: t.slug,
-          topicName: t.name,
-          totalQuestions: 0,
-          correctQuestions: 0,
-          masteryPercent: 0,
-        }));
 
   const isSplitPaneModule =
     moduleSlug === "learning-hub" ||
@@ -324,7 +179,7 @@ export function ChapterWorkspaceView({
     <div
       className={`bg-white text-black antialiased font-sans flex flex-col selection:bg-[#C0222E] selection:text-white ${
         isSplitPaneModule
-          ? "h-screen overflow-hidden print:h-auto print:overflow-visible"
+          ? "h-dvh overflow-hidden print:h-auto print:overflow-visible"
           : "min-h-screen justify-between"
       }`}
     >
@@ -403,15 +258,19 @@ export function ChapterWorkspaceView({
         </div>
       ) : moduleSlug === "practice-arena" ? (
         <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
-          <PracticeArenaView
-            subjectSlug={subjectSlug}
-            chapterSlug={chapterSlug}
-            chapterName={chapterName}
-            subjectName={subjectName}
-            chapterOrder={chapterOrder}
-            chapterDescription={chapterDescription}
-            topics={topics}
-          />
+          {isSolutionsChapter(subjectSlug, chapterSlug) ? (
+            <SolutionsPracticeView chapterName={chapterName} topics={topics ?? []} />
+          ) : (
+            <PracticeArenaView
+              subjectSlug={subjectSlug}
+              chapterSlug={chapterSlug}
+              chapterName={chapterName}
+              subjectName={subjectName}
+              chapterOrder={chapterOrder}
+              chapterDescription={chapterDescription}
+              topics={topics}
+            />
+          )}
         </div>
       ) : moduleSlug === "flash-cards" ? (
         <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
@@ -466,122 +325,14 @@ export function ChapterWorkspaceView({
       ) : (
         <main className="flex-1 w-full bg-[#FAFAFA] py-8 sm:py-10">
           <div className="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            {/* Module 6: Progress */}
-          {moduleSlug === "progress" && (
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl overflow-hidden">
-              {/* Heading */}
-              <div className="px-5 sm:px-6 pt-5 sm:pt-6 text-center">
-                <h2 className="text-base sm:text-lg font-semibold text-black tracking-tight">
-                  Overall Progress
-                </h2>
-                <p className="text-sm text-[#555555] mt-0.5">{chapterName}</p>
-              </div>
-
-              {/* Speedometer */}
-              <div className="px-5 sm:px-6 pt-4 pb-6">
-                <div className="relative">
-                  <ProgressGauge percent={progressPercent} />
-                  <div className="absolute inset-x-0 bottom-0 translate-y-full -mt-2 text-center">
-                    <span className="sr-only">Progress</span>
-                  </div>
-                </div>
-                <div className="text-center -mt-1">
-                  <div className="text-4xl font-bold text-black tracking-tight tabular-nums">
-                    {progressPercent}%
-                  </div>
-                  <p className="mt-1 text-xs text-neutral-500 tabular-nums">
-                    {totalQuestions > 0
-                      ? `${correctQuestions} of ${totalQuestions} questions answered correctly`
-                      : "0 questions in practice arena"}
-                  </p>
-                </div>
-              </div>
-
-              {/* Topic-Wise Mastery Feature */}
-              <div className="border-t border-[#E5E5E5] p-5 sm:p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="text-sm sm:text-base font-bold text-black tracking-tight">
-                      Topic-Wise Mastery
-                    </h3>
-                    <p className="text-xs text-[#555555]">
-                      Percentage based on questions answered correctly in each topic
-                    </p>
-                  </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 border border-neutral-200">
-                    {topicMasteryList.length} Topics
-                  </span>
-                </div>
-
-                <div className="space-y-2.5">
-                  {topicMasteryList.map((tm, idx) => {
-                    const topicNumber = String(idx + 1).padStart(2, "0");
-                    return (
-                      <div
-                        key={tm.topicSlug}
-                        className="p-3 sm:p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-neutral-300 transition-colors"
-                      >
-                        <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <span className="font-mono text-xs font-bold text-[#C0222E] shrink-0">
-                            {topicNumber}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <h4 className="text-xs sm:text-sm font-bold text-black truncate">
-                              {tm.topicName}
-                            </h4>
-                            <p className="text-[11px] text-neutral-500 mt-0.5">
-                              {tm.totalQuestions > 0
-                                ? `${tm.correctQuestions} of ${tm.totalQuestions} questions answered correctly`
-                                : "0 questions in practice arena"}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Progress Bar & Percentage */}
-                        <div className="flex items-center gap-3 shrink-0 sm:w-56">
-                          <div className="flex-1 h-2 rounded-full bg-neutral-200 overflow-hidden">
-                            <div
-                              className={`h-full rounded-full transition-all duration-500 ${
-                                tm.masteryPercent === 100
-                                  ? "bg-emerald-600"
-                                  : tm.masteryPercent > 0
-                                  ? "bg-[#C0222E]"
-                                  : "bg-transparent"
-                              }`}
-                              style={{ width: `${tm.masteryPercent}%` }}
-                            />
-                          </div>
-                          <span
-                            className={`min-w-[42px] text-right text-xs font-bold tabular-nums ${
-                              tm.masteryPercent === 100
-                                ? "text-emerald-600"
-                                : tm.masteryPercent > 0
-                                ? "text-black"
-                                : "text-neutral-400"
-                            }`}
-                          >
-                            {tm.masteryPercent}%
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* Module 8: Study Planner (CBSE standard phases, un-faked) */}
           {moduleSlug === "study-planner" && (
             <div className="space-y-6">
               <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E5E5] shadow-xs">
                 <div className="mb-6">
                   <SectionTitle className="text-xl font-bold mb-1">
-                    Structured Study Roadmap — {chapterName}
+                    Study Planner
                   </SectionTitle>
-                  <CaptionText className="text-[#555555]">
-                    Recommended sequence for completing this chapter systematically ahead of board exams.
-                  </CaptionText>
                 </div>
 
                 <div className="space-y-3">
@@ -612,7 +363,7 @@ export function ChapterWorkspaceView({
                     {
                       "phase": "Review and test",
                       "time": "Day 7",
-                      "desc": "Recall each named reaction from Flash Cards. Answer the chapter questions, check Progress and revisit the topics you missed.",
+                      "desc": "Recall each named reaction from Flash Cards. Answer the chapter questions and revisit the topics you missed.",
                       "status": "Practice Arena"
                     }
                   ] : [

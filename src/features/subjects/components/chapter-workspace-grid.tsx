@@ -6,7 +6,6 @@ import {
   Calculator,
   FileText,
   Target,
-  BarChart3,
   Zap,
   Calendar,
   ArrowRight,
@@ -139,26 +138,6 @@ export const CHAPTER_MODULES: ChapterModuleDefinition[] = [
     },
   },
   {
-    id: "progress",
-    slug: "progress",
-    title: "Progress",
-    description: "Track test accuracy, concept mastery scores, and syllabus milestones.",
-    icon: BarChart3,
-    color: {
-      cardBg: "bg-gradient-to-br from-teal-50 to-white",
-      border: "border-teal-200",
-      hoverBorder: "hover:border-teal-500",
-      hoverShadow: "hover:shadow-[0_12px_28px_rgba(20,184,166,0.18)]",
-      iconBg: "bg-teal-600 text-white",
-      titleColor: "text-teal-950 group-hover:text-teal-700",
-      arrowColor: "text-teal-600",
-      inlineBg: "linear-gradient(135deg, rgba(204, 251, 241, 0.9) 0%, rgba(255, 255, 255, 1) 100%)",
-      inlineBorder: "#99f6e4",
-      inlineIconBg: "#0d9488",
-      inlineText: "#134e4a",
-    },
-  },
-  {
     id: "flash-cards",
     slug: "flash-cards",
     title: "Flash Cards",
@@ -238,6 +217,10 @@ const PATTERN_MODULES = MATHS_MODULES.map((module) =>
       }
     : module
 );
+const SOLUTIONS_SLUGS = ["solutions", "unit-1-solutions", "chem-c01"];
+/** The Solutions practice arena has previous-year board questions and a quiz. */
+export const isSolutionsChapter = (subjectSlug: string, chapterSlug: string) =>
+  subjectSlug === "chemistry" && SOLUTIONS_SLUGS.includes(chapterSlug);
 export const modulesFor = (subjectSlug: string, chapterSlug = "") =>
   subjectSlug.toLowerCase().trim() !== "mathematics"
     ? CHAPTER_MODULES

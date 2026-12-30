@@ -41,25 +41,14 @@ export function PracticeArenaView({
   subjectSlug,
   chapterSlug,
   chapterName,
-  subjectName,
-  chapterOrder,
   topics = [],
 }: PracticeArenaViewProps) {
-  // Derive unit label (e.g., "Chemistry Unit-03")
-  const cleanSubject =
-    subjectName.replace(/^class\s*\d+\s*/i, "").trim() || "Chemistry";
-  const unitNumber = String(chapterOrder || 3).padStart(2, "0");
-  const unitLabel = `${cleanSubject} Unit-${unitNumber}`;
-
   // Normalized topic list
   const allTopics = useMemo(() => {
     if (!topics || topics.length === 0) return [];
     return topics.map((t) => ({
       slug: t.slug,
       name: t.name,
-      description:
-        t.description ||
-        `Practice problems and diagnostic test items for ${t.name}.`,
       id: t.id,
     }));
   }, [topics]);
@@ -93,10 +82,6 @@ export function PracticeArenaView({
       allTopics[0]
     );
   }, [allTopics, activeTopicSlug]);
-
-  const activeTopicIndex = useMemo(() => {
-    return allTopics.findIndex((t) => t.slug === activeTopic?.slug);
-  }, [allTopics, activeTopic]);
 
   // Database-backed Questions and Results state
   const [isLoading, setIsLoading] = useState(true);
@@ -281,9 +266,6 @@ export function PracticeArenaView({
       {/* Reusable Common Chapter Topics Sidebar */}
       <ChapterTopicsSidebar
         chapterName={chapterName}
-        subjectName={subjectName}
-        chapterOrder={chapterOrder}
-        unitLabel={unitLabel}
         topics={allTopics}
         activeTopicSlug={activeTopic?.slug || ""}
         onSelectTopic={handleSelectTopic}
@@ -307,18 +289,11 @@ export function PracticeArenaView({
               <div className="space-y-1.5 flex-1 min-w-0">
                 <div className="flex items-center gap-2 text-xs text-neutral-500 font-medium">
                   <span>{chapterName}</span>
-                  <span className="text-neutral-300">/</span>
-                  <span className="font-semibold text-black">
-                    Topic {String(activeTopicIndex + 1).padStart(2, "0")}
-                  </span>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-black tracking-tight leading-tight">
                   {activeTopic.name}
                 </h1>
-                <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-2xl">
-                  {activeTopic.description}
-                </p>
               </div>
 
               <div className="flex items-center gap-3 shrink-0">

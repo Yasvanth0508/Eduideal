@@ -212,7 +212,6 @@ function Patterns({
 /** First the exercises of this chapter. A click opens the patterns of one. */
 export function PatternsView({
   chapterSlug,
-  chapterName,
 }: {
   chapterSlug: string;
   chapterName: string;
@@ -241,9 +240,6 @@ export function PatternsView({
         <h1 className="text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
           Core Patterns
         </h1>
-        <p className="mt-2 text-lg text-neutral-800">
-          {chapterName}: recognise the pattern, do the steps, get the answer
-        </p>
       </header>
       <ul className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
         {exercises.map(({ id, title, about, patterns = [], count }) => (

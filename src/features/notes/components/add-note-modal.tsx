@@ -245,7 +245,7 @@ export function AddNoteModal({
             <button
               type="submit"
               disabled={isSubmitting || !topicTitle.trim() || !content.trim()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white text-xs font-bold transition-all cursor-pointer shadow-xs disabled:opacity-50 active:scale-98"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white text-xs font-bold transition-all cursor-pointer shadow-xs disabled:opacity-50 active:scale-98"
             >
               {isSubmitting ? (
                 <>

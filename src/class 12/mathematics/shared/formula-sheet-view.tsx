@@ -124,7 +124,6 @@ function Sheet({
 /** First the exercises of this chapter. A click opens the formulas of one. */
 export function FormulaSheetView({
   chapterSlug,
-  chapterName,
 }: {
   chapterSlug: string;
   chapterName: string;
@@ -152,9 +151,6 @@ export function FormulaSheetView({
         <h1 className="text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
           Formula Sheet
         </h1>
-        <p className="mt-2 text-lg text-neutral-800">
-          {chapterName}: choose an exercise
-        </p>
       </header>
       <ul className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
         {outline.map(({ id, title, about }) => (

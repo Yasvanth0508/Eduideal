@@ -18,6 +18,7 @@ import {
   deleteNoteAction,
   getStudentNotesAction,
 } from "../actions";
+import { SidebarToggle, useSidebarOpen } from "@/components/common/sidebar-toggle";
 import { EnrichedTopicNote } from "../queries";
 
 export interface AvailableTopicItem {
@@ -48,20 +49,15 @@ interface NoteItem {
 
 export function NotesNotebookView({
   chapterName,
-  subjectName = "Chemistry",
-  chapterOrder = 3,
   initialNotes = [],
   availableTopics = [],
   defaultTopicId = "",
 }: NotesNotebookViewProps) {
   // Format unit label (e.g. "Chemistry Unit-03")
-  const unitLabel = useMemo(() => {
-    const cleanSubject =
-      subjectName.replace(/^class\s*\d+\s*/i, "").trim() || "Chemistry";
-    const unitNumber = String(chapterOrder).padStart(2, "0");
-    return `${cleanSubject} Unit-${unitNumber}`;
-  }, [subjectName, chapterOrder]);
-
+  const { isOpen: isDesktopOpen, toggle: toggleDesktop } = useSidebarOpen();
+  const fadeClass = `transition-[opacity,visibility] duration-300 ${
+    isDesktopOpen ? "" : "md:invisible md:opacity-0"
+  }`;
   const [isLoading, setIsLoading] = useState<boolean>(initialNotes.length === 0);
   const [notes, setNotes] = useState<NoteItem[]>(
     initialNotes.map((n) => ({
@@ -297,7 +293,6 @@ export function NotesNotebookView({
       <div className="md:hidden flex items-center justify-between p-4 border-b border-[#E5E5E5] bg-white shrink-0">
         <div>
           <h2 className="text-base font-bold text-black">{chapterName}</h2>
-          <p className="text-xs text-[#555555]">{unitLabel}</p>
         </div>
         <button
           type="button"
@@ -315,126 +310,127 @@ export function NotesNotebookView({
       <aside
         className={`${
           isMobileSidebarOpen ? "flex" : "hidden"
-        } md:flex w-full md:w-72 lg:w-80 border-r border-[#E5E5E5] bg-white flex-col shrink-0 h-full overflow-hidden`}
+        } h-full w-full shrink-0 flex-col overflow-hidden border-r border-[#E5E5E5] bg-white transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:flex ${
+          isDesktopOpen ? "md:w-72" : "md:w-14"
+        }`}
       >
-        {/* Sidebar Header: Chapter Name & Unit */}
-        <div className="p-4 sm:p-5 border-b border-[#E5E5E5] shrink-0">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-black tracking-tight leading-snug">
-                {chapterName}
-              </h2>
-              <p className="text-xs text-[#737373] font-medium mt-0.5">
-                {unitLabel}
-              </p>
-            </div>
-            {/* Mobile close drawer button */}
-            <button
-              type="button"
-              onClick={() => setIsMobileSidebarOpen(false)}
-              className="md:hidden p-1.5 rounded-lg text-neutral-400 hover:text-black hover:bg-neutral-100 cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Search for notes */}
-        <div className="p-3.5 border-b border-[#E5E5E5] shrink-0">
-          <div className="relative">
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search for notes"
-              className="w-full pl-9 pr-3.5 py-2 text-xs bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl text-black placeholder:text-neutral-400 focus:outline-none focus:border-black transition-colors"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-black cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Notes Cards List */}
-        <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-3.5 space-y-3">
-          {isLoading ? (
-            /* Skeleton Loading Animation for Notes Cards */
-            <div className="space-y-3 animate-pulse">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="p-4 rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA]/70 space-y-2.5"
-                >
-                  <div className="h-4 bg-neutral-200 rounded-md w-2/5" />
-                  <div className="space-y-1.5 pt-1">
-                    <div className="h-2.5 bg-neutral-200/70 rounded-md w-full" />
-                    <div className="h-2.5 bg-neutral-200/70 rounded-md w-4/5" />
-                    <div className="h-2.5 bg-neutral-200/70 rounded-md w-3/5" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : filteredNotes.length === 0 ? (
-            <div className="p-8 text-center flex flex-col items-center justify-center">
-              <FileText className="w-8 h-8 text-neutral-300 mb-2 stroke-[1.5]" />
-              <p className="text-xs font-semibold text-neutral-600 mb-1">
-                {searchQuery ? "No matching notes" : "No notes yet"}
-              </p>
-              <p className="text-[11px] text-neutral-400">
-                {searchQuery
-                  ? "Try searching for a different keyword."
-                  : "Click \"+ New Note\" below to add your first study note."}
-              </p>
-            </div>
-          ) : (
-            filteredNotes.map((note) => {
-              const isActive = note.id === activeNoteId;
-
-              return (
-                <button
-                  key={note.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveNoteId(note.id);
-                    setIsEditing(false);
-                    setIsMobileSidebarOpen(false);
-                  }}
-                  className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer block ${
-                    isActive
-                      ? "border-neutral-900 bg-neutral-50/60 shadow-xs"
-                      : "border-[#E5E5E5] bg-white hover:border-neutral-300"
-                  }`}
-                >
-                  <h3 className="text-sm font-bold text-black tracking-tight mb-1 truncate">
-                    {note.topic || "Untitled Note"}
-                  </h3>
-                  <p className="text-xs text-neutral-500 leading-relaxed line-clamp-3">
-                    {note.content || "Empty note content..."}
-                  </p>
-                </button>
-              );
-            })
-          )}
-        </div>
-
-        {/* Add Note Button at Bottom */}
-        <div className="p-3 border-t border-[#E5E5E5] shrink-0 bg-white">
+        {/* Chapter title and the open/close button */}
+        <div className="relative flex h-16 shrink-0 items-center">
+          <h2 className={`w-72 shrink-0 truncate pl-4 pr-14 text-lg font-bold leading-snug tracking-tight text-black sm:pl-5 ${fadeClass}`}>
+            {chapterName}
+          </h2>
+          <SidebarToggle
+            isOpen={isDesktopOpen}
+            onToggle={toggleDesktop}
+            className="absolute right-2 top-3 hidden md:flex"
+          />
           <button
             type="button"
-            onClick={handleCreateNewNote}
-            disabled={isLoading}
-            className="w-full py-2 px-3 rounded-xl border border-dashed border-neutral-300 hover:border-black hover:bg-neutral-50 text-xs font-semibold text-neutral-700 hover:text-black transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+            onClick={() => setIsMobileSidebarOpen(false)}
+            aria-label="Close notes list"
+            className="absolute right-2 top-3 flex h-10 w-10 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-black cursor-pointer md:hidden"
           >
-            <Plus className="w-3.5 h-3.5 text-[#C0222E]" />
-            <span>New Note</span>
+            <ChevronLeft className="w-5 h-5" />
           </button>
+        </div>
+
+        {/* Keeps its width, so the text does not reflow while the sidebar moves */}
+        <div className={`flex min-h-0 w-full flex-1 flex-col border-t border-[#E5E5E5] md:w-72 ${fadeClass}`}>
+          {/* Search for notes */}
+          <div className="p-3.5 border-b border-[#E5E5E5] shrink-0">
+            <div className="relative">
+              <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search for notes"
+                className="w-full pl-9 pr-3.5 py-2 text-xs bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl text-black placeholder:text-neutral-400 focus:outline-none focus:border-black transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-black cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Notes Cards List */}
+          <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-3.5 space-y-3">
+            {isLoading ? (
+              /* Skeleton Loading Animation for Notes Cards */
+              <div className="space-y-3 animate-pulse">
+                {[1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="p-4 rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA]/70 space-y-2.5"
+                  >
+                    <div className="h-4 bg-neutral-200 rounded-md w-2/5" />
+                    <div className="space-y-1.5 pt-1">
+                      <div className="h-2.5 bg-neutral-200/70 rounded-md w-full" />
+                      <div className="h-2.5 bg-neutral-200/70 rounded-md w-4/5" />
+                      <div className="h-2.5 bg-neutral-200/70 rounded-md w-3/5" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : filteredNotes.length === 0 ? (
+              <div className="p-8 text-center flex flex-col items-center justify-center">
+                <FileText className="w-8 h-8 text-neutral-300 mb-2 stroke-[1.5]" />
+                <p className="text-xs font-semibold text-neutral-600 mb-1">
+                  {searchQuery ? "No matching notes" : "No notes yet"}
+                </p>
+                {searchQuery && (
+                  <p className="text-xs text-neutral-500">Try a different keyword.</p>
+                )}
+              </div>
+            ) : (
+              filteredNotes.map((note) => {
+                const isActive = note.id === activeNoteId;
+
+                return (
+                  <button
+                    key={note.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveNoteId(note.id);
+                      setIsEditing(false);
+                      setIsMobileSidebarOpen(false);
+                    }}
+                    className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer block ${
+                      isActive
+                        ? "border-neutral-900 bg-neutral-50/60 shadow-xs"
+                        : "border-[#E5E5E5] bg-white hover:border-neutral-300"
+                    }`}
+                  >
+                    <h3 className="text-sm font-bold text-black tracking-tight mb-1 truncate">
+                      {note.topic || "Untitled Note"}
+                    </h3>
+                    <p className="text-xs text-neutral-500 leading-relaxed line-clamp-3">
+                      {note.content || "Empty note content..."}
+                    </p>
+                  </button>
+                );
+              })
+            )}
+          </div>
+
+          {/* Add Note Button at Bottom */}
+          <div className="p-3 border-t border-[#E5E5E5] shrink-0 bg-white">
+            <button
+              type="button"
+              onClick={handleCreateNewNote}
+              disabled={isLoading}
+              className="w-full py-2 px-3 rounded-xl border border-dashed border-neutral-300 hover:border-black hover:bg-neutral-50 text-xs font-semibold text-neutral-700 hover:text-black transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+            >
+              <Plus className="w-3.5 h-3.5 text-[#C0222E]" />
+              <span>New Note</span>
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -445,7 +441,7 @@ export function NotesNotebookView({
         {/* Top Header Bar */}
         <header className="px-6 py-4 sm:px-8 sm:py-5 border-b border-[#E5E5E5] flex items-center justify-between shrink-0 bg-white">
           <h1 className="text-lg sm:text-xl font-bold text-black tracking-tight">
-            Student Study Notebook — {chapterName}
+            Notes
           </h1>
 
           <div className="flex items-center gap-2">
@@ -598,12 +594,9 @@ export function NotesNotebookView({
                 alt="Notes Mascot"
                 className="w-28 h-28 object-contain select-none mb-3"
               />
-              <h3 className="text-lg font-bold text-black mb-1">
-                Notebook is Empty
+              <h3 className="text-lg font-bold text-black mb-4">
+                No notes yet
               </h3>
-              <p className="text-xs text-neutral-500 mb-5 leading-relaxed">
-                You have not authored any study notes for {chapterName} yet. Capture key formulas, exam tips, and personal takeaways.
-              </p>
               <button
                 type="button"
                 onClick={handleCreateNewNote}

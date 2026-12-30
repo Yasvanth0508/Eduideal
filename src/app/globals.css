@@ -392,3 +392,69 @@ h4 {
 .type-math {
   font-family: var(--font-math);
 }
+
+/* =========================================================================
+   Learning Hub reading styles
+   ========================================================================= */
+.lesson-copy {
+  color: #262626;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  word-spacing: 0.08em;
+}
+
+.lesson-copy :is(p, li, td, dd) {
+  color: inherit;
+}
+
+.lesson-copy :is(ul, ol) > li + li {
+  margin-top: 0.65em;
+}
+
+.lesson-copy :is(p, li, td, dd) strong {
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Wide formulas scroll inside their own box, not the page. */
+.lesson-copy .grid > * {
+  min-width: 0;
+}
+
+.key-note {
+  background-color: #FBE9EA;
+  color: #1A1A1A;
+}
+
+@media (min-width: 640px) {
+  .lesson-copy {
+    font-size: 1.125rem;
+  }
+}
+
+/* Formulas: bold and a little larger. The bold faces are part of the KaTeX fonts. */
+.formula-card {
+  background-color: #F2F2F3;
+  border: 1px solid #D4D4D8;
+  color: #000000;
+}
+
+/* Wide formulas scroll sideways only. */
+.formula-card .overflow-x-auto,
+.formula-card.overflow-x-auto {
+  overflow-y: hidden;
+}
+
+.formula-card .katex-display {
+  padding-block: 0.25rem;
+}
+
+.formula-card .katex {
+  font-size: 1.32em;
+  font-weight: 700;
+}
+
+.formula-inline .katex {
+  color: #000000;
+  font-weight: 700;
+}

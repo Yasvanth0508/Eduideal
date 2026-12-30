@@ -17,7 +17,7 @@ export interface AddNoteButtonProps {
   /** Button label text */
   buttonText?: string;
   /** Visual button style */
-  variant?: "amber" | "primary" | "outline" | "compact" | "ghost";
+  variant?: "black" | "primary" | "outline" | "compact" | "ghost";
   /** Optional custom class name */
   className?: string;
   /** Whether to show the icon */
@@ -30,7 +30,7 @@ export function AddNoteButton({
   availableTopics = [],
   onNoteSaved,
   buttonText = "Add Study Note",
-  variant = "amber",
+  variant = "black",
   className = "",
   showIcon = true,
 }: AddNoteButtonProps) {
@@ -38,8 +38,8 @@ export function AddNoteButton({
 
   // Variant styles
   const variantStyles = {
-    amber:
-      "bg-[#d97706] hover:bg-[#b45309] text-white shadow-2xs font-bold",
+    black:
+      "bg-black hover:bg-neutral-800 text-white font-bold",
     primary:
       "bg-[#C0222E] hover:bg-[#A01A24] text-white shadow-2xs font-bold",
     outline:

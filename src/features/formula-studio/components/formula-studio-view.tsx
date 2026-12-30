@@ -145,9 +145,6 @@ export function FormulaStudioView({
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-black">
                 Formula Studio
               </h1>
-              <p className="mt-1 text-base sm:text-lg font-normal text-neutral-800">
-                {chapterName}
-              </p>
             </div>
 
             {/* Formula Search Bar */}
@@ -239,13 +236,6 @@ export function FormulaStudioView({
                       <div className="my-3 p-3 rounded-xl bg-neutral-50 border border-neutral-200/80 text-center overflow-x-auto text-neutral-900">
                         <MathFormula expression={formula.formula} display />
                       </div>
-                    )}
-
-                    {/* Formula Description */}
-                    {formula.description && (
-                      <p className="text-xs text-[#555555] leading-relaxed line-clamp-2">
-                        {formula.description}
-                      </p>
                     )}
                   </div>
 

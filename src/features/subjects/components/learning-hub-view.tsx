@@ -4,7 +4,6 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
   BookOpen,
-  Clock,
   Sparkles,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -46,8 +45,6 @@ export function LearningHubView({
     return topics.map((t) => ({
       slug: t.slug,
       name: t.name,
-      description: t.description || `Chapter section covering essential concepts of ${t.name}.`,
-      duration: "10 min read",
       lawStatement: undefined as string | undefined,
       keyConcept: undefined as string | undefined,
     }));
@@ -98,10 +95,6 @@ export function LearningHubView({
     );
   }, [allTopics, activeTopicSlug]);
 
-  const activeIndex = useMemo(() => {
-    return allTopics.findIndex((t) => t.slug === activeTopic?.slug);
-  }, [allTopics, activeTopic]);
-
   const TopicPageComponent = useMemo(() => {
     if (!activeTopic?.slug) return null;
     return getTopicPageComponent(subjectSlug, chapterSlug, activeTopic.slug);
@@ -112,9 +105,6 @@ export function LearningHubView({
       {/* Dynamic Single-Source Chapter Topics Sidebar */}
       <ChapterTopicsSidebar
         chapterName={chapterName}
-        subjectName={subjectName}
-        chapterOrder={chapterOrder}
-        unitLabel={unitLabel}
         topics={allTopics}
         activeTopicSlug={activeTopic?.slug || ""}
         onSelectTopic={handleSelectTopic}
@@ -131,32 +121,14 @@ export function LearningHubView({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: slideDirection > 0 ? -32 : 32 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="space-y-8 w-full"
+              className="mx-auto w-full max-w-[54rem] space-y-8"
             >
             {/* Topic Header */}
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-[#E5E5E5] pb-6">
               <div className="space-y-3 flex-1 min-w-0">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#C0222E] text-[11px] font-bold tracking-wide">
-                    Topic {String(activeIndex + 1).padStart(2, "0")}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
-                    <Clock className="w-3.5 h-3.5 text-neutral-400" />
-                    {activeTopic.duration}
-                  </span>
-                  <span className="text-xs text-neutral-400">•</span>
-                  <span className="text-xs text-neutral-500 font-medium capitalize">
-                    {chapterName}
-                  </span>
-                </div>
-
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-black tracking-tight leading-tight">
                   {activeTopic.name}
                 </h1>
-
-                <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
-                  {activeTopic.description}
-                </p>
               </div>
 
               {/* Common Add Note Button */}
@@ -170,14 +142,14 @@ export function LearningHubView({
                     slug: t.slug,
                   }))}
                   buttonText="Add Note"
-                  variant="amber"
+                  variant="black"
                 />
               </div>
             </div>
 
             {/* Custom Independent Topic Page Component */}
             {TopicPageComponent ? (
-              <div className="w-full">
+              <div className="lesson-body w-full">
                 <TopicPageComponent />
               </div>
             ) : null}

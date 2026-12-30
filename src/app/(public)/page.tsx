@@ -13,7 +13,6 @@ import {
   Sparkles,
   ClipboardList,
   StickyNote,
-  BarChart3,
   Calculator,
   FlaskConical,
   Zap,
@@ -130,11 +129,6 @@ export default function Home() {
       desc: "Structured chapter summaries, key definitions, and formula sheets for rapid revision.",
     },
     {
-      icon: BarChart3,
-      label: "Mastery & Progress Tracking",
-      desc: "Real-time chapter mastery metrics, topic completion bars, and performance stats.",
-    },
-    {
       icon: Calculator,
       label: "Step-by-Step Derivations",
       desc: "Complete mathematical and chemical arithmetic derivations for all textbook problems.",
@@ -160,7 +154,7 @@ export default function Home() {
     {
       step: "04",
       label: "Practice & Master",
-      desc: "Solve topic-wise NCERT questions with instant validation and track your progress to 100%.",
+      desc: "Solve topic-wise NCERT questions with instant validation.",
     },
   ];
 

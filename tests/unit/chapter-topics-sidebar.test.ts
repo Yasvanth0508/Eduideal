@@ -16,8 +16,6 @@ describe("ChapterTopicsSidebar Common Component Contract", () => {
 
     const element = React.createElement(ChapterTopicsSidebar, {
       chapterName: "Chemical Kinetics",
-      subjectName: "Class 12 Chemistry",
-      chapterOrder: 3,
       topics: mockTopics,
       activeTopicSlug: "rate-of-reaction",
       onSelectTopic: () => {},

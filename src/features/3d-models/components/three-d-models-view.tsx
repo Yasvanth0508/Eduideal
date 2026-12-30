@@ -215,9 +215,6 @@ export function ThreeDModelsView({
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-black">
                 3D Models
               </h1>
-              <p className="mt-1 text-base sm:text-lg font-normal text-neutral-800">
-                {chapterName}
-              </p>
             </div>
 
             {/* Search Bar */}
@@ -313,13 +310,6 @@ export function ThreeDModelsView({
                     <h3 className="text-base sm:text-lg font-bold text-black tracking-tight group-hover:text-[#C0222E] transition-colors leading-snug mb-2">
                       {model.title}
                     </h3>
-
-                    {/* Description */}
-                    {model.description && (
-                      <p className="text-xs text-[#555555] leading-relaxed line-clamp-2">
-                        {model.description}
-                      </p>
-                    )}
                   </div>
 
                   {/* Bottom Action */}

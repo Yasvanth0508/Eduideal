@@ -21,15 +21,15 @@ export function Section({
   return (
     <section
       id={id}
-      className="scroll-mt-24 border-t border-neutral-200 py-6 first:border-t-0 first:pt-0"
+      className="scroll-mt-24 border-t border-neutral-200 py-8 first:border-t-0 first:pt-0"
     >
-      <h2 className="text-lg font-semibold text-neutral-900">
+      <h2 className="text-xl font-bold leading-snug text-black sm:text-[1.375rem]">
         <span className="mr-2 tabular-nums text-[#C0222E]">
           {topic}.{n}
         </span>
         {title}
       </h2>
-      <div className="mt-3 space-y-3 text-[15px] leading-7 text-neutral-700">
+      <div className="lesson-copy mt-4 space-y-5">
         {children}
       </div>
       {modelLinks[`${topic}.${n}`] && (
@@ -91,7 +91,7 @@ export function Formula({
 }) {
   if (!modelSlug && !formulaSlug) {
     return (
-      <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-center [&_.katex-display]:!my-0">
+      <div className="overflow-x-auto formula-card rounded-lg px-4 py-3 text-center [&_.katex-display]:!my-0">
         <MathFormula expression={expression} display />
       </div>
     );
@@ -104,7 +104,7 @@ export function Formula({
     ? `/chemistry/coordination-compounds/formula-studio?${params.toString()}`
     : `/chemistry/coordination-compounds/3d-models?${params.toString()}`;
   return (
-    <div className="flex flex-col gap-2.5 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2.5 formula-card rounded-lg px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 flex-1 overflow-x-auto text-center [&_.katex-display]:!my-0">
         <MathFormula expression={expression} display />
       </div>
@@ -125,7 +125,7 @@ export function Formula({
 
 export function Note({ children }: { children: React.ReactNode }) {
   return (
-    <div className="border-l-2 border-[#C0222E] pl-4 text-sm leading-6 text-neutral-700">
+    <div className="key-note rounded-lg px-4 py-3.5 sm:px-5">
       {children}
     </div>
   );
@@ -142,7 +142,7 @@ export function Table({
 }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-neutral-200">
-      <table className={`w-full ${minWidth} text-left text-sm leading-6`}>
+      <table className={`w-full ${minWidth} text-left text-base leading-7`}>
         <thead className="bg-neutral-50 text-neutral-900">
           <tr>
             {head.map((h, i) => (
@@ -182,7 +182,7 @@ export function Box({
 }) {
   return (
     <div
-      className={`rounded-lg border border-neutral-200 p-4 text-sm leading-6 ${
+      className={`rounded-lg border border-neutral-200 p-4 sm:p-5 ${
         tone === "muted" ? "bg-neutral-50" : "bg-white"
       }`}
     >

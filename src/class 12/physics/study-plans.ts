@@ -8,7 +8,7 @@ export interface StudyPhase {
 const review: StudyPhase = {
   phase: "Review and test",
   time: "Day 7",
-  desc: "Recall the formulas from Flash Cards, try the chapter questions and use Progress to identify topics to revisit.",
+  desc: "Recall the formulas from Flash Cards, try the chapter questions and revisit the topics you missed.",
   status: "Practice Arena",
 };
 
