@@ -1,375 +1,328 @@
 import type { FlashCardGroup } from "@/components/flash-cards";
 
+/**
+ * One or two cards to read for each topic of the chapter, in the same order.
+ * Keep every line short: all the cards are read in the last ten minutes before
+ * the exam.
+ */
 export const flashCardGroups: FlashCardGroup[] = [
   {
     slug: "introduction-and-rate-of-reaction",
     title: "Introduction and Rate of Reaction",
-    description: "Reaction speed, signs and units",
+    description: "How fast a reaction goes",
     tone: "sky",
     cards: [
       {
-        id: "ck-1-1",
-        title: "Chemical kinetics",
-        intro:
-          "Kinetics studies **how fast** a reaction proceeds and how it happens.",
+        id: "ck-rate",
+        title: "Rate of Reaction",
+        intro: "Chemical kinetics studies **how fast** a reaction goes.",
         points: [
-          "Reaction rate measures concentration change per unit time.",
-          "A common unit is $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$.",
+          "**Rate**: change in concentration per unit time.",
+          {
+            text: "**For R → P**",
+            formula: String.raw`r=-\dfrac{\Delta[R]}{\Delta t}=+\dfrac{\Delta[P]}{\Delta t}`,
+          },
+          "**Minus**: reactant decreases. **Plus**: product increases.",
+          "**Unit**: mol L⁻¹ s⁻¹.",
         ],
-        remember: ["Spontaneity does not tell you the speed."],
-      },
-      {
-        id: "ck-1-2",
-        title: "Why the minus sign?",
-        intro:
-          "For $R\\rightarrow P$, reactant concentration falls as product concentration rises.",
-        points: [
-          "Reactant rate: $-\\Delta[R]/\\Delta t$.",
-          "Product rate: $+\\Delta[P]/\\Delta t$.",
-        ],
-        remember: [
-          "These magnitudes match for **one-to-one** stoichiometry at constant volume.",
-        ],
+        remember: ["Rate is **always positive**."],
       },
     ],
   },
   {
     slug: "average-and-instantaneous-rate",
     title: "Average and Instantaneous Rate",
-    description: "Secants, tangents and coefficients",
+    description: "Interval or moment",
     tone: "emerald",
     cards: [
       {
-        id: "ck-2-1",
-        title: "Average vs instantaneous",
-        intro: "Read the slope of a **concentration–time curve**.",
+        id: "ck-average",
+        title: "Average and Instantaneous Rate",
+        intro: "Average: over a **time interval**. Instantaneous: at **one moment**.",
         points: [
-          "A **secant** joins two points and gives the average slope.",
-          "A **tangent** gives the slope at one instant.",
+          {
+            text: "**Average rate**",
+            formula: String.raw`r_{avg}=-\dfrac{\Delta[R]}{\Delta t}=\dfrac{\Delta[P]}{\Delta t}`,
+          },
+          {
+            text: "**Instantaneous rate** = slope of the tangent",
+            formula: String.raw`r=-\dfrac{d[R]}{dt}=\dfrac{d[P]}{dt}`,
+          },
+          {
+            text: "**For αA + βB → γC + δD**, divide by the coefficient",
+            formula: String.raw`r=-\dfrac1\alpha\dfrac{d[A]}{dt}=\dfrac1\gamma\dfrac{d[C]}{dt}`,
+          },
         ],
-        remember: [
-          "Negate the reactant slope to obtain the disappearance rate.",
-        ],
-      },
-      {
-        id: "ck-2-2",
-        title: "Stoichiometric rate",
-        intro:
-          "Divide each concentration change by its **balanced coefficient**.",
-        points: [
-          "For $2A\\rightarrow B$, $r=-\\frac12\\frac{d[A]}{dt}$.",
-          "The same rate is $r=\\frac{d[B]}{dt}$.",
-        ],
-        remember: ["A disappears twice as fast as B appears."],
+        remember: ["**Balance** the equation first."],
       },
     ],
   },
   {
     slug: "factors-influencing-rate-of-reaction",
     title: "Factors Influencing Rate of Reaction",
-    description: "Concentration, surface area, heat and light",
+    description: "Six things that change the rate",
     tone: "violet",
     cards: [
       {
-        id: "ck-3-1",
-        title: "Contact between reactants",
-        intro:
-          "Reaction speed depends on the **nature of the reactants** and their contact.",
+        id: "ck-factors",
+        title: "What Changes the Rate",
+        intro: "**Six factors** change the rate of a reaction.",
         points: [
-          "More exposed solid surface often speeds a heterogeneous reaction.",
-          "Increasing concentration increases rate for a positive partial order.",
+          "**Concentration ↑**, rate ↑.",
+          "**Temperature ↑**, rate ↑.",
+          "**Surface area ↑**, rate ↑. Powder reacts faster than a lump.",
+          "**Catalyst**: faster, but not used up.",
+          "**Light** and the **nature of the reactant** also matter.",
         ],
-        remember: ["A powder exposes more surface than a lump of equal mass."],
-      },
-      {
-        id: "ck-3-2",
-        title: "Energy and rate",
-        intro:
-          "Only suitably oriented collisions with **enough energy** can produce products.",
-        points: [
-          "Heating usually increases the fraction able to react.",
-          "Light intensity can affect photochemical reactions.",
-        ],
-        remember: [
-          "A catalyst changes the pathway, not the equilibrium constant.",
-        ],
+        remember: ["In a zero order reaction, concentration has **no effect**."],
       },
     ],
   },
   {
     slug: "rate-law-rate-constant-and-order",
     title: "Rate Law, Rate Constant and Order of Reaction",
-    description: "Rate law, exponents and units of k",
+    description: "Rate law, order and k",
     tone: "amber",
     cards: [
       {
-        id: "ck-4-1",
-        title: "Read the rate law",
-        intro:
-          "For $r=k[A]^x[B]^y$, the exponents are **experimental orders**.",
+        id: "ck-rate-law",
+        title: "Rate Law and Order",
+        intro: "The rate law comes from **experiment**, not from the balanced equation.",
         points: [
-          "Partial orders are $x$ and $y$; overall order is $n=x+y$.",
-          "Doubling only A multiplies the rate by $2^x$.",
+          {
+            text: "**Rate law**",
+            formula: String.raw`r=k[A]^x[B]^y`,
+          },
+          "**x** = order in A. **y** = order in B.",
+          "**Overall order** = x + y.",
+          "**Order** can be zero, a fraction or negative.",
         ],
-        remember: [
-          "Do not copy coefficients from an overall equation into the rate law.",
-        ],
+        remember: ["Double [A]: the rate becomes **$2^x$ times**."],
       },
       {
-        id: "ck-4-2",
-        title: "Rate vs rate constant",
-        intro:
-          "At fixed temperature and reaction conditions, $k$ is independent of reactant concentrations for a given rate law.",
+        id: "ck-rate-constant",
+        title: "Rate Constant (k)",
+        intro: "k = the rate when every concentration is **1 M**.",
         points: [
-          "Rate can change as concentrations change.",
-          "For overall order $n$, units of $k$ are $\\mathrm{M}^{1-n}\\,\\mathrm{s}^{-1}$.",
+          "**Changes** with temperature.",
+          "**Does not change** with concentration.",
+          {
+            text: "**Unit for order n**",
+            formula: String.raw`\mathrm{M}^{1-n}\,\mathrm{s}^{-1}`,
+          },
+          "**Zero order**: M s⁻¹. **First**: s⁻¹. **Second**: M⁻¹ s⁻¹.",
         ],
-        remember: [
-          "First order gives inverse seconds; second order gives $\\mathrm{M}^{-1}\\mathrm{s}^{-1}$.",
-        ],
+        remember: ["k is also called the **specific reaction rate**."],
       },
     ],
   },
   {
     slug: "molecularity-of-reaction",
     title: "Molecularity of Reaction",
-    description: "Elementary steps and reaction mechanisms",
+    description: "Particles in one step",
     tone: "rose",
     cards: [
       {
-        id: "ck-5-1",
-        title: "Order vs molecularity",
-        intro:
-          "**Molecularity** counts reacting species in one elementary step.",
+        id: "ck-molecularity",
+        title: "Molecularity",
+        intro: "Number of particles that collide in **one elementary step**.",
         points: [
-          "One, two or three species give unimolecular, bimolecular or termolecular steps.",
-          "Order is experimental and may be zero, fractional or negative.",
+          {
+            text: "**Unimolecular** (1)",
+            formula: String.raw`\mathrm{NH_4NO_2\to N_2+2H_2O}`,
+          },
+          {
+            text: "**Bimolecular** (2)",
+            formula: String.raw`\mathrm{2HI\to H_2+I_2}`,
+          },
+          {
+            text: "**Trimolecular** (3)",
+            formula: String.raw`\mathrm{2NO+O_2\to 2NO_2}`,
+          },
         ],
-        remember: [
-          "Molecularity is a positive integer, not a label for an overall multistep reaction.",
-        ],
+        remember: ["Molecularity: always a **whole number**, from theory.", "Order: from **experiment**. Can be 0 or a fraction."],
       },
       {
-        id: "ck-5-2",
-        title: "The slow step",
-        intro: "A **rate-determining step** limits the overall reaction speed.",
+        id: "ck-slow-step",
+        title: "The Slowest Step",
+        intro: "The **slowest step** decides the rate of the whole reaction.",
         points: [
-          "In iodide-catalysed peroxide decomposition, iodide is consumed then regenerated.",
-          "Hypoiodite is formed and then consumed.",
+          "**Example**: H₂O₂ breaks down with I⁻.",
+          {
+            text: "**Step 1 (slow)**",
+            formula: String.raw`\mathrm{H_2O_2+I^-\to H_2O+IO^-}`,
+          },
+          {
+            text: "**Step 2 (fast)**",
+            formula: String.raw`\mathrm{H_2O_2+IO^-\to H_2O+I^-+O_2}`,
+          },
+          "**Order** = 1 + 1 = 2.",
         ],
-        remember: [
-          "Iodide is the **catalyst**; hypoiodite is the **intermediate**.",
-        ],
+        remember: ["I⁻ is the **catalyst**. IO⁻ is the **intermediate**."],
       },
     ],
   },
   {
     slug: "zero-order-reaction",
     title: "Zero Order Reaction",
-    description: "Constant rate, linear decay and half-life",
+    description: "Constant rate",
     tone: "orange",
     cards: [
       {
-        id: "ck-6-1",
-        title: "Zero-order law",
-        intro:
-          "The rate is **independent of reactant concentration** over the zero-order range.",
+        id: "ck-zero",
+        title: "Zero Order Reaction",
+        intro: "Rate **does not depend** on concentration: r = k.",
         points: [
-          "$r=k$ and $[R]=[R]_0-kt$.",
-          "A plot of concentration against time has slope $-k$.",
+          {
+            text: "**Equation**",
+            formula: String.raw`k=\dfrac{[R]_0-[R]}{t}`,
+          },
+          {
+            text: "**Half-life**",
+            formula: String.raw`t_{1/2}=\dfrac{[R]_0}{2k}`,
+          },
+          "**Graph**: [R] against t is a straight line. Slope = −k.",
+          "**Examples**: H₂ + Cl₂ in light, HI on hot gold.",
         ],
-        remember: [
-          "Rate versus concentration is horizontal, not downward sloping.",
-        ],
-      },
-      {
-        id: "ck-6-2",
-        title: "Zero-order half-life",
-        intro:
-          "Set the remaining concentration equal to half its initial value.",
-        points: [
-          "$t_{1/2}=[R]_0/(2k)$",
-          "Doubling the initial concentration doubles the half-life.",
-        ],
-        remember: ["Do not extend the straight line below zero concentration."],
+        remember: ["Start with double, and the half-life **doubles**."],
       },
     ],
   },
   {
     slug: "first-order-reaction",
     title: "First Order Reaction",
-    description: "Exponential decay and logarithmic plots",
+    description: "Log equation and half-life",
     tone: "violet",
     cards: [
       {
-        id: "ck-7-1",
-        title: "First-order law",
-        intro: "For a single reactant, $r=k[R]$.",
+        id: "ck-first",
+        title: "First Order Reaction",
+        intro: "Rate depends on **one concentration**: r = k[R].",
         points: [
-          "$[R]=[R]_0e^{-kt}$",
-          "$k=\\frac{2.303}{t}\\log_{10}\\frac{[R]_0}{[R]}$",
+          {
+            text: "**Equation**",
+            formula: String.raw`k=\dfrac{2.303}{t}\log_{10}\dfrac{[R]_0}{[R]}`,
+          },
+          {
+            text: "**Reactant left**",
+            formula: String.raw`[R]=[R]_0\,e^{-kt}`,
+          },
+          "**Graph**: ln [R] against t is a straight line. Slope = −k.",
+          "**Examples**: radioactive decay, breakdown of N₂O₅.",
         ],
-        remember: ["The concentration falls exponentially, not linearly."],
+        remember: ["Unit of k is **s⁻¹**."],
       },
       {
-        id: "ck-7-2",
-        title: "Which straight line?",
-        intro: "Check the **vertical axis** before reading a slope.",
+        id: "ck-half-life",
+        title: "First Order Half-Life",
+        intro: "Half-life: time in which **half** of the reactant is used up.",
         points: [
-          "$\\ln[R]$ versus time has slope $-k$.",
-          "$\\log_{10}([R]_0/[R])$ versus time has slope $k/2.303$.",
+          {
+            text: "**Formula**",
+            formula: String.raw`t_{1/2}=\dfrac{0.693}{k}`,
+          },
+          "**Does not depend** on the starting amount.",
+          "**After 1, 2, 3 half-lives**: ½, ¼, ⅛ is left.",
         ],
-        remember: ["The log-ratio line passes through the origin."],
-      },
-      {
-        id: "ck-7-3",
-        title: "First-order half-life",
-        intro: "Half-life is **independent of initial concentration**.",
-        points: [
-          "$t_{1/2}=\\ln 2/k\\approx0.693/k$",
-          "After two half-lives, one quarter remains.",
-        ],
-        remember: [
-          "Equal time intervals remove equal fractions, not equal amounts.",
-        ],
+        remember: ["Zero order half-life depends on [R]₀. **First order does not.**"],
       },
     ],
   },
   {
     slug: "pseudo-first-order-and-temperature",
     title: "Pseudo First Order Reaction and Temperature Dependence of Rate",
-    description: "Excess reactant and temperature changes",
+    description: "Excess reactant and heat",
     tone: "orange",
     cards: [
       {
-        id: "ck-8-1",
-        title: "Pseudo-first-order kinetics",
-        intro:
-          "An excess reactant can stay at **nearly constant concentration**.",
+        id: "ck-pseudo",
+        title: "Pseudo First Order",
+        intro: "Two reactants, but it **behaves as first order**.",
         points: [
-          "If $r=k[A][B]$ and B is in excess, $k_{\\rm obs}=k[B]$.",
-          "Then $r=k_{\\rm obs}[A]$.",
+          "**Why**: one reactant is in large excess, so its amount hardly changes.",
+          {
+            text: "**Rate** (B in excess)",
+            formula: String.raw`r=k'[A][B]=k[A]`,
+          },
+          "**Example 1**: ester + water (acid).",
+          "**Example 2**: sucrose + water (acid).",
         ],
-        remember: ["Ester hydrolysis in excess water is a common example."],
+        remember: ["Molecularity = **2**, order = **1**."],
       },
       {
-        id: "ck-8-2",
-        title: "Does heating double the rate?",
-        intro:
-          "A 10 K rise often speeds a reaction, but **doubling is not a law**.",
+        id: "ck-temperature",
+        title: "Temperature and Rate",
+        intro: "Hotter means **faster**.",
         points: [
-          "The change depends on activation energy and starting temperature.",
-          "Temperature changes the rate constant itself.",
+          "**+10 °C**: the rate about doubles.",
+          "**Why**: more molecules have enough energy to react.",
+          "**N₂O₅**: 10 days at 0 °C, 5 hours at 25 °C, 12 minutes at 50 °C.",
         ],
-        remember: ["Use the Arrhenius relation for a quantitative prediction."],
+        remember: ["Temperature **changes k**. Concentration does not."],
       },
     ],
   },
   {
     slug: "arrhenius-and-collision-theory",
-    title:
-      "Arrhenius Equation, Activation Energy, Threshold Energy and Collision Theory",
-    description: "Energy barriers, temperature and effective collisions",
+    title: "Arrhenius Equation, Activation Energy, Threshold Energy and Collision Theory",
+    description: "Energy barrier and collisions",
     tone: "teal",
     cards: [
       {
-        id: "ck-9-1",
-        title: "Arrhenius equation",
-        intro: "$k=Ae^{-E_a/(RT)}$",
+        id: "ck-arrhenius",
+        title: "Arrhenius Equation",
+        intro: "Shows how **k changes with temperature**.",
         points: [
-          "$A$ is the **pre-exponential factor**; $E_a$ is activation energy.",
-          "Plotting $\\ln k$ against $1/T$ gives slope $-E_a/R$.",
+          {
+            text: "**Equation**",
+            formula: String.raw`k=A\,e^{-E_a/RT}`,
+          },
+          "**A** = Arrhenius constant. **Eₐ** = activation energy.",
+          {
+            text: "**Two temperatures**",
+            formula: String.raw`\log_{10}\dfrac{k_2}{k_1}=\dfrac{E_a}{2.303\,R}\left[\dfrac{T_2-T_1}{T_1T_2}\right]`,
+          },
+          "**Graph**: ln k against 1/T is a straight line. Slope = −Eₐ/R.",
         ],
-        remember: ["Use kelvin and match the energy units of $E_a$ and $R$."],
+        remember: ["Use T in **kelvin** and Eₐ in J with R = 8.314."],
       },
       {
-        id: "ck-9-2",
-        title: "Two temperatures",
-        intro:
-          "Compare rate constants for the same mechanism with constant Arrhenius parameters.",
+        id: "ck-collision",
+        title: "Energy Barrier and Collisions",
+        intro: "A collision works only with **enough energy** and the **right direction**.",
         points: [
-          "$\\ln\\frac{k_2}{k_1}=\\frac{E_a}{R}(\\frac1{T_1}-\\frac1{T_2})$",
-          "For positive activation energy, higher temperature gives larger $k$.",
+          "**Activation energy (Eₐ)**: extra energy the reactants need.",
+          "**Threshold energy** = Eₐ + energy of the reactants.",
+          "**Effective collision**: one that gives product.",
+          {
+            text: "**Rate**",
+            formula: String.raw`r=P\,Z_{AB}\,e^{-E_a/RT}`,
+          },
         ],
-        remember: ["For base-ten logs, divide the right side by 2.303."],
-      },
-      {
-        id: "ck-9-3",
-        title: "Energy profile",
-        intro:
-          "The **transition state** lies at the peak of a single-step pathway.",
-        points: [
-          "Forward activation energy is the peak energy minus reactant energy.",
-          "The product level minus the reactant level gives the reaction energy change.",
-        ],
-        remember: ["Measure the forward barrier from reactants, not products."],
-      },
-      {
-        id: "ck-9-4",
-        title: "Energy distribution",
-        intro: "Heating broadens the **kinetic energy distribution**.",
-        points: [
-          "The peak moves toward higher energy and becomes lower.",
-          "The area above a fixed activation threshold increases.",
-        ],
-        remember: [
-          "Read the **area** beyond the threshold, not the height at the threshold.",
-        ],
-      },
-      {
-        id: "ck-9-5",
-        title: "Effective collisions",
-        intro:
-          "Energy alone is not enough. Molecules also need the **right orientation**.",
-        points: [
-          "The collision model gives $r=PZ_{AB}e^{-E_a/(RT)}$.",
-          "$P$ is the steric factor; $Z_{AB}$ is collision frequency per unit volume.",
-        ],
-        remember: ["Not every collision forms products."],
+        remember: ["Z = collision frequency. P = **direction** (steric) factor."],
       },
     ],
   },
   {
     slug: "effect-of-catalyst",
     title: "Effect of Catalyst on Rate of Reaction",
-    description: "Catalysis, equilibrium and spontaneity",
+    description: "An easier path",
     tone: "pink",
     cards: [
       {
-        id: "ck-10-1",
-        title: "What a catalyst changes",
-        intro:
-          "A catalyst provides an alternative route with a **lower activation barrier**.",
+        id: "ck-catalyst",
+        title: "Effect of a Catalyst",
+        intro: "A catalyst gives an **easier path** with a lower Eₐ.",
         points: [
-          "It participates in the mechanism and is regenerated overall.",
-          "It speeds both forward and reverse reactions.",
+          "**Positive catalyst**: Eₐ ↓, rate ↑.",
+          "**Negative catalyst** (inhibitor): Eₐ ↑, rate ↓.",
+          "**Does not change** ΔG, ΔH or the equilibrium.",
+          {
+            text: "**Free energy**",
+            formula: String.raw`\Delta G=\Delta H-T\Delta S`,
+          },
         ],
-        remember: [
-          "Equilibrium is reached sooner, but its position does not change.",
-        ],
-      },
-      {
-        id: "ck-10-2",
-        title: "Free energy vs speed",
-        intro:
-          "At constant temperature and pressure, $\\Delta G=\\Delta H-T\\Delta S$.",
-        points: [
-          "Negative reaction Gibbs energy favours the forward direction; positive favours the reverse.",
-          "At equilibrium, $\\Delta_r G=0$.",
-        ],
-        remember: [
-          "A catalyst changes neither the reaction Gibbs energy nor the equilibrium constant.",
-        ],
-      },
-      {
-        id: "ck-10-3",
-        title: "Inhibition",
-        intro: "An **inhibitor** slows a reaction.",
-        points: [
-          "It may block active sites or remove reactive intermediates.",
-          "A higher apparent barrier is one possible explanation, not a universal mechanism.",
-        ],
-        remember: ["Distinguish a slower rate from a change in equilibrium."],
+        remember: ["ΔG −: spontaneous. ΔG +: non-spontaneous.", "ΔG = 0: equilibrium."],
       },
     ],
   },

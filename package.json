@@ -12,7 +12,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:seed": "node --import tsx scripts/seed.ts",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "sheet:pdf": "node --import tsx scripts/formula-sheet-pdf.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -18,6 +18,7 @@ import {
   Word,
   type Props,
 } from "@/components/flash-cards/deck/kit";
+import { TwoBeakers } from "@/components/flash-cards/deck/scenes";
 
 /* Drawings of the Electrochemistry cards. */
 
@@ -1226,3 +1227,8 @@ export function Battery({ full, color }: { full: boolean; color: string }) {
     </svg>
   );
 }
+
+/** Two zinc half-cells with different concentrations. */
+export const ZincCells = ({ on }: Props) => (
+  <TwoBeakers on={on} words={["Zn, dilute", "Zn, strong"]} tag="until both are equal" />
+);

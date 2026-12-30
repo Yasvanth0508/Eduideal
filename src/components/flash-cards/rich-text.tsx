@@ -14,16 +14,18 @@ const TOKEN = /(\$[^$]+\$|\*\*[^*]+\*\*)/g;
 
 /**
  * $math$   -> inline KaTeX
- * **text** -> highlighted phrase
+ * **text** -> highlighted phrase, or bold text when `strong` has its classes
  */
 export function RichText({
   text,
   tone = "sky",
   highlight = true,
+  strong,
 }: {
   text: string;
   tone?: Tone;
   highlight?: boolean;
+  strong?: string;
 }) {
   return (
     <>
@@ -40,6 +42,13 @@ export function RichText({
             part.startsWith("**") &&
             part.endsWith("**")
           ) {
+            if (strong) {
+              return (
+                <strong key={i} className={strong}>
+                  <RichText text={part.slice(2, -2)} highlight={false} />
+                </strong>
+              );
+            }
             return (
               <mark
                 key={i}

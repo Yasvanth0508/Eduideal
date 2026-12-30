@@ -9,9 +9,15 @@ import {
   ArrowRight,
   Sparkles,
 } from "lucide-react";
-import { getChapterFormulas, FormulaItem } from "@/class 12/formula-resolver";
+import {
+  getChapterFormulas,
+  getChapterFormulaSheet,
+} from "@/class 12/formula-resolver";
 import { MathFormula } from "@/components/ui/math-formula";
 import type { FormulaStudioViewProps } from "../types";
+
+/** Value of ?formula= that opens the sheet with all formulas. */
+const SHEET = "formula-sheet";
 
 /**
  * Common Formula Studio View.
@@ -44,6 +50,11 @@ export function FormulaStudioView({
     return getChapterFormulas(subjectSlug, chapterSlug);
   }, [subjectSlug, chapterSlug]);
 
+  const sheet = useMemo(
+    () => getChapterFormulaSheet(subjectSlug, chapterSlug),
+    [subjectSlug, chapterSlug],
+  );
+
   // Active formula being viewed
   const activeFormula = useMemo(() => {
     if (!selectedSlug) return null;
@@ -63,9 +74,10 @@ export function FormulaStudioView({
     );
   }, [formulas, searchQuery]);
 
-  // 1. DETAIL VIEW: If a formula is selected, display its independent page
-  if (activeFormula) {
-    const FormulaComponent = activeFormula.component;
+  // 1. DETAIL VIEW: If a formula or the sheet is selected, display its independent page
+  const detail = selectedSlug === SHEET && sheet ? sheet : activeFormula;
+  if (detail) {
+    const DetailComponent = detail.component;
     return (
       <div className="flex-1 min-h-0 overflow-y-auto bg-white">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -85,21 +97,21 @@ export function FormulaStudioView({
               <span className="mx-1.5 text-neutral-300">•</span>
               <span className="font-semibold text-black">{chapterName}</span>
               <span className="mx-1.5 text-neutral-300">•</span>
-              <span className="text-[#C0222E] font-bold">{activeFormula.title}</span>
+              <span className="text-[#C0222E] font-bold">{activeFormula?.title ?? "Formula Sheet"}</span>
             </div>
           </div>
 
           {/* Independent Formula Component */}
           <div className="w-full">
-            <FormulaComponent />
+            <DetailComponent />
           </div>
         </div>
       </div>
     );
   }
 
-  // 2. EMPTY STATE: If no formulas are authored yet for this chapter
-  if (formulas.length === 0) {
+  // 2. EMPTY STATE: If neither formulas nor a sheet are authored yet for this chapter
+  if (formulas.length === 0 && !sheet) {
     return (
       <div className="flex-1 min-h-0 overflow-y-auto bg-white flex flex-col items-center justify-center p-6 sm:p-10 text-center">
         <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col items-center">
@@ -139,7 +151,7 @@ export function FormulaStudioView({
             </div>
 
             {/* Formula Search Bar */}
-            <div className="relative w-full sm:w-72 shrink-0">
+            <div className="relative w-full sm:w-72 shrink-0" hidden={formulas.length === 0}>
               <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -162,8 +174,31 @@ export function FormulaStudioView({
           </div>
         </header>
 
+        {/* All formulas of the chapter on one page */}
+        {sheet && !searchQuery.trim() && (
+          <button
+            type="button"
+            onClick={() => selectFormula(SHEET)}
+            className="group mb-6 flex w-full cursor-pointer flex-col gap-5 rounded-2xl bg-[#C0222E] p-6 text-left text-white transition-colors hover:bg-[#a61c27] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:gap-7"
+          >
+            <sheet.Art className="w-36 shrink-0" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-xl font-extrabold tracking-tight sm:text-2xl">
+                Formula Sheet
+              </span>
+              <span className="mt-1 block text-sm text-white/90">
+                Every formula of {chapterName} in one sheet. Download it as a PDF.
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-sm font-bold text-[#C0222E] sm:self-center">
+              Open the sheet
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </button>
+        )}
+
         {/* Formulas Grid */}
-        {filteredFormulas.length === 0 ? (
+        {formulas.length === 0 ? null : filteredFormulas.length === 0 ? (
           <div className="p-12 text-center rounded-3xl bg-[#FAFAFA] border border-[#E5E5E5] my-6">
             <p className="text-sm text-neutral-500">
               No formulas matching &quot;{searchQuery}&quot;.

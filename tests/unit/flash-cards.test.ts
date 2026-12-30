@@ -4,16 +4,22 @@ import assert from "node:assert/strict";
 import {
   getFlashCardPageComponent,
   getChapterFlashCardsComponent,
+  getRevisionDeck,
 } from "../../src/class 12/flash-card-resolver.js";
-import { electrochemistryDeck } from "../../src/class 12/chemistry/electrochemistry/flash-cards/deck.js";
-import { solutionsDeck } from "../../src/class 12/chemistry/solutions/flash-cards/deck.js";
 import {
+  following,
   parseProgress,
-  pick,
   rate,
 } from "../../src/components/flash-cards/deck/progress.js";
+import { chemistryChapters } from "../../src/class 12/chemistry/chapters.js";
+import { physicsChapters } from "../../src/class 12/physics/chapters.js";
 import katex from "katex";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { getChapterFormulas } from "../../src/class 12/formula-resolver.js";
+import { getChapter3DModels } from "../../src/class 12/model-resolver.js";
+import type { Deck } from "../../src/components/flash-cards/deck/types.js";
 import { FlashCardFlow } from "../../src/components/flash-cards/flash-card-flow.js";
 import { FlashCardsView } from "../../src/features/flash-cards/index.js";
 
@@ -120,45 +126,86 @@ describe("Flash Cards Architecture & Flow Contract", () => {
 });
 
 describe("Illustrated revision deck", () => {
-  for (const [chapter, { cards }] of Object.entries({
-    solutions: solutionsDeck,
-    electrochemistry: electrochemistryDeck,
-  })) {
-    it(`has twenty different cards with complete notes: ${chapter}`, () => {
-      assert.equal(cards.length, 20);
+  it("keeps the order for Previous and Next and goes on to unknown cards", () => {
+    const ids = ["a", "b", "c", "d"];
+    let now = rate(parseProgress(null, ids), "b", true);
+    assert.equal(following(now, "a"), "c");
+    assert.equal(following(now, "d"), "a");
+    now = rate(now, "a", false);
+    assert.deepEqual(now.order, ids);
+    for (const id of ["a", "c", "d"]) now = rate(now, id, true);
+    assert.equal(following(now, "d"), null);
+    // Saved before there was an order
+    const old = '{"queue":["c","a"],"known":["b","d"],"rounds":2}';
+    assert.deepEqual(parseProgress(old, ids).order, ids);
+  });
+
+  const chapters = ["chemistry", "physics"].flatMap((subject) =>
+    readdirSync(`src/class 12/${subject}`)
+      .filter((slug) =>
+        existsSync(`src/class 12/${subject}/${slug}/flash-cards/deck.ts`),
+      )
+      .map((chapter) => ({ subject, chapter })),
+  );
+  for (const { subject, chapter } of chapters) {
+    it(`has short cards to read for every topic: ${chapter}`, async () => {
+      const file = path.resolve(
+        "src/class 12",
+        subject,
+        chapter,
+        "flash-cards/deck.ts",
+      );
+      const { cards } = Object.values(
+        await import(pathToFileURL(file).href),
+      )[0] as Deck;
+      assert.ok(getRevisionDeck(subject, chapter), "is not in the resolver");
+
+      // One or two cards for each of the topics, in order, and not over 20.
+      assert.ok(cards.length <= 20);
+      const topics = cards.map(({ topic }) =>
+        Number(/^Topic (\d+)/.exec(topic)![1]),
+      );
+      assert.deepEqual(topics, [...topics].sort((a, b) => a - b));
+      const all = subject === "physics" ? physicsChapters : chemistryChapters;
+      const count = all.find(({ slug }) => slug === chapter)!.topics!.length;
+      for (let topic = 1; topic <= count; topic++) {
+        const found = topics.filter((one) => one === topic).length;
+        assert.ok(found === 1 || found === 2, `topic ${topic}: ${found}`);
+      }
       for (const field of ["id", "question", "ground", "Art"] as const)
-        assert.equal(new Set(cards.map((card) => card[field])).size, 20, field);
-      for (const card of cards) {
-        assert.ok(card.notes.length >= 2 && card.notes.length <= 3, card.id);
-        assert.ok(card.answer && card.hint, card.id);
-      }
-    });
-
-    it(`writes every formula correctly: ${chapter}`, () => {
-      for (const { formula, answer, hint, notes } of cards) {
-        const math = [answer, hint, ...notes.map(({ text }) => text)].flatMap(
-          (text) => [...text.matchAll(/\$([^$]+)\$/g)].map(([, tex]) => tex),
+        assert.equal(
+          new Set(cards.map((card) => card[field])).size,
+          cards.length,
+          field,
         );
-        for (const tex of [formula, ...math])
-          assert.doesNotThrow(() => katex.renderToString(tex), tex);
-      }
-    });
 
-    it(`links to modules that exist: ${chapter}`, () => {
-      const folder = `src/class 12/chemistry/${chapter}`;
-      const list = [`${folder}/formulas/index.ts`, `${folder}/formulas.ts`];
-      const formulas = readFileSync(list.find(existsSync)!, "utf8");
-      for (const { link } of cards) {
+      const formulas = getChapterFormulas(subject, chapter);
+      const models = getChapter3DModels(subject, chapter);
+      for (const { id, question, answer, notes, hint, formula, link } of cards) {
+        assert.ok(notes.length >= 2 && notes.length <= 5, id);
+        const lines = [answer, ...notes.map(({ text }) => text), ...[hint].flat()];
+        assert.ok(lines.length > notes.length + 1, id);
+        for (const line of [question, ...lines]) {
+          assert.ok(!line.includes("?"), line);
+          assert.ok(line.length <= 125, line);
+        }
+        const math = lines.flatMap((line) =>
+          [...line.matchAll(/\$([^$]+)\$/g)].map(([, tex]) => tex),
+        );
+        for (const tex of [
+          formula,
+          ...math,
+          ...notes.flatMap((note) => note.formula ?? []),
+        ])
+          assert.doesNotThrow(() => katex.renderToString(tex), tex);
         const url = new URL(link.href, "http://x");
+        assert.ok(url.pathname.startsWith(`/${subject}/${chapter}/`), id);
         const model = url.searchParams.get("model");
-        assert.ok(url.pathname.startsWith(`/chemistry/${chapter}/`));
-        if (model)
-          assert.ok(existsSync(`${folder}/3d-models/${model}.tsx`), model);
-        else
-          assert.ok(
-            formulas.includes(`"${url.searchParams.get("formula")}"`),
-            link.href,
-          );
+        const slug = model ?? url.searchParams.get("formula");
+        assert.ok(
+          (model ? models : formulas).some((item) => item.slug === slug),
+          link.href,
+        );
       }
     });
   }
@@ -172,7 +219,7 @@ describe("Illustrated revision deck", () => {
       [now.queue.length, now.known.length, now.rounds],
       [0, 3, 1],
     );
-    assert.deepEqual(pick(now, "b").queue, ["b"]);
+    assert.deepEqual(now.order, ["a", "b", "c"]);
     assert.equal(
       parseProgress('{"queue":["old"],"known":[]}', ["a"]).queue[0],
       "a",

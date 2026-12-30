@@ -10,14 +10,15 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   LayoutGrid,
   Layers,
   RotateCcw,
-  Undo2,
 } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
 import { RichText } from "../rich-text";
-import { pick, rate, useProgress, type Progress } from "./progress";
+import { following, rate, useProgress } from "./progress";
 import type { Deck, DeckCard } from "./types";
 import css from "./deck.module.css";
 
@@ -96,7 +97,10 @@ function Picture({
   );
 }
 
+const KEY_WORD = "font-bold text-[var(--accent)]";
+
 function Notes({ card }: { card: DeckCard }) {
+  const hints = [card.hint].flat();
   return (
     <div
       className={`${css.page} flex h-full flex-col overflow-y-auto bg-white px-5 py-4 text-neutral-900 min-[900px]:p-6`}
@@ -104,16 +108,19 @@ function Notes({ card }: { card: DeckCard }) {
       <h4
         className={`${css.answer} font-extrabold leading-snug tracking-tight text-balance`}
       >
-        {card.answer}
+        <RichText text={card.answer} strong="text-[var(--accent)]" />
       </h4>
       <dl className={`${css.list} mt-3.5 space-y-2.5 leading-[1.5]`}>
-        {card.notes.map(({ key, text }) => (
-          <div key={key}>
-            <dt className="mr-1.5 inline font-bold text-[var(--accent)]">
-              {key}:
-            </dt>
-            <dd className="inline text-neutral-700">
-              <RichText text={text} />
+        {card.notes.map(({ key, text, formula }) => (
+          <div key={key ?? text}>
+            {key && <dt className={`mr-1.5 inline ${KEY_WORD}`}>{key}:</dt>}
+            <dd className="inline whitespace-pre-line text-neutral-700">
+              <RichText text={text} strong={KEY_WORD} />
+              {formula && (
+                <span className="mt-1 block overflow-x-auto overflow-y-hidden py-0.5 text-neutral-900">
+                  <MathFormula expression={formula} display={false} />
+                </span>
+              )}
             </dd>
           </div>
         ))}
@@ -125,8 +132,13 @@ function Notes({ card }: { card: DeckCard }) {
             background: "color-mix(in srgb, var(--accent) 13%, #fff)",
           }}
         >
-          <b>In the exam: </b>
-          <RichText text={card.hint} />
+          <b>{card.hintLabel ?? "In the exam"}: </b>
+          {hints.map((hint, i) => (
+            <span key={hint} className={hints.length > 1 ? "block" : undefined}>
+              <RichText text={hint} strong="font-bold" />
+              {i < hints.length - 1 && " "}
+            </span>
+          ))}
         </p>
         <Link
           href={card.link.href}
@@ -291,6 +303,8 @@ function AllCards({
 const button =
   "inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[15px] font-bold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black min-[900px]:flex-none";
 const quiet = `${button} border border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-100`;
+/** Previous and Next. */
+const walk = `${quiet} disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white`;
 
 export function RevisionDeck({ deck }: { deck: Deck }) {
   const ids = deck.cards.map(({ id }) => id);
@@ -299,41 +313,55 @@ export function RevisionDeck({ deck }: { deck: Deck }) {
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState<0 | 1 | -1>(0);
   const [grid, setGrid] = useState(false);
-  const [before, setBefore] = useState<Progress | null>(null);
+  /** Card on the table. Without one it is the first card still to learn. */
+  const [shown, setShown] = useState<string | null>(null);
   /** A new number deals the next card, also when it is the same one again. */
   const [turn, setTurn] = useState(0);
 
-  const cards = progress.queue.map((id) =>
-    deck.cards.find((card) => card.id === id)!,
-  );
-  const [card, ...rest] = cards;
+  const { order, known } = progress;
+  const find = (id: string) => deck.cards.find((one) => one.id === id);
+  const card = find(shown ?? progress.queue[0] ?? "");
   const done = !card;
+  const place = card ? order.indexOf(card.id) : -1;
   const tone = card ?? deck.cards[0];
 
   const choose = (knows: boolean) => {
     if (!card || leaving) return;
     setLeaving(knows ? 1 : -1);
     setTimeout(() => {
-      setBefore(progress);
-      save(rate(progress, card.id, knows));
+      // Looking at a known card again must not finish the round twice.
+      const next =
+        knows && known.includes(card.id)
+          ? progress
+          : rate(progress, card.id, knows);
+      save(next);
+      setShown(following(next, card.id));
       setOpen(false);
       setLeaving(0);
       setTurn((now) => now + 1);
     }, FLY);
   };
-  const jump = (next: Progress) => {
-    setBefore(null);
-    save(next);
+  /** Shows any card. What the student already knows stays saved. */
+  const show = (id: string) => {
+    if (leaving) return;
+    setShown(id);
     setOpen(false);
     setGrid(false);
+    setTurn((now) => now + 1);
+  };
+  /** One card back or ahead. An open card stays open, for quick reading. */
+  const step = (by: 1 | -1) => {
+    const id = order[place + by];
+    if (!id || leaving) return;
+    setShown(id);
     setTurn((now) => now + 1);
   };
 
   const keys = useRef<(event: KeyboardEvent) => void>(() => undefined);
   useEffect(() => {
     keys.current = (event) => {
-      const place = event.target as HTMLElement;
-      if (grid || done || place.closest("a, button, input, textarea")) return;
+      const target = event.target as HTMLElement;
+      if (grid || done || target.closest("a, button, input, textarea")) return;
       if (event.key === " " || event.key === "Enter") {
         event.preventDefault();
         setOpen((now) => !now);
@@ -365,12 +393,12 @@ export function RevisionDeck({ deck }: { deck: Deck }) {
             type="button"
             className={`${css.token} block h-7 w-[26px] cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-black sm:h-8 sm:w-[21px]`}
             aria-current={one.id === card?.id}
-            aria-label={`Card ${i + 1}, ${one.topic}${progress.known.includes(one.id) ? ", known" : ""}`}
+            aria-label={`Card ${i + 1}, ${one.topic}${known.includes(one.id) ? ", known" : ""}`}
             title={one.topic}
-            onClick={() => jump(pick(progress, one.id))}
+            onClick={() => show(one.id)}
           >
             <deck.Token
-              full={progress.known.includes(one.id)}
+              full={known.includes(one.id)}
               color={one.ground}
             />
           </button>
@@ -390,7 +418,12 @@ export function RevisionDeck({ deck }: { deck: Deck }) {
           className="min-w-0 text-sm font-semibold text-neutral-800"
           aria-live="polite"
         >
-          {progress.known.length} of {ids.length} known
+          {!grid && card && (
+            <>
+              Card {place + 1} of {ids.length} ·{" "}
+            </>
+          )}
+          {known.length} known
           {progress.rounds > 0 && (
             <span className="font-medium text-neutral-500">
               {" "}
@@ -428,7 +461,7 @@ export function RevisionDeck({ deck }: { deck: Deck }) {
               <button
                 type="button"
                 onClick={() => {
-                  setBefore(null);
+                  setShown(null);
                   again(progress.rounds);
                 }}
                 className={`${button} flex-none bg-[#C0222E] text-white hover:bg-[#a61c27]`}
@@ -440,24 +473,24 @@ export function RevisionDeck({ deck }: { deck: Deck }) {
           )}
           <AllCards
             deck={deck}
-            known={progress.known}
-            onPick={(id) => jump(pick(progress, id))}
+            known={known}
+            onPick={show}
           />
         </div>
       ) : (
         <>
-          <div className="mb-2 mt-1 min-[900px]:hidden">{rack}</div>
+          <div className="mb-2 mt-1 min-[1180px]:hidden">{rack}</div>
           <div className="flex w-full flex-1 items-center justify-center py-2.5">
             <div className={css.table} data-open={open && wide}>
-              {rest
-                .slice(0, 2)
+              {order
+                .slice(place + 1, place + 3)
                 .reverse()
-                .map((one, i, list) => (
+                .map((id, i, list) => (
                   <div
-                    key={one.id}
+                    key={id}
                     className={css.waiting}
                     data-place={list.length - i}
-                    style={{ background: one.ground }}
+                    style={{ background: find(id)?.ground }}
                   />
                 ))}
               <TopCard
@@ -473,49 +506,59 @@ export function RevisionDeck({ deck }: { deck: Deck }) {
           </div>
           <div
             ref={controls}
-            className="z-20 flex w-full max-w-4xl items-center justify-center gap-2.5 py-3 min-[900px]:justify-between"
+            className="z-20 grid w-full max-w-6xl grid-cols-2 items-center gap-2.5 py-3 min-[900px]:flex min-[900px]:justify-between"
           >
-            {open ? (
-              <>
-                <button
-                  type="button"
-                  className={quiet}
-                  onClick={() => choose(false)}
-                >
-                  <RotateCcw className="h-4 w-4" />
-                  Show again
-                </button>
-                <div className="hidden min-[900px]:block">{rack}</div>
-                <button
-                  type="button"
-                  className={`${button} bg-emerald-700 text-white hover:bg-emerald-800`}
-                  onClick={() => choose(true)}
-                >
-                  <Check className="h-4 w-4 stroke-[3]" />I know it
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className={`${quiet} max-w-12 !px-0 disabled:cursor-default disabled:opacity-40 min-[900px]:max-w-none min-[900px]:!px-5`}
-                  disabled={!before}
-                  aria-label="Back to the last card"
-                  onClick={() => before && jump(before)}
-                >
-                  <Undo2 className="h-4 w-4 shrink-0" />
-                  <span className="hidden min-[900px]:inline">Last card</span>
-                </button>
-                <div className="hidden min-[900px]:block">{rack}</div>
-                <button
-                  type="button"
-                  className={`${button} bg-neutral-900 text-white hover:bg-black`}
-                  onClick={() => setOpen(true)}
-                >
-                  Open the card
-                </button>
-              </>
-            )}
+            <button
+              type="button"
+              className={`${walk} order-2 min-[900px]:order-none`}
+              disabled={place === 0}
+              onClick={() => step(-1)}
+            >
+              <ChevronLeft className="h-5 w-5" />
+              Previous
+            </button>
+            <div className="order-1 col-span-2 flex items-center justify-center gap-2.5 min-[900px]:order-none min-[900px]:gap-5">
+              {open ? (
+                <>
+                  <button
+                    type="button"
+                    className={quiet}
+                    onClick={() => choose(false)}
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                    Show again
+                  </button>
+                  <div className="hidden min-[1180px]:block">{rack}</div>
+                  <button
+                    type="button"
+                    className={`${button} bg-emerald-700 text-white hover:bg-emerald-800`}
+                    onClick={() => choose(true)}
+                  >
+                    <Check className="h-4 w-4 stroke-[3]" />I know it
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="hidden min-[1180px]:block">{rack}</div>
+                  <button
+                    type="button"
+                    className={`${button} bg-neutral-900 text-white hover:bg-black`}
+                    onClick={() => setOpen(true)}
+                  >
+                    Open the card
+                  </button>
+                </>
+              )}
+            </div>
+            <button
+              type="button"
+              className={`${walk} order-3 min-[900px]:order-none`}
+              disabled={place === order.length - 1}
+              onClick={() => step(1)}
+            >
+              Next
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </div>
         </>
       )}

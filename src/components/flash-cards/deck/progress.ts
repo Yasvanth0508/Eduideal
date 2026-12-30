@@ -4,6 +4,8 @@ export interface Progress {
   /** Cards still to go in this round, the next one first. */
   queue: string[];
   known: string[];
+  /** All cards in the order of this round, for Previous and Next. */
+  order: string[];
   /** Rounds that were finished. */
   rounds: number;
 }
@@ -12,6 +14,7 @@ const EVENT = "revision-deck";
 const fresh = (ids: string[], rounds = 0): Progress => ({
   queue: ids,
   known: [],
+  order: ids,
   rounds,
 });
 
@@ -19,10 +22,15 @@ const fresh = (ids: string[], rounds = 0): Progress => ({
 export function parseProgress(saved: string | null, ids: string[]): Progress {
   try {
     const value = JSON.parse(saved ?? "") as Progress;
-    const all = [...value.queue, ...value.known];
-    const same =
+    const fits = (all: string[]) =>
       all.length === ids.length && ids.every((id) => all.includes(id));
-    return same ? { ...value, rounds: Number(value.rounds) || 0 } : fresh(ids);
+    if (!fits([...value.queue, ...value.known])) return fresh(ids);
+    return {
+      ...value,
+      // Rounds saved before Previous and Next came have no order.
+      order: value.order && fits(value.order) ? value.order : ids,
+      rounds: Number(value.rounds) || 0,
+    };
   } catch {
     return fresh(ids);
   }
@@ -34,18 +42,18 @@ export function rate(progress: Progress, id: string, knows: boolean): Progress {
   const known = progress.known.filter((one) => one !== id);
   if (!knows) return { ...progress, queue: [...rest, id], known };
   return {
+    ...progress,
     queue: rest,
     known: [...known, id],
     rounds: progress.rounds + (rest.length ? 0 : 1),
   };
 }
 
-/** Puts one card on top, also when it is already known. */
-export const pick = (progress: Progress, id: string): Progress => ({
-  ...progress,
-  queue: [id, ...progress.queue.filter((one) => one !== id)],
-  known: progress.known.filter((one) => one !== id),
-});
+/** Card to show after `id`: the next one that is not known yet, if any. */
+export function following({ queue, order }: Progress, id: string) {
+  const later = order.slice(order.indexOf(id) + 1);
+  return later.find((one) => queue.includes(one)) ?? queue[0] ?? null;
+}
 
 export function shuffled(ids: string[]) {
   const list = [...ids];

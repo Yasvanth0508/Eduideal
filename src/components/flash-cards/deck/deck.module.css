@@ -1,5 +1,5 @@
 .stage {
-  --h: clamp(612px, calc(100svh - 190px), 690px);
+  --h: clamp(560px, calc(100svh - 248px), 690px);
   --w: min(calc(var(--h) * 0.84), 100%);
   background: color-mix(in srgb, var(--ground) 11%, #fff);
   transition: background-color 600ms ease;
