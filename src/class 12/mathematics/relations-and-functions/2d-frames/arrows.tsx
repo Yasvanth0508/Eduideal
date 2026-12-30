@@ -5,7 +5,7 @@ import React from "react";
 import { px, type Story } from "../../shared/frames";
 import type { Spot } from "../../shared/people";
 import { pairsOf, type Pair } from "../study";
-import { relation, type Member } from "./relation";
+import { pairsStory, relation, type Member } from "./relation";
 
 const minus = (n: number | string) => String(n).replace("-", "−");
 const count = (from: number, to: number): Member[] =>
@@ -24,12 +24,23 @@ export const plusFive = relation({
   members: count(1, 8),
   pairs: pairsOf(8, (a, b) => b + 1 === a + 6 && a + 1 < 4),
 });
+const isDivisible = (a: number, b: number, yes: boolean) =>
+  `${b + 1} is ${yes ? "" : "not "}divisible by ${a + 1}`;
+const divisiblePairs = pairsOf(6, (a, b) => (b + 1) % (a + 1) === 0);
+/** Picture of the first lesson section: only the arrows, no tests. */
+export const pairsOfDivides = pairsStory({
+  title: "The arrows of R on 1, 2, …, 6: b is divisible by a",
+  members: count(1, 6),
+  pairs: divisiblePairs,
+  miss: [2, 3],
+  say: isDivisible,
+});
 export const divides = relation({
   title: "R on 1, 2, …, 6: y is divisible by x",
   members: count(1, 6),
-  pairs: pairsOf(6, (a, b) => (b + 1) % (a + 1) === 0),
+  pairs: divisiblePairs,
   show: { back: [[1, 0]], chain: [[0, 3]] },
-  say: (a, b, yes) => `${b + 1} is ${yes ? "" : "not "}divisible by ${a + 1}`,
+  say: isDivisible,
 });
 export const integers = relation({
   title: "R on the integers: x − y is an integer",

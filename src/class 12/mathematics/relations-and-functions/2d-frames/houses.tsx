@@ -30,6 +30,8 @@ export interface HousesSpec {
   notes?: { one?: string; onto?: string };
   /** The set has more elements than the picture. The tests know them. */
   known?: { one: boolean; onto: boolean };
+  /** 0: only the walk. 1: also one-one. 2: one-one and onto. */
+  tests?: 0 | 1 | 2;
 }
 const part = (t: number, from: number, to: number) =>
   Math.min(1, Math.max(0, (t - from) / (to - from)));
@@ -67,7 +69,7 @@ function Street({ spec, v }: { spec: HousesSpec; v: number }) {
   const { phone } = useLook();
   const id = useId().replaceAll(":", "");
   const [W, H] = phone ? [360, 380] : [640, 380];
-  const { from, to, map, more = {} } = spec;
+  const { from, to, map, more = {}, tests = 2 } = spec;
   const { guests, one, onto } = testsOf(spec);
   const side = phone ? 26 : 34;
   const roomTo = more.to ? side * 2 : 0;
@@ -204,10 +206,10 @@ function Street({ spec, v }: { spec: HousesSpec; v: number }) {
       {more.from && <Dots at={[W - side * 0.7, H - 38]} />}
       {more.from === "both" && <Dots at={[side * 0.7, H - 38]} />}
       <Checks
-        names={["Everybody goes", "One-one", "Onto"].map((n) =>
-          phone && n[0] === "E" ? "Rule" : n,
-        )}
-        results={[null, one, onto]}
+        names={["Everybody goes", "One-one", "Onto"]
+          .slice(0, tests + 1)
+          .map((n) => (phone && tests && n[0] === "E" ? "Rule" : n))}
+        results={[null, one, onto].slice(0, tests + 1)}
         now={v}
         wide={W}
       />
@@ -216,7 +218,7 @@ function Street({ spec, v }: { spec: HousesSpec; v: number }) {
 }
 
 export function houses(spec: HousesSpec): Story {
-  const { from, to, map, notes = {} } = spec;
+  const { from, to, map, notes = {}, tests = 2 } = spec;
   const { guests, double, empty, one, onto } = testsOf(spec);
   const oneText =
     notes.one ??
@@ -228,28 +230,48 @@ export function houses(spec: HousesSpec): Story {
     (onto
       ? "No house is empty: onto."
       : `Nobody goes to house ${to[empty]}: not onto.`);
+  const set = (names: string[]) => `{${names.join(", ")}}`;
   return {
     title: spec.title,
     control: {
       id: "walk",
-      label: "Send the children to their houses, then test",
+      label: tests ? "Walk home, then test" : "Walk home",
       min: 0,
-      max: 3,
+      max: tests + 1,
       step: 0.02,
       initial: 0,
       display: (v) =>
         v <= 0.02 ? "Start" : v <= 1 ? "Walk" : v <= 2 ? "One-one?" : "Onto?",
     },
-    readouts: (v) => [
-      ["One-one (injective)", v < 1.98 ? "not tested yet" : one ? "Yes" : "No"],
-      ["Onto (surjective)", v < 2.98 ? "not tested yet" : onto ? "Yes" : "No"],
-    ],
+    readouts: (v) =>
+      tests
+        ? [
+            ["One-one (injective)", one, 1.98] as const,
+            ["Onto (surjective)", onto, 2.98] as const,
+          ]
+            .slice(0, tests)
+            .map(([name, yes, end]) => [
+              name,
+              v < end ? "not tested yet" : yes ? "Yes" : "No",
+            ])
+        : [
+            ["Domain: all children", set(from)],
+            ["Codomain: all houses", set(to)],
+            [
+              "Range: houses with a child",
+              v < 0.98
+                ? "wait for the walk"
+                : set(to.filter((_, h) => guests[h].length)),
+            ],
+          ],
     phone: { view: [0, 0, 360, 380] },
     scene: function Houses({ v }) {
       return <Street spec={spec} v={v} />;
     },
     caption: (v) => {
       if (v <= 0.02) return "Each child is an x. Its house is f(x).";
+      if (!tests && v > 0.98)
+        return "Every child has exactly one house. So this is a function.";
       if (v <= 1) {
         const i = Math.min(
           from.length - 1,
@@ -419,8 +441,16 @@ export const equalRules = twoRules({
   g: [3, 2, 2, 3],
 });
 /* Pictures for the lesson. */
+export const goingHome = houses({
+  title: "A function: every child goes to exactly one house",
+  from: ["1", "2", "3", "4"],
+  to: ["a", "b", "c", "d"],
+  map: [1, 1, 0, 3],
+  tests: 0,
+});
 export const oneOnly = houses({
-  title: "One-one, but not onto",
+  title: "One-one: no house has two children",
+  tests: 1,
   from: ["1", "2", "3"],
   to: ["a", "b", "c", "d"],
   map: [1, 0, 3],

@@ -1,4 +1,5 @@
 import React, { type ReactNode } from "react";
+import { Lightbulb } from "lucide-react";
 import { MathFormula } from "@/components/ui/math-formula";
 import type { Experiment } from "../../chemistry/chemical-kinetics/formulas";
 import {
@@ -16,6 +17,11 @@ export type ModelLinks = Record<
   { slug: string; mode?: string; label: string }[]
 >;
 
+/** Only key terms are bold. Longer phrases are plain, except labels such as "Case 1: …" or "Note:". */
+const isKeyTerm = (text: string) =>
+  text.trim().split(/\s+/).length < 8 ||
+  /:$|^(Case|Step|Part)\b/.test(text.trim());
+
 /** Bold, italic and `$math$` inside one line. */
 function inline(text: string): ReactNode {
   return text
@@ -24,11 +30,29 @@ function inline(text: string): ReactNode {
     .map((part, i) => {
       if (part.startsWith("$")) return <M key={i} tex={part.slice(1, -1)} />;
       if (part.startsWith("**"))
-        return <strong key={i}>{inline(part.slice(2, -2))}</strong>;
+        return isKeyTerm(part.slice(2, -2)) ? (
+          <strong key={i}>{inline(part.slice(2, -2))}</strong>
+        ) : (
+          <React.Fragment key={i}>{inline(part.slice(2, -2))}</React.Fragment>
+        );
       if (part.startsWith("*") && part.length > 2)
         return <em key={i}>{inline(part.slice(1, -1))}</em>;
       return part;
     });
+}
+
+/** A quoted text that begins like this gets its own box. */
+const ANALOGY = "**Simple analogy:**";
+function Analogy({ children }: { children: ReactNode }) {
+  return (
+    <aside className="rounded-xl border border-[#B9D3F0] bg-[#EDF5FD] px-4 py-4 sm:px-5">
+      <p className="mb-1.5 flex items-center gap-2 font-bold text-[#0B4A84]">
+        <Lightbulb className="h-5 w-5 shrink-0" aria-hidden="true" />
+        Simple analogy
+      </p>
+      {children}
+    </aside>
+  );
 }
 
 const bullet = /^( *)(-|\d+\.) /;
@@ -90,7 +114,7 @@ export function passage(source: string): ReactNode[] {
       blocks.push(
         <div
           key={key}
-          className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 [&_.katex-display]:!my-0"
+          className="formula-card overflow-x-auto rounded-lg px-4 py-2 [&_.katex-display]:!my-0"
         >
           {steps.map((step, i) => (
             <MathFormula key={i} expression={step} className="!my-0 !py-1.5" />
@@ -101,12 +125,22 @@ export function passage(source: string): ReactNode[] {
       blocks.push(list(point[1].length, point[2] !== "-"));
     } else if (line.startsWith(">")) {
       const quoted: string[] = [];
-      while (lines[at]?.startsWith(">"))
+      while (lines[at]?.startsWith(">")) {
         quoted.push(lines[at++].slice(1).trim());
+        // An analogy is one line. The definition below it gets its own box.
+        if (quoted[0].startsWith(ANALOGY)) break;
+      }
+      const text = quoted.join("\n");
       blocks.push(
-        <Note key={key}>
-          <div className="space-y-2">{passage(quoted.join("\n"))}</div>
-        </Note>,
+        text.startsWith(ANALOGY) ? (
+          <Analogy key={key}>
+            {passage(text.slice(ANALOGY.length).trim())}
+          </Analogy>
+        ) : (
+          <Note key={key}>
+            <div className="space-y-2">{passage(text)}</div>
+          </Note>
+        ),
       );
     } else if (line.startsWith("|")) {
       const cells: ReactNode[][] = [];

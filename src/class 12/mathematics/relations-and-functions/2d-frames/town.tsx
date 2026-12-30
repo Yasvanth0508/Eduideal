@@ -4,7 +4,7 @@ import React from "react";
 import { Person, px } from "../../shared/frames";
 import type { Spot } from "../../shared/people";
 import { pairsOf, type Pair } from "../study";
-import { relation, type Member } from "./relation";
+import { oneTest, relation, type Member, type RelationSpec } from "./relation";
 
 interface Citizen {
   name: string;
@@ -387,3 +387,99 @@ export const father = relation({
     />
   ),
 });
+
+/* Pictures for the lesson: one test at a time. */
+const trio: Citizen[] = [
+  { ...people.asha, tall: 1.12 },
+  people.ravi,
+  { ...people.meena, tall: 0.88 },
+];
+const self = (a: number) => (trio[a].girl ? "herself" : "himself");
+/** A rule between the three students in front of their school. */
+const students = (
+  title: string,
+  pairs: Pair[],
+  yes: string,
+  no: string,
+  more: Partial<RelationSpec> = {},
+): RelationSpec => ({
+  title,
+  members: trio.map(citizen),
+  pairs,
+  place: "row",
+  all: "student",
+  say: (a, b, ok) =>
+    `${names[a]} ${ok ? yes : no} ${a === b ? self(a) : names[b]}`,
+  behind: (x, floor) => {
+    const half = (x(1) - x(0)) / 2 - 4;
+    return (
+      <Building
+        from={x(0) - half}
+        to={x(2) + half}
+        floor={floor - 6}
+        high={floor - 62}
+        name="School"
+        wall="#FEF3C7"
+        board="#B45309"
+      />
+    );
+  },
+  ...more,
+});
+const taking: Pair[] = [
+  [0, 1],
+  [1, 2],
+  [0, 2],
+];
+const mutual: Pair[] = [
+  [0, 1],
+  [1, 0],
+  [1, 2],
+  [2, 1],
+];
+const isTaller = students(
+  "is taller than",
+  taking,
+  "is taller than",
+  "is not taller than",
+);
+export const reflexiveTest = oneTest(
+  0,
+  "Reflexive: does everybody have a loop?",
+  "An arrow means: knows the name of. Look for a loop at every student.",
+  students(
+    "knows the name of",
+    [...pairsOf(3, (a, b) => a === b), [0, 1], [1, 2]],
+    "knows the name of",
+    "does not know the name of",
+    {
+      say: (a, b) =>
+        a === b
+          ? `${names[a]} knows ${trio[a].girl ? "her" : "his"} own name: a loop`
+          : `${names[a]} knows the name of ${names[b]}`,
+      done: "Every student has a loop. Reflexive.",
+    },
+  ),
+  isTaller,
+);
+export const symmetricTest = oneTest(
+  1,
+  "Symmetric: does every arrow have a way back?",
+  "An arrow means: shakes hands with. Look for the way back.",
+  students(
+    "shakes hands with",
+    mutual,
+    "shakes hands with",
+    "does not shake hands with",
+  ),
+  students("lent a pen to", [[0, 1]], "lent a pen to", "did not lend a pen to"),
+);
+export const transitiveTest = oneTest(
+  2,
+  "Transitive: does every chain have its short way?",
+  "An arrow means: is taller than. Look for a chain of two arrows.",
+  isTaller,
+  students("is a friend of", mutual, "is a friend of", "is not a friend of", {
+    show: { chain: [[0, 2]] },
+  }),
+);

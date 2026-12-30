@@ -22,7 +22,7 @@ relation(
 );
 relation(
   "line-function",
-  "2.2",
+  "2.4",
   "Line: every y has exactly one x",
   "Turn the formula around and find the x of any y. This shows that a line with m ≠ 0 is one-one and onto.",
   [
@@ -39,7 +39,7 @@ relation(
 );
 relation(
   "composition",
-  "2.4",
+  "2.6",
   "Composition of two lines",
   "First f(x) = ax + b, then g(x) = cx + d. The result is again a line.",
   [

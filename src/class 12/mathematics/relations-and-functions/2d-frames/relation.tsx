@@ -53,6 +53,8 @@ export interface RelationSpec {
   ) => ReactNode;
   /** Words for "everybody" in the captions. */
   all?: string;
+  /** Sentence when a single test is passed. */
+  done?: string;
 }
 
 const TESTS = ["Reflexive", "Symmetric", "Transitive"];
@@ -177,7 +179,7 @@ function sentence(spec: RelationSpec, v: number) {
   if (stage === 0)
     return act.ok
       ? end
-        ? `Every ${all} is related to itself. Reflexive.`
+        ? (spec.done ?? `Every ${all} is related to itself. Reflexive.`)
         : `${fact}. Good.`
       : `${fact}. One missing loop is enough: not reflexive.`;
   const first = act.given.map(([c, d]) => say(c, d, true));
@@ -195,20 +197,43 @@ function sentence(spec: RelationSpec, v: number) {
     : `${start}, but ${fact}. Not transitive.`;
 }
 
-function Drawing({ spec, v }: { spec: RelationSpec; v: number }) {
+/** Shows the pairs one after another, without any test. */
+interface Tour {
+  /** Pairs that are already drawn. */
+  seen: Pair[];
+  now?: Act;
+  q: number;
+}
+type Badges = Omit<Parameters<typeof Checks>[0], "wide">;
+
+function Drawing({
+  spec,
+  v,
+  tour,
+  badges,
+}: {
+  spec: RelationSpec;
+  v: number;
+  tour?: Tour;
+  /** Other names on top than the three tests. */
+  badges?: Badges;
+}) {
   const { phone } = useLook();
   const id = useId().replaceAll(":", "");
   const { members, pairs, quiet, groups, behind } = spec;
+  const visible = tour?.seen ?? pairs;
   const { W, H, start, goal, rooms, size, row } = layout(spec, phone);
   const { results, acts } = study(members.length, pairs, spec.show);
-  const { stage, act, q } = moment(v, acts);
+  const test = moment(v, acts);
+  const { stage } = test;
+  const { act, q } = tour ? { act: tour.now, q: tour.q } : test;
   const move = groups ? easy(part(v, 3.05, 3.7)) : 0;
   const at = start.map(([x, y], i): Spot => [
     x + (goal[i][0] - x) * move,
     y + (goal[i][1] - y) * move,
   ]);
   const middle: Spot = [W / 2, middleOf(H)];
-  const running = v > 0.02 && stage < 3 ? act : undefined;
+  const running = tour || (v > 0.02 && stage < 3) ? act : undefined;
   const key = ([a, b]: Pair) => `${a}-${b}`;
   const busy = new Set(
     running ? [...running.given, running.goal].map(key) : [],
@@ -336,13 +361,13 @@ function Drawing({ spec, v }: { spec: RelationSpec; v: number }) {
       ))}
       {!quiet &&
         move < 0.02 &&
-        pairs
+        visible
           .filter((pair) => !busy.has(key(pair)))
           .map((pair) =>
             arrow(pair, {
               color: "#475569",
               thick: pairs.length > 16 ? 1.7 : 2.2,
-              quiet: running ? 0.4 : 0.85,
+              quiet: tour ? 0.6 : running ? 0.4 : 0.85,
             }),
           )}
       {running?.given.map((pair, i) =>
@@ -374,7 +399,9 @@ function Drawing({ spec, v }: { spec: RelationSpec; v: number }) {
           />
         ),
       )}
-      <Checks names={TESTS} results={results} now={v} wide={W} />
+      {!tour && (
+        <Checks {...(badges ?? { names: TESTS, results, now: v })} wide={W} />
+      )}
     </>
   );
 }
@@ -406,6 +433,127 @@ export function relation(spec: RelationSpec): Story {
     },
     caption: (v) => {
       const text = sentence(spec, v);
+      return text[0].toUpperCase() + text.slice(1);
+    },
+  };
+}
+
+/** First picture of a relation: its arrows are drawn one after another. */
+export function pairsStory(
+  spec: RelationSpec & {
+    /** A pair that does not fit the rule. It comes at the end. */
+    miss: Pair;
+  },
+): Story {
+  const { members, pairs, miss, say } = spec;
+  const name = (i: number) => members[i].name;
+  const steps: Act[] = [
+    ...pairs.map((goal): Act => ({ given: [], goal, ok: true })),
+    { given: [], goal: miss, ok: false },
+  ];
+  const at = (v: number) =>
+    v <= 0.02
+      ? -1
+      : Math.min(steps.length - 1, Math.max(0, Math.ceil(v - 1e-6) - 1));
+  const drawn = (v: number) => Math.min(pairs.length, at(v) + 1);
+  return {
+    title: spec.title,
+    seconds: steps.length * 2,
+    control: {
+      id: "pair",
+      label: "Check each pair",
+      min: 0,
+      max: steps.length,
+      step: 0.05,
+      initial: 0,
+      display: (v) =>
+        at(v) < 0 ? "Start" : `(${steps[at(v)].goal.map(name).join(", ")})`,
+    },
+    readouts: (v) => [
+      [
+        "This pair",
+        at(v) < 0 ? "none yet" : steps[at(v)].ok ? "is in R" : "is not in R",
+      ],
+      ["Arrows so far", `${drawn(v)} of ${pairs.length}`],
+    ],
+    phone: { view: [0, 0, 360, 400] },
+    scene: function Pairs({ v }) {
+      const k = at(v);
+      return (
+        <Drawing
+          spec={spec}
+          v={0}
+          tour={{
+            seen: pairs.slice(0, drawn(v)),
+            now: steps[k],
+            q: k < 0 ? 0 : (v - k) * 2,
+          }}
+        />
+      );
+    },
+    caption: (v) => {
+      if (at(v) < 0)
+        return "Take one pair after another. If it fits the rule, draw an arrow.";
+      const { goal, ok } = steps[at(v)];
+      const [a, b] = goal.map(name);
+      const fact = say?.(goal[0], goal[1], ok) ?? "";
+      if (!ok) return `${fact}. So (${a}, ${b}) is not in R: no arrow.`;
+      return a === b
+        ? `${fact}. So (${a}, ${b}) is in R: draw a loop at ${a}.`
+        : `${fact}. So (${a}, ${b}) is in R: draw an arrow from ${a} to ${b}.`;
+    },
+  };
+}
+
+/** Only one test: first on a relation that passes, then on one that fails. */
+export function oneTest(
+  test: 0 | 1 | 2,
+  title: string,
+  start: string,
+  passes: RelationSpec,
+  fails: RelationSpec,
+): Story {
+  const both = [passes, fails];
+  const word = TESTS[test].toLowerCase();
+  const names = both.map((spec) => spec.title);
+  /** The relation that is shown, and its place inside the test. */
+  const place = (v: number): [spec: RelationSpec, inner: number] => {
+    if (v <= 0.02) return [passes, 0];
+    const k = v <= 1 + 1e-6 ? 0 : 1;
+    return [both[k], test + Math.max(0.021, v - k)];
+  };
+  return {
+    title,
+    seconds: 14,
+    control: {
+      id: "test",
+      label: `Is it ${word}?`,
+      min: 0,
+      max: 2,
+      step: 0.02,
+      initial: 0,
+      display: (v) =>
+        v <= 0.02 ? "Start" : v <= 1 + 1e-6 ? "Rule 1" : "Rule 2",
+    },
+    readouts: (v) => [
+      [names[0], v < 0.98 ? "not tested yet" : TESTS[test]],
+      [names[1], v < 1.98 ? "not tested yet" : `Not ${word}`],
+    ],
+    phone: { view: [0, 0, 360, 330] },
+    scene: function OneTest({ v }) {
+      const [spec, inner] = place(v);
+      return (
+        <Drawing
+          spec={spec}
+          v={inner}
+          badges={{ names, results: [true, false], now: v }}
+        />
+      );
+    },
+    caption: (v) => {
+      if (v <= 0.02) return start;
+      const [spec, inner] = place(v);
+      const text = sentence(spec, inner);
       return text[0].toUpperCase() + text.slice(1);
     },
   };
