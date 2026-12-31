@@ -2,7 +2,7 @@
 
 You are building the Practice Arena of Class 12 Chemistry from real CBSE board papers. One topic is finished. Do the others in the same way. Follow this file from top to bottom. Your teammate only tells you **which lessons** to do.
 
-**Read `Docs/PRACTICE_ARENA_COMMON_RULES.md` too.** It decides how many questions each topic gets: 100 MCQs, 100 short and 100 long for every chapter, shared by its topics. It also has the list of allowed sources.
+**Read `Docs/PRACTICE_ARENA_COMMON_RULES.md` too.** It decides how many questions each topic gets: 100 MCQs, 50 short and 50 long for every chapter, shared by its topics. It also has the list of allowed sources and explains the mock board exam.
 
 ## How the teammate starts you
 
@@ -146,7 +146,7 @@ For the lesson, make a working list outside the repository with: year, main or c
 
 ## Step 4. Choose the questions
 
-Take the number for each topic from `Docs/PRACTICE_ARENA_COMMON_RULES.md`. It is 100 ÷ number of topics, and at least 10, for MCQ, short and long.
+Take the number for each topic from `Docs/PRACTICE_ARENA_COMMON_RULES.md`. MCQs: 100 ÷ number of topics, at least 10. Short and long: 50 ÷ number of topics, at least 5 each.
 
 - Start with the board papers of 2026, 2025 and 2024, with a share of about 40 %, 30 % and 30 %.
 - If they are not enough, use the next steps of the source list in the common rules.
