@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, ListChecks, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ListChecks, NotebookPen, X, type LucideIcon } from "lucide-react";
 import { TopicListItem } from "@/features/subjects/types";
-import { MathFormula, MathText } from "@/components/ui/math-formula";
+import { MathText } from "@/components/ui/math-formula";
 import { ChapterQuizView } from "@/features/quiz/components/chapter-quiz-view";
 import type { QuizQuestion } from "@/features/quiz/quiz-round";
 import {
@@ -14,6 +14,14 @@ import {
   type BoardSection,
   type OptionLabel,
 } from "../board-types";
+import {
+  canBuildExam,
+  examPool,
+  MATHS_PATTERN,
+  SCIENCE_PATTERN,
+} from "@/features/mock-exam/exam";
+import { MockExamView } from "@/features/mock-exam/components/mock-exam-view";
+import { AnswerText, QuestionText } from "./board-text";
 
 const OPTION_LABELS: OptionLabel[] = ["A", "B", "C", "D"];
 
@@ -42,106 +50,6 @@ function BackLink({ href, children }: { href: string; children: React.ReactNode 
       <ArrowLeft className="w-4 h-4" />
       {children}
     </Link>
-  );
-}
-
-function OrDivider() {
-  return <p className="py-1 text-center text-sm font-bold opacity-75">OR</p>;
-}
-
-function QuestionText({ lines }: { lines: string[] }) {
-  return (
-    <div className="space-y-2.5 break-words text-lg font-[550] leading-relaxed [word-spacing:0.09em] sm:text-[1.25rem]">
-      {lines.map((line, index) =>
-        line === "OR" ? (
-          <OrDivider key={index} />
-        ) : (
-          <p key={index}>
-            <MathText text={line} />
-          </p>
-        )
-      )}
-    </div>
-  );
-}
-
-/** Splits LaTeX before each `=` that is not inside braces: "a = b = c" -> ["a", "= b", "= c"]. */
-function splitAtEquals(latex: string): string[] {
-  const parts: string[] = [];
-  let depth = 0;
-  let start = 0;
-  for (let index = 0; index < latex.length; index++) {
-    const char = latex[index];
-    if (char === "{") depth++;
-    else if (char === "}") depth--;
-    else if (char === "=" && depth === 0 && index > start) {
-      parts.push(latex.slice(start, index).trim());
-      start = index;
-    }
-  }
-  parts.push(latex.slice(start).trim());
-  return parts.filter(Boolean);
-}
-
-/** A centred equation. On narrow screens it continues on a new line that starts with "=". */
-function Equation({ expression }: { expression: string }) {
-  const statements = expression
-    .replace(/\\;\\Rightarrow\\;/g, "\\qquad\\Rightarrow\\ ")
-    .split("\\qquad")
-    .map((statement) => statement.trim());
-
-  return (
-    <div className="flex flex-wrap items-baseline justify-center gap-x-5 gap-y-3 py-2">
-      {statements.map((statement, index) => (
-        <div
-          key={index}
-          className="flex max-w-full flex-wrap items-baseline justify-center gap-x-1.5 gap-y-3"
-        >
-          {splitAtEquals(statement).map((part, partIndex) => (
-            <MathFormula
-              key={partIndex}
-              display={false}
-              expression={`\\displaystyle ${part.replace(/^=/, "{}=")}`}
-            />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function AnswerText({ lines }: { lines: string[] }) {
-  return (
-    <div className="space-y-2.5 text-base leading-relaxed">
-      {lines.map((line, index) => {
-        if (line === "OR") return <OrDivider key={index} />;
-        if (line.startsWith("**")) {
-          return (
-            <h3 key={index} className="pt-3 first:pt-0 text-base font-bold text-black">
-              {line.slice(2, -2)}
-            </h3>
-          );
-        }
-        if (line.startsWith("$$")) {
-          return <Equation key={index} expression={line.slice(2)} />;
-        }
-        if (line.startsWith("=> ")) {
-          return (
-            <p
-              key={index}
-              className="rounded-xl bg-emerald-50 border border-emerald-300 px-4 py-3 font-semibold text-emerald-950"
-            >
-              {line.slice(3).replace("K_f", "Kf")}
-            </p>
-          );
-        }
-        return (
-          <p key={index}>
-            <MathText text={line} />
-          </p>
-        );
-      })}
-    </div>
   );
 }
 
@@ -420,21 +328,29 @@ function QuestionList({
   );
 }
 
-/** Entry to the chapter quiz, above the topic list. */
-function QuizBanner({ href }: { href: string }) {
+/** Entry to a test of the whole chapter, above the topic list. */
+function TestBanner({
+  href,
+  icon: Icon,
+  title,
+  action,
+}: {
+  href: string;
+  icon: LucideIcon;
+  title: string;
+  action: string;
+}) {
   return (
     <Link
       href={href}
-      className="group mb-5 flex items-center justify-between gap-4 rounded-xl bg-black px-4 py-4 text-white transition-colors hover:bg-neutral-800 sm:px-5 sm:py-5"
+      className="group flex items-center justify-between gap-4 rounded-xl bg-black px-4 py-4 text-white transition-colors hover:bg-neutral-800 sm:px-5 sm:py-5"
     >
       <span className="flex min-w-0 items-center gap-3 sm:gap-4">
-        <ListChecks aria-hidden="true" className="h-6 w-6 shrink-0 text-[#FFD25E]" />
-        <span className="text-base font-bold leading-snug sm:text-lg">
-          Check your understanding
-        </span>
+        <Icon aria-hidden="true" className="h-6 w-6 shrink-0 text-[#FFD25E]" />
+        <span className="text-base font-bold leading-snug sm:text-lg">{title}</span>
       </span>
       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-black">
-        Take quiz
+        {action}
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </span>
     </Link>
@@ -459,6 +375,9 @@ export function BoardPracticeView({
   const section = topic
     ? BOARD_SECTIONS.find((item) => item.slug === searchParams.get("section"))
     : undefined;
+  const pattern = pathname.startsWith("/mathematics") ? MATHS_PATTERN : SCIENCE_PATTERN;
+  const pool = useMemo(() => examPool(questionsByTopic, quizPool), [questionsByTopic, quizPool]);
+  const hasExam = canBuildExam(pattern, pool);
   const topicHref = topic ? `${pathname}?topic=${topic.slug}` : pathname;
 
   useEffect(() => {
@@ -469,6 +388,18 @@ export function BoardPracticeView({
     return (
       <ChapterQuizView
         pool={quizPool}
+        backLink={<BackLink href={pathname}>Practice Arena</BackLink>}
+      />
+    );
+  }
+
+  if (hasExam && searchParams.get("view") === "exam") {
+    return (
+      <MockExamView
+        chapterName={chapterName}
+        storageKey={`mock-exam:${pathname}`}
+        pattern={pattern}
+        pool={pool}
         backLink={<BackLink href={pathname}>Practice Arena</BackLink>}
       />
     );
@@ -504,7 +435,26 @@ export function BoardPracticeView({
               {topic ? topic.name : `${chapterName} Practice Arena`}
             </h1>
           </header>
-          {quizPool && !topic && <QuizBanner href={`${pathname}?view=quiz`} />}
+          {!topic && (quizPool || hasExam) && (
+            <div className="mb-5 grid gap-3">
+              {hasExam && (
+                <TestBanner
+                  href={`${pathname}?view=exam`}
+                  icon={NotebookPen}
+                  title="Mock board exam"
+                  action="Take exam"
+                />
+              )}
+              {quizPool && (
+                <TestBanner
+                  href={`${pathname}?view=quiz`}
+                  icon={ListChecks}
+                  title="Check your understanding"
+                  action="Take quiz"
+                />
+              )}
+            </div>
+          )}
           <LinkList rows={rows} />
         </div>
         <div className="mt-8 flex items-center justify-center lg:mt-0">
