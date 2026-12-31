@@ -59,7 +59,7 @@ If `src/class 12/physics/<chapter-slug>/practice-arena/` exists already, continu
 
 ## Step 2. Collect the papers (only once)
 
-Physics is subject code **042** and its question papers have the code **55** (`55/1/1`, `55/1/2` …). Use the years **2026, 2025 and 2024**, main exam and compartment exam.
+Physics is subject code **042** and its question papers have the code **55** (`55/1/1`, `55/1/2` …). Compartment papers of some years have an S: `55/S/1`. Use the years **2026, 2025 and 2024**, main exam and compartment exam.
 
 The compartment exam is the second exam of the same year, for students who want to pass or improve one subject. Its papers count for the same year.
 
@@ -321,7 +321,7 @@ for (const [chapterSlug, byTopic] of Object.entries(LESSONS)) {
     for (const item of all) {
       assert.ok([2024, 2025, 2026].includes(item.year), item.id);
       assert.ok(item.asked.length > 0 && item.answer.length > 0, item.id);
-      for (const place of item.asked) assert.match(place, /^55\/\d\/\d Q\d+/, item.id);
+      for (const place of item.asked) assert.match(place, /^55\/(\d|S)\/\d Q\d+/, item.id);
       assert.equal(item.options?.length ?? 0, item.marks === 1 ? 4 : 0, item.id);
       assert.equal(Boolean(item.correct), item.marks === 1, item.id);
     }
