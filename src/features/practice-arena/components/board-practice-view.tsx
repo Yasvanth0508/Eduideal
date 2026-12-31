@@ -288,8 +288,8 @@ function QuestionCard({ question, number }: { question: BoardQuestion; number: n
           <GlowingBulb />
           {showInline ? "Hide answer" : "Answer"}
         </button>
-        <span className="shrink-0 text-sm font-bold tabular-nums">
-          CBSE {question.year}
+        <span className="min-w-0 text-right text-sm font-bold tabular-nums">
+          {question.source ?? `CBSE ${question.year}`}
         </span>
       </div>
 

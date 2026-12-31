@@ -2,9 +2,11 @@
 
 You are building the Practice Arena of Class 12 Mathematics from real CBSE board papers, in the same way as Chemistry → Solutions. Follow this file from top to bottom. Your teammate only tells you **which lessons** to do.
 
+**Read `Docs/PRACTICE_ARENA_COMMON_RULES.md` too.** It decides how many questions each topic gets: 100 MCQs, 100 short and 100 long for every chapter, shared by its topics. It also has the list of allowed sources.
+
 ## How the teammate starts you
 
-> Read `Docs/MATHS_PRACTICE_ARENA_GUIDE.md` and follow it. Do these lessons: Matrices, Determinants.
+> Read `Docs/PRACTICE_ARENA_COMMON_RULES.md` and `Docs/MATHS_PRACTICE_ARENA_GUIDE.md` and follow them. Do these lessons: Matrices, Determinants.
 
 - A **lesson** is one chapter from the table below. The teammate may also name single topics of a lesson.
 - Do only the lessons that were given. If none was given, ask which ones and stop.
@@ -31,9 +33,9 @@ The topics and their slugs are in `src/class 12/mathematics/chapters.ts`.
 
 ## Rules that must never be broken
 
-1. **Only real questions.** Every question comes from a CBSE paper that you opened yourself. Never invent a question, a year, a set code or a question number. Never write one from memory or copy one from a coaching website.
+1. **Only real questions.** Every question comes from a CBSE paper, or another official source of the common rules, that you opened yourself. Never invent a question, a year, a set code or a question number. Never write one from memory or copy one from a coaching website.
 2. **Keep the wording** of the English version, with its numbers and units. Repair only broken text from the PDF (lost powers, symbols, line breaks).
-3. **If there are fewer than 10, show fewer.** Do not fill a section with questions from other years or other sources.
+3. **Aim for the numbers of the common rules**, and go down their source list to reach them. If there are not enough real questions, show fewer. Never fill the gap with invented ones.
 4. **Every answer is checked** against the official marking scheme and calculated again.
 5. **No region names.** CBSE does not publish which region got which set. The page shows only "CBSE 2026".
 6. **Never commit the PDFs, zips or page images.** They stay outside the repository.
@@ -127,13 +129,12 @@ For the lesson, make a working list outside the repository with: year, main or c
 
 ## Step 4. Choose the questions
 
-For each topic and each section choose **at most 10**:
+Take the number for each topic from `Docs/PRACTICE_ARENA_COMMON_RULES.md`. It is 100 ÷ number of topics, and at least 10, for MCQ, short and long.
 
-- Share by year: **4 from 2026, 3 from 2025, 3 from 2024** (40 %, 30 %, 30 %).
-- If one year has too few, take more from the other two years.
-- If there are 10 or fewer in total, take all of them.
-- If there are more, choose the 10 that are **most different**: other ideas, formulas and question types (calculation, proof, word problem, graph, assertion and reason). Do not take two questions that differ only in their numbers.
-- Order: 2026 first, then 2025, then 2024.
+- Start with the board papers of 2026, 2025 and 2024, with a share of about 40 %, 30 % and 30 %.
+- If they are not enough, use the next steps of the source list in the common rules.
+- If there are more than you need, choose those that are **most different**: other ideas, formulas and question types (calculation, proof, word problem, graph, assertion and reason). Do not take two questions that differ only in their numbers.
+- Order: board papers first, newest year first. Then the other sources.
 - A topic without any question gets no entry. The page then shows "Coming soon".
 
 ## Step 5. Write the files
@@ -198,7 +199,7 @@ How each line is read:
 - Bold text inside a sentence does not work. Only a whole line can be a heading.
 - `id`: unique in the lesson. Start with `mcq-`, `two-`, `three-`, `four-` or `five-`.
 - `asked`: every set and number that had the question, for example `"65/2/1 Q27"` or `"65/2/1 Q27(a)"`.
-- `exam`: `"Main"` or `"Compartment"`. Leave `region` out.
+- `exam`: `"Main"` or `"Compartment"`. For sample papers, question bank and NCERT use `"Other"` and add `source`, as shown in the common rules. Leave `region` out.
 - **1 mark:** needs `options` (exactly 4) and `correct`. Other questions must not have them.
 - **Assertion and Reason:** two lines in `question`, and the four standard options exactly as in that paper.
 - **Case-based:** the full passage, then every part with its marks, all in `question`.
@@ -345,15 +346,25 @@ for (const [chapterSlug, byTopic] of Object.entries(LESSONS)) {
   });
 
   test(`${chapterSlug}: every question is complete`, () => {
-    for (const questions of Object.values(byTopic))
-      for (const marks of [1, 2, 3, 4, 5])
-        assert.ok(questions.filter((item) => item.marks === marks).length <= 10);
     for (const item of all) {
-      assert.ok([2024, 2025, 2026].includes(item.year), item.id);
+      assert.ok(item.year >= 2015, item.id);
       assert.ok(item.asked.length > 0 && item.answer.length > 0, item.id);
-      for (const place of item.asked) assert.match(place, /^65\/(\d|S)\/\d Q\d+/, item.id);
+      // Only questions from other official books carry a source.
+      assert.equal(Boolean(item.source), item.exam === "Other", item.id);
+      if (item.exam !== "Other")
+        for (const place of item.asked)
+          assert.match(place, /^65\/(\d|S|C)\/\d Q\d+/, item.id);
       assert.equal(item.options?.length ?? 0, item.marks === 1 ? 4 : 0, item.id);
       assert.equal(Boolean(item.correct), item.marks === 1, item.id);
+    }
+  });
+
+  test(`${chapterSlug}: numbers of the common rules`, () => {
+    // Information only: compare it with the target.
+    for (const [topic, questions] of Object.entries(byTopic)) {
+      const count = (...marks: number[]) =>
+        questions.filter((item) => marks.includes(item.marks)).length;
+      console.log(`${topic}: MCQ ${count(1)}, short ${count(2, 3)}, long ${count(4, 5)}`);
     }
   });
 
